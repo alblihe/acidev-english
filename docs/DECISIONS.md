@@ -60,11 +60,12 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 
 ## D-006 · Tramos de edad
 
-**Fecha:** 2026-12-04 · **Estado:** propuesta, pendiente de tu confirmación
+**Fecha:** 2026-12-04 · **Estado:** aceptada
 
 - Tramos: `6_9` (6 a 9 años), `10_13`, `14_17` y `18_mas`.
 - El corte en 14 años coincide con el de la LOPDGDD: los dos primeros tramos necesitan el consentimiento del tutor.
 - El prototipo usaba «8–12», «13–17» y «Adulto». Ese reparto mezcla en un mismo tramo a menores de 14 con mayores de 14, así que no sirve para saber cuándo hace falta el consentimiento.
+- **Se pueden cambiar más adelante**, por ejemplo por cursos escolares (4.º de primaria, 1.º de la ESO, más de 18 años). Basta una migración que cambie el tipo `age_band` y reasigne las cuentas. Lo único fijo es que el reparto tiene que distinguir siempre a los menores de 14 años.
 
 ## D-007 · Roles y escrituras
 
@@ -97,7 +98,7 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 
 ## D-010 · Qué se toma del prototipo de Figma y qué se cambia
 
-**Fecha:** 2026-12-04 · **Estado:** propuesta
+**Fecha:** 2026-12-04 · **Estado:** aceptada (contraseña temporal confirmada)
 
 **Se toma:**
 - paleta navy con acentos lima, cian, naranja y violeta;
@@ -117,3 +118,12 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 - **Tipografía:** el prototipo carga DM Sans y Space Grotesk desde Google en cada visita. Aquí se usa Atkinson Hyperlegible para el texto, servida desde la app.
 - **Temas:** el prototipo solo tiene tema oscuro. Hace falta también el claro y la opción de seguir al sistema.
 - **Datos ficticios del prototipo** (Lucía M., estadísticas…): no pasan a la app.
+
+## D-011 · Mascota con fondo transparente
+
+**Fecha:** 2026-12-04 · **Estado:** aceptada
+
+- `lemon-guide.png` (1024×1024 px, 822 KB) traía el fondo azul incluido, y el prototipo lo disimulaba con `mix-blend-mode: screen`.
+- Se ha quitado el fondo rellenando desde los bordes con tolerancia de color, para no tocar los azules del dibujo (contorno, gafas, ojos), y se ha recortado el margen vacío.
+- Resultado: `public/mascota/lemon.png`, de 512×504 px y 72 KB, revisado sobre fondo claro, oscuro y blanco.
+- Se muestra con `next/image`, que la sirve en WebP o AVIF al tamaño de cada pantalla.
