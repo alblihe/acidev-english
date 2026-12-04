@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# prototipo de Figma: se guarda en local, no en git (ver design/figma/README.md)
+/design/figma/*
+!/design/figma/README.md
 
 # vercel
 .vercel
