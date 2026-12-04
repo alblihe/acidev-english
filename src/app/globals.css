@@ -1,27 +1,108 @@
 /*
- * Estilos base provisionales. La paleta definitiva y los detalles pixelados
- * llegarán con el prototipo de Figma (ver design/figma/README.md).
+ * Estilos globales de Acidev English.
+ *
+ * Paleta del prototipo de Figma (D-010) con tema claro, oscuro y sistema.
+ * El tema lo fija el atributo data-theme de <html> ("light" o "dark"); sin
+ * atributo se sigue la preferencia del sistema. Ver src/components/theme.
+ *
+ * Contraste: todos los pares de texto cumplen WCAG 2.2 AA (4,5:1) y los
+ * bordes de los campos, 3:1.
  */
+
+/* ---------- Tema claro (por defecto) ---------- */
 :root {
-  color-scheme: light dark;
-  --color-bg: #f4f6fb;
+  color-scheme: light;
+
+  --color-bg: #f3f6fb;
   --color-surface: #ffffff;
-  --color-text: #141a2b;
-  --color-text-muted: #4a5470;
-  --color-accent: #2f6b00;
-  /* --font-sans la define next/font en <html> (ver layout.tsx). */
+  --color-surface-2: #e9eef6;
+  --color-line: #d3dbe8;          /* decorativo */
+  --color-field-border: #66758f;  /* 3:1 o más sobre surface */
+  --color-text: #0f1830;
+  --color-text-muted: #4a5672;
+
+  --color-lime: #3a6a00;          /* texto de acento */
+  --color-cyan: #00707a;
+  --color-orange: #a04800;
+  --color-violet: #6b3fb0;
+  --color-danger: #b3261e;
+  --color-success: #2f6a12;
+
+  --color-lime-bg: #e7f6cc;
+  --color-cyan-bg: #d8f3f3;
+  --color-orange-bg: #fde8d4;
+  --color-violet-bg: #efe4fd;
+  --color-danger-bg: #fde4e2;
+
+  --color-focus: #00707a;
+  --color-brand-panel: #0b1930;   /* panel de marca: siempre oscuro */
+
+  --button-primary-bg: #b9f43a;
+  --button-primary-text: #07101f;
+  --button-primary-shadow: #4f7a12;
+  --ink: #07101f;
 }
 
+/* ---------- Tema oscuro ---------- */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #10162b;
-    --color-surface: #1a2140;
-    --color-text: #eef1fa;
-    --color-text-muted: #b6bed6;
-    --color-accent: #b8f04a;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-bg: #07101f;
+    --color-surface: #0e1b30;
+    --color-surface-2: #12233b;
+    --color-line: #253b58;
+    --color-field-border: #6b809f;
+    --color-text: #f5f8ff;
+    --color-text-muted: #a9b8cf;
+
+    --color-lime: #b9f43a;
+    --color-cyan: #41e8e4;
+    --color-orange: #ff9e44;
+    --color-violet: #c99bff;
+    --color-danger: #ff8a95;
+    --color-success: #9be05a;
+
+    --color-lime-bg: #173326;
+    --color-cyan-bg: #102c37;
+    --color-orange-bg: #352417;
+    --color-violet-bg: #2a1d3a;
+    --color-danger-bg: #3a1620;
+
+    --color-focus: #41e8e4;
+    --color-brand-panel: #0b1930;
   }
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #07101f;
+  --color-surface: #0e1b30;
+  --color-surface-2: #12233b;
+  --color-line: #253b58;
+  --color-field-border: #6b809f;
+  --color-text: #f5f8ff;
+  --color-text-muted: #a9b8cf;
+
+  --color-lime: #b9f43a;
+  --color-cyan: #41e8e4;
+  --color-orange: #ff9e44;
+  --color-violet: #c99bff;
+  --color-danger: #ff8a95;
+  --color-success: #9be05a;
+
+  --color-lime-bg: #173326;
+  --color-cyan-bg: #102c37;
+  --color-orange-bg: #352417;
+  --color-violet-bg: #2a1d3a;
+  --color-danger-bg: #3a1620;
+
+  --color-focus: #41e8e4;
+  --color-brand-panel: #0b1930;
+}
+
+/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -30,6 +111,7 @@
 
 html {
   height: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -38,15 +120,235 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--color-cyan);
+  text-underline-offset: 0.2em;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Botones ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.button-primary {
+  color: var(--button-primary-text);
+  background: var(--button-primary-bg);
+  box-shadow: 4px 4px 0 var(--button-primary-shadow);
+}
+
+.button-primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--button-primary-shadow);
+}
+
+.button-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--button-primary-shadow);
+}
+
+.button-secondary {
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border-color: var(--color-field-border);
+}
+
+.button-secondary:hover {
+  border-color: var(--color-text);
+}
+
+.button[disabled],
+.button[aria-disabled="true"] {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.button-wide {
+  width: 100%;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-cyan);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ---------- Insignia pixelada ---------- */
+.pixel-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.6rem;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  color: var(--color-lime);
+  background: var(--color-lime-bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.pixel-badge[data-tone="cyan"] {
+  color: var(--color-cyan);
+  background: var(--color-cyan-bg);
+}
+
+.pixel-badge[data-tone="orange"] {
+  color: var(--color-orange);
+  background: var(--color-orange-bg);
+}
+
+/* ---------- Formularios ---------- */
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.field-hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.field-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.85rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-field-border);
+  border-radius: 6px;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* ---------- Avisos ---------- */
+.alert {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.alert p {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 400;
+}
+
+.alert-error {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.alert-info {
+  color: var(--color-cyan);
+  background: var(--color-cyan-bg);
+}
+
+.alert-success {
+  color: var(--color-success);
+  background: var(--color-lime-bg);
+}
+
+/* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -55,5 +357,10 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .button-primary:hover,
+  .button-primary:active {
+    transform: none;
   }
 }

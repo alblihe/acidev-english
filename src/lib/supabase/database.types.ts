@@ -70,7 +70,7 @@ isOneToOne: false
           }
           Functions: {
             "admin_create_profile":
-{ Args: { "p_age_band": Database["public"]['Enums']["age_band"],"p_consent_text_version": string,"p_granted_by": string,"p_role": Database["public"]['Enums']["app_role"],"p_user_id": string,"p_username": string }; Returns: undefined
+{ Args: { "p_age_band": Database["public"]['Enums']["age_band"],"p_consent_text_version"?: string,"p_granted_by"?: string,"p_role": Database["public"]['Enums']["app_role"],"p_user_id": string,"p_username": string }; Returns: undefined
                            }
           }
           Enums: {

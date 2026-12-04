@@ -1,0 +1,27 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-text);
+}
+
+.onDark {
+  color: #f5f8ff;
+}
+
+.text {
+  display: grid;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.accent {
+  margin-top: 0.2rem;
+  color: var(--color-lime);
+}
+
+.onDark .accent {
+  color: #b9f43a;
+}

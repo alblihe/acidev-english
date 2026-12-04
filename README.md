@@ -34,6 +34,7 @@ Abre http://localhost:3000. El panel de Supabase local está en http://127.0.0.1
 | `npm run db:types` | Regenerar los tipos de TypeScript desde la base de datos local |
 | `npm run admin:create` | Crear la cuenta del administrador (pide la contraseña sin mostrarla) |
 | `npm run test:rls` | Comprobar las reglas de acceso contra la base de datos local |
+| `npm run test:e2e` | Pruebas en el navegador (Edge) contra la app y la base de datos local |
 
 ## Documentación
 

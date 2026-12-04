@@ -127,3 +127,44 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 - Se ha quitado el fondo rellenando desde los bordes con tolerancia de color, para no tocar los azules del dibujo (contorno, gafas, ojos), y se ha recortado el margen vacío.
 - Resultado: `public/mascota/lemon.png`, de 512×504 px y 72 KB, revisado sobre fondo claro, oscuro y blanco.
 - Se muestra con `next/image`, que la sirve en WebP o AVIF al tamaño de cada pantalla.
+## D-012 · Acceso, cambio de contraseña y sesión
+
+**Fecha:** 2026-12-04 · **Estado:** aceptada
+
+- **`/acceso`:**
+  - pide «Usuario» y «Contraseña»; el administrador puede escribir su correo en «Usuario»;
+  - ante cualquier fallo da el mismo error, para no revelar qué usuarios existen;
+  - si Supabase frena por exceso de intentos (código 429), avisa de que hay que esperar.
+- **Cuenta desactivada o sin perfil:** se cierra la sesión recién abierta y se explica el motivo.
+- **Cambio obligatorio (`must_change_password`):** `requireUser` solo deja ver `/cambiar-contrasena`. Se pide la nueva contraseña dos veces y, al guardarla, se apaga el aviso con la clave secreta.
+- **Cambio voluntario:** también pide la contraseña actual. Se comprueba con un cliente de Supabase aparte, sin tocar la sesión del navegador, y esa sesión de comprobación se cierra al momento.
+- **Reglas de la contraseña** (`src/lib/auth/password.ts`):
+  - de 10 a 72 caracteres, con letras y números;
+  - no puede contener el nombre de usuario.
+
+  Supabase Auth vuelve a aplicarlas por su cuenta.
+- **Cerrar sesión:** cierra solo la sesión de este dispositivo (`scope: "local"`).
+- **Cache Components:** `getCurrentProfile` espera a la petición (`await connection()`) antes de leer la sesión, porque Supabase comprueba la caducidad del token con la hora actual y Next.js no deja hacerlo al prerenderizar.
+
+## D-013 · Temas claro, oscuro y sistema
+
+**Fecha:** 2026-12-04 · **Estado:** aceptada
+
+- **Preferencia:** se guarda en `localStorage` (`acidev-english-tema`). Un script en línea en `<head>` la aplica antes de pintar, como indica la guía de Next.js, así que no hay parpadeo.
+- **Sin preferencia guardada:** se sigue al sistema con `prefers-color-scheme`.
+- **Panel de marca de `/acceso`:** siempre oscuro, como en el prototipo.
+- **Contraste:** en el tema claro, los acentos se oscurecen. Se han comprobado 26 pares de colores en los dos temas y todos cumplen AA: 4,5:1 para texto y 3:1 para bordes de campos y foco.
+
+## D-014 · Pruebas en navegador con Playwright y Edge
+
+**Fecha:** 2026-12-04 · **Estado:** aceptada
+
+- `npm run test:e2e` ejecuta las pruebas de `e2e/` con el Edge instalado (`channel: "msedge"`), sin descargar navegadores.
+- **Cuentas de prueba:** las pruebas crean cuentas `prueba_e2e_*` en la base de datos local y las borran al terminar. Se niegan a ejecutarse contra una base de datos que no sea la local.
+- **Qué cubren:**
+  - redirección sin sesión, contraseña incorrecta y cuenta desactivada;
+  - primer acceso con cambio obligatorio, cierre de sesión y acceso con la contraseña nueva;
+  - cambio voluntario de contraseña;
+  - tema guardado al recargar;
+  - uso completo con teclado;
+  - sin desplazamiento horizontal a 320 px y a 640 px, equivalentes al zoom del 400 % y del 200 % sobre 1280 px.

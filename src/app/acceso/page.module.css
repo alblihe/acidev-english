@@ -1,0 +1,127 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+/* Panel de marca: siempre oscuro, como en el prototipo. */
+.brand {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.5rem clamp(2rem, 6vw, 6rem) 5rem;
+  color: #f5f8ff;
+  background: linear-gradient(160deg, #0b1930 0%, #07101f 70%);
+}
+
+/* Horizonte pixelado decorativo. */
+.brand::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 48px;
+  background: linear-gradient(#88dd32 0 20%, #2d6b3d 20% 45%, #18324c 45%);
+  clip-path: polygon(
+    0 30%, 4% 30%, 4% 5%, 8% 5%, 8% 35%, 13% 35%, 13% 18%, 17% 18%, 17% 40%, 25% 40%, 25% 20%,
+    32% 20%, 32% 42%, 42% 42%, 42% 12%, 50% 12%, 50% 37%, 61% 37%, 61% 20%, 67% 20%, 67% 45%,
+    78% 45%, 78% 14%, 85% 14%, 85% 36%, 92% 36%, 92% 22%, 100% 22%, 100% 100%, 0 100%
+  );
+}
+
+.brand :global(.pixel-badge) {
+  color: #b9f43a;
+  background: #173326;
+}
+
+.mascot {
+  align-self: center;
+  width: min(260px, 60%);
+  height: auto;
+}
+
+.motto {
+  margin: 1rem 0 0.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  letter-spacing: -0.01em;
+}
+
+.motto span {
+  display: block;
+  color: #b9f43a;
+}
+
+.tagline {
+  max-width: 28rem;
+  color: #c3cfe0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2.5rem 1.25rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 26rem;
+  padding: 2rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 var(--color-line);
+}
+
+.mobileLogo {
+  display: none;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.75rem;
+}
+
+.help {
+  margin: 1.5rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.theme {
+  width: 100%;
+  max-width: 26rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* Móvil y zoom alto: una sola columna, sin panel de marca. */
+@media (max-width: 52rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .mobileLogo {
+    display: block;
+  }
+
+  .panel {
+    justify-content: flex-start;
+    padding-top: 1.5rem;
+  }
+
+  .card {
+    padding: 1.5rem 1.25rem;
+  }
+}

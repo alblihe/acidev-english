@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible } from "next/font/google";
+
+import { themeInitScript } from "@/components/theme/theme";
 import "./globals.css";
 
 // Tipografía muy legible con licencia OFL. next/font la descarga al compilar
@@ -12,14 +14,34 @@ const atkinson = Atkinson_Hyperlegible({
 });
 
 export const metadata: Metadata = {
-  title: "Acidev English",
+  title: {
+    default: "Acidev English",
+    template: "%s · Acidev English",
+  },
   description: "Aprende inglés a tu ritmo.",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f6fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#07101f" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={atkinson.variable}>
-      <body>{children}</body>
+    // suppressHydrationWarning: el script de tema cambia data-theme antes de
+    // que React hidrate (ver src/components/theme/theme.ts).
+    <html lang="es" className={atkinson.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
+        <a className="skip-link" href="#contenido">
+          Saltar al contenido
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

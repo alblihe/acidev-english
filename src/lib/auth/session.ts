@@ -1,6 +1,7 @@
 import "server-only";
 
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 
 import { createClient } from "@/lib/supabase/server";
@@ -14,6 +15,9 @@ export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
  * cache() evita repetir la consulta dentro de una misma petición.
  */
 export const getCurrentProfile = cache(async (): Promise<Profile | null> => {
+  // La sesión es de cada petición: Supabase comprueba la caducidad del token
+  // con la hora actual, así que no se puede prerenderizar.
+  await connection();
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub;
