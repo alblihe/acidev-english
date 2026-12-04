@@ -41,4 +41,5 @@ Abre http://localhost:3000. El panel de Supabase local está en http://127.0.0.1
 - [docs/ARRANQUE.md](docs/ARRANQUE.md): documento de arranque, con el alcance y las fases.
 - [docs/DECISIONS.md](docs/DECISIONS.md): registro de decisiones.
 - [docs/PRIVACIDAD.md](docs/PRIVACIDAD.md): datos que se guardan, consentimiento y quién ve qué.
+- [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md): guía para publicar la app con Supabase y Vercel.
 - [design/figma/README.md](design/figma/README.md): dónde dejar el prototipo de Figma.

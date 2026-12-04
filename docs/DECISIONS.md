@@ -190,3 +190,14 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 - **Sin borrado de cuentas.** Los datos se conservan al desactivar. El borrado, que corresponde al derecho de supresión, queda pendiente, igual que el de los consentimientos.
 - **Cuenta inexistente:** se muestra «Página no encontrada» (`src/app/not-found.tsx`). Como `notFound()` se lanza dentro de `<Suspense>`, la respuesta HTTP es 200.
 - **Borrar a un administrador:** la base de datos no lo permite mientras haya consentimientos que dio él, porque `guardian_consents.granted_by` no se borra en cascada. Es intencionado: el registro del consentimiento se conserva.
+## D-016 · Despliegue: Supabase en Frankfurt y Vercel en `fra1`
+
+**Fecha:** 2026-12-04 · **Estado:** aceptada
+
+- **Supabase:** proyecto en *Central EU (Frankfurt)*, `eu-central-1`. Una región concreta, no la general «Europe», que puede caer fuera de la UE.
+- **Vercel:** las funciones se ejecutan en `fra1` (Frankfurt), fijado en `vercel.json`. Por defecto Vercel usa `iad1` (Washington). El plan Hobby admite una sola región.
+- **Ajustes de autenticación en producción, a mano en el panel** (registro desactivado y política de contraseñas). No se usa `supabase config push`, porque sube todo lo que declara `config.jsonc`, incluidos valores pensados solo para local.
+- **Migraciones:** con `supabase db push --remote`, primero con `--dry-run`.
+- **Variables de entorno de Vercel, solo en *Production*:** los despliegues de vista previa no tienen acceso a la base de datos real.
+- **DNS:** CNAME de `english` con el valor propio del proyecto que da Vercel. En Cloudflare, en modo *DNS only*.
+- Pasos detallados en [DESPLIEGUE.md](DESPLIEGUE.md).
