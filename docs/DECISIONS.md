@@ -57,3 +57,63 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 
 - La exportación del prototipo se guarda en `design/figma/`, que está en `.gitignore` salvo su README.
 - Es una referencia visual: su código no se ejecuta ni se copia a la app sin revisarlo antes.
+
+## D-006 · Tramos de edad
+
+**Fecha:** 2026-12-04 · **Estado:** propuesta, pendiente de tu confirmación
+
+- Tramos: `6_9` (6 a 9 años), `10_13`, `14_17` y `18_mas`.
+- El corte en 14 años coincide con el de la LOPDGDD: los dos primeros tramos necesitan el consentimiento del tutor.
+- El prototipo usaba «8–12», «13–17» y «Adulto». Ese reparto mezcla en un mismo tramo a menores de 14 con mayores de 14, así que no sirve para saber cuándo hace falta el consentimiento.
+
+## D-007 · Roles y escrituras
+
+**Fecha:** 2026-12-04 · **Estado:** aceptada
+
+- El rol (`admin` o `alumno`) se guarda en `public.profiles`, no en los metadatos de Supabase Auth, como recomienda la guía de RBAC de Supabase.
+- Las reglas RLS usan `private.is_admin()`, una función `security definer` en un esquema que la API no expone. Un administrador desactivado deja de serlo a efectos de RLS.
+- Sin escrituras desde el navegador: las personas con sesión solo tienen permiso de lectura.
+  - Las altas, ediciones y desactivaciones las hacen Server Actions con la clave secreta, después de comprobar que quien llama es un administrador activo.
+  - El alta del perfil y del consentimiento es atómica (`admin_create_profile`), y la base de datos rechaza un menor de 14 años sin consentimiento.
+- El *hook* de token personalizado de Supabase (beta) se deja para más adelante; no hace falta con este volumen.
+- `scripts/probar-rls.mjs` comprueba estas reglas contra la base de datos local (`npm run test:rls`).
+
+## D-008 · Supabase en local con Docker
+
+**Fecha:** 2026-12-04 · **Estado:** aceptada
+
+- Desarrollo con la CLI de Supabase (`supabase start`) en Docker. La configuración está en `supabase/config.jsonc` y las migraciones en `supabase/migrations/`.
+- Registro público desactivado (`enable_signup: false`). Contraseñas de al menos 10 caracteres con letras y números.
+- Realtime, almacenamiento, funciones *edge* y analítica, desactivados: la fase 1 no los usa.
+- Se mantiene el entorno local estable de la CLI. La CLI ofrece uno experimental, pero no se activa.
+
+## D-009 · Cache Components de Next.js 16
+
+**Fecha:** 2026-12-04 · **Estado:** aceptada
+
+- `create-next-app` activa `cacheComponents` y `partialPrefetching`.
+- Todo lo que lee la sesión va dentro de `<Suspense>`: la página carga al instante y la parte personal llega después, con un estado de carga.
+- `proxy.ts` refresca la sesión con `getClaims()` y manda a `/acceso` a quien no tiene sesión. Las páginas y Server Actions vuelven a comprobar la sesión, el estado de la cuenta y el rol (`src/lib/auth/session.ts`).
+
+## D-010 · Qué se toma del prototipo de Figma y qué se cambia
+
+**Fecha:** 2026-12-04 · **Estado:** propuesta
+
+**Se toma:**
+- paleta navy con acentos lima, cian, naranja y violeta;
+- insignias pixeladas con sombra dura;
+- botones con sombra desplazada;
+- barra lateral en escritorio y barra inferior en móvil;
+- la mascota Lemon y los textos en español.
+
+**Se cambia para cumplir el documento de arranque:**
+- **Acceso:**
+  - el campo es «Usuario» (el administrador puede escribir su correo);
+  - no hay «Recordarme», porque la sesión ya se mantiene;
+  - «He olvidado mi contraseña» se sustituye por un texto que remite al administrador, porque los alumnos no tienen correo;
+  - «tu centro» pasa a «quien administra la app».
+- **Datos personales:** no se guardan nombres reales ni correos de alumnos, y los avatares no usan iniciales de nombres reales.
+- **Contraseña temporal:** la escribe el administrador en un campo de contraseña. No se genera ni se muestra en pantalla.
+- **Tipografía:** el prototipo carga DM Sans y Space Grotesk desde Google en cada visita. Aquí se usa Atkinson Hyperlegible para el texto, servida desde la app.
+- **Temas:** el prototipo solo tiene tema oscuro. Hace falta también el claro y la opción de seguir al sistema.
+- **Datos ficticios del prototipo** (Lucía M., estadísticas…): no pasan a la app.

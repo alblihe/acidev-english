@@ -1,0 +1,52 @@
+import "server-only";
+
+import { redirect } from "next/navigation";
+import { cache } from "react";
+
+import { createClient } from "@/lib/supabase/server";
+import type { Database } from "@/lib/supabase/database.types";
+
+export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
+
+/**
+ * Perfil de la persona con sesión, o null.
+ * Usa getClaims(), que valida el token; nunca getSession() en el servidor.
+ * cache() evita repetir la consulta dentro de una misma petición.
+ */
+export const getCurrentProfile = cache(async (): Promise<Profile | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims?.sub;
+  if (!userId) return null;
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", userId)
+    .maybeSingle();
+
+  return profile;
+});
+
+/**
+ * Exige una sesión con una cuenta activa.
+ * Si la cuenta debe cambiar la contraseña, solo deja ver /cambiar-contrasena.
+ */
+export async function requireUser(options: { allowPendingPasswordChange?: boolean } = {}) {
+  const profile = await getCurrentProfile();
+
+  if (!profile) redirect("/acceso");
+  if (!profile.active) redirect("/acceso?motivo=desactivada");
+  if (profile.must_change_password && !options.allowPendingPasswordChange) {
+    redirect("/cambiar-contrasena");
+  }
+
+  return profile;
+}
+
+/** Exige un administrador activo. Cualquier otra persona vuelve al inicio. */
+export async function requireAdmin() {
+  const profile = await requireUser();
+  if (profile.role !== "admin") redirect("/");
+  return profile;
+}
