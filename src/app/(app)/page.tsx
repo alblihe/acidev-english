@@ -60,12 +60,16 @@ async function Welcome() {
           Entras como <strong>{profile.username}</strong>
           {profile.role === "admin" ? ", con permisos de administración." : "."}
         </p>
-        {profile.role === "admin" && (
-          <p className={styles.note}>El panel de administración llega en el siguiente paso.</p>
-        )}
-        <Link href="/cambiar-contrasena" className="button button-secondary">
-          Cambiar mi contraseña
-        </Link>
+        <div className={styles.links}>
+          {profile.role === "admin" && (
+            <Link href="/admin" className="button button-primary">
+              Panel de administración
+            </Link>
+          )}
+          <Link href="/cambiar-contrasena" className="button button-secondary">
+            Cambiar mi contraseña
+          </Link>
+        </div>
       </section>
     </>
   );

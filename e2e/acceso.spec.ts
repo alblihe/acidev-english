@@ -1,17 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { createTestStudent, deleteTestAccounts } from "./helpers";
+import { createTestStudent, deleteTestAccounts, login } from "./helpers";
 
 test.afterAll(async () => {
   await deleteTestAccounts();
 });
 
-async function login(page: Page, username: string, password: string) {
-  await page.goto("/acceso");
-  await page.getByLabel("Usuario").fill(username);
-  await page.getByLabel("Contraseña", { exact: true }).fill(password);
-  await page.getByRole("button", { name: "Entrar" }).click();
-}
 
 async function expectNoHorizontalScroll(page: Page) {
   const offenders = await page.evaluate(() => {

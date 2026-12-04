@@ -47,8 +47,10 @@
   font-size: 1.25rem;
 }
 
-.note {
-  color: var(--color-text-muted);
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 @media (max-width: 30rem) {

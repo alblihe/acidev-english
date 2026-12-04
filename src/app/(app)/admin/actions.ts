@@ -1,0 +1,133 @@
+"use server";
+
+import { redirect } from "next/navigation";
+
+import { isAgeBand } from "@/lib/accounts";
+import {
+  createStudent,
+  resetStudentPassword,
+  setStudentActive,
+  updateStudent,
+  type AdminResult,
+} from "@/lib/admin/accounts";
+import { newPasswordSchema } from "@/lib/auth/password";
+import { requireAdmin } from "@/lib/auth/session";
+import { usernameSchema } from "@/lib/auth/username";
+
+export type FieldName = "username" | "ageBand" | "password" | "consent";
+
+export type AdminFormState = {
+  error?: string;
+  fieldErrors?: Partial<Record<FieldName, string>>;
+  /** Valores enviados, para no perderlos si hay errores (nunca la contraseña). */
+  values?: { username?: string; ageBand?: string; consent?: boolean };
+};
+
+const CHECK_FIELDS = "Revisa los campos marcados.";
+
+function readAccountFields(formData: FormData) {
+  return {
+    username: String(formData.get("usuario") ?? ""),
+    ageBand: String(formData.get("tramo") ?? ""),
+    consent: formData.get("consentimiento") === "si",
+  };
+}
+
+function validateAccount(values: ReturnType<typeof readAccountFields>) {
+  const fieldErrors: AdminFormState["fieldErrors"] = {};
+  const username = usernameSchema.safeParse(values.username);
+  if (!username.success) fieldErrors.username = username.error.issues[0]?.message;
+  if (!isAgeBand(values.ageBand)) fieldErrors.ageBand = "Elige un tramo de edad.";
+  return { fieldErrors, username: username.data, ageBand: isAgeBand(values.ageBand) ? values.ageBand : null };
+}
+
+function validateTemporaryPassword(password: string, username?: string) {
+  const parsed = newPasswordSchema.safeParse(password);
+  if (!parsed.success) return parsed.error.issues[0]?.message;
+  if (username && password.toLowerCase().includes(username)) {
+    return "No puede contener el nombre de usuario.";
+  }
+  return undefined;
+}
+
+function fromResult(result: Exclude<AdminResult, { ok: true }>, values?: AdminFormState["values"]) {
+  if (result.field) {
+    return {
+      error: CHECK_FIELDS,
+      fieldErrors: { [result.field]: result.error } as AdminFormState["fieldErrors"],
+      values,
+    };
+  }
+  return { error: result.error, values };
+}
+
+export async function createAccountAction(
+  _prev: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  const actor = await requireAdmin();
+  const values = readAccountFields(formData);
+  const password = String(formData.get("contrasena") ?? "");
+
+  const { fieldErrors, username, ageBand } = validateAccount(values);
+  const passwordError = validateTemporaryPassword(password, username);
+  if (passwordError) fieldErrors.password = passwordError;
+  if (Object.keys(fieldErrors).length > 0 || !username || !ageBand) {
+    return { error: CHECK_FIELDS, fieldErrors, values };
+  }
+
+  const result = await createStudent(actor, { username, ageBand, password, consent: values.consent });
+  if (!result.ok) return fromResult(result, values);
+
+  redirect(`/admin/cuentas/${result.id}?aviso=creada`);
+}
+
+export async function updateAccountAction(
+  id: string,
+  _prev: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  const actor = await requireAdmin();
+  const values = readAccountFields(formData);
+
+  const { fieldErrors, username, ageBand } = validateAccount(values);
+  if (Object.keys(fieldErrors).length > 0 || !username || !ageBand) {
+    return { error: CHECK_FIELDS, fieldErrors, values };
+  }
+
+  const result = await updateStudent(actor, id, { username, ageBand, consent: values.consent });
+  if (!result.ok) return fromResult(result, values);
+
+  redirect(`/admin/cuentas/${id}?aviso=guardada`);
+}
+
+export async function resetPasswordAction(
+  id: string,
+  username: string,
+  _prev: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  const password = String(formData.get("contrasena") ?? "");
+
+  const passwordError = validateTemporaryPassword(password, username);
+  if (passwordError) return { error: CHECK_FIELDS, fieldErrors: { password: passwordError } };
+
+  const result = await resetStudentPassword(id, password);
+  if (!result.ok) return fromResult(result);
+
+  redirect(`/admin/cuentas/${id}?aviso=restablecida`);
+}
+
+export async function setActiveAction(
+  id: string,
+  active: boolean,
+  _prev: AdminFormState,
+  _formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  const result = await setStudentActive(id, active);
+  if (!result.ok) return { error: result.error };
+
+  redirect(`/admin/cuentas/${id}?aviso=${active ? "reactivada" : "desactivada"}`);
+}

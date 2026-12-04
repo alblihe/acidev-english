@@ -1,0 +1,61 @@
+"use client";
+
+import Link from "next/link";
+import { useActionState } from "react";
+
+import { FormError } from "@/components/forms/FormError";
+import { PasswordField } from "@/components/forms/PasswordField";
+import { TextField } from "@/components/forms/TextField";
+import { PASSWORD_RULES_TEXT } from "@/lib/auth/password";
+import { createAccountAction, type AdminFormState } from "../actions";
+import { AgeBandFieldset } from "./AgeBandFieldset";
+import styles from "./admin-forms.module.css";
+
+export function CreateAccountForm() {
+  const [state, action, pending] = useActionState<AdminFormState, FormData>(createAccountAction, {});
+  // React vacía el formulario tras cada envío: la clave vuelve a montar los
+  // campos con los valores que devuelve la acción.
+  const key = JSON.stringify(state.values ?? {});
+
+  return (
+    <form action={action} noValidate>
+      <FormError message={state.error} state={state} />
+
+      <div key={key}>
+        <TextField
+          name="usuario"
+          label="Nombre de usuario"
+          hint="De 3 a 20 caracteres: minúsculas sin tilde, números o _. Sin el nombre real."
+          error={state.fieldErrors?.username}
+          defaultValue={state.values?.username}
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          required
+        />
+
+        <AgeBandFieldset
+          defaultValue={state.values?.ageBand}
+          defaultConsent={state.values?.consent}
+          error={state.fieldErrors?.ageBand}
+          consentError={state.fieldErrors?.consent}
+        />
+      </div>
+
+      <PasswordField
+        name="contrasena"
+        label="Contraseña temporal"
+        autoComplete="new-password"
+        hint={`${PASSWORD_RULES_TEXT} Tendrá que cambiarla la primera vez que entre. No se guarda ni se vuelve a mostrar.`}
+        error={state.fieldErrors?.password}
+      />
+
+      <div className={styles.actions}>
+        <button type="submit" className="button button-primary" disabled={pending}>
+          {pending ? "Creando…" : "Crear cuenta"}
+        </button>
+        <Link href="/admin">Cancelar</Link>
+      </div>
+    </form>
+  );
+}

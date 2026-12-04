@@ -1,0 +1,96 @@
+.fieldset {
+  min-width: 0;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-field-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--color-lime);
+  background: var(--color-lime-bg);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--color-lime) 35%, transparent);
+}
+
+.choice input,
+.checkbox input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  flex: none;
+  accent-color: var(--color-lime);
+}
+
+.consent {
+  padding: 1rem;
+  background: var(--color-orange-bg);
+  border: 2px solid var(--color-orange);
+  border-radius: 6px;
+}
+
+.consent .legend {
+  color: var(--color-text);
+}
+
+.consentText {
+  margin: 0.75rem 0;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--color-orange);
+  font-style: italic;
+}
+
+.consentNote {
+  margin: -0.5rem 0 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkbox input {
+  margin-top: 0.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.confirm {
+  display: block;
+  margin-top: 1rem;
+}
+

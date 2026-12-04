@@ -49,6 +49,8 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 
 ## Pendiente para fases posteriores
 
+- **Derecho de supresión:** borrar una cuenta y sus datos a petición del tutor. Hoy solo se puede desactivar, y los datos se conservan.
+
 - **Proveedor de IA y voz:**
   - que no use las conversaciones para entrenar;
   - dónde procesa los datos;

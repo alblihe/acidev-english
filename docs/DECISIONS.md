@@ -168,3 +168,25 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
   - tema guardado al recargar;
   - uso completo con teclado;
   - sin desplazamiento horizontal a 320 px y a 640 px, equivalentes al zoom del 400 % y del 200 % sobre 1280 px.
+## D-015 · Panel de administración
+
+**Fecha:** 2026-12-04 · **Estado:** aceptada
+
+- **Solo cuentas de alumno.** El panel no crea ni edita administradores. Un administrador nuevo se crea con `npm run admin:create`. Así, un fallo en el panel no puede dar permisos de administración.
+- **Lecturas con la sesión del administrador** (`src/lib/admin/queries.ts`): RLS se aplica también aquí.
+- **Escrituras con la clave secreta** (`src/lib/admin/accounts.ts`): solo desde Server Actions que llaman antes a `requireAdmin()`, y solo sobre cuentas con rol `alumno`.
+- **Crear una cuenta:**
+  - pide usuario, tramo de edad y una contraseña temporal que escribe el administrador; no se genera ni se muestra después;
+  - si el tramo es de menor de 14 años, aparece el texto del consentimiento y hay que aceptarlo;
+  - si falla el alta del perfil, se borra la cuenta de Supabase Auth para no dejarla a medias.
+- **Editar una cuenta:**
+  - al cambiar el nombre de usuario se cambia también el correo interno; si algo falla, se deshace;
+  - pasar a un tramo de menor de 14 años pide el consentimiento si no hay uno vigente.
+- **Desactivar una cuenta:**
+  - `profiles.active = false` más un bloqueo en Supabase Auth (`ban_duration: "876000h"`);
+  - reactivarla usa `ban_duration: "none"`, comprobado en local el 2026-12-04;
+  - antes de desactivar se pide confirmación.
+- **Restablecer la contraseña:** el administrador escribe una nueva contraseña temporal; la anterior deja de valer y el alumno tiene que cambiarla al entrar.
+- **Sin borrado de cuentas.** Los datos se conservan al desactivar. El borrado, que corresponde al derecho de supresión, queda pendiente, igual que el de los consentimientos.
+- **Cuenta inexistente:** se muestra «Página no encontrada» (`src/app/not-found.tsx`). Como `notFound()` se lanza dentro de `<Suspense>`, la respuesta HTTP es 200.
+- **Borrar a un administrador:** la base de datos no lo permite mientras haya consentimientos que dio él, porque `guardian_consents.granted_by` no se borra en cascada. Es intencionado: el registro del consentimiento se conserva.

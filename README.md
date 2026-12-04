@@ -2,7 +2,7 @@
 
 App web para aprender inglés en familia. Se publicará en `english.acidev.dev`.
 
-Estado: **fase 1 en curso** (cuentas y administración, sin IA).
+Estado: **fase 1 en curso** (cuentas y administración, sin IA). Ya funcionan el acceso, el cambio de contraseña y el panel de administración en `/admin`.
 
 ## Requisitos
 

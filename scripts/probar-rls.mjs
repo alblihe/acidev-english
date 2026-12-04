@@ -142,7 +142,8 @@ try {
   console.error("Error inesperado:", error.message ?? error);
   failures += 1;
 } finally {
-  for (const id of created) await admin.auth.admin.deleteUser(id);
+  // Primero los alumnos: el consentimiento impide borrar antes al administrador que lo dio.
+  for (const id of [...created].reverse()) await admin.auth.admin.deleteUser(id);
   console.log(`\nCuentas de prueba borradas: ${created.length}`);
 }
 
