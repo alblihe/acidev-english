@@ -201,3 +201,14 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 - **Variables de entorno de Vercel, solo en *Production*:** los despliegues de vista previa no tienen acceso a la base de datos real.
 - **DNS:** CNAME de `english` con el valor propio del proyecto que da Vercel. En Cloudflare, en modo *DNS only*.
 - Pasos detallados en [DESPLIEGUE.md](DESPLIEGUE.md).
+## D-017 · Permisos explícitos en las tablas
+
+**Fecha:** 2026-12-09 · **Estado:** aceptada
+
+- Los proyectos nuevos de Supabase se crean con «Grant API access to new tables automatically» desmarcado. Sin esa opción, las tablas nuevas no dan permisos a `service_role` y el panel de administración falla con `permission denied`. En local no se notaba, porque la CLI sí los concede.
+- La migración `permisos_explicitos` da los permisos a mano:
+  - `service_role`: lectura y escritura;
+  - `authenticated`: solo lectura, filtrada por RLS;
+  - `anon`: nada.
+- Comprobado en local quitando los permisos a `service_role`: sin la migración, `test:rls` falla; con ella, pasa.
+- Cada tabla nueva tendrá que declarar sus permisos en su propia migración.
