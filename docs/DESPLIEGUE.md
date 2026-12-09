@@ -6,6 +6,13 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 - **Coste:** 0 € con los planes gratuitos de Supabase (Free) y Vercel (Hobby).
 - **Comprobado** contra la documentación oficial el 4 de diciembre de 2026. Los menús de los paneles cambian a menudo: si un nombre no coincide exactamente, busca el más parecido.
 
+## Estado actual (9 de diciembre de 2026)
+
+- [x] Supabase de producción en Frankfurt, con las tres migraciones aplicadas y los permisos verificados.
+- [x] Vercel desplegado desde `main` en https://acidev-english.vercel.app, con las variables solo en Production.
+- [x] Cuenta de administrador de producción creada y probada.
+- [ ] **CNAME `english` en Cloudflare**: pendiente de recuperar el acceso a la cuenta. El dominio ya está añadido en Vercel; falta crear `english` → `1303cde3259e8cdb.vercel-dns-017.com` en «DNS only».
+
 ## Antes de empezar
 
 Necesitas:
