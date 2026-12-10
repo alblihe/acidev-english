@@ -8,11 +8,11 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 
 ## Estado actual (10 de diciembre de 2026)
 
-- [x] Supabase de producción en Frankfurt, con las seis migraciones aplicadas y los permisos verificados.
+- [x] Supabase de producción en Frankfurt, con las siete migraciones aplicadas y los permisos verificados.
 - [x] Vercel desplegado desde `main` en https://acidev-english.vercel.app, con las variables solo en Production.
 - [x] Cuenta de administrador de producción creada y probada.
 - [x] Recurso de Azure Speech creado en Germany West Central, plan F0, y probado en local.
-- [ ] **Variables de Azure en Vercel**: `AZURE_SPEECH_KEY` y `AZURE_SPEECH_REGION`, solo en Production, y volver a desplegar.
+- [x] Variables de Azure en Vercel, solo en Production. La voz natural funciona en la web.
 - [ ] **CNAME `english` en Cloudflare**: pendiente de recuperar el acceso a la cuenta. El dominio ya está añadido en Vercel; falta crear `english` → `1303cde3259e8cdb.vercel-dns-017.com` en «DNS only».
 
 ## Antes de empezar

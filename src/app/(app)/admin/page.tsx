@@ -5,23 +5,30 @@ import { Suspense } from "react";
 import { ageBandLabel, needsGuardianConsent } from "@/lib/accounts";
 import { listStudents } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/session";
+import { CONSENT_VERSION } from "@/lib/consent";
 import styles from "./admin.module.css";
 
 export const metadata: Metadata = { title: "Administración" };
 
-export default function AdminPage() {
+export default function AdminPage({ searchParams }: PageProps<"/admin">) {
   return (
     <Suspense fallback={<p role="status">Cargando el panel…</p>}>
-      <AdminContent />
+      <AdminContent searchParams={searchParams} />
     </Suspense>
   );
 }
 
 // Todo el panel va detrás de requireAdmin: un alumno no llega a ver ni el título.
-async function AdminContent() {
+async function AdminContent({ searchParams }: Pick<PageProps<"/admin">, "searchParams">) {
   await requireAdmin();
+  const { aviso } = await searchParams;
   return (
     <>
+      {aviso === "borrada" && (
+        <div role="status" className="alert alert-success">
+          Cuenta borrada, con sus conversaciones y sus permisos.
+        </div>
+      )}
       <div className={styles.header}>
         <div>
           <span className="pixel-badge" data-tone="orange">
@@ -78,8 +85,10 @@ async function AccountList() {
               </th>
               <td data-label="Tramo de edad">
                 {ageBandLabel(student.age_band)}
-                {needsGuardianConsent(student.age_band) && !student.hasConsent && (
-                  <span className={styles.warning}> · Falta el consentimiento</span>
+                {needsGuardianConsent(student.age_band) && student.consentVersion !== CONSENT_VERSION && (
+                  <span className={styles.warning}>
+                    {student.consentVersion ? " · Falta aceptar el texto nuevo" : " · Falta el consentimiento"}
+                  </span>
                 )}
               </td>
               <td data-label="Estado">

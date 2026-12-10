@@ -12,10 +12,10 @@ type Props = {
   id: string;
   username: string;
   ageBand: string | null;
-  consentAlreadyGiven: boolean;
+  consentElsewhere: boolean;
 };
 
-export function EditAccountForm({ id, username, ageBand, consentAlreadyGiven }: Props) {
+export function EditAccountForm({ id, username, ageBand, consentElsewhere }: Props) {
   const [state, action, pending] = useActionState<AdminFormState, FormData>(
     updateAccountAction.bind(null, id),
     {},
@@ -42,7 +42,7 @@ export function EditAccountForm({ id, username, ageBand, consentAlreadyGiven }: 
         <AgeBandFieldset
           defaultValue={values.ageBand}
           defaultConsent={state.values?.consent}
-          consentAlreadyGiven={consentAlreadyGiven}
+          consentElsewhere={consentElsewhere}
           error={state.fieldErrors?.ageBand}
           consentError={state.fieldErrors?.consent}
         />

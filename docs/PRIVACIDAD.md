@@ -15,11 +15,32 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
   - qué cuenta lo da;
   - para qué alumno;
   - cuándo;
-  - qué versión del texto se aceptó.
+  - qué permiso es;
+  - qué versión del texto se aceptó;
+  - cuándo se retiró o se sustituyó, si es el caso.
 - La base de datos no deja crear la cuenta de un menor de 14 años sin ese registro.
 - **Si algún día la usan otras familias:** cada familia necesitará su propio tutor que dé el consentimiento. Además, habrá que revisar este documento, el texto del consentimiento y la base legal antes de abrir el acceso.
 
-### Texto del consentimiento, versión `2026-12-v1`
+### Texto del consentimiento, versión `2026-12-v2` (actual)
+
+Cada permiso tiene su casilla, sin marcar de partida (D-026). Está en `src/lib/consent.ts`.
+
+> Puedes aceptar solo una parte. El permiso 1 es necesario para tener cuenta; el 2 es opcional.
+>
+> **1. Cuenta y conversaciones.** Autorizo que Acidev English guarde el nombre de usuario, el tramo de edad, las conversaciones con Lemon y los datos de uso y progreso de este alumno, para que aprenda inglés. No se piden su nombre real ni su fecha de nacimiento. Los datos se alojan en Supabase y la web funciona en Vercel. Sé que quien administra la app puede leer las conversaciones, como tutor, y que el alumno ve un aviso.
+>
+> **2. Voz natural de Lemon.** Autorizo que los mensajes de Lemon que el alumno quiera escuchar se envíen a Microsoft para convertirlos en voz, en la Unión Europea. Pueden repetir algo que haya escrito el alumno. Microsoft indica que no guarda el texto ni el audio. Sin este permiso se usa la voz del dispositivo.
+>
+> **Tus derechos.** Puedes retirar cualquier permiso cuando quieras, sin que afecte a lo hecho hasta entonces. También puedes pedir ver, corregir o borrar los datos a quien administra la app, y reclamar ante la Agencia Española de Protección de Datos (aepd.es). Las conversaciones se guardan hasta que se borren o se elimine la cuenta.
+>
+> Declaro que soy madre, padre o tutor legal de este alumno.
+
+- **Retirar el permiso 2:** la voz natural se apaga al momento.
+- **Retirar el permiso 1:** retira también los demás y desactiva la cuenta. No se puede reactivar sin volver a darlo.
+
+### Versión `2026-12-v1` (anterior)
+
+Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa de que falta aceptar la nueva.
 
 > Como madre, padre o tutor legal, autorizo que Acidev English trate los datos mínimos de esta cuenta (nombre de usuario, tramo de edad, actividad y progreso) para que pueda aprender inglés con la app. Sé que puedo pedir que se borren en cualquier momento.
 
@@ -51,7 +72,7 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 - **Qué recibe:** el mensaje de Lemon que se quiere escuchar. Puede repetir algo que haya escrito el alumno, como el tema. Nunca el nombre de usuario.
 - **Cuándo:** solo al pulsar «Escuchar» o «Más despacio» con una voz natural elegida.
 - **Dónde y cuánto tiempo:** en la región de la UE del recurso. Microsoft dice que no guarda el texto ni el audio de la síntesis en tiempo real (comprobado el 2026-12-10). Su página no aclara si los usa para entrenar; al no guardarlos, se entiende que no.
-- **Quién:** cuentas de 14 años o más y el administrador. Los menores de 14 usan solo la voz de su dispositivo hasta que haya un consentimiento nuevo.
+- **Quién:** cuentas de 14 años o más y el administrador. Los menores de 14, solo con el permiso 2 del tutor; sin él, usan la voz de su dispositivo.
 
 **No se guardan:**
 - fecha de nacimiento;
@@ -66,11 +87,20 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 - **Sin sesión:** nada.
 - Las reglas están en la base de datos (RLS) y se comprueban con `npm run test:rls`.
 
+## Borrado y conservación
+
+- **Borrar una cuenta:** el administrador puede hacerlo desde su ficha. Se eliminan el acceso, el perfil, las conversaciones y los consentimientos, sin vuelta atrás (D-027).
+- **Lo que queda:** las cifras de uso, sin contenido ni vínculo con la persona, para el presupuesto y los topes mensuales.
+- **Conservación:** las conversaciones se guardan hasta que se borren o se elimine la cuenta. No hay borrado automático (decidido el 2026-12-10).
+
 ## Pendiente para fases posteriores
 
-- **Derecho de supresión:** borrar una cuenta y sus datos a petición del tutor. Hoy solo se puede desactivar, y los datos se conservan.
+- **Permisos de IA y micrófono:** borrador aprobado el 2026-12-10. Se pedirán cuando esas funciones existan, también a los tutores de los alumnos de 14 a 17 años, porque lo exige el contrato de OpenAI. Antes hay que revisar su acuerdo de tratamiento de datos, y el texto puede cambiar:
 
-- **Consentimiento nuevo:** el texto `2026-12-v1` no menciona la IA, la voz (tampoco la natural de Azure) ni la lectura de las conversaciones. Hay que ampliarlo y volver a registrarlo para los menores de 14 antes de conectar OpenAI.
+  > **3. Respuestas con inteligencia artificial.** Autorizo que el tema, el tramo de edad y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas de ejemplo.
+  >
+  > **4. Micrófono.** Autorizo que la voz del alumno se grabe cuando pulse el micrófono y se envíe a OpenAI para pasarla a texto, también fuera de la Unión Europea. Acidev English no guarda la grabación, solo el texto que el alumno envíe. OpenAI indica que tampoco la guarda. Sin este permiso, el alumno puede escribir.
+
 - **Proveedor de IA y voz:** elegido OpenAI (2026-12-10), todavía sin conectar. Requisitos:
   - que no use las conversaciones para entrenar;
   - dónde procesa los datos;
@@ -88,5 +118,4 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
   - **Menores:** el contrato de servicios de OpenAI (3.3.c) no permite que los usen sin el consentimiento de madre, padre o tutor. Falta revisar su acuerdo de tratamiento de datos.
   - **Audio:** según su documentación, OpenAI no retiene lo que recibe para transcribir ni entrena con ello (comprobado el 2026-12-10).
   - Al proveedor nunca se le envía el nombre de usuario (D-019).
-- **Voz de menores:** decidido enviar el audio a OpenAI para transcribirlo, sin guardarlo en la app y solo con el consentimiento nuevo (D-023). Pendiente de construir.
-- **Retención:** cuánto tiempo se guardan las conversaciones y cómo se borran.
+- **Voz de menores:** decidido enviar el audio a OpenAI para transcribirlo, sin guardarlo en la app y solo con el permiso 4 (D-023). Pendiente de construir.

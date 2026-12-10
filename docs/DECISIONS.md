@@ -188,7 +188,7 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
   - reactivarla usa `ban_duration: "none"`, comprobado en local el 2026-12-04;
   - antes de desactivar se pide confirmación.
 - **Restablecer la contraseña:** el administrador escribe una nueva contraseña temporal; la anterior deja de valer y el alumno tiene que cambiarla al entrar.
-- **Sin borrado de cuentas.** Los datos se conservan al desactivar. El borrado, que corresponde al derecho de supresión, queda pendiente, igual que el de los consentimientos.
+- **Desactivar no borra.** Los datos se conservan. Para eliminarlos está el borrado de la cuenta (D-027).
 - **Cuenta inexistente:** se muestra «Página no encontrada» (`src/app/not-found.tsx`). Como `notFound()` se lanza dentro de `<Suspense>`, la respuesta HTTP es 200.
 - **Borrar a un administrador:** la base de datos no lo permite mientras haya consentimientos que dio él, porque `guardian_consents.granted_by` no se borra en cascada. Es intencionado: el registro del consentimiento se conserva.
 ## D-016 · Despliegue: Supabase en Frankfurt y Vercel en `fra1`
@@ -275,7 +275,7 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 - **Acento:** en Ajustes (`/ajustes`), con una frase de prueba, cada persona elige entre las voces inglesas instaladas; por defecto, la británica y después la estadounidense. Se guarda en el navegador (`acidev-english-voz`), porque cada dispositivo tiene sus voces.
 - Solo se leen los mensajes en inglés. Las explicaciones y los repasos mezclan español.
 - No se usan las voces de OpenAI: retira sus modelos actuales de texto a voz el 2027-01-06.
-- **Hablar (pendiente):** grabar, transcribir en el servidor con OpenAI, revisar el texto y enviarlo. La app no guardará el audio. El micrófono se activará por cuenta y estará apagado para los menores de 14 hasta registrar el consentimiento nuevo.
+- **Hablar (pendiente):** grabar, transcribir en el servidor con OpenAI, revisar el texto y enviarlo. La app no guardará el audio. El micrófono se activará por cuenta y estará apagado para los menores de 14 hasta que el tutor dé el permiso 4 (D-026).
 - **Descartado:** la conversación de voz en directo, por coste (unos 100 $ al mes), y la transcripción en el dispositivo, porque no funciona en Safari ni en móviles.
 
 ## D-024 · La interfaz sigue el prototipo de Figma
@@ -300,14 +300,34 @@ Antes de crear una pantalla nueva, se mira su equivalente en el prototipo.
 
 ## D-025 · Voz natural con Azure
 
-**Fecha:** 2026-12-10 · **Estado:** aceptada; falta la clave
+**Fecha:** 2026-12-10 · **Estado:** aceptada; en producción desde el 2026-12-10
 
 - **Por qué:** las voces instaladas en los dispositivos suenan robóticas. Azure Speech tiene un plan gratuito (F0) de 500.000 caracteres al mes y dice que no guarda ni el texto ni el audio.
 - **Cómo:** el servidor envía el mensaje de Lemon a la API REST y devuelve el audio al navegador (`src/lib/voice/`). Sin dependencias nuevas. Sin clave, todo funciona como antes, con las voces del dispositivo.
 - **Región:** solo se aceptan regiones de la UE. Con otra, la voz natural queda apagada.
 - **Qué se envía:** el texto de Lemon y la voz elegida; nunca el nombre de usuario. Solo se leen mensajes guardados de una conversación propia, así que no sirve para convertir en voz cualquier texto.
-- **Menores de 14:** no la tienen hasta registrar un consentimiento que cubra el envío a Microsoft.
+- **Menores de 14:** solo con el permiso 2 del tutor (D-026).
 - **Límites:** 8.000 caracteres por persona y día y 480.000 al mes en toda la app. Se cuentan en `voice_usage`, sin contenido, y el total se ve en `/admin/uso`.
 - **Audio:** no se guarda en el servidor. El navegador lo conserva un día, así que repetir un mensaje no gasta más. «Más despacio» ralentiza ese mismo audio.
 - **Si falla o se llega al límite:** se avisa y suena la voz del dispositivo.
 - **Pruebas:** usan un servidor falso (`e2e/azure-falso.mjs`), nunca Azure.
+
+## D-026 · Un consentimiento por permiso
+
+**Fecha:** 2026-12-10 · **Estado:** aceptada
+
+- El tutor de un menor de 14 años acepta por separado la cuenta (obligatorio) y la voz natural (opcional). Los permisos de IA y micrófono se añadirán cuando existan esas funciones.
+- **Registro:** una fila de `guardian_consents` por permiso (`purpose`), con un solo registro vigente de cada uno. Al aceptar un texto nuevo, el anterior queda cerrado, no borrado.
+- **Nada marcado de partida**, y siempre con la declaración de ser madre, padre o tutor.
+- **La voz se comprueba en cada petición** con el registro vigente. Si no se puede leer, no se envía nada a Microsoft.
+- **Sin el permiso de la cuenta, la cuenta se desactiva** y no se reactiva hasta volver a darlo.
+- **Cuentas con el texto `2026-12-v1`:** siguen activas, sin voz natural, y el panel avisa.
+
+## D-027 · Borrado de cuentas
+
+**Fecha:** 2026-12-10 · **Estado:** aceptada
+
+- Desde la ficha de un alumno, escribiendo su nombre de usuario para confirmar. Solo cuentas de alumno, nunca administradores.
+- Se borra el usuario de Supabase Auth y, en cascada, el perfil, las conversaciones, los mensajes y los consentimientos.
+- `ai_usage` y `voice_usage` conservan las cifras con `user_id = null`. Si se borraran, el gasto del mes bajaría y se podrían superar el presupuesto o el plan gratuito de Azure.
+- Las pruebas borran antes el uso de sus cuentas, para que no se acumule en la base de datos local.

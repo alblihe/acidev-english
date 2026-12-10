@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { ConsentPurpose } from "@/lib/consent";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -15,12 +16,20 @@ export async function listStudents() {
       .select("id, username, age_band, active, must_change_password, created_at, daily_reply_limit")
       .eq("role", "alumno")
       .order("username"),
-    supabase.from("guardian_consents").select("student_id").is("revoked_at", null),
+    supabase
+      .from("guardian_consents")
+      .select("student_id, consent_text_version")
+      .eq("purpose", "cuenta")
+      .is("revoked_at", null),
   ]);
 
   if (error) throw new Error("No se han podido cargar las cuentas.");
-  const withConsent = new Set((consents ?? []).map((consent) => consent.student_id));
-  return (students ?? []).map((student) => ({ ...student, hasConsent: withConsent.has(student.id) }));
+  const versions = new Map((consents ?? []).map((consent) => [consent.student_id, consent.consent_text_version]));
+  return (students ?? []).map((student) => ({
+    ...student,
+    /** Versión del texto aceptado para la cuenta, o null si no hay permiso vigente. */
+    consentVersion: versions.get(student.id) ?? null,
+  }));
 }
 
 export async function getStudent(id: string) {
@@ -35,12 +44,12 @@ export async function getStudent(id: string) {
 
   const { data: consents } = await supabase
     .from("guardian_consents")
-    .select("granted_at, consent_text_version, revoked_at")
+    .select("purpose, granted_at, consent_text_version")
     .eq("student_id", id)
-    .order("granted_at", { ascending: false });
+    .is("revoked_at", null);
 
-  const activeConsent = (consents ?? []).find((consent) => consent.revoked_at === null) ?? null;
-  return { ...student, activeConsent };
+  const active = (purpose: ConsentPurpose) => consents?.find((consent) => consent.purpose === purpose) ?? null;
+  return { ...student, accountConsent: active("cuenta"), voiceConsent: active("voz_natural") };
 }
 
 /** Formato de fecha en español, en la zona horaria de la familia. */

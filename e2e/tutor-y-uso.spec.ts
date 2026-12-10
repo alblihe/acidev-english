@@ -308,7 +308,7 @@ test("si la voz natural falla o llega al límite, suena la del dispositivo", asy
   expect((await azureRequests()).length).toBe(before);
 });
 
-test("la voz natural solo lee mensajes propios y no está para menores de 14", async ({ page, browser }) => {
+test("la voz natural solo lee mensajes propios y no está para menores de 14 sin permiso", async ({ page, browser }) => {
   const { page: ownerPage, context } = await studentWithConversation(browser, "Presentarme");
   const conversationId = ownerPage.url().split("/").pop()!;
   const [messageId] = await getTutorMessageIds(conversationId);

@@ -23,11 +23,6 @@ export function isAgeBand(value: unknown): value is AgeBand {
   return AGE_BANDS.some((band) => band.value === value);
 }
 
-/** Texto del consentimiento (ver docs/PRIVACIDAD.md). Si cambia, sube la versión. */
-export const CONSENT_VERSION = "2026-12-v1";
-export const CONSENT_TEXT =
-  "Como madre, padre o tutor legal, autorizo que Acidev English trate los datos mínimos de esta cuenta (nombre de usuario, tramo de edad, actividad y progreso) para que pueda aprender inglés con la app. Sé que puedo pedir que se borren en cualquier momento.";
-
 /** Respuestas de Lemon al día según la edad, si la cuenta no tiene un límite propio (D-021). */
 const DEFAULT_DAILY_REPLIES: Record<AgeBand, number> = {
   "6_9": 20,

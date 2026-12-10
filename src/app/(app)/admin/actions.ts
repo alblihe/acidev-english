@@ -5,23 +5,27 @@ import { redirect } from "next/navigation";
 import { isAgeBand, MAX_DAILY_REPLIES } from "@/lib/accounts";
 import {
   createStudent,
+  deleteStudent,
+  giveStudentConsents,
   resetStudentPassword,
   setStudentDailyLimit,
   setStudentActive,
   updateStudent,
+  withdrawStudentConsent,
   type AdminResult,
 } from "@/lib/admin/accounts";
 import { newPasswordSchema } from "@/lib/auth/password";
 import { requireAdmin } from "@/lib/auth/session";
 import { usernameSchema } from "@/lib/auth/username";
+import { readConsent, type ConsentInput, type ConsentPurpose } from "@/lib/consent";
 
-export type FieldName = "username" | "ageBand" | "password" | "consent" | "limit";
+export type FieldName = "username" | "ageBand" | "password" | "consent" | "limit" | "confirmation";
 
 export type AdminFormState = {
   error?: string;
   fieldErrors?: Partial<Record<FieldName, string>>;
   /** Valores enviados, para no perderlos si hay errores (nunca la contraseña). */
-  values?: { username?: string; ageBand?: string; consent?: boolean; limit?: string };
+  values?: { username?: string; ageBand?: string; consent?: ConsentInput; limit?: string };
 };
 
 const CHECK_FIELDS = "Revisa los campos marcados.";
@@ -30,7 +34,7 @@ function readAccountFields(formData: FormData) {
   return {
     username: String(formData.get("usuario") ?? ""),
     ageBand: String(formData.get("tramo") ?? ""),
-    consent: formData.get("consentimiento") === "si",
+    consent: readConsent(formData),
   };
 }
 
@@ -154,4 +158,44 @@ export async function setActiveAction(
   if (!result.ok) return { error: result.error };
 
   redirect(`/admin/cuentas/${id}?aviso=${active ? "reactivada" : "desactivada"}`);
+}
+
+export async function giveConsentsAction(
+  id: string,
+  _prev: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  const actor = await requireAdmin();
+  const consent = readConsent(formData);
+  const result = await giveStudentConsents(actor, id, consent);
+  if (!result.ok) return fromResult(result, { consent });
+
+  redirect(`/admin/cuentas/${id}?aviso=permisos`);
+}
+
+export async function withdrawConsentAction(
+  id: string,
+  purpose: ConsentPurpose,
+  _prev: AdminFormState,
+  _formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  // Los argumentos de una acción llegan del navegador: no basta con el tipo.
+  if (purpose !== "cuenta" && purpose !== "voz_natural") return { error: "Ese permiso no existe." };
+  const result = await withdrawStudentConsent(id, purpose);
+  if (!result.ok) return { error: result.error };
+
+  redirect(`/admin/cuentas/${id}?aviso=${purpose === "cuenta" ? "sin-permiso" : "sin-voz"}`);
+}
+
+export async function deleteAccountAction(
+  id: string,
+  _prev: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  const result = await deleteStudent(id, String(formData.get("confirmacion") ?? "").trim());
+  if (!result.ok) return fromResult(result);
+
+  redirect("/admin?aviso=borrada");
 }

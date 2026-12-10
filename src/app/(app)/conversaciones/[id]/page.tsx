@@ -42,7 +42,7 @@ async function Conversation({ params }: Pick<PageProps<"/conversaciones/[id]">, 
           conversationId={conversation.id}
           initialMessages={toChatMessages(messages)}
           initialNextReviewAt={conversation.next_review_at}
-          naturalVoice={canUseNaturalVoice(profile)}
+          naturalVoice={await canUseNaturalVoice(profile)}
           notice={profile.role === "alumno" && <ReaderNotice tutorCanRead={conversation.tutor_can_read} />}
         />
         <aside className={styles.side} aria-label="Sobre esta conversación">

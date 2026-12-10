@@ -22,6 +22,10 @@
   color: var(--color-text-muted);
 }
 
+.spaced {
+  margin-top: 1rem;
+}
+
 .breadcrumb {
   margin-bottom: 1rem;
 }

@@ -1,14 +1,21 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import {
+  addVoiceUsage,
+  countLinkedRows,
   createTestAdmin,
   createTestStudent,
   deleteTestAccounts,
+  expectNoHorizontalScroll,
+  getConsents,
   getProfileByUsername,
   login,
+  takeVoiceUsageByVoice,
   testUsername,
   type TestAccount,
 } from "./helpers";
+
+const GUARDIAN = "Declaro que soy madre, padre o tutor legal de este alumno.";
 
 let adminAccount: TestAccount;
 
@@ -65,21 +72,24 @@ test("crear un menor de 14: exige consentimiento y el alumno entra con la tempor
   // Menor sin consentimiento.
   await page.getByLabel("Nombre de usuario").fill(username);
   await page.getByLabel("10 a 13 años").check();
-  await expect(page.getByRole("group", { name: "Consentimiento del tutor" })).toBeVisible();
+  await expect(page.getByRole("group", { name: "Consentimiento de madre, padre o tutor legal" })).toBeVisible();
   await page.getByLabel("Contraseña temporal").fill(temporary);
   await page.getByRole("button", { name: "Crear cuenta" }).click();
-  await expect(page.getByText("Para un menor de 14 años hace falta tu consentimiento como tutor.")).toBeVisible();
+  await expect(page.getByText("Para un menor de 14 años hacen falta el permiso 1 y tu declaración como madre, padre o tutor.")).toBeVisible();
   // Los datos no se pierden tras el error (salvo la contraseña).
   await expect(page.getByLabel("Nombre de usuario")).toHaveValue(username);
   await expect(page.getByLabel("10 a 13 años")).toBeChecked();
 
-  await page.getByLabel("Doy mi consentimiento como madre, padre o tutor legal.").check();
+  await page.getByLabel("1. Cuenta y conversaciones").check();
+  await page.getByLabel(GUARDIAN).check();
   await page.getByLabel("Contraseña temporal").fill(temporary);
   await page.getByRole("button", { name: "Crear cuenta" }).click();
 
   await expect(page.getByRole("status")).toContainText("Cuenta creada.");
   await expect(page.getByRole("heading", { level: 1, name: username })).toBeVisible();
-  await expect(page.getByText(/Dado el .* \(texto 2026-12-v1\)/)).toBeVisible();
+  // Solo el permiso marcado: el de la voz es opcional y no viene dado.
+  await expect(page.getByText(/Dado el .* \(texto 2026-12-v2\)/)).toHaveCount(1);
+  await expect(page.getByText("Sin permiso", { exact: true })).toHaveCount(1);
   await expect(page.getByText("Temporal, pendiente de cambiar")).toBeVisible();
 
   // La contraseña no se guarda en la base de datos de la app.
@@ -132,13 +142,14 @@ test("pasar a un tramo de menor de 14 pide consentimiento", async ({ page }) => 
 
   await page.getByLabel("6 a 9 años").check();
   await page.getByRole("button", { name: "Guardar cambios" }).click();
-  await expect(page.getByText("Para un menor de 14 años hace falta tu consentimiento como tutor.")).toBeVisible();
+  await expect(page.getByText("Para un menor de 14 años hacen falta el permiso 1 y tu declaración como madre, padre o tutor.")).toBeVisible();
 
-  await page.getByLabel("Doy mi consentimiento como madre, padre o tutor legal.").check();
+  await page.getByLabel("1. Cuenta y conversaciones").check();
+  await page.getByLabel(GUARDIAN).check();
   await page.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByRole("status")).toHaveText("Cambios guardados.");
   await expect(page.getByText("6 a 9 años", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Ya consta tu consentimiento como tutor para esta cuenta.")).toBeVisible();
+  await expect(page.getByText("Sus permisos se cambian en «Permisos del tutor».")).toBeVisible();
 });
 
 test("restablecer la contraseña: la anterior deja de valer y pide cambiarla", async ({ page }) => {
@@ -191,6 +202,132 @@ test("desactivar con confirmación y reactivar", async ({ page }) => {
   await page.getByRole("button", { name: "Cerrar sesión" }).click();
   await login(page, student.username, student.password);
   await expect(page).toHaveURL(/\/$/);
+});
+
+test("permisos: texto nuevo, voz natural, retirada y reactivación", async ({ page, browser }) => {
+  const student = await createTestStudent({ mustChangePassword: false, guardianId: adminAccount.id });
+  const context = await browser.newContext();
+  const studentPage = await context.newPage();
+  await login(studentPage, student.username, student.password);
+  await expect(studentPage).toHaveURL(/\/$/);
+  const sample = async () => (await studentPage.request.get("/api/voz/muestra?voz=en-GB-SoniaNeural")).status();
+  expect(await sample()).toBe(403);
+
+  await loginAsAdmin(page);
+  await page.goto("/admin");
+  await expect(page.getByRole("row").filter({ hasText: student.username })).toContainText("Falta aceptar el texto nuevo");
+  await openStudent(page, student.username);
+  const panel = page.getByRole("region", { name: "Permisos del tutor" });
+  for (const checkbox of await panel.getByRole("checkbox").all()) await expect(checkbox).not.toBeChecked();
+
+  // Solo la voz, sin el permiso 1 ni la declaración: no se guarda nada.
+  await panel.getByLabel("2. Voz natural de Lemon").check();
+  await panel.getByRole("button", { name: "Guardar permisos" }).click();
+  await expect(panel.getByText(/hacen falta el permiso 1/)).toBeVisible();
+  expect(await getConsents(student.id)).toEqual(["cuenta prueba vigente"]);
+
+  await panel.getByLabel("1. Cuenta y conversaciones").check();
+  await panel.getByLabel(GUARDIAN).check();
+  await panel.getByRole("button", { name: "Guardar permisos" }).click();
+  await expect(page.getByRole("status")).toHaveText("Permisos guardados.");
+  expect((await getConsents(student.id)).sort()).toEqual([
+    "cuenta 2026-12-v2 vigente",
+    "cuenta prueba retirado",
+    "voz_natural 2026-12-v2 vigente",
+  ]);
+  expect(await sample()).toBe(200);
+
+  // Retirar la voz tiene efecto inmediato, y se puede volver a dar sola.
+  await panel.getByRole("button", { name: "Retirar el permiso de la voz" }).click();
+  await expect(page.getByRole("status")).toContainText("Permiso retirado.");
+  expect(await sample()).toBe(403);
+  await expect(panel.getByLabel("1. Cuenta y conversaciones")).toHaveCount(0);
+  await panel.getByLabel("2. Voz natural de Lemon").check();
+  await panel.getByLabel(GUARDIAN).check();
+  await panel.getByRole("button", { name: "Guardar permisos" }).click();
+  await expect(page.getByRole("status")).toHaveText("Permisos guardados.");
+  expect(await sample()).toBe(200);
+
+  // Retirar el de la cuenta la desactiva y no deja reactivarla sin permiso.
+  await panel.getByRole("button", { name: "Retirar todos los permisos" }).click();
+  await panel.getByRole("button", { name: "Sí, retirar y desactivar" }).click();
+  await expect(page.getByRole("status")).toContainText("Permisos retirados y cuenta desactivada.");
+  expect((await getConsents(student.id)).filter((row) => row.endsWith("vigente"))).toEqual([]);
+  await studentPage.goto("/");
+  await expect(studentPage).toHaveURL(/\/acceso/);
+  await page.getByRole("button", { name: "Reactivar cuenta" }).click();
+  await expect(formAlert(page)).toHaveText("Antes de reactivarla, da el permiso 1 en «Permisos del tutor».");
+
+  await panel.getByLabel("1. Cuenta y conversaciones").check();
+  await panel.getByLabel(GUARDIAN).check();
+  await panel.getByRole("button", { name: "Guardar permisos" }).click();
+  await expect(page.getByRole("status")).toHaveText("Permisos guardados.");
+  await page.getByRole("button", { name: "Reactivar cuenta" }).click();
+  await expect(page.getByRole("status")).toContainText("Cuenta reactivada.");
+  await context.close();
+});
+
+test("crear un menor con la voz natural ya autorizada", async ({ page }) => {
+  const username = testUsername();
+  await loginAsAdmin(page);
+  await page.goto("/admin/cuentas/nueva");
+  await page.getByLabel("Nombre de usuario").fill(username);
+  await page.getByLabel("6 a 9 años").check();
+  await page.getByLabel("1. Cuenta y conversaciones").check();
+  await page.getByLabel("2. Voz natural de Lemon").check();
+  await page.getByLabel(GUARDIAN).check();
+  await page.getByLabel("Contraseña temporal").fill("Temporal2026x");
+  await page.getByRole("button", { name: "Crear cuenta" }).click();
+  await expect(page.getByRole("status")).toContainText("Cuenta creada.");
+  const profile = await getProfileByUsername(username);
+  expect(await getConsents(profile!.id)).toEqual(["cuenta 2026-12-v2 vigente", "voz_natural 2026-12-v2 vigente"]);
+});
+
+test("borrar una cuenta: pide el nombre, elimina sus datos y deja el uso anónimo", async ({ page, browser }) => {
+  const student = await createTestStudent({ mustChangePassword: false, guardianId: adminAccount.id });
+  const other = await createTestStudent({ mustChangePassword: false });
+  const context = await browser.newContext();
+  const studentPage = await context.newPage();
+  await login(studentPage, student.username, student.password);
+  await studentPage.getByLabel("Tema o situación").fill("Dinosaurs");
+  await studentPage.getByRole("button", { name: "Empezar" }).click();
+  await expect(studentPage.getByRole("heading", { level: 1, name: "Dinosaurs" })).toBeVisible();
+  const voice = `prueba-${student.username}`;
+  await addVoiceUsage(student.id, 123, voice);
+  expect(await countLinkedRows(student.id)).toEqual({ account: 1, conversations: 1, usage: 2, consents: 1 });
+
+  await loginAsAdmin(page);
+  await openStudent(page, student.username);
+  const panel = page.getByRole("region", { name: "Borrar la cuenta" });
+  await panel.getByRole("textbox").fill(other.username);
+  await panel.getByRole("button", { name: "Borrar para siempre" }).click();
+  await expect(panel.getByText(`Escribe «${student.username}» para confirmar.`)).toBeVisible();
+  expect((await countLinkedRows(student.id)).account).toBe(1);
+
+  await panel.getByRole("textbox").fill(student.username);
+  await panel.getByRole("button", { name: "Borrar para siempre" }).click();
+  await expect(page.getByRole("status")).toContainText("Cuenta borrada");
+  await expect(page.getByRole("link", { name: student.username, exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: other.username, exact: true })).toBeVisible();
+  expect(await countLinkedRows(student.id)).toEqual({ account: 0, conversations: 0, usage: 0, consents: 0 });
+  expect(await takeVoiceUsageByVoice(voice)).toEqual([{ user_id: null, characters: 123 }]);
+
+  // La sesión que tenía abierta deja de servir.
+  await studentPage.goto("/");
+  await expect(studentPage).toHaveURL(/\/acceso/);
+  await context.close();
+});
+
+test("permisos y borrado, sin desplazamiento horizontal y en capturas", async ({ page }) => {
+  const student = await createTestStudent({ guardianId: adminAccount.id });
+  await loginAsAdmin(page);
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/admin/cuentas/${student.id}`);
+    await expect(page.getByRole("heading", { name: "Permisos del tutor" })).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    await page.screenshot({ path: `test-results/capturas/permisos-${width}.png`, fullPage: true });
+  }
 });
 
 test("una cuenta que no existe muestra «no encontrada»", async ({ page }) => {

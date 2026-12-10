@@ -31,7 +31,7 @@ async function Settings() {
 
       <section id="voz" className={styles.panel} aria-labelledby="voz-titulo">
         <h2 id="voz-titulo">Voz</h2>
-        <VoicePicker naturalVoice={canUseNaturalVoice(profile)} />
+        <VoicePicker naturalVoice={await canUseNaturalVoice(profile)} />
       </section>
 
       <section className={styles.panel} aria-labelledby="aspecto-titulo">

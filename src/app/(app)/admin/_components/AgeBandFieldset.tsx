@@ -2,34 +2,35 @@
 
 import { useId, useState } from "react";
 
-import { AGE_BANDS, CONSENT_TEXT, CONSENT_VERSION, needsGuardianConsent, type AgeBand } from "@/lib/accounts";
+import { AGE_BANDS, needsGuardianConsent, type AgeBand } from "@/lib/accounts";
+import type { ConsentInput } from "@/lib/consent";
+import { ConsentFields } from "./ConsentFields";
 import styles from "./admin-forms.module.css";
 
 type Props = {
   defaultValue?: string;
-  defaultConsent?: boolean;
-  /** Ya hay un consentimiento vigente para esta cuenta. */
-  consentAlreadyGiven?: boolean;
+  defaultConsent?: ConsentInput;
+  /** Los permisos de esta cuenta se gestionan en su propio apartado. */
+  consentElsewhere?: boolean;
   error?: string;
   consentError?: string;
 };
 
 /**
- * Tramo de edad. Si es menor de 14 años y no hay consentimiento vigente,
- * pide el del tutor. El servidor y la base de datos lo vuelven a exigir.
+ * Tramo de edad. Si es menor de 14 años y la cuenta aún no tiene permisos,
+ * pide el consentimiento del tutor. El servidor y la base de datos lo vuelven a exigir.
  */
 export function AgeBandFieldset({
   defaultValue,
-  defaultConsent = false,
-  consentAlreadyGiven = false,
+  defaultConsent,
+  consentElsewhere = false,
   error,
   consentError,
 }: Props) {
   const id = useId();
   const [ageBand, setAgeBand] = useState<string | undefined>(defaultValue);
-  const showConsent = needsGuardianConsent(ageBand as AgeBand) && !consentAlreadyGiven;
+  const needsConsent = needsGuardianConsent(ageBand as AgeBand);
   const errorId = error ? `${id}-error` : undefined;
-  const consentErrorId = consentError ? `${id}-consent-error` : undefined;
 
   return (
     <>
@@ -57,35 +58,10 @@ export function AgeBandFieldset({
         )}
       </fieldset>
 
-      {needsGuardianConsent(ageBand as AgeBand) && consentAlreadyGiven && (
-        <p className={styles.consentNote}>Ya consta tu consentimiento como tutor para esta cuenta.</p>
+      {needsConsent && consentElsewhere && (
+        <p className={styles.consentNote}>Sus permisos se cambian en «Permisos del tutor».</p>
       )}
-
-      {showConsent && (
-        <fieldset className={`${styles.fieldset} ${styles.consent}`} aria-describedby={consentErrorId}>
-          <legend className={styles.legend}>Consentimiento del tutor</legend>
-          <p className="field-hint">
-            Es menor de 14 años: la ley exige el consentimiento de madre, padre o tutor (LOPDGDD, art.
-            7). Versión del texto: {CONSENT_VERSION}.
-          </p>
-          <blockquote className={styles.consentText}>{CONSENT_TEXT}</blockquote>
-          <label className={styles.checkbox}>
-            <input
-              type="checkbox"
-              name="consentimiento"
-              value="si"
-              defaultChecked={defaultConsent}
-              aria-invalid={consentError ? true : undefined}
-            />
-            <span>Doy mi consentimiento como madre, padre o tutor legal.</span>
-          </label>
-          {consentError && (
-            <p id={consentErrorId} className="field-error">
-              {consentError}
-            </p>
-          )}
-        </fieldset>
-      )}
+      {needsConsent && !consentElsewhere && <ConsentFields values={defaultConsent} error={consentError} />}
     </>
   );
 }

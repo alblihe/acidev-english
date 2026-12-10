@@ -57,11 +57,18 @@
   color: var(--color-text);
 }
 
-.consentText {
-  margin: 0.75rem 0;
+.permission {
+  margin: 1rem 0;
   padding-left: 0.85rem;
   border-left: 4px solid var(--color-orange);
-  font-style: italic;
+}
+
+.permission p {
+  margin: 0.35rem 0 0;
+}
+
+.spaced {
+  margin-top: 1rem;
 }
 
 .consentNote {

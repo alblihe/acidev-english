@@ -1,6 +1,7 @@
 import "server-only";
 
 import { needsGuardianConsent } from "@/lib/accounts";
+import { hasActiveConsent } from "@/lib/admin/consents";
 import type { Profile } from "@/lib/auth/session";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isAzureConfigured, synthesize } from "./azure";
@@ -14,12 +15,10 @@ export const MONTHLY_CHARACTERS = 480_000;
 const DAILY_CHARACTERS_PER_PERSON = 8_000;
 const MAX_TEXT_LENGTH = 3_000;
 
-/**
- * Los menores de 14 usan solo la voz de su dispositivo: el consentimiento
- * actual (2026-12-v1) no cubre enviar textos a otra empresa.
- */
-export function canUseNaturalVoice(profile: Profile) {
-  return isAzureConfigured() && !needsGuardianConsent(profile.age_band);
+/** Los menores de 14 necesitan el permiso 2 del tutor (D-026). Sin él, usan la voz de su dispositivo. */
+export async function canUseNaturalVoice(profile: Profile) {
+  if (!isAzureConfigured()) return false;
+  return !needsGuardianConsent(profile.age_band) || hasActiveConsent(profile.id, "voz_natural");
 }
 
 export async function getVoiceUsage(userId: string) {
@@ -35,7 +34,7 @@ function jsonError(status: number, error: string) {
 
 /** Convierte el texto en voz y anota los caracteres. El perfil ya está comprobado. */
 export async function speakResponse(profile: Profile, text: string, voice: string | null): Promise<Response> {
-  if (!canUseNaturalVoice(profile)) return jsonError(403, "La voz natural no está disponible en esta cuenta.");
+  if (!(await canUseNaturalVoice(profile))) return jsonError(403, "La voz natural no está disponible en esta cuenta.");
   if (!isNaturalVoice(voice)) return jsonError(400, "Esa voz no existe.");
   if (text.length > MAX_TEXT_LENGTH) return jsonError(413, "El mensaje es demasiado largo para la voz natural.");
 

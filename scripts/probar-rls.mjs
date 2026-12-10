@@ -258,6 +258,31 @@ try {
   const { data: anonConversations } = await anon.from("conversations").select("id");
   check("sin sesión no se ve ninguna conversación", (anonConversations ?? []).length === 0);
 
+  // Permisos del tutor: solo los escribe el servidor.
+  const grant = {
+    p_student_id: kid.id,
+    p_granted_by: adminAccount.id,
+    p_purposes: ["cuenta", "voz_natural"],
+    p_consent_text_version: "prueba-2",
+  };
+  const { error: grantByUser } = await kidClient.rpc("admin_grant_consents", grant);
+  const { error: grantByAdmin } = await adminClient.rpc("admin_grant_consents", grant);
+  check("con sesión nadie puede darse permisos del tutor", Boolean(grantByUser) && Boolean(grantByAdmin));
+  const { error: grantByServer } = await admin.rpc("admin_grant_consents", grant);
+  const { data: active } = await admin
+    .from("guardian_consents")
+    .select("purpose, consent_text_version")
+    .eq("student_id", kid.id)
+    .is("revoked_at", null);
+  check(
+    "el servidor los registra y sustituye el texto anterior",
+    !grantByServer && active?.length === 2 && active.every((row) => row.consent_text_version === "prueba-2"),
+  );
+  const { error: duplicated } = await admin
+    .from("guardian_consents")
+    .insert({ student_id: kid.id, granted_by: adminAccount.id, consent_text_version: "prueba-3" });
+  check("no puede haber dos permisos iguales vigentes", Boolean(duplicated));
+
   // Administrador desactivado: deja de ver a los demás.
   await admin.from("profiles").update({ active: false }).eq("id", adminAccount.id);
   const { data: inactiveRows } = await adminClient.from("profiles").select("id").in("id", testIds);
@@ -267,6 +292,9 @@ try {
   failures += 1;
 } finally {
   // Primero los alumnos: el consentimiento impide borrar antes al administrador que lo dio.
+  // Al borrar una cuenta su uso queda anónimo: se quita antes para no acumularlo.
+  await admin.from("ai_usage").delete().in("user_id", created);
+  await admin.from("voice_usage").delete().in("user_id", created);
   for (const id of [...created].reverse()) await admin.auth.admin.deleteUser(id);
   console.log(`\nCuentas de prueba borradas: ${created.length}`);
 }

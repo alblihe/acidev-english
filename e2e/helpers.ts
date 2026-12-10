@@ -127,11 +127,39 @@ export async function getVoiceUsage(userId: string) {
   return data ?? [];
 }
 
-export async function addVoiceUsage(userId: string, characters: number) {
+export async function addVoiceUsage(userId: string, characters: number, voice = "prueba") {
   const { error } = await admin
     .from("voice_usage")
-    .insert({ user_id: userId, provider: "prueba", voice: "prueba", characters });
+    .insert({ user_id: userId, provider: "prueba", voice, characters });
   if (error) throw error;
+}
+
+/** Todo lo que queda unido a una cuenta. Vacío tras borrarla. */
+export async function countLinkedRows(userId: string) {
+  const count = async (table: "ai_usage" | "voice_usage" | "conversations") =>
+    (await admin.from(table).select("id", { count: "exact", head: true }).eq("user_id", userId)).count;
+  const { data: auth } = await admin.auth.admin.getUserById(userId);
+  return {
+    account: auth.user ? 1 : 0,
+    conversations: await count("conversations"),
+    usage: (await count("ai_usage"))! + (await count("voice_usage"))!,
+    consents: (await admin.from("guardian_consents").select("id").eq("student_id", userId)).data?.length,
+  };
+}
+
+/** Uso de la voz por nombre de voz, aunque ya no tenga dueño. Lo borra al leerlo. */
+export async function takeVoiceUsageByVoice(voice: string) {
+  const { data } = await admin.from("voice_usage").delete().eq("voice", voice).select("user_id, characters");
+  return data ?? [];
+}
+
+export async function getConsents(studentId: string) {
+  const { data } = await admin
+    .from("guardian_consents")
+    .select("purpose, consent_text_version, revoked_at")
+    .eq("student_id", studentId)
+    .order("id");
+  return (data ?? []).map((row) => `${row.purpose} ${row.consent_text_version} ${row.revoked_at ? "retirado" : "vigente"}`);
 }
 
 /** Hace que toque el repaso en todas las conversaciones de una persona. */
@@ -206,8 +234,13 @@ export async function deleteTestAccounts() {
   const ids = [...new Set([...created.splice(0), ...rows.map((row) => row.id)])];
   // Primero los alumnos: el consentimiento impide borrar antes al administrador que lo dio.
   ids.sort((a, b) => Number(admins.has(a)) - Number(admins.has(b)));
+  // Al borrar una cuenta su uso queda anónimo: sin esto se acumularía en los topes mensuales.
+  await admin.from("ai_usage").delete().in("user_id", ids);
+  await admin.from("voice_usage").delete().in("user_id", ids);
   for (const id of ids) {
     const { error } = await admin.auth.admin.deleteUser(id);
+    // Alguna prueba ya la ha borrado desde el panel.
+    if (error?.code === "user_not_found") continue;
     if (error) throw new Error(`No se ha podido borrar la cuenta de prueba ${id}: ${error.message}`);
   }
 }

@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "ai_usage": {
                   Row: {
-                    "conversation_id": string | null,"cost_usd": number,"created_at": string,"id": number,"input_tokens": number,"model": string,"output_tokens": number,"provider": string,"user_id": string
+                    "conversation_id": string | null,"cost_usd": number,"created_at": string,"id": number,"input_tokens": number,"model": string,"output_tokens": number,"provider": string,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "conversation_id"?: string | null,"cost_usd"?: number,"created_at"?: string,"id"?: never,"input_tokens"?: number,"model": string,"output_tokens"?: number,"provider": string,"user_id": string
+                    "conversation_id"?: string | null,"cost_usd"?: number,"created_at"?: string,"id"?: never,"input_tokens"?: number,"model": string,"output_tokens"?: number,"provider": string,"user_id"?: string | null
                   }
                   Update: {
-                    "conversation_id"?: string | null,"cost_usd"?: number,"created_at"?: string,"id"?: never,"input_tokens"?: number,"model"?: string,"output_tokens"?: number,"provider"?: string,"user_id"?: string
+                    "conversation_id"?: string | null,"cost_usd"?: number,"created_at"?: string,"id"?: never,"input_tokens"?: number,"model"?: string,"output_tokens"?: number,"provider"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -71,14 +71,14 @@ isOneToOne: false
                   ]
                 },"guardian_consents": {
                   Row: {
-                    "consent_text_version": string,"granted_at": string,"granted_by": string,"id": number,"revoked_at": string | null,"student_id": string
+                    "consent_text_version": string,"granted_at": string,"granted_by": string,"id": number,"purpose": string,"revoked_at": string | null,"student_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "consent_text_version": string,"granted_at"?: string,"granted_by": string,"id"?: never,"revoked_at"?: string | null,"student_id": string
+                    "consent_text_version": string,"granted_at"?: string,"granted_by": string,"id"?: never,"purpose"?: string,"revoked_at"?: string | null,"student_id": string
                   }
                   Update: {
-                    "consent_text_version"?: string,"granted_at"?: string,"granted_by"?: string,"id"?: never,"revoked_at"?: string | null,"student_id"?: string
+                    "consent_text_version"?: string,"granted_at"?: string,"granted_by"?: string,"id"?: never,"purpose"?: string,"revoked_at"?: string | null,"student_id"?: string
                   }
                   Relationships: [
                     {
@@ -131,14 +131,14 @@ isOneToOne: false
                   ]
                 },"voice_usage": {
                   Row: {
-                    "characters": number,"created_at": string,"id": number,"provider": string,"user_id": string,"voice": string
+                    "characters": number,"created_at": string,"id": number,"provider": string,"user_id": string | null,"voice": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "characters": number,"created_at"?: string,"id"?: never,"provider": string,"user_id": string,"voice": string
+                    "characters": number,"created_at"?: string,"id"?: never,"provider": string,"user_id"?: string | null,"voice": string
                   }
                   Update: {
-                    "characters"?: number,"created_at"?: string,"id"?: never,"provider"?: string,"user_id"?: string,"voice"?: string
+                    "characters"?: number,"created_at"?: string,"id"?: never,"provider"?: string,"user_id"?: string | null,"voice"?: string
                   }
                   Relationships: [
                     {
@@ -157,6 +157,9 @@ isOneToOne: false
           Functions: {
             "admin_create_profile":
 { Args: { "p_age_band": Database["public"]['Enums']["age_band"],"p_consent_text_version"?: string,"p_granted_by"?: string,"p_role": Database["public"]['Enums']["app_role"],"p_user_id": string,"p_username": string }; Returns: undefined
+                           },
+"admin_grant_consents":
+{ Args: { "p_consent_text_version": string,"p_granted_by": string,"p_purposes": (string)[],"p_student_id": string }; Returns: undefined
                            },
 "ai_usage_daily":
 { Args: { "p_days": number }; Returns: {
