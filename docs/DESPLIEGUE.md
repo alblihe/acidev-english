@@ -102,6 +102,14 @@ Si prefieres que lo haga yo: ejecuta tú `npx supabase login`, que necesita tu n
    | `SUPABASE_SECRET_KEY` | `sb_secret_…` | Márcala como **Sensitive** |
    | `ACCOUNT_EMAIL_DOMAIN` | `cuentas.english.acidev.dev` | Igual que en local |
 
+   Desde la fase 2 hay tres variables opcionales del tutor. Sin ellas, la app funciona en modo demostración:
+
+   | Variable | Valor por defecto | Nota |
+   |---|---|---|
+   | `AI_PROVIDER` | `demo` | Cambiará cuando se elija un proveedor real (D-018) |
+   | `AI_DAILY_REPLY_LIMIT` | `40` | Respuestas de Lemon por persona y día |
+   | `AI_MONTHLY_BUDGET_USD` | `0` | Sin presupuesto, un proveedor real no responde |
+
 4. Pulsa **Deploy**.
 
 **Notas:**

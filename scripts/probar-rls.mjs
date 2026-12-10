@@ -134,6 +134,88 @@ try {
     .eq("id", teen.id);
   check("ni el administrador escribe directamente desde el navegador", Boolean(adminWrite));
 
+  // Fase 2: conversaciones con Lemon. El servidor escribe con la clave secreta.
+  const { data: conversation } = await admin
+    .from("conversations")
+    .insert({ user_id: kid.id, topic: "Prueba" })
+    .select("id")
+    .single();
+  await admin.from("messages").insert([
+    { conversation_id: conversation.id, role: "tutor", content: "Hi!", provider: "demo" },
+    { conversation_id: conversation.id, role: "alumno", content: "Hello" },
+  ]);
+  await admin
+    .from("ai_usage")
+    .insert({ user_id: kid.id, conversation_id: conversation.id, provider: "demo", model: "demo" });
+
+  const { data: kidConversations } = await kidClient.from("conversations").select("id");
+  const { data: kidMessages } = await kidClient
+    .from("messages")
+    .select("id")
+    .eq("conversation_id", conversation.id);
+  check(
+    "un alumno ve sus conversaciones y mensajes",
+    kidConversations?.length === 1 && kidMessages?.length === 2,
+  );
+
+  const teenClient = await signedIn(teen.email);
+  const { data: teenConversations } = await teenClient.from("conversations").select("id");
+  const { data: teenMessages } = await teenClient
+    .from("messages")
+    .select("id")
+    .eq("conversation_id", conversation.id);
+  check(
+    "un alumno no ve las conversaciones de otro",
+    (teenConversations ?? []).length === 0 && (teenMessages ?? []).length === 0,
+  );
+
+  const { error: foreignInsert } = await teenClient
+    .from("messages")
+    .insert({ conversation_id: conversation.id, role: "alumno", content: "Intruso" });
+  check("un alumno no escribe en la conversación de otro", Boolean(foreignInsert));
+
+  const { error: fakeTutor } = await kidClient
+    .from("messages")
+    .insert({ conversation_id: conversation.id, role: "tutor", content: "Falso", provider: "demo" });
+  check("un alumno no puede inventar respuestas de Lemon", Boolean(fakeTutor));
+
+  const { error: fakeUsage } = await kidClient
+    .from("ai_usage")
+    .delete()
+    .eq("user_id", kid.id)
+    .select("id");
+  const { count: usageLeft } = await admin
+    .from("ai_usage")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", kid.id);
+  check("un alumno no puede borrar su registro de uso", Boolean(fakeUsage) && usageLeft === 1);
+
+  const { error: summaryByUser } = await kidClient.rpc("ai_usage_summary", { p_user_id: kid.id });
+  check("un alumno no puede llamar a ai_usage_summary", Boolean(summaryByUser));
+
+  const { data: adminConversations } = await adminClient
+    .from("conversations")
+    .select("id")
+    .eq("id", conversation.id);
+  const { data: adminMessages } = await adminClient
+    .from("messages")
+    .select("id")
+    .eq("conversation_id", conversation.id);
+  check(
+    "el administrador no lee las conversaciones de los alumnos",
+    (adminConversations ?? []).length === 0 && (adminMessages ?? []).length === 0,
+  );
+
+  const { data: adminUsage } = await adminClient.from("ai_usage").select("user_id").eq("user_id", kid.id);
+  const { data: teenUsage } = await teenClient.from("ai_usage").select("user_id").eq("user_id", kid.id);
+  check(
+    "el administrador ve las cifras de uso y otro alumno no",
+    adminUsage?.length === 1 && (teenUsage ?? []).length === 0,
+  );
+
+  const { data: anonConversations } = await anon.from("conversations").select("id");
+  check("sin sesión no se ve ninguna conversación", (anonConversations ?? []).length === 0);
+
   // Administrador desactivado: deja de ver a los demás.
   await admin.from("profiles").update({ active: false }).eq("id", adminAccount.id);
   const { data: inactiveRows } = await adminClient.from("profiles").select("id").in("id", testIds);

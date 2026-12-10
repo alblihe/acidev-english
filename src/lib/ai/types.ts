@@ -1,0 +1,53 @@
+import type { AgeBand } from "@/lib/accounts";
+
+/**
+ * Contrato del tutor (D-018). La app solo habla con esta interfaz; cada
+ * proveedor (demostración, Anthropic, OpenAI…) es una implementación.
+ */
+
+/** Qué se le pide al tutor en este turno. */
+export type TutorRequestKind =
+  /** Primer mensaje de una conversación nueva. */
+  | "inicio"
+  /** Respuesta normal al último mensaje del alumno. */
+  | "mensaje"
+  /** «Explícamelo en español»: explica la última respuesta del tutor. */
+  | "explicacion"
+  /** Repaso opcional de lo practicado. */
+  | "repaso";
+
+export type TutorTurn = {
+  role: "alumno" | "tutor";
+  content: string;
+};
+
+/**
+ * Lo único que sale de la app hacia el proveedor. Nunca incluye el nombre de
+ * usuario ni ningún otro dato de la cuenta (D-019).
+ */
+export type TutorRequest = {
+  kind: TutorRequestKind;
+  topic: string;
+  /** Null para el administrador, que es adulto y no tiene tramo. */
+  ageBand: AgeBand | null;
+  /** Conversación hasta ahora, de la más antigua a la más reciente. */
+  history: TutorTurn[];
+};
+
+export type TutorUsage = {
+  model: string;
+  inputTokens: number;
+  outputTokens: number;
+  costUsd: number;
+};
+
+export type TutorChunk = { type: "text"; text: string } | { type: "done"; usage: TutorUsage };
+
+export interface TutorProvider {
+  /** Identificador que se guarda en messages.provider y ai_usage.provider. */
+  readonly id: string;
+  /** Las respuestas son de ejemplo, no de una IA. La interfaz lo indica. */
+  readonly isDemo: boolean;
+  /** Devuelve el texto a trozos y termina con un trozo «done» con el uso. */
+  reply(request: TutorRequest, signal?: AbortSignal): AsyncIterable<TutorChunk>;
+}

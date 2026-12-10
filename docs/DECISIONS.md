@@ -212,3 +212,43 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
   - `anon`: nada.
 - Comprobado en local quitando los permisos a `service_role`: sin la migración, `test:rls` falla; con ella, pasa.
 - Cada tabla nueva tendrá que declarar sus permisos en su propia migración.
+## D-018 · Tutor detrás de un módulo intercambiable
+
+**Fecha:** 2026-12-09 · **Estado:** aceptada
+
+- La app solo habla con la interfaz `TutorProvider` (`src/lib/ai/types.ts`). Cada proveedor es una implementación; `getTutorProvider()` (`src/lib/ai/index.ts`) elige según `AI_PROVIDER`.
+- Hoy solo existe `demo`. Añadir un proveedor real es escribir otra implementación y registrarla allí, sin tocar las pantallas ni la base de datos.
+- Las llamadas al proveedor se hacen solo en el servidor: en la ruta `POST /api/conversaciones/[id]/turno` y en la acción que empieza una conversación.
+- La respuesta llega a trozos en formato NDJSON (una línea JSON por evento). No se usa el AI SDK de Vercel: un `ReadableStream` basta y no ata la app a ningún proveedor.
+- Una respuesta solo se guarda cuando está completa. Si se corta, no queda a medias en la base de datos y la pantalla ofrece «Reintentar».
+- **Proveedor real, pendiente de elegir** entre Anthropic y OpenAI. Lo comprobado el 2026-12-09 en su documentación oficial está en [PRIVACIDAD.md](PRIVACIDAD.md).
+
+## D-019 · Qué se envía al tutor y quién lee las conversaciones
+
+**Fecha:** 2026-12-09 · **Estado:** propuesta, pendiente de confirmar por el responsable
+
+- Al proveedor solo se le envían el tema, el tramo de edad y los últimos 40 mensajes. Nunca el nombre de usuario ni ningún otro dato de la cuenta.
+- Las pantallas de conversación recuerdan que no se compartan datos personales con Lemon.
+- **El administrador no lee las conversaciones**, ni las de los menores. Solo ve las cifras de uso (`ai_usage`). Así lo imponen las reglas RLS y lo comprueba `test:rls`.
+- Cada persona puede borrar sus conversaciones, con un paso de confirmación.
+
+## D-020 · Modo demostración
+
+**Fecha:** 2026-12-09 · **Estado:** aceptada
+
+- Con `AI_PROVIDER` vacío o `demo`, Lemon responde con textos de ejemplo escritos a mano (`src/lib/ai/demo.ts`). No hay IA, no sale ningún dato de la app y no cuesta dinero.
+- Nunca se presenta como una IA real:
+  - un aviso fijo en las dos pantallas dice que es una demostración y que Lemon no entiende lo que se escribe;
+  - cada respuesta de ejemplo lleva la etiqueta «Ejemplo»;
+  - en la base de datos se guarda con `provider = 'demo'`.
+- Todas las pruebas automáticas usan este modo.
+
+## D-021 · Límites de uso
+
+**Fecha:** 2026-12-09 · **Estado:** aceptada; las cifras quedan pendientes de confirmar
+
+- Cada respuesta de Lemon deja una fila en `ai_usage` (proveedor, modelo, tokens y coste), sin contenido.
+- **Límite diario por persona:** `AI_DAILY_REPLY_LIMIT`, 40 por defecto, contado en hora de Madrid. Al llegar al límite sale un aviso amable y el mensaje vuelve al cuadro de texto; no se pierde.
+- **Presupuesto mensual de toda la app:** `AI_MONTHLY_BUDGET_USD`. Solo se aplica a proveedores reales. Si vale 0 o falta, un proveedor real no responde hasta que se fije uno.
+- Los límites se comprueban antes de guardar el mensaje del alumno.
+- **Repaso opcional:** se ofrece a los 10 mensajes del alumno. «Más tarde» lo pospone 5 mensajes y «Seguir sin repasar» lo desactiva en esa conversación.

@@ -23,7 +23,53 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "guardian_consents": {
+            "ai_usage": {
+                  Row: {
+                    "conversation_id": string | null,"cost_usd": number,"created_at": string,"id": number,"input_tokens": number,"model": string,"output_tokens": number,"provider": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "conversation_id"?: string | null,"cost_usd"?: number,"created_at"?: string,"id"?: never,"input_tokens"?: number,"model": string,"output_tokens"?: number,"provider": string,"user_id": string
+                  }
+                  Update: {
+                    "conversation_id"?: string | null,"cost_usd"?: number,"created_at"?: string,"id"?: never,"input_tokens"?: number,"model"?: string,"output_tokens"?: number,"provider"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_usage_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ai_usage_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"conversations": {
+                  Row: {
+                    "created_at": string,"id": string,"last_message_at": string,"next_review_at": number | null,"topic": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"last_message_at"?: string,"next_review_at"?: number | null,"topic": string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"last_message_at"?: string,"next_review_at"?: number | null,"topic"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "conversations_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"guardian_consents": {
                   Row: {
                     "consent_text_version": string,"granted_at": string,"granted_by": string,"id": number,"revoked_at": string | null,"student_id": string
                   }
@@ -49,6 +95,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"messages": {
+                  Row: {
+                    "content": string,"conversation_id": string,"created_at": string,"id": number,"kind": string,"provider": string | null,"role": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content": string,"conversation_id": string,"created_at"?: string,"id"?: never,"kind"?: string,"provider"?: string | null,"role": string
+                  }
+                  Update: {
+                    "content"?: string,"conversation_id"?: string,"created_at"?: string,"id"?: never,"kind"?: string,"provider"?: string | null,"role"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "messages_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "conversations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"created_at": string,"id": string,"must_change_password": boolean,"role": Database["public"]['Enums']["app_role"],"updated_at": string,"username": string
@@ -71,6 +137,11 @@ isOneToOne: false
           Functions: {
             "admin_create_profile":
 { Args: { "p_age_band": Database["public"]['Enums']["age_band"],"p_consent_text_version"?: string,"p_granted_by"?: string,"p_role": Database["public"]['Enums']["app_role"],"p_user_id": string,"p_username": string }; Returns: undefined
+                           },
+"ai_usage_summary":
+{ Args: { "p_user_id": string }; Returns: {
+              "cost_this_month": number,"replies_today": number
+            }[]
                            }
           }
           Enums: {

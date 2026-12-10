@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { requireUser } from "@/lib/auth/session";
+import { listConversations } from "@/lib/conversations/queries";
 import styles from "./page.module.css";
 
 export default function Home({ searchParams }: PageProps<"/">) {
@@ -31,6 +32,7 @@ async function Notice({ searchParams }: { searchParams: PageProps<"/">["searchPa
 // Lee la sesión, así que va dentro de <Suspense> (D-009).
 async function Welcome() {
   const profile = await requireUser();
+  const [lastConversation] = await listConversations(1);
 
   return (
     <>
@@ -41,9 +43,19 @@ async function Welcome() {
             ¡Hola, {profile.username}!
           </h1>
           <p className={styles.lead}>
-            Estamos preparando las actividades: conversación con Lemon, ejercicios y retos. Muy
-            pronto podrás elegir qué quieres aprender hoy.
+            ¿Qué quieres aprender hoy? Habla con Lemon de lo que quieras. Pronto llegarán también
+            ejercicios y retos.
           </p>
+          <div className={`${styles.links} ${styles.heroLinks}`}>
+            <Link href="/conversaciones" className="button button-primary">
+              Hablar con Lemon
+            </Link>
+            {lastConversation && (
+              <Link href={`/conversaciones/${lastConversation.id}`} className="button button-secondary">
+                Continuar: {lastConversation.topic}
+              </Link>
+            )}
+          </div>
         </div>
         <Image
           src="/mascota/lemon.png"

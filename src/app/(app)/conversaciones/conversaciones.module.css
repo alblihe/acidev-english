@@ -1,0 +1,222 @@
+.breadcrumb {
+  margin-bottom: 1rem;
+}
+
+.panel {
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: 10px;
+}
+
+.panel h2 {
+  font-size: 1.25rem;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.panelHeader > div {
+  min-width: 0;
+}
+
+.mascot {
+  flex: none;
+  width: 96px;
+  height: auto;
+}
+
+.title {
+  margin: 0.75rem 0 0.5rem;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+}
+
+.lead {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Empezar ---------- */
+.start {
+  margin: 1.5rem 0 1rem;
+}
+
+.topicForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 1rem;
+}
+
+.topicForm > :first-child {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.topicForm > button {
+  margin-bottom: 1.25rem;
+}
+
+.ideasTitle {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 1rem;
+}
+
+.ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* ---------- Historial ---------- */
+.history {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.historyLink {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-surface-2);
+  border: 2px solid var(--color-field-border);
+  border-radius: 8px;
+}
+
+.historyLink:hover {
+  border-color: var(--color-text);
+}
+
+.historyTopic {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.historyDate {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Chat ---------- */
+.chat {
+  margin-top: 1.5rem;
+}
+
+.messages {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  list-style: none;
+}
+
+.tutorMessage,
+.studentMessage {
+  max-width: min(40rem, 92%);
+  padding: 0.85rem 1.1rem;
+  border: 2px solid var(--color-field-border);
+  border-radius: 10px;
+}
+
+.tutorMessage {
+  justify-self: start;
+  background: var(--color-cyan-bg);
+  border-bottom-left-radius: 2px;
+}
+
+.studentMessage {
+  justify-self: end;
+  background: var(--color-lime-bg);
+  border-bottom-right-radius: 2px;
+}
+
+.speaker {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.demoTag {
+  color: var(--color-orange);
+}
+
+.messageText {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.review {
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  background: var(--color-orange-bg);
+  border: 2px dashed var(--color-orange);
+  border-radius: 10px;
+}
+
+.reviewTitle {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+/* Objetivo táctil de 48 px también para el botón con aspecto de enlace. */
+.actions :global(.link-button) {
+  min-height: 48px;
+}
+
+.composer {
+  padding-top: 1rem;
+  margin-bottom: 1rem;
+  border-top: 2px solid var(--color-line);
+}
+
+.textarea {
+  min-height: 6rem;
+  resize: vertical;
+  font: inherit;
+}
+
+@media (max-width: 30rem) {
+  .panel {
+    padding: 1.25rem;
+  }
+
+  .panelHeader {
+    align-items: flex-start;
+  }
+
+  .mascot {
+    width: 64px;
+  }
+
+  .tutorMessage,
+  .studentMessage {
+    max-width: 100%;
+  }
+}

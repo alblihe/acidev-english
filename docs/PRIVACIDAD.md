@@ -23,7 +23,7 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 
 > Como madre, padre o tutor legal, autorizo que Acidev English trate los datos mínimos de esta cuenta (nombre de usuario, tramo de edad, actividad y progreso) para que pueda aprender inglés con la app. Sé que puedo pedir que se borren en cualquier momento.
 
-## Datos que se guardan (fase 1)
+## Datos que se guardan en la fase 1
 
 | Dato | Dónde | Por qué |
 |---|---|---|
@@ -34,6 +34,17 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 | Rol, estado y aviso de cambio de contraseña | `profiles` | Administrar la cuenta |
 | Consentimiento del tutor | `guardian_consents` | Cumplir el art. 7 de la LOPDGDD |
 
+## Datos que se añaden en la fase 2 (conversación con Lemon)
+
+| Dato | Dónde | Por qué |
+|---|---|---|
+| Tema de cada conversación | `conversations.topic` | Mostrar el historial y dar contexto al tutor |
+| Mensajes del alumno y respuestas de Lemon | `messages` | Ver y continuar la conversación |
+| Cifras de uso: fecha, proveedor, modelo, tokens y coste, sin contenido | `ai_usage` | Límites diarios, presupuesto y, más adelante, estadísticas |
+
+- Cada persona puede borrar sus conversaciones. El registro de uso se conserva sin el contenido, porque cuenta para el presupuesto.
+- **En modo demostración no sale ningún dato de la app.**
+
 **No se guardan:**
 - fecha de nacimiento;
 - nombre real;
@@ -42,8 +53,8 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 
 ## Quién ve qué
 
-- **Cada alumno:** solo su propio perfil.
-- **El administrador:** todos los perfiles y los consentimientos. En fases posteriores verá solo lo necesario para las estadísticas, no el contenido de las conversaciones.
+- **Cada alumno:** su propio perfil, sus conversaciones y sus cifras de uso.
+- **El administrador:** todos los perfiles, los consentimientos y las cifras de uso. **No ve el contenido de las conversaciones**, tampoco las de los menores (D-019, pendiente de confirmar).
 - **Sin sesión:** nada.
 - Las reglas están en la base de datos (RLS) y se comprueban con `npm run test:rls`.
 
@@ -51,9 +62,21 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 
 - **Derecho de supresión:** borrar una cuenta y sus datos a petición del tutor. Hoy solo se puede desactivar, y los datos se conservan.
 
-- **Proveedor de IA y voz:**
+- **Proveedor de IA y voz:** pendiente de elegir. Requisitos:
   - que no use las conversaciones para entrenar;
   - dónde procesa los datos;
   - cuánto tiempo los retiene.
+
+  Comprobado en su documentación oficial el 2026-12-09:
+
+  | | Anthropic (Claude) | OpenAI |
+  |---|---|---|
+  | Entrena con los datos de la API | No, por defecto | No, por defecto |
+  | Retención por defecto | 30 días. Hasta 2 años si se marca por infringir sus normas | 30 días (registros de vigilancia de abusos) |
+  | Procesamiento en la UE | No disponible: solo `global` o `us` | Disponible para organizaciones «elegibles» tras hablar con ventas; +10 % de precio |
+
+  - Sin procesamiento en la UE, habrá que documentar aquí la transferencia internacional y el acuerdo de tratamiento de datos del proveedor.
+  - Antes de conectar el proveedor elegido, falta revisar qué dicen sus condiciones sobre apps que usan menores.
+  - Al proveedor nunca se le envía el nombre de usuario (D-019).
 - **Voz de menores:** decidir si se envía audio o se transcribe en el navegador.
 - **Retención:** cuánto tiempo se guardan las conversaciones y cómo se borran.

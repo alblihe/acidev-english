@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 import { randomBytes } from "node:crypto";
 
@@ -87,6 +87,58 @@ export function testUsername(prefix = "prueba_e2e_") {
 export async function getProfileByUsername(username: string) {
   const { data } = await admin.from("profiles").select("*").eq("username", username).maybeSingle();
   return data;
+}
+
+/** Falla si algún elemento obliga a desplazarse en horizontal. */
+export async function expectNoHorizontalScroll(page: Page) {
+  const offenders = await page.evaluate(() => {
+    const viewport = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth <= viewport) return [];
+    return [...document.querySelectorAll("body *")]
+      .filter((el) => el.getBoundingClientRect().right > viewport + 0.01)
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return `${el.tagName.toLowerCase()}.${String(el.className)} (${r.left.toFixed(0)}–${r.right.toFixed(0)})`;
+      })
+      .slice(0, 10);
+  });
+  expect(offenders, "elementos que se salen por la derecha").toEqual([]);
+}
+
+/** El aviso de la app (Next.js añade su propio role="alert" vacío). */
+export function appAlert(page: Page) {
+  return page.locator(".alert[role=alert]");
+}
+
+/** Cifras de uso de una persona, para comprobar los límites. */
+export async function countUsage(userId: string) {
+  const { count } = await admin
+    .from("ai_usage")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId);
+  return count ?? 0;
+}
+
+/** Hace que toque el repaso en todas las conversaciones de una persona. */
+export async function makeReviewDue(userId: string) {
+  const { error } = await admin.from("conversations").update({ next_review_at: 1 }).eq("user_id", userId);
+  if (error) throw error;
+}
+
+export async function getConversations(userId: string) {
+  const { data } = await admin.from("conversations").select("*").eq("user_id", userId);
+  return data ?? [];
+}
+
+/** Simula que una persona ya ha agotado sus respuestas de hoy. */
+export async function fillDailyUsage(userId: string, replies: number) {
+  const rows = Array.from({ length: replies }, () => ({
+    user_id: userId,
+    provider: "demo",
+    model: "demo",
+  }));
+  const { error } = await admin.from("ai_usage").insert(rows);
+  if (error) throw error;
 }
 
 export async function login(page: Page, username: string, password: string) {

@@ -1,31 +1,18 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-import { createTestStudent, deleteTestAccounts, login } from "./helpers";
+import {
+  appAlert,
+  createTestStudent,
+  deleteTestAccounts,
+  expectNoHorizontalScroll,
+  login,
+} from "./helpers";
 
 test.afterAll(async () => {
   await deleteTestAccounts();
 });
 
 
-async function expectNoHorizontalScroll(page: Page) {
-  const offenders = await page.evaluate(() => {
-    const viewport = document.documentElement.clientWidth;
-    if (document.documentElement.scrollWidth <= viewport) return [];
-    return [...document.querySelectorAll("body *")]
-      .filter((el) => el.getBoundingClientRect().right > viewport + 0.01)
-      .map((el) => {
-        const r = el.getBoundingClientRect();
-        return `${el.tagName.toLowerCase()}.${String(el.className)} (${r.left.toFixed(0)}–${r.right.toFixed(0)})`;
-      })
-      .slice(0, 10);
-  });
-  expect(offenders, "elementos que se salen por la derecha").toEqual([]);
-}
-
-/** El aviso de la app (Next.js añade su propio role="alert" vacío). */
-function appAlert(page: Page) {
-  return page.locator(".alert[role=alert]");
-}
 
 test("sin sesión, el inicio lleva a la pantalla de acceso", async ({ page }) => {
   await page.goto("/");

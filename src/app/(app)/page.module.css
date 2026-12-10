@@ -47,6 +47,14 @@
   font-size: 1.25rem;
 }
 
+.heroLinks {
+  margin-top: 1.5rem;
+}
+
+.heroLinks a {
+  overflow-wrap: anywhere;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
