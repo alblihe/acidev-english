@@ -117,6 +117,64 @@ test("no deja repetir un nombre de usuario", async ({ page }) => {
   await expect(page.getByText("Ese nombre de usuario ya existe. Elige otro.")).toBeVisible();
 });
 
+test("los nombres que solo cambian en las mayúsculas son cuentas distintas", async ({ page }) => {
+  const lower = testUsername();
+  const upper = `${lower.slice(0, -6)}Ab${lower.slice(-4)}Z`;
+  const twin = upper.toLowerCase();
+  const passwords = { [upper]: "Primera2026x", [twin]: "Segunda2026x" };
+
+  await loginAsAdmin(page);
+  for (const username of [upper, twin]) {
+    await page.goto("/admin/cuentas/nueva");
+    await page.getByLabel("Nombre de usuario").fill(username);
+    await page.getByLabel("18 años o más").check();
+    await page.getByLabel("Contraseña temporal").fill(passwords[username]);
+    await page.getByRole("button", { name: "Crear cuenta" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: username, exact: true })).toBeVisible();
+  }
+  expect((await getProfileByUsername(upper))!.id).not.toBe((await getProfileByUsername(twin))!.id);
+
+  // El mismo nombre exacto sigue sin poder repetirse.
+  await page.goto("/admin/cuentas/nueva");
+  await page.getByLabel("Nombre de usuario").fill(upper);
+  await page.getByLabel("18 años o más").check();
+  await page.getByLabel("Contraseña temporal").fill("Temporal2026x");
+  await page.getByRole("button", { name: "Crear cuenta" }).click();
+  await expect(page.getByText("Ese nombre de usuario ya existe. Elige otro.")).toBeVisible();
+
+  // La contraseña no puede contener el nombre, aunque cambien las mayúsculas.
+  await page.getByLabel("Nombre de usuario").fill("Lemon7");
+  await page.getByLabel("Contraseña temporal").fill("xxlEMON7xxxx");
+  await page.getByRole("button", { name: "Crear cuenta" }).click();
+  await expect(page.getByText("No puede contener el nombre de usuario.")).toBeVisible();
+
+  // Cada contraseña abre solo su cuenta.
+  await page.getByRole("button", { name: "Cerrar sesión" }).click();
+  await login(page, twin, passwords[upper]);
+  await expect(formAlert(page)).toHaveText("El usuario o la contraseña no son correctos.");
+  await login(page, upper.toUpperCase(), passwords[upper]);
+  await expect(formAlert(page)).toHaveText("El usuario o la contraseña no son correctos.");
+  await login(page, upper, passwords[upper]);
+  await expect(page).toHaveURL(/\/cambiar-contrasena$/);
+});
+
+test("cambiar solo una mayúscula del nombre cambia con cuál se entra", async ({ page }) => {
+  const student = await createTestStudent({ mustChangePassword: false });
+  const renamed = `${student.username.slice(0, -6)}Ab${student.username.slice(-4)}`;
+  await loginAsAdmin(page);
+  await openStudent(page, student.username);
+  for (const name of [renamed, renamed.toLowerCase(), renamed]) {
+    await page.getByLabel("Nombre de usuario").fill(name);
+    await page.getByRole("button", { name: "Guardar cambios" }).click();
+    await expect(page.getByRole("heading", { level: 1, name, exact: true })).toBeVisible();
+  }
+  await page.getByRole("button", { name: "Cerrar sesión" }).click();
+  await login(page, renamed.toLowerCase(), student.password);
+  await expect(formAlert(page)).toHaveText("El usuario o la contraseña no son correctos.");
+  await login(page, renamed, student.password);
+  await expect(page.getByRole("heading", { level: 1, name: `¡Hola, ${renamed}!`, exact: true })).toBeVisible();
+});
+
 test("editar el nombre de usuario: el alumno entra con el nuevo", async ({ page }) => {
   const student = await createTestStudent({ mustChangePassword: false });
   const renamed = testUsername();

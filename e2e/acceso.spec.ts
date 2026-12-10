@@ -162,6 +162,77 @@ test("capturas de escritorio en tema claro y oscuro", async ({ page }) => {
   await page.screenshot({ path: `test-results/capturas/cambiar-escritorio-dark.png` });
 });
 
+test("en tableta el menú está escondido, se abre por encima y deja sitio al tema", async ({ page }) => {
+  const student = await createTestStudent({ mustChangePassword: false });
+  await login(page, student.username, student.password);
+  const topic = page.getByLabel("Tema o situación");
+  const show = page.getByRole("button", { name: "Menú", exact: true });
+  const hide = page.getByRole("button", { name: "Esconder el menú" });
+  const history = page.getByRole("link", { name: "Historial" });
+
+  for (const width of [721, 766, 820, 1024, 1056, 1057, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect((await topic.boundingBox())!.width, `campo a ${width} px`).toBeGreaterThan(250);
+    await expectNoHorizontalScroll(page);
+    await expect(history).toHaveCount(width > 1056 ? 1 : 0);
+  }
+
+  await page.setViewportSize({ width: 766, height: 678 });
+  await page.screenshot({ path: "test-results/capturas/tableta-cerrado.png" });
+  const before = await topic.boundingBox();
+  await show.click();
+  await expect(hide).toBeFocused();
+  await expect(show).toHaveAttribute("aria-expanded", "true");
+  expect(await topic.boundingBox()).toEqual(before);
+  await page.screenshot({ path: "test-results/capturas/tableta-abierto.png" });
+
+  // Se cierra con Escape, tocando fuera, saliendo con el tabulador y al elegir una sección.
+  await page.keyboard.press("Escape");
+  await expect(history).toHaveCount(0);
+  await expect(show).toBeFocused();
+  await show.click();
+  await page.mouse.click(700, 400);
+  await expect(history).toHaveCount(0);
+  await show.click();
+  await expect(hide).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(history).toHaveCount(0);
+  await show.click();
+  await history.click();
+  await expect(page).toHaveURL(/\/historial$/);
+  await expect(history).toHaveCount(0);
+
+  // En móvil no hay botón: sigue la barra inferior.
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(show).toHaveCount(0);
+  await expect(history).toHaveCount(1);
+});
+
+test("en escritorio el menú se esconde y se recuerda", async ({ page }) => {
+  const student = await createTestStudent({ mustChangePassword: false });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await login(page, student.username, student.password);
+  const show = page.getByRole("button", { name: "Menú", exact: true });
+  const hide = page.getByRole("button", { name: "Esconder el menú" });
+  const title = page.getByRole("heading", { level: 1, name: /¡Hola/ });
+  await expect(title).toBeVisible();
+  await page.screenshot({ path: "test-results/capturas/menu-escritorio.png" });
+  await hide.click();
+  await expect(show).toBeFocused();
+  await expect(hide).toHaveCount(0);
+  await page.reload();
+  await expect(show).toBeVisible();
+  await expect(hide).toHaveCount(0);
+  await expect(title).toBeVisible();
+  expect((await show.boundingBox())!.x).toBeCloseTo((await title.boundingBox())!.x, 0);
+  await page.screenshot({ path: "test-results/capturas/menu-escritorio-oculto.png" });
+  await show.click();
+  await expect(hide).toBeFocused();
+  await page.reload();
+  await expect(hide).toBeVisible();
+  await expect(show).toHaveCount(0);
+});
+
 test("se puede entrar solo con el teclado", async ({ page }) => {
   const student = await createTestStudent({ mustChangePassword: false });
   await page.goto("/acceso");

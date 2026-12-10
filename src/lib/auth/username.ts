@@ -5,15 +5,15 @@ import { z } from "zod";
 import { requiredEnv } from "@/lib/env";
 
 /**
- * Nombre de usuario: 3 a 20 caracteres, minúsculas, números y "_".
+ * Nombre de usuario: 3 a 20 caracteres: letras sin tilde, números y "_".
+ * Distingue mayúsculas y minúsculas (D-028).
  * Misma regla que la restricción de public.profiles.username.
  */
 export const usernameSchema = z
   .string()
   .trim()
-  .toLowerCase()
-  .regex(/^[a-z0-9_]{3,20}$/, {
-    message: "Usa de 3 a 20 caracteres: letras minúsculas sin tilde, números o _.",
+  .regex(/^[A-Za-z0-9_]{3,20}$/, {
+    message: "Usa de 3 a 20 caracteres: letras sin tilde ni ñ, números o _.",
   });
 
 function accountEmailDomain() {
@@ -23,9 +23,14 @@ function accountEmailDomain() {
 /**
  * Correo interno de una cuenta de alumno (ver docs/DECISIONS.md, D-003).
  * No recibe correo y no se muestra nunca en la interfaz.
+ *
+ * Supabase Auth guarda los correos en minúsculas, así que cada mayúscula se
+ * marca con un guion detrás: «Lemon» → «l-emon». El guion no se admite en los
+ * nombres de usuario, por lo que dos nombres distintos nunca dan el mismo correo.
  */
 export function usernameToInternalEmail(username: string) {
-  return `${usernameSchema.parse(username)}@${accountEmailDomain()}`;
+  const local = usernameSchema.parse(username).replace(/[A-Z]/g, (letter) => `${letter.toLowerCase()}-`);
+  return `${local}@${accountEmailDomain()}`;
 }
 
 /**
@@ -33,10 +38,9 @@ export function usernameToInternalEmail(username: string) {
  * entra en Supabase Auth. El administrador puede usar su correo real.
  */
 export function loginIdentifierToEmail(identifier: string): string | null {
-  const value = identifier.trim().toLowerCase();
+  const value = identifier.trim();
   if (value.includes("@")) {
-    return z.email().safeParse(value).success ? value : null;
+    return z.email().safeParse(value).success ? value.toLowerCase() : null;
   }
-  const parsed = usernameSchema.safeParse(value);
-  return parsed.success ? `${parsed.data}@${accountEmailDomain()}` : null;
+  return usernameSchema.safeParse(value).success ? usernameToInternalEmail(value) : null;
 }

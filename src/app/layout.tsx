@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Space_Grotesk } from "next/font/google";
 
+import { menuInitScript } from "@/components/menu";
 import { DEFAULT_THEME, themeInitScript } from "@/components/theme/theme";
 import "./globals.css";
 
@@ -35,8 +36,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: el script de tema cambia data-theme antes de
-    // que React hidrate (ver src/components/theme/theme.ts).
+    // suppressHydrationWarning: el script cambia data-theme y data-menu antes de
+    // que React hidrate (ver components/theme/theme.ts y components/menu.ts).
     <html
       lang="es"
       className={`${atkinson.variable} ${spaceGrotesk.variable}`}
@@ -44,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + ";" + menuInitScript }} />
       </head>
       <body>
         <a className="skip-link" href="#contenido">

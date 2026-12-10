@@ -9,16 +9,16 @@ import { getCurrentProfile } from "@/lib/auth/session";
 import { CurrentNavItems, NavItems } from "./_components/AppNav";
 import { LogoutForm } from "./_components/LogoutForm";
 import { ADMIN_ITEM, MAIN_ITEMS, SETTINGS_ITEM } from "./_components/nav-items";
+import { SideMenu } from "./_components/SideMenu";
 import styles from "./layout.module.css";
 
-// Barra lateral en escritorio y barra inferior en móvil, como en el prototipo
-// (D-024). Solo lo que depende de la sesión o de la ruta va en <Suspense>.
+// Menú lateral en escritorio y tableta, y barra inferior en móvil (D-024 y D-029). Solo lo que depende de la sesión o de la ruta va en <Suspense>.
 export default function AppLayout({ children }: LayoutProps<"/">) {
   const mobileItems = [...MAIN_ITEMS, SETTINGS_ITEM];
   return (
     <div className={styles.shell}>
       <ThemeSync />
-      <header className={styles.sidebar}>
+      <SideMenu>
         <Link href="/" className={styles.home} aria-label="Acidev English, ir al inicio">
           <Logo />
         </Link>
@@ -41,7 +41,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
             <MiniProfile />
           </Suspense>
         </div>
-      </header>
+      </SideMenu>
 
       <main id="contenido" className={styles.main}>
         {children}

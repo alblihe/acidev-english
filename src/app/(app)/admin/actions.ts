@@ -49,7 +49,7 @@ function validateAccount(values: ReturnType<typeof readAccountFields>) {
 function validateTemporaryPassword(password: string, username?: string) {
   const parsed = newPasswordSchema.safeParse(password);
   if (!parsed.success) return parsed.error.issues[0]?.message;
-  if (username && password.toLowerCase().includes(username)) {
+  if (username && password.toLowerCase().includes(username.toLowerCase())) {
     return "No puede contener el nombre de usuario.";
   }
   return undefined;

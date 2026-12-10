@@ -24,12 +24,16 @@ export function LoginForm() {
 
       <div className="field">
         <label htmlFor="usuario">Usuario</label>
+        <p id="usuario-pista" className="field-hint">
+          Escríbelo con sus mayúsculas y minúsculas.
+        </p>
         <input
           id="usuario"
           name="usuario"
           type="text"
           className="input"
           autoComplete="username"
+          aria-describedby="usuario-pista"
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}

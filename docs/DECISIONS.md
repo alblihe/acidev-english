@@ -30,7 +30,7 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 **Contexto:** los menores no deben necesitar correo. Según la documentación de Supabase consultada el 2026-12-04, Supabase Auth solo admite contraseña con correo o teléfono, no con nombre de usuario.
 
 **Decisión:**
-- Cada alumno tiene un nombre de usuario. Por dentro, Supabase Auth guarda la cuenta como `<usuario>@cuentas.english.acidev.dev`.
+- Cada alumno tiene un nombre de usuario. Por dentro, Supabase Auth guarda la cuenta como `<usuario>@cuentas.english.acidev.dev`, con las mayúsculas marcadas (D-028).
 - Ese subdominio no recibe correo, y la interfaz nunca muestra esa dirección.
 - El formulario pide usuario y contraseña. El servidor construye el correo interno y llama a `signInWithPassword` de Supabase. La autenticación no se programa a mano.
 - Las cuentas se crean desde el servidor con `auth.admin.createUser` y `email_confirm: true`. El registro público está desactivado.
@@ -331,3 +331,24 @@ Antes de crear una pantalla nueva, se mira su equivalente en el prototipo.
 - Se borra el usuario de Supabase Auth y, en cascada, el perfil, las conversaciones, los mensajes y los consentimientos.
 - `ai_usage` y `voice_usage` conservan las cifras con `user_id = null`. Si se borraran, el gasto del mes bajaría y se podrían superar el presupuesto o el plan gratuito de Azure.
 - Las pruebas borran antes el uso de sus cuentas, para que no se acumule en la base de datos local.
+
+## D-028 · Los nombres de usuario distinguen mayúsculas y minúsculas
+
+**Fecha:** 2026-12-10 · **Estado:** aceptada por el responsable del proyecto
+
+- `Lemon_Fan` y `lemon_fan` son cuentas distintas, y hay que entrar con el nombre exacto. Antes, la app pasaba el nombre a minúsculas sin avisar.
+- **Correo interno:** Supabase Auth guarda los correos en minúsculas. Por eso cada mayúscula se convierte en su minúscula seguida de un guion: `Lemon_Fan` → `l-emon_f-an@…`. El guion no se admite en los nombres, así que no hay coincidencias posibles.
+- **Cuentas anteriores:** todas están en minúsculas y su correo interno no cambia.
+- El correo real del administrador sigue sin distinguirlas.
+- La contraseña no puede contener el nombre de usuario, escrito con cualquier combinación de mayúsculas.
+- **Descartado:** conservar las mayúsculas pero aceptar cualquiera al entrar.
+
+## D-029 · El menú lateral se puede esconder
+
+**Fecha:** 2026-12-10 · **Estado:** aceptada
+
+En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototipo tenía el mismo problema.
+
+- **Tableta (de 721 a 1056 px):** escondido de partida. El botón «Menú» lo abre por encima, sin mover el contenido. Se cierra al elegir una sección, al tocar fuera, con Escape o al salir con el tabulador.
+- **Escritorio:** visible, con un botón para esconderlo. La elección se guarda en el navegador (`acidev-english-menu`) y se aplica antes de pintar la página.
+- **Móvil:** sin cambios, con la barra inferior.

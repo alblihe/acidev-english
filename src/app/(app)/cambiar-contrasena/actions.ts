@@ -30,7 +30,7 @@ export async function changePassword(
   if (!forced && !current) fieldErrors.current = "Escribe tu contraseña actual.";
   const parsed = newPasswordSchema.safeParse(password);
   if (!parsed.success) fieldErrors.password = parsed.error.issues[0]?.message;
-  else if (password.toLowerCase().includes(profile.username)) {
+  else if (password.toLowerCase().includes(profile.username.toLowerCase())) {
     fieldErrors.password = "No puede contener tu nombre de usuario.";
   }
   if (password !== repeat) fieldErrors.repeat = "Las dos contraseñas no coinciden.";

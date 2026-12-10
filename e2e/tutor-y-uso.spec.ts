@@ -41,6 +41,9 @@ async function studentWithConversation(browser: Browser, idea: string) {
 test("el tutor lee la conversación de un alumno avisado, sin mezclarla con las suyas", async ({ page, browser }) => {
   const { student, page: studentPage, context } = await studentWithConversation(browser, "Mis aficiones");
   await expect(studentPage.getByText("Tu tutor puede leer esta conversación")).toBeVisible();
+  await studentPage.getByRole("textbox").fill("I like music.");
+  await studentPage.getByRole("button", { name: "Enviar" }).click();
+  await expect(studentPage.getByRole("list", { name: "Mensajes de la conversación" }).getByRole("listitem")).toHaveCount(3);
   const conversationId = studentPage.url().split("/").pop();
   await context.close();
 
@@ -56,6 +59,8 @@ test("el tutor lee la conversación de un alumno avisado, sin mezclarla con las 
   await page.getByRole("link", { name: /Mis aficiones/ }).click();
   await expect(page.getByText("Solo lectura")).toBeVisible();
   await expect(page.getByRole("list", { name: "Mensajes de la conversación" })).toContainText("Hi! I'm Lemon");
+  // El nombre se ve tal cual, sin pasarlo a mayúsculas.
+  await expect(page.getByRole("listitem").getByText(student.username, { exact: true })).toHaveCSS("text-transform", "none");
   await expect(page.getByRole("textbox")).toHaveCount(0);
 });
 

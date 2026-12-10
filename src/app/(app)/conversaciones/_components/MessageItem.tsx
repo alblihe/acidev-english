@@ -36,7 +36,7 @@ export function MessageItem({
   return (
     <li className={fromTutor ? styles.tutorMessage : styles.studentMessage}>
       <p className={styles.speaker}>
-        {fromTutor ? "Lemon" : studentLabel}
+        {fromTutor ? "Lemon" : <span className={styles.speakerName}>{studentLabel}</span>}
         {KIND_LABEL[message.kind] && <span> · {KIND_LABEL[message.kind]}</span>}
         {message.demo && <span className={styles.demoTag}> · Ejemplo</span>}
       </p>

@@ -30,7 +30,7 @@ export function EditAccountForm({ id, username, ageBand, consentElsewhere }: Pro
         <TextField
           name="usuario"
           label="Nombre de usuario"
-          hint="Si lo cambias, el alumno tendrá que entrar con el nuevo. La contraseña no cambia."
+          hint="Distingue mayúsculas y minúsculas. Si lo cambias, el alumno tendrá que entrar con el nuevo. La contraseña no cambia."
           error={state.fieldErrors?.username}
           defaultValue={values.username}
           autoComplete="off"

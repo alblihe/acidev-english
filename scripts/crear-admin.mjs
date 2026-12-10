@@ -16,14 +16,14 @@ const { values } = parseArgs({
 });
 
 const email = values.email?.trim().toLowerCase();
-const username = values.usuario?.trim().toLowerCase();
+const username = values.usuario?.trim();
 
 if (!email || !username) {
   console.error("Uso: npm run admin:create -- --email tu@correo.es --usuario admin");
   process.exit(1);
 }
-if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-  console.error("El usuario debe tener de 3 a 20 caracteres: minúsculas sin tilde, números o _.");
+if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+  console.error("El usuario debe tener de 3 a 20 caracteres: letras sin tilde ni ñ, números o _.");
   process.exit(1);
 }
 

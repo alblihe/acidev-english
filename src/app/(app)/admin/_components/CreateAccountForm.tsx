@@ -25,7 +25,7 @@ export function CreateAccountForm() {
         <TextField
           name="usuario"
           label="Nombre de usuario"
-          hint="De 3 a 20 caracteres: minúsculas sin tilde, números o _. Sin el nombre real."
+          hint="De 3 a 20 caracteres: letras sin tilde ni ñ, números o _. Distingue mayúsculas y minúsculas. Sin el nombre real."
           error={state.fieldErrors?.username}
           defaultValue={state.values?.username}
           autoComplete="off"

@@ -222,6 +222,11 @@
   text-transform: uppercase;
 }
 
+/* Los nombres de usuario distinguen mayúsculas: se muestran tal cual. */
+.speakerName {
+  text-transform: none;
+}
+
 .demoTag {
   color: var(--color-orange);
 }

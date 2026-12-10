@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Iconos del prototipo de Figma (D-024). Son decorativos: el texto va siempre al lado. */
+/** Iconos del prototipo de Figma (D-024). Son decorativos: el nombre lo da el texto o aria-label. */
 const PATHS = {
   home: <path d="m3 11 9-7 9 7M5 10v10h14V10M9 20v-6h6v6" />,
   chat: <path d="M4 5h16v11H9l-5 4V5ZM8 10h.01M12 10h.01M16 10h.01" />,
@@ -11,6 +11,8 @@ const PATHS = {
   lock: <path d="M7 10h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM8 10V7a4 4 0 0 1 8 0v3" />,
   logout: <path d="M10 5H4v14h6M14 8l4 4-4 4M18 12H9" />,
   user: <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21a8 8 0 0 1 16 0" />,
+  menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+  collapse: <path d="m11 18-6-6 6-6M19 18l-6-6 6-6" />,
   arrow: <path d="m9 18 6-6-6-6" />,
   play: <path d="m8 5 11 7-11 7V5Z" />,
   spark: <path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z" />,
