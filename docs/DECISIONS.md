@@ -104,7 +104,7 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 - paleta navy con acentos lima, cian, naranja y violeta;
 - insignias pixeladas con sombra dura;
 - botones con sombra desplazada;
-- barra lateral en escritorio y barra inferior en móvil;
+- barra lateral en escritorio y barra inferior en móvil (construidas en D-024);
 - la mascota Lemon y los textos en español.
 
 **Se cambia para cumplir el documento de arranque:**
@@ -115,8 +115,8 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
   - «tu centro» pasa a «quien administra la app».
 - **Datos personales:** no se guardan nombres reales ni correos de alumnos, y los avatares no usan iniciales de nombres reales.
 - **Contraseña temporal:** la escribe el administrador en un campo de contraseña. No se genera ni se muestra en pantalla.
-- **Tipografía:** el prototipo carga DM Sans y Space Grotesk desde Google en cada visita. Aquí se usa Atkinson Hyperlegible para el texto, servida desde la app.
-- **Temas:** el prototipo solo tiene tema oscuro. Hace falta también el claro y la opción de seguir al sistema.
+- **Tipografía:** el prototipo carga DM Sans y Space Grotesk desde Google en cada visita. Aquí se usan Atkinson Hyperlegible para el texto y Space Grotesk para los títulos (D-024), servidas desde la app.
+- **Temas:** el prototipo solo tiene tema oscuro. Es el de partida (D-024), y se añaden el claro y la opción de seguir al sistema.
 - **Datos ficticios del prototipo** (Lucía M., estadísticas…): no pasan a la app.
 
 ## D-011 · Mascota con fondo transparente
@@ -151,7 +151,8 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 **Fecha:** 2026-12-04 · **Estado:** aceptada
 
 - **Preferencia:** se guarda en `localStorage` (`acidev-english-tema`). Un script en línea en `<head>` la aplica antes de pintar, como indica la guía de Next.js, así que no hay parpadeo.
-- **Sin preferencia guardada:** se sigue al sistema con `prefers-color-scheme`.
+- **Sin preferencia guardada:** tema oscuro (D-024). «Sistema» sigue a `prefers-color-scheme`.
+- **Dónde se elige:** en `/acceso` y, con sesión, en la pantalla de Ajustes (`/ajustes`), enlazada en la barra lateral y en la inferior.
 - **Panel de marca de `/acceso`:** siempre oscuro, como en el prototipo.
 - **Contraste:** en el tema claro, los acentos se oscurecen. Se han comprobado 26 pares de colores en los dos temas y todos cumplen AA: 4,5:1 para texto y 3:1 para bordes de campos y foco.
 
@@ -221,15 +222,17 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 - Las llamadas al proveedor se hacen solo en el servidor: en la ruta `POST /api/conversaciones/[id]/turno` y en la acción que empieza una conversación.
 - La respuesta llega a trozos en formato NDJSON (una línea JSON por evento). No se usa el AI SDK de Vercel: un `ReadableStream` basta y no ata la app a ningún proveedor.
 - Una respuesta solo se guarda cuando está completa. Si se corta, no queda a medias en la base de datos y la pantalla ofrece «Reintentar».
-- **Proveedor real, pendiente de elegir** entre Anthropic y OpenAI. Lo comprobado el 2026-12-09 en su documentación oficial está en [PRIVACIDAD.md](PRIVACIDAD.md).
+- **Proveedor real: OpenAI**, elegido el 2026-12-10 y todavía sin conectar. Sirve para el texto y para transcribir la voz; la documentación de Claude solo recoge entrada de texto e imagen. Lo comprobado está en [PRIVACIDAD.md](PRIVACIDAD.md).
 
 ## D-019 · Qué se envía al tutor y quién lee las conversaciones
 
-**Fecha:** 2026-12-09 · **Estado:** propuesta, pendiente de confirmar por el responsable
+**Fecha:** 2026-12-09 · **Estado:** aceptada, con la lectura del tutor decidida el 2026-12-10
 
 - Al proveedor solo se le envían el tema, el tramo de edad y los últimos 40 mensajes. Nunca el nombre de usuario ni ningún otro dato de la cuenta.
 - Las pantallas de conversación recuerdan que no se compartan datos personales con Lemon.
-- **El administrador no lee las conversaciones**, ni las de los menores. Solo ve las cifras de uso (`ai_usage`). Así lo imponen las reglas RLS y lo comprueba `test:rls`.
+- **El administrador lee las conversaciones de todos los alumnos**, también las de los adultos, porque ejerce de tutor. Solo lectura, desde la ficha de cada cuenta.
+- **Siempre con aviso:** el alumno lo ve antes de empezar y dentro de cada conversación. Las anteriores al aviso (`conversations.tutor_can_read = false`) siguen siendo privadas. Lo imponen las reglas RLS y lo comprueba `test:rls`.
+- Las pantallas propias filtran siempre por dueño, para que al administrador no se le mezclen las conversaciones ajenas con las suyas.
 - Cada persona puede borrar sus conversaciones, con un paso de confirmación.
 
 ## D-020 · Modo demostración
@@ -245,10 +248,66 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 
 ## D-021 · Límites de uso
 
-**Fecha:** 2026-12-09 · **Estado:** aceptada; las cifras quedan pendientes de confirmar
+**Fecha:** 2026-12-09 · **Estado:** aceptada, con los límites por cuenta desde el 2026-12-10
 
 - Cada respuesta de Lemon deja una fila en `ai_usage` (proveedor, modelo, tokens y coste), sin contenido.
-- **Límite diario por persona:** `AI_DAILY_REPLY_LIMIT`, 40 por defecto, contado en hora de Madrid. Al llegar al límite sale un aviso amable y el mensaje vuelve al cuadro de texto; no se pierde.
-- **Presupuesto mensual de toda la app:** `AI_MONTHLY_BUDGET_USD`. Solo se aplica a proveedores reales. Si vale 0 o falta, un proveedor real no responde hasta que se fije uno.
+- **Límite diario por persona**, contado en hora de Madrid. Por edad: 20 (6–9 años), 25 (10–13), 35 (14–17) y 45 (18 o más). El administrador puede poner otro en cada cuenta (`profiles.daily_reply_limit`, de 1 a 200). Al llegar al límite sale un aviso amable y el mensaje vuelve al cuadro de texto; no se pierde.
+- **Presupuesto mensual de toda la app:** `AI_MONTHLY_BUDGET_USD`. Solo se aplica a proveedores reales. Si vale 0 o falta, un proveedor real no responde hasta que se fije uno. Tope acordado: 20 $ al mes, que se configurará al conectar OpenAI.
 - Los límites se comprueban antes de guardar el mensaje del alumno.
 - **Repaso opcional:** se ofrece a los 10 mensajes del alumno. «Más tarde» lo pospone 5 mensajes y «Seguir sin repasar» lo desactiva en esa conversación.
+
+## D-022 · Panel de uso
+
+**Fecha:** 2026-12-10 · **Estado:** aceptada
+
+- `/admin/uso` muestra el gasto del mes, una comparación por edad y las cifras de cada persona, a 7 o 30 días. No lee el contenido de los mensajes.
+- **Respuestas:** filas de `ai_usage`. Cuentan también el saludo, las explicaciones y los repasos.
+- **Minutos (aproximados):** suma del tiempo entre respuestas seguidas del mismo día. La primera del día, y cada una que llega tras más de 5 minutos, cuenta como 1 minuto.
+- **Medias:** por persona y solo con los días en que ha practicado.
+- **Coste por respuesta:** coste total entre número de respuestas. En modo demostración es 0.
+- Se calcula con `ai_usage`, así que las cifras no cambian si el alumno borra una conversación.
+
+## D-023 · Voz por turnos
+
+**Fecha:** 2026-12-10 · **Estado:** aceptada; hecha la parte de escuchar
+
+- **Escuchar:** voz natural de Azure en las cuentas que pueden usarla (D-025). En el resto, y como reserva, síntesis de voz del navegador, solo con voces instaladas en el dispositivo (`localService`). Es gratis y el texto no sale del equipo. Sin una voz inglesa local, la pantalla explica que hay que instalarla; no se usa una remota.
+- **Acento:** en Ajustes (`/ajustes`), con una frase de prueba, cada persona elige entre las voces inglesas instaladas; por defecto, la británica y después la estadounidense. Se guarda en el navegador (`acidev-english-voz`), porque cada dispositivo tiene sus voces.
+- Solo se leen los mensajes en inglés. Las explicaciones y los repasos mezclan español.
+- No se usan las voces de OpenAI: retira sus modelos actuales de texto a voz el 2027-01-06.
+- **Hablar (pendiente):** grabar, transcribir en el servidor con OpenAI, revisar el texto y enviarlo. La app no guardará el audio. El micrófono se activará por cuenta y estará apagado para los menores de 14 hasta registrar el consentimiento nuevo.
+- **Descartado:** la conversación de voz en directo, por coste (unos 100 $ al mes), y la transcripción en el dispositivo, porque no funciona en Safari ni en móviles.
+
+## D-024 · La interfaz sigue el prototipo de Figma
+
+**Fecha:** 2026-12-10 · **Estado:** aceptada
+
+Las primeras pantallas se habían apartado del prototipo (`design/figma/project`). Se corrige así:
+
+- **Navegación:** barra lateral en escritorio y barra inferior en móvil (hasta 720 px). En móvil, «Cerrar sesión» está en Ajustes.
+- **Inicio:** tarjeta «¿Qué quieres aprender hoy?» con el tema para empezar directamente, misiones y «Continuar donde lo dejé».
+- **Conversación:** panel de chat con Lemon arriba, mensajes y barra para escribir, con una columna lateral.
+- **Historial:** pantalla propia (`/historial`).
+- **Tema de partida:** el azul marino del prototipo.
+
+**Diferencias que se mantienen:**
+- Canciones, Juegos y Expresiones se anuncian como «Próximamente», sin enlace, y no están en el menú. «Mi progreso», el nivel y la racha llegarán con la fase 3.
+- El botón del micrófono llegará cuando se pueda hablar (D-023).
+- Los textos pequeños son más grandes que en el prototipo, que usa 9–11 px.
+- El panel de administración conserva sus pantallas separadas, dentro de la navegación nueva.
+
+Antes de crear una pantalla nueva, se mira su equivalente en el prototipo.
+
+## D-025 · Voz natural con Azure
+
+**Fecha:** 2026-12-10 · **Estado:** aceptada; falta la clave
+
+- **Por qué:** las voces instaladas en los dispositivos suenan robóticas. Azure Speech tiene un plan gratuito (F0) de 500.000 caracteres al mes y dice que no guarda ni el texto ni el audio.
+- **Cómo:** el servidor envía el mensaje de Lemon a la API REST y devuelve el audio al navegador (`src/lib/voice/`). Sin dependencias nuevas. Sin clave, todo funciona como antes, con las voces del dispositivo.
+- **Región:** solo se aceptan regiones de la UE. Con otra, la voz natural queda apagada.
+- **Qué se envía:** el texto de Lemon y la voz elegida; nunca el nombre de usuario. Solo se leen mensajes guardados de una conversación propia, así que no sirve para convertir en voz cualquier texto.
+- **Menores de 14:** no la tienen hasta registrar un consentimiento que cubra el envío a Microsoft.
+- **Límites:** 8.000 caracteres por persona y día y 480.000 al mes en toda la app. Se cuentan en `voice_usage`, sin contenido, y el total se ve en `/admin/uso`.
+- **Audio:** no se guarda en el servidor. El navegador lo conserva un día, así que repetir un mensaje no gasta más. «Más despacio» ralentiza ese mismo audio.
+- **Si falla o se llega al límite:** se avisa y suena la voz del dispositivo.
+- **Pruebas:** usan un servidor falso (`e2e/azure-falso.mjs`), nunca Azure.

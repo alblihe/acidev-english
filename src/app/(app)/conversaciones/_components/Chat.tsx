@@ -1,18 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import Image from "next/image";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 
+import { VoiceHint } from "@/components/ListenButtons";
 import { MAX_MESSAGE_LENGTH, REVIEW_EVERY, REVIEW_POSTPONE } from "@/lib/conversations/constants";
 import { reviewChoiceAction } from "../actions";
 import styles from "../conversaciones.module.css";
-
-export type ChatMessage = {
-  id: number | string;
-  role: "alumno" | "tutor";
-  kind: "mensaje" | "explicacion" | "repaso";
-  content: string;
-  demo: boolean;
-};
+import { MessageItem, type ChatMessage } from "./MessageItem";
 
 type TurnKind = "mensaje" | "explicacion" | "repaso";
 
@@ -21,20 +16,19 @@ type ServerEvent =
   | { type: "saved"; message: { id: number; kind: ChatMessage["kind"]; content: string; provider: string | null } }
   | { type: "error"; error: string };
 
-const KIND_LABEL: Record<ChatMessage["kind"], string> = {
-  mensaje: "",
-  explicacion: "Explicación en español",
-  repaso: "Repaso",
-};
-
 export function Chat({
   conversationId,
   initialMessages,
   initialNextReviewAt,
+  naturalVoice,
+  notice,
 }: {
   conversationId: string;
   initialMessages: ChatMessage[];
   initialNextReviewAt: number | null;
+  naturalVoice: boolean;
+  /** Quién puede leerla: siempre a la vista, encima de los mensajes. */
+  notice: ReactNode;
 }) {
   const [messages, setMessages] = useState(initialMessages);
   const [nextReviewAt, setNextReviewAt] = useState(initialNextReviewAt);
@@ -171,36 +165,75 @@ export function Chat({
   }
 
   return (
-    <div className={styles.chat}>
-      <ol className={styles.messages} aria-label="Mensajes de la conversación">
-        {messages.map((message) => (
-          <li
-            key={message.id}
-            className={message.role === "tutor" ? styles.tutorMessage : styles.studentMessage}
-          >
-            <p className={styles.speaker}>
-              {message.role === "tutor" ? "Lemon" : "Tú"}
-              {KIND_LABEL[message.kind] && <span> · {KIND_LABEL[message.kind]}</span>}
-              {message.demo && <span className={styles.demoTag}> · Ejemplo</span>}
-            </p>
-            <p className={styles.messageText}>{message.content}</p>
-          </li>
-        ))}
-        {streaming !== null && (
-          <li className={styles.tutorMessage} aria-hidden="true">
-            <p className={styles.speaker}>Lemon</p>
-            <p className={styles.messageText}>{streaming || "…"}</p>
-          </li>
+    <section className={styles.chat} aria-label="Chat con Lemon">
+      <div className={styles.chatTop}>
+        <Image src="/mascota/lemon.png" alt="" width={48} height={47} />
+        <p>
+          <strong>Lemon, tu tutor</strong>
+          <span>Escribe con calma: equivocarse también es aprender.</span>
+        </p>
+        <VoiceHint naturalVoice={naturalVoice} />
+      </div>
+      {notice && <div className={styles.notice}>{notice}</div>}
+
+      <div className={styles.conversation}>
+        <ol className={styles.messages} aria-label="Mensajes de la conversación">
+          {messages.map((message) => (
+            <MessageItem
+              key={message.id}
+              message={message}
+              audioUrl={naturalVoice ? `/api/conversaciones/${conversationId}/voz/${message.id}` : undefined}
+            >
+              {message === lastMessage && message.role === "tutor" && message.kind === "mensaje" && (
+                <button
+                  type="button"
+                  className={`link-button ${styles.explain}`}
+                  disabled={pending}
+                  onClick={() => void runTurn("explicacion")}
+                >
+                  Explícamelo en español
+                </button>
+              )}
+            </MessageItem>
+          ))}
+          {streaming !== null && (
+            <li className={styles.tutorMessage} aria-hidden="true">
+              <p className={styles.speaker}>Lemon</p>
+              <p className={styles.messageText}>{streaming || "…"}</p>
+            </li>
+          )}
+        </ol>
+        {reviewDue && (
+          <section className={styles.review} aria-labelledby="repaso-titulo">
+            <span className="pixel-badge" data-tone="orange">
+              Pausa opcional
+            </span>
+            <h2 id="repaso-titulo" className={styles.reviewTitle}>
+              ¿Hacemos un repaso rápido?
+            </h2>
+            <p>Lemon resume lo que has practicado. Tardarás menos de un minuto.</p>
+            <div className={styles.actions}>
+              <button type="button" className="button button-primary" onClick={() => void runTurn("repaso")}>
+                Sí, repasar
+              </button>
+              <button type="button" className="button button-secondary" onClick={() => void chooseReview("later")}>
+                Más tarde
+              </button>
+              <button type="button" className="link-button" onClick={() => void chooseReview("never")}>
+                Seguir sin repasar
+              </button>
+            </div>
+          </section>
         )}
-      </ol>
-      <div ref={endRef} />
+        <div ref={endRef} />
+      </div>
 
       <p role="status" className="visually-hidden">
         {pending ? "Lemon está escribiendo…" : announcement}
       </p>
 
       {error && (
-        <div ref={errorRef} tabIndex={-1} role="alert" className="alert alert-error">
+        <div ref={errorRef} tabIndex={-1} role="alert" className={`alert alert-error ${styles.error}`}>
           <p>{error}</p>
           {awaitingReply && !pending && (
             <button type="button" className="button button-secondary" onClick={() => void runTurn("mensaje")}>
@@ -208,29 +241,6 @@ export function Chat({
             </button>
           )}
         </div>
-      )}
-
-      {reviewDue && (
-        <section className={styles.review} aria-labelledby="repaso-titulo">
-          <span className="pixel-badge" data-tone="orange">
-            Pausa opcional
-          </span>
-          <h2 id="repaso-titulo" className={styles.reviewTitle}>
-            ¿Hacemos un repaso rápido?
-          </h2>
-          <p>Lemon resume lo que has practicado. Tardarás menos de un minuto.</p>
-          <div className={styles.actions}>
-            <button type="button" className="button button-primary" onClick={() => void runTurn("repaso")}>
-              Sí, repasar
-            </button>
-            <button type="button" className="button button-secondary" onClick={() => void chooseReview("later")}>
-              Más tarde
-            </button>
-            <button type="button" className="link-button" onClick={() => void chooseReview("never")}>
-              Seguir sin repasar
-            </button>
-          </div>
-        </section>
       )}
 
       <form onSubmit={handleSubmit} className={styles.composer}>
@@ -247,7 +257,7 @@ export function Chat({
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={handleKeyDown}
             maxLength={MAX_MESSAGE_LENGTH}
-            rows={3}
+            rows={2}
             aria-describedby={hintId}
           />
         </div>
@@ -255,18 +265,8 @@ export function Chat({
           <button type="submit" className="button button-primary" disabled={pending}>
             {pending ? "Lemon está escribiendo…" : "Enviar"}
           </button>
-          {lastMessage?.role === "tutor" && lastMessage.kind === "mensaje" && (
-            <button
-              type="button"
-              className="button button-secondary"
-              disabled={pending}
-              onClick={() => void runTurn("explicacion")}
-            >
-              Explícamelo en español
-            </button>
-          )}
         </div>
       </form>
-    </div>
+    </section>
   );
 }

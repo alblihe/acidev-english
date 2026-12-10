@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { ageBandLabel, needsGuardianConsent } from "@/lib/accounts";
+import { ageBandLabel, defaultDailyReplies, needsGuardianConsent } from "@/lib/accounts";
 import { formatDate, getStudent } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/session";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
 import { EditAccountForm } from "../../_components/EditAccountForm";
+import { DailyLimitForm } from "../../_components/DailyLimitForm";
 import { ResetPasswordForm } from "../../_components/ResetPasswordForm";
 import styles from "../../admin.module.css";
 
@@ -18,6 +19,7 @@ const NOTICES: Record<string, string> = {
   guardada: "Cambios guardados.",
   restablecida: "Contraseña restablecida. La anterior ya no funciona; tendrá que cambiar esta al entrar.",
   desactivada: "Cuenta desactivada. Ya no puede entrar.",
+  limite: "Límite diario guardado.",
   reactivada: "Cuenta reactivada. Ya puede volver a entrar.",
 };
 
@@ -83,6 +85,23 @@ async function Account({
           <dt>Cuenta creada</dt>
           <dd>{formatDate(student.created_at)}</dd>
         </dl>
+      </section>
+
+      <section className={styles.panel} aria-labelledby="conversaciones">
+        <h2 id="conversaciones">Conversaciones con Lemon</h2>
+        <p>Como tutor puedes leerlas, sin cambiarlas. El alumno ve un aviso en cada una.</p>
+        <Link href={`/admin/cuentas/${student.id}/conversaciones`} className="button button-secondary">
+          Ver sus conversaciones
+        </Link>
+      </section>
+
+      <section className={styles.panel} aria-labelledby="limite">
+        <h2 id="limite">Límite diario</h2>
+        <DailyLimitForm
+          id={student.id}
+          customLimit={student.daily_reply_limit}
+          ageDefault={defaultDailyReplies(student.age_band)}
+        />
       </section>
 
       <section className={styles.panel} aria-labelledby="datos">

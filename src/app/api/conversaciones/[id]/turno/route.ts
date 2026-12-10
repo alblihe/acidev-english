@@ -63,7 +63,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/conversacio
   if (!conversation) return jsonError(404, "Esta conversación no existe.");
 
   const provider = getTutorProvider();
-  const limits = await checkLimits(profile.id, provider);
+  const limits = await checkLimits(profile, provider);
   if (!limits.ok) return jsonError(429, limits.reason);
 
   if (body.kind === "mensaje") {

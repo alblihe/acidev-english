@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { requireUser } from "@/lib/auth/session";
 import { ChangePasswordForm } from "./ChangePasswordForm";
+import { LogoutForm } from "../_components/LogoutForm";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Cambiar contraseña" };
@@ -36,8 +37,14 @@ async function ChangePassword() {
       <ChangePasswordForm forced={forced} />
       {!forced && (
         <p className={styles.back}>
-          <Link href="/">Volver al inicio sin cambiarla</Link>
+          <Link href="/ajustes">Volver a Ajustes sin cambiarla</Link>
         </p>
+      )}
+      {/* Con el cambio pendiente no se puede abrir Ajustes, donde está en móvil. */}
+      {forced && (
+        <div className={styles.back}>
+          <LogoutForm onlyMobile />
+        </div>
       )}
     </>
   );

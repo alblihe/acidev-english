@@ -6,11 +6,13 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 - **Coste:** 0 € con los planes gratuitos de Supabase (Free) y Vercel (Hobby).
 - **Comprobado** contra la documentación oficial el 4 de diciembre de 2026. Los menús de los paneles cambian a menudo: si un nombre no coincide exactamente, busca el más parecido.
 
-## Estado actual (9 de diciembre de 2026)
+## Estado actual (10 de diciembre de 2026)
 
-- [x] Supabase de producción en Frankfurt, con las tres migraciones aplicadas y los permisos verificados.
+- [x] Supabase de producción en Frankfurt, con las seis migraciones aplicadas y los permisos verificados.
 - [x] Vercel desplegado desde `main` en https://acidev-english.vercel.app, con las variables solo en Production.
 - [x] Cuenta de administrador de producción creada y probada.
+- [x] Recurso de Azure Speech creado en Germany West Central, plan F0, y probado en local.
+- [ ] **Variables de Azure en Vercel**: `AZURE_SPEECH_KEY` y `AZURE_SPEECH_REGION`, solo en Production, y volver a desplegar.
 - [ ] **CNAME `english` en Cloudflare**: pendiente de recuperar el acceso a la cuenta. El dominio ya está añadido en Vercel; falta crear `english` → `1303cde3259e8cdb.vercel-dns-017.com` en «DNS only».
 
 ## Antes de empezar
@@ -102,13 +104,19 @@ Si prefieres que lo haga yo: ejecuta tú `npx supabase login`, que necesita tu n
    | `SUPABASE_SECRET_KEY` | `sb_secret_…` | Márcala como **Sensitive** |
    | `ACCOUNT_EMAIL_DOMAIN` | `cuentas.english.acidev.dev` | Igual que en local |
 
-   Desde la fase 2 hay tres variables opcionales del tutor. Sin ellas, la app funciona en modo demostración:
+   Desde la fase 2 hay dos variables opcionales del tutor. Sin ellas, la app funciona en modo demostración:
 
    | Variable | Valor por defecto | Nota |
    |---|---|---|
    | `AI_PROVIDER` | `demo` | Cambiará cuando se elija un proveedor real (D-018) |
-   | `AI_DAILY_REPLY_LIMIT` | `40` | Respuestas de Lemon por persona y día |
    | `AI_MONTHLY_BUDGET_USD` | `0` | Sin presupuesto, un proveedor real no responde |
+
+   Y dos para la voz natural. Sin ellas, se usan las voces del dispositivo:
+
+   | Variable | Valor | Nota |
+   |---|---|---|
+   | `AZURE_SPEECH_KEY` | Clave del recurso de Azure Speech, plan F0 | Secreta: marcar como *Sensitive* |
+   | `AZURE_SPEECH_REGION` | `germanywestcentral` (Fráncfort) | Solo regiones de la UE (D-025) |
 
 4. Pulsa **Deploy**.
 

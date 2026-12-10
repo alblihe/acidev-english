@@ -27,7 +27,7 @@ async function loggedInStudent(page: Page) {
 
 /** Empieza una conversación con una de las ideas propuestas. */
 async function startWithIdea(page: Page, idea: string) {
-  await page.getByRole("link", { name: "Hablar con Lemon" }).click();
+  await page.getByRole("link", { name: "Conversación", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Hablar con Lemon" })).toBeVisible();
   await page.getByRole("button", { name: idea }).click();
   await expect(page.getByRole("heading", { level: 1, name: idea })).toBeVisible();
@@ -58,7 +58,7 @@ test("se empieza una conversación con una idea y Lemon saluda en modo demostrac
 
 test("se empieza una conversación con un tema libre y el tema vacío da error", async ({ page }) => {
   await loggedInStudent(page);
-  await page.getByRole("link", { name: "Hablar con Lemon" }).click();
+  await page.getByRole("link", { name: "Conversación", exact: true }).click();
 
   // El campo es obligatorio en el navegador; sin esa ayuda, el servidor también lo comprueba.
   await page.getByLabel("¿De qué quieres hablar?").evaluate((el) => el.removeAttribute("required"));
@@ -85,7 +85,7 @@ test("se conversa, se guarda el historial y se puede continuar desde el inicio",
   await expect(messages(page)).toHaveCount(5);
 
   await page.goto("/");
-  await page.getByRole("link", { name: "Continuar: Mi comida favorita" }).click();
+  await page.getByRole("link", { name: /Continuar donde lo dejé.*Mi comida favorita/ }).click();
   await expect(messages(page)).toHaveCount(5);
   await expect(messages(page).nth(3)).toContainText("And pasta");
 });
@@ -200,9 +200,39 @@ test("la conversación se ve sin desplazamiento horizontal a 320 px y en móvil"
     await expectNoHorizontalScroll(page);
     await page.screenshot({ path: `test-results/capturas/conversacion-${width}.png`, fullPage: true });
   }
-  await page.goto("/conversaciones");
-  await expect(page.getByRole("heading", { level: 2, name: "Tus conversaciones" })).toBeVisible();
-  await page.setViewportSize({ width: 320, height: 900 });
-  await expectNoHorizontalScroll(page);
-  await page.screenshot({ path: "test-results/capturas/conversaciones-320.png", fullPage: true });
+  for (const [path, heading] of [
+    ["conversaciones", "Hablar con Lemon"],
+    ["historial", "Historial de conversaciones"],
+  ]) {
+    await page.goto(`/${path}`);
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expectNoHorizontalScroll(page);
+      await page.screenshot({ path: `test-results/capturas/${path}-${width}.png`, fullPage: true });
+    }
+  }
+});
+
+test("desde el inicio se escribe un tema y se encuentra después en el historial", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await loggedInStudent(page);
+  // Las misiones que aún no existen se anuncian, pero no son enlaces ni botones.
+  await expect(page.getByText("Próximamente")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: /Canciones|Juegos|Expresiones/ })).toHaveCount(0);
+
+  await page.getByLabel("Tema o situación").fill("A trip to the moon");
+  await page.getByRole("button", { name: "Empezar" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "A trip to the moon" })).toBeVisible();
+  await send(page, "I want to go to the moon");
+  await page.screenshot({ path: "test-results/capturas/conversacion-1280.png", fullPage: true });
+
+  await page.getByRole("link", { name: "Historial", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "A trip to the moon" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Historial", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("listitem").filter({ hasText: "A trip to the moon" })).toContainText("3 mensajes");
+
+  await page.getByRole("link", { name: "Inicio", exact: true }).click();
+  await expect(page.getByRole("link", { name: /Continuar donde lo dejé/ })).toBeVisible();
+  await page.screenshot({ path: "test-results/capturas/inicio-1280.png", fullPage: true });
 });

@@ -51,14 +51,14 @@ isOneToOne: false
                   ]
                 },"conversations": {
                   Row: {
-                    "created_at": string,"id": string,"last_message_at": string,"next_review_at": number | null,"topic": string,"updated_at": string,"user_id": string
+                    "created_at": string,"id": string,"last_message_at": string,"next_review_at": number | null,"topic": string,"tutor_can_read": boolean,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: string,"last_message_at"?: string,"next_review_at"?: number | null,"topic": string,"updated_at"?: string,"user_id": string
+                    "created_at"?: string,"id"?: string,"last_message_at"?: string,"next_review_at"?: number | null,"topic": string,"tutor_can_read"?: boolean,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"last_message_at"?: string,"next_review_at"?: number | null,"topic"?: string,"updated_at"?: string,"user_id"?: string
+                    "created_at"?: string,"id"?: string,"last_message_at"?: string,"next_review_at"?: number | null,"topic"?: string,"tutor_can_read"?: boolean,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -117,17 +117,37 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"created_at": string,"id": string,"must_change_password": boolean,"role": Database["public"]['Enums']["app_role"],"updated_at": string,"username": string
+                    "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"created_at": string,"daily_reply_limit": number | null,"id": string,"must_change_password": boolean,"role": Database["public"]['Enums']["app_role"],"updated_at": string,"username": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"id": string,"must_change_password"?: boolean,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string,"username": string
+                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"daily_reply_limit"?: number | null,"id": string,"must_change_password"?: boolean,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string,"username": string
                   }
                   Update: {
-                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"id"?: string,"must_change_password"?: boolean,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string,"username"?: string
+                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"daily_reply_limit"?: number | null,"id"?: string,"must_change_password"?: boolean,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string,"username"?: string
                   }
                   Relationships: [
                     
+                  ]
+                },"voice_usage": {
+                  Row: {
+                    "characters": number,"created_at": string,"id": number,"provider": string,"user_id": string,"voice": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "characters": number,"created_at"?: string,"id"?: never,"provider": string,"user_id": string,"voice": string
+                  }
+                  Update: {
+                    "characters"?: number,"created_at"?: string,"id"?: never,"provider"?: string,"user_id"?: string,"voice"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "voice_usage_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 }
           }
@@ -138,9 +158,19 @@ isOneToOne: false
             "admin_create_profile":
 { Args: { "p_age_band": Database["public"]['Enums']["age_band"],"p_consent_text_version"?: string,"p_granted_by"?: string,"p_role": Database["public"]['Enums']["app_role"],"p_user_id": string,"p_username": string }; Returns: undefined
                            },
+"ai_usage_daily":
+{ Args: { "p_days": number }; Returns: {
+              "cost_usd": number,"day": string,"minutes": number,"replies": number,"user_id": string
+            }[]
+                           },
 "ai_usage_summary":
 { Args: { "p_user_id": string }; Returns: {
               "cost_this_month": number,"replies_today": number
+            }[]
+                           },
+"voice_usage_summary":
+{ Args: { "p_user_id": string }; Returns: {
+              "characters_this_month": number,"characters_today": number
             }[]
                            }
           }

@@ -95,6 +95,7 @@ test("cambio voluntario: pide la contraseña actual", async ({ page }) => {
   await login(page, student.username, student.password);
   await expect(page).toHaveURL(/\/$/);
 
+  await page.getByRole("link", { name: "Ajustes" }).click();
   await page.getByRole("link", { name: "Cambiar mi contraseña" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Cambiar mi contraseña" })).toBeVisible();
 
@@ -113,14 +114,19 @@ test("cambio voluntario: pide la contraseña actual", async ({ page }) => {
 
 test("el tema elegido se guarda al recargar", async ({ page }) => {
   await page.goto("/acceso");
-  await page.getByRole("radio", { name: "Oscuro" }).check();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.reload();
+  // De partida, el azul marino del prototipo.
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("radio", { name: "Oscuro" })).toBeChecked();
 
+  await page.getByRole("radio", { name: "Claro" }).check();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.getByRole("radio", { name: "Claro" })).toBeChecked();
+
   await page.getByRole("radio", { name: "Sistema" }).check();
+  await page.reload();
   await expect(page.locator("html")).not.toHaveAttribute("data-theme", /.+/);
+  await expect(page.getByRole("radio", { name: "Sistema" })).toBeChecked();
 });
 
 for (const width of [320, 640]) {
@@ -132,17 +138,22 @@ for (const width of [320, 640]) {
 
     const student = await createTestStudent({ mustChangePassword: false });
     await login(page, student.username, student.password);
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("heading", { level: 1, name: `¡Hola, ${student.username}!` })).toBeVisible();
     await expectNoHorizontalScroll(page);
     await page.screenshot({ path: `test-results/capturas/inicio-${width}.png`, fullPage: true });
+
+    // Sin barra lateral: la navegación está abajo y la sesión se cierra en Ajustes.
+    await page.getByRole("navigation", { name: "Secciones" }).getByRole("link", { name: "Ajustes" }).click();
+    await page.getByRole("button", { name: "Cerrar sesión" }).click();
+    await expect(page.getByText("Has cerrado la sesión.")).toBeVisible();
   });
 }
 
 test("capturas de escritorio en tema claro y oscuro", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   for (const scheme of ["light", "dark"] as const) {
-    await page.emulateMedia({ colorScheme: scheme });
     await page.goto("/acceso");
+    await page.getByRole("radio", { name: scheme === "light" ? "Claro" : "Oscuro" }).check();
     await page.screenshot({ path: `test-results/capturas/acceso-escritorio-${scheme}.png` });
   }
   const student = await createTestStudent({ mustChangePassword: true });

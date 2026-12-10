@@ -33,9 +33,9 @@ export function StartConversationForm() {
       </form>
 
       <form action={action} aria-labelledby="ideas-titulo">
-        <h3 id="ideas-titulo" className={styles.ideasTitle}>
+        <h2 id="ideas-titulo" className={styles.ideasTitle}>
           O elige una idea
-        </h3>
+        </h2>
         <ul className={styles.ideas}>
           {TOPIC_IDEAS.map((idea) => (
             <li key={idea}>

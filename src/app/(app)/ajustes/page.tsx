@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+
+import { VoicePicker } from "@/components/ListenButtons";
+import { PageHeader } from "@/components/PageHeader";
+import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
+import { requireUser } from "@/lib/auth/session";
+import { canUseNaturalVoice } from "@/lib/voice/service";
+import { LogoutForm } from "../_components/LogoutForm";
+import styles from "./page.module.css";
+
+export const metadata: Metadata = { title: "Ajustes" };
+
+export default function SettingsPage() {
+  return (
+    <Suspense fallback={<p role="status">Cargando tus ajustes…</p>}>
+      <Settings />
+    </Suspense>
+  );
+}
+
+// Lee la sesión, así que va dentro de <Suspense> (D-009).
+async function Settings() {
+  const profile = await requireUser();
+
+  return (
+    <>
+      <PageHeader eyebrow="A tu gusto" title="Ajustes" />
+      <p className={styles.lead}>La voz y el tema se guardan solo en este dispositivo.</p>
+
+      <section id="voz" className={styles.panel} aria-labelledby="voz-titulo">
+        <h2 id="voz-titulo">Voz</h2>
+        <VoicePicker naturalVoice={canUseNaturalVoice(profile)} />
+      </section>
+
+      <section className={styles.panel} aria-labelledby="aspecto-titulo">
+        <h2 id="aspecto-titulo">Aspecto</h2>
+        <ThemeSwitcher />
+      </section>
+
+      <section className={styles.panel} aria-labelledby="contrasena-titulo">
+        <h2 id="contrasena-titulo">Contraseña</h2>
+        <Link href="/cambiar-contrasena" className="button button-secondary">
+          Cambiar mi contraseña
+        </Link>
+      </section>
+
+      <LogoutForm onlyMobile />
+    </>
+  );
+}

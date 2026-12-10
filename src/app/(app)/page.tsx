@@ -2,8 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { Icon, type IconName } from "@/components/Icon";
+import { PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
-import { listConversations } from "@/lib/conversations/queries";
+import { formatDateTime, listConversations } from "@/lib/conversations/queries";
+import { QuickTopicForm } from "./_components/QuickTopicForm";
 import styles from "./page.module.css";
 
 export default function Home({ searchParams }: PageProps<"/">) {
@@ -29,60 +32,94 @@ async function Notice({ searchParams }: { searchParams: PageProps<"/">["searchPa
   );
 }
 
+// Las misiones sin enlace todavía no existen: se anuncian, pero no son botones.
+const MISSIONS: { title: string; text: string; icon: IconName; tone: string; href?: string }[] = [
+  { title: "Conversación", text: "Habla con Lemon", icon: "chat", tone: "cyan", href: "/conversaciones" },
+  { title: "Canciones", text: "Aprende con ritmo", icon: "headphones", tone: "orange" },
+  { title: "Juegos", text: "Retos de 5 minutos", icon: "game", tone: "lime" },
+  { title: "Expresiones", text: "Inglés de verdad", icon: "spark", tone: "violet" },
+];
+
+const todayFormat = new Intl.DateTimeFormat("es-ES", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  timeZone: "Europe/Madrid",
+});
+
 // Lee la sesión, así que va dentro de <Suspense> (D-009).
 async function Welcome() {
   const profile = await requireUser();
-  const [lastConversation] = await listConversations(1);
+  const [lastConversation] = await listConversations(profile.id, 1);
 
   return (
     <>
-      <section className={styles.hero} aria-labelledby="saludo">
-        <div>
-          <span className="pixel-badge">Tu aventura</span>
-          <h1 id="saludo" className={styles.title}>
-            ¡Hola, {profile.username}!
-          </h1>
-          <p className={styles.lead}>
-            ¿Qué quieres aprender hoy? Habla con Lemon de lo que quieras. Pronto llegarán también
-            ejercicios y retos.
-          </p>
-          <div className={`${styles.links} ${styles.heroLinks}`}>
-            <Link href="/conversaciones" className="button button-primary">
-              Hablar con Lemon
-            </Link>
-            {lastConversation && (
-              <Link href={`/conversaciones/${lastConversation.id}`} className="button button-secondary">
-                Continuar: {lastConversation.topic}
-              </Link>
-            )}
-          </div>
+      <PageHeader eyebrow={todayFormat.format(new Date())} title={`¡Hola, ${profile.username}!`} />
+
+      <section className={styles.hero} aria-labelledby="aprender">
+        <div className={styles.heroCopy}>
+          <span className="pixel-badge">Nueva aventura</span>
+          <h2 id="aprender" className={styles.heroTitle}>
+            ¿Qué quieres <span>aprender hoy?</span>
+          </h2>
+          <p>Elige un tema o cuéntaselo a Lemon. Tú marcas el camino.</p>
+          <QuickTopicForm />
         </div>
-        <Image
-          src="/mascota/lemon.png"
-          alt=""
-          width={180}
-          height={177}
-          className={styles.mascot}
-        />
+        <Image src="/mascota/lemon.png" alt="" width={250} height={246} priority className={styles.mascot} />
       </section>
 
-      <section className={styles.account} aria-labelledby="cuenta">
-        <h2 id="cuenta">Tu cuenta</h2>
-        <p>
-          Entras como <strong>{profile.username}</strong>
-          {profile.role === "admin" ? ", con permisos de administración." : "."}
-        </p>
-        <div className={styles.links}>
-          {profile.role === "admin" && (
-            <Link href="/admin" className="button button-primary">
-              Panel de administración
-            </Link>
-          )}
-          <Link href="/cambiar-contrasena" className="button button-secondary">
-            Cambiar mi contraseña
-          </Link>
+      <section aria-labelledby="misiones">
+        <div className={styles.sectionTitle}>
+          <span className="pixel-badge" data-tone="cyan">
+            Elige tu misión
+          </span>
+          <h2 id="misiones">Prácticas rápidas</h2>
         </div>
+        <ul className={styles.missions}>
+          {MISSIONS.map((mission) => {
+            const content = (
+              <>
+                <span className={styles.missionIcon} data-tone={mission.tone}>
+                  <Icon name={mission.icon} size={28} />
+                </span>
+                <span className={styles.missionText}>
+                  <strong>{mission.title}</strong>
+                  <span>{mission.text}</span>
+                  {!mission.href && <em>Próximamente</em>}
+                </span>
+                {mission.href && <Icon name="arrow" />}
+              </>
+            );
+            return (
+              <li key={mission.title}>
+                {mission.href ? (
+                  <Link href={mission.href} className={styles.mission}>
+                    {content}
+                  </Link>
+                ) : (
+                  <div className={styles.mission}>{content}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </section>
+
+      {lastConversation && (
+        <Link href={`/conversaciones/${lastConversation.id}`} className={styles.continue}>
+          <span className={styles.mapIcon} aria-hidden="true">
+            ◆
+          </span>
+          <span className={styles.continueText}>
+            <span className={styles.continueLabel}>Continuar donde lo dejé</span>
+            <strong>{lastConversation.topic}</strong>
+            <span>Último mensaje: {formatDateTime(lastConversation.last_message_at)}</span>
+          </span>
+          <span className={styles.play}>
+            <Icon name="play" />
+          </span>
+        </Link>
+      )}
     </>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useId, useLayoutEffect, useSyncExternalStore } from "react";
 
-import { THEME_STORAGE_KEY, type ThemePreference } from "./theme";
+import { DEFAULT_THEME, THEME_STORAGE_KEY, type ThemePreference } from "./theme";
 import styles from "./ThemeSwitcher.module.css";
 
 const OPTIONS: { value: ThemePreference; label: string }[] = [
@@ -16,9 +16,9 @@ const CHANGE_EVENT = "acidev-tema-cambiado";
 function readPreference(): ThemePreference {
   try {
     const value = localStorage.getItem(THEME_STORAGE_KEY);
-    return value === "light" || value === "dark" ? value : "system";
+    return value === "light" || value === "dark" || value === "system" ? value : DEFAULT_THEME;
   } catch {
-    return "system";
+    return DEFAULT_THEME;
   }
 }
 
@@ -37,22 +37,27 @@ function subscribe(onChange: () => void) {
   };
 }
 
-/** Selector de tema: claro, oscuro o el del sistema. */
-export function ThemeSwitcher() {
-  const id = useId();
-  // En el servidor no se conoce la preferencia: se pinta "Sistema" y, al
-  // hidratar, React usa el valor real guardado en el navegador.
-  const preference = useSyncExternalStore(subscribe, readPreference, () => "system" as const);
-
-  // En desarrollo, React puede quitar el atributo que puso el script inicial.
+/**
+ * En desarrollo, React puede quitar el atributo que puso el script inicial.
+ * Esto lo repone en las páginas que no muestran el selector.
+ */
+export function ThemeSync() {
   useLayoutEffect(() => {
     applyPreference(readPreference());
   }, []);
+  return null;
+}
+
+/** Selector de tema: claro, oscuro o el del sistema. */
+export function ThemeSwitcher() {
+  const id = useId();
+  // En el servidor no se conoce la preferencia: se pinta el tema de partida y, al
+  // hidratar, React usa el valor real guardado en el navegador.
+  const preference = useSyncExternalStore(subscribe, readPreference, () => DEFAULT_THEME);
 
   function choose(value: ThemePreference) {
     try {
-      if (value === "system") localStorage.removeItem(THEME_STORAGE_KEY);
-      else localStorage.setItem(THEME_STORAGE_KEY, value);
+      localStorage.setItem(THEME_STORAGE_KEY, value);
     } catch {
       // Sin localStorage el cambio dura solo hasta recargar la página.
     }
@@ -62,6 +67,7 @@ export function ThemeSwitcher() {
 
   return (
     <fieldset className={styles.switcher}>
+      <ThemeSync />
       <legend className={styles.legend}>Tema</legend>
       <div className={styles.options}>
         {OPTIONS.map((option) => (

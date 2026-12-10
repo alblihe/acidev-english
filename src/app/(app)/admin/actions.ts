@@ -2,10 +2,11 @@
 
 import { redirect } from "next/navigation";
 
-import { isAgeBand } from "@/lib/accounts";
+import { isAgeBand, MAX_DAILY_REPLIES } from "@/lib/accounts";
 import {
   createStudent,
   resetStudentPassword,
+  setStudentDailyLimit,
   setStudentActive,
   updateStudent,
   type AdminResult,
@@ -14,13 +15,13 @@ import { newPasswordSchema } from "@/lib/auth/password";
 import { requireAdmin } from "@/lib/auth/session";
 import { usernameSchema } from "@/lib/auth/username";
 
-export type FieldName = "username" | "ageBand" | "password" | "consent";
+export type FieldName = "username" | "ageBand" | "password" | "consent" | "limit";
 
 export type AdminFormState = {
   error?: string;
   fieldErrors?: Partial<Record<FieldName, string>>;
   /** Valores enviados, para no perderlos si hay errores (nunca la contraseña). */
-  values?: { username?: string; ageBand?: string; consent?: boolean };
+  values?: { username?: string; ageBand?: string; consent?: boolean; limit?: string };
 };
 
 const CHECK_FIELDS = "Revisa los campos marcados.";
@@ -117,6 +118,29 @@ export async function resetPasswordAction(
   if (!result.ok) return fromResult(result);
 
   redirect(`/admin/cuentas/${id}?aviso=restablecida`);
+}
+
+/** Vacío: vuelve al límite de su tramo de edad. */
+export async function setDailyLimitAction(
+  id: string,
+  _prev: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  const raw = String(formData.get("limite") ?? "").trim();
+  const limit = raw === "" ? null : Number(raw);
+  if (limit !== null && (!Number.isInteger(limit) || limit < 1 || limit > MAX_DAILY_REPLIES)) {
+    return {
+      error: CHECK_FIELDS,
+      fieldErrors: { limit: `Escribe un número entero entre 1 y ${MAX_DAILY_REPLIES}, o déjalo vacío.` },
+      values: { limit: raw },
+    };
+  }
+
+  const result = await setStudentDailyLimit(id, limit);
+  if (!result.ok) return fromResult(result, { limit: raw });
+
+  redirect(`/admin/cuentas/${id}?aviso=limite`);
 }
 
 export async function setActiveAction(

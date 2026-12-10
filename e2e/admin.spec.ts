@@ -39,7 +39,7 @@ test("un alumno no puede abrir el panel de administración", async ({ page }) =>
   const student = await createTestStudent({ mustChangePassword: false });
   await login(page, student.username, student.password);
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("link", { name: "Panel de administración" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Administración" })).toHaveCount(0);
 
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/$/);
@@ -53,7 +53,7 @@ test("crear un menor de 14: exige consentimiento y el alumno entra con la tempor
   const temporary = "Temporal2026x";
 
   await loginAsAdmin(page);
-  await page.getByRole("link", { name: "Panel de administración" }).click();
+  await page.getByRole("link", { name: "Administración" }).click();
   await page.getByRole("link", { name: "Crear cuenta" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Crear cuenta de alumno" })).toBeVisible();
 
@@ -225,14 +225,14 @@ for (const width of [320, 640]) {
 test("capturas del panel en escritorio", async ({ page }) => {
   const student = await createTestStudent({ mustChangePassword: true });
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.emulateMedia({ colorScheme: "dark" });
   await loginAsAdmin(page);
   await page.goto("/admin");
   await page.screenshot({ path: "test-results/capturas/admin-escritorio-dark.png", fullPage: true });
-  await page.emulateMedia({ colorScheme: "light" });
+  await page.evaluate(() => localStorage.setItem("acidev-english-tema", "light"));
   await page.goto("/admin/cuentas/nueva");
   await page.getByLabel("6 a 9 años").check();
   await page.screenshot({ path: "test-results/capturas/admin-nueva-escritorio-light.png", fullPage: true });
   await page.goto(`/admin/cuentas/${student.id}`);
+  await expect(page.getByRole("heading", { level: 1, name: student.username })).toBeVisible();
   await page.screenshot({ path: "test-results/capturas/admin-cuenta-escritorio-light.png", fullPage: true });
 });

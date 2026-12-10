@@ -29,11 +29,12 @@ export async function getOwnedConversation(conversationId: string, userId: strin
   return data;
 }
 
-export async function createConversation(userId: string, topic: string) {
+export async function createConversation(profile: Profile, topic: string) {
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("conversations")
-    .insert({ user_id: userId, topic })
+    // La pantalla avisa al alumno de que su tutor puede leerla (D-019).
+    .insert({ user_id: profile.id, topic, tutor_can_read: profile.role === "alumno" })
     .select("*")
     .single();
   if (error) throw new Error(`No se ha podido crear la conversación: ${error.message}`);
@@ -56,6 +57,21 @@ export async function addStudentMessage(conversationId: string, content: string)
     .from("messages")
     .insert({ conversation_id: conversationId, role: "alumno", kind: "mensaje", content });
   if (error) throw new Error(`No se ha podido guardar tu mensaje: ${error.message}`);
+}
+
+/** Un mensaje de Lemon en inglés, para leerlo en voz alta. */
+export async function getTutorMessage(conversationId: string, messageId: number) {
+  const admin = createAdminClient();
+  const { data, error } = await admin
+    .from("messages")
+    .select("content")
+    .eq("id", messageId)
+    .eq("conversation_id", conversationId)
+    .eq("role", "tutor")
+    .eq("kind", "mensaje")
+    .maybeSingle();
+  if (error) throw new Error(`No se ha podido leer el mensaje: ${error.message}`);
+  return data;
 }
 
 async function loadHistory(conversationId: string): Promise<TutorTurn[]> {

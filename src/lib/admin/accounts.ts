@@ -168,6 +168,17 @@ export async function setStudentActive(id: string, active: boolean): Promise<Adm
   return { ok: true, id };
 }
 
+/** null: se aplica el límite de su tramo de edad (D-021). */
+export async function setStudentDailyLimit(id: string, limit: number | null): Promise<AdminResult> {
+  const student = await getStudent(id);
+  if (!student) return { ok: false, error: "No existe ninguna cuenta de alumno con ese identificador." };
+
+  const admin = createAdminClient();
+  const { error } = await admin.from("profiles").update({ daily_reply_limit: limit }).eq("id", id);
+  if (error) return { ok: false, error: "No se ha podido guardar el límite." };
+  return { ok: true, id };
+}
+
 export async function resetStudentPassword(id: string, password: string): Promise<AdminResult> {
   const student = await getStudent(id);
   if (!student) return { ok: false, error: "No existe ninguna cuenta de alumno con ese identificador." };

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible } from "next/font/google";
+import { Atkinson_Hyperlegible, Space_Grotesk } from "next/font/google";
 
-import { themeInitScript } from "@/components/theme/theme";
+import { DEFAULT_THEME, themeInitScript } from "@/components/theme/theme";
 import "./globals.css";
 
 // Tipografía muy legible con licencia OFL. next/font la descarga al compilar
@@ -10,6 +10,14 @@ const atkinson = Atkinson_Hyperlegible({
   variable: "--font-sans",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "700"],
+  display: "swap",
+});
+
+// Títulos, como en el prototipo. También OFL y servida desde la app.
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin", "latin-ext"],
+  weight: ["700"],
   display: "swap",
 });
 
@@ -22,17 +30,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f6fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#07101f" },
-  ],
+  themeColor: "#07101f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: el script de tema cambia data-theme antes de
     // que React hidrate (ver src/components/theme/theme.ts).
-    <html lang="es" className={atkinson.variable} suppressHydrationWarning>
+    <html
+      lang="es"
+      className={`${atkinson.variable} ${spaceGrotesk.variable}`}
+      data-theme={DEFAULT_THEME}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

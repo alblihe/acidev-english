@@ -11,6 +11,7 @@
 
 .text {
   display: grid;
+  font-family: var(--font-display), sans-serif;
   line-height: 1;
   letter-spacing: 0.08em;
   font-size: 1rem;

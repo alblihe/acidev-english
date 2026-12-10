@@ -12,7 +12,7 @@ export async function listStudents() {
   const [{ data: students, error }, { data: consents }] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, username, age_band, active, must_change_password, created_at")
+      .select("id, username, age_band, active, must_change_password, created_at, daily_reply_limit")
       .eq("role", "alumno")
       .order("username"),
     supabase.from("guardian_consents").select("student_id").is("revoked_at", null),
@@ -27,7 +27,7 @@ export async function getStudent(id: string) {
   const supabase = await createClient();
   const { data: student } = await supabase
     .from("profiles")
-    .select("id, username, role, age_band, active, must_change_password, created_at")
+    .select("id, username, role, age_band, active, must_change_password, created_at, daily_reply_limit")
     .eq("id", id)
     .eq("role", "alumno")
     .maybeSingle();

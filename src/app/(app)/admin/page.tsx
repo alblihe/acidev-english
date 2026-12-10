@@ -29,9 +29,14 @@ async function AdminContent() {
           </span>
           <h1 className={styles.title}>Panel de administración</h1>
         </div>
-        <Link href="/admin/cuentas/nueva" className="button button-primary">
-          Crear cuenta
-        </Link>
+        <div className={styles.headerLinks}>
+          <Link href="/admin/uso" className="button button-secondary">
+            Uso y límites
+          </Link>
+          <Link href="/admin/cuentas/nueva" className="button button-primary">
+            Crear cuenta
+          </Link>
+        </div>
       </div>
       <AccountList />
 

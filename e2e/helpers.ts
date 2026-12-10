@@ -20,9 +20,9 @@ export type TestAccount = { id: string; username: string; password: string };
 
 const created: string[] = [];
 
-/** Crea una cuenta de alumno de prueba con una contraseña temporal. */
+/** Crea un alumno de prueba con una contraseña temporal. Con guardianId, menor de 14. */
 export async function createTestStudent(
-  options: { active?: boolean; mustChangePassword?: boolean } = {},
+  options: { active?: boolean; mustChangePassword?: boolean; guardianId?: string } = {},
 ): Promise<TestAccount> {
   const username = `prueba_e2e_${randomBytes(3).toString("hex")}`;
   const password = `Temporal${randomBytes(4).toString("hex")}7`;
@@ -39,7 +39,9 @@ export async function createTestStudent(
     p_user_id: data.user.id,
     p_username: username,
     p_role: "alumno",
-    p_age_band: "14_17",
+    p_age_band: options.guardianId ? "10_13" : "14_17",
+    p_granted_by: options.guardianId,
+    p_consent_text_version: options.guardianId && "prueba",
   });
   if (rpcError) throw rpcError;
 
@@ -119,6 +121,19 @@ export async function countUsage(userId: string) {
   return count ?? 0;
 }
 
+/** Caracteres leídos con la voz natural. */
+export async function getVoiceUsage(userId: string) {
+  const { data } = await admin.from("voice_usage").select("voice, characters").eq("user_id", userId);
+  return data ?? [];
+}
+
+export async function addVoiceUsage(userId: string, characters: number) {
+  const { error } = await admin
+    .from("voice_usage")
+    .insert({ user_id: userId, provider: "prueba", voice: "prueba", characters });
+  if (error) throw error;
+}
+
 /** Hace que toque el repaso en todas las conversaciones de una persona. */
 export async function makeReviewDue(userId: string) {
   const { error } = await admin.from("conversations").update({ next_review_at: 1 }).eq("user_id", userId);
@@ -128,6 +143,38 @@ export async function makeReviewDue(userId: string) {
 export async function getConversations(userId: string) {
   const { data } = await admin.from("conversations").select("*").eq("user_id", userId);
   return data ?? [];
+}
+
+export async function getTutorMessageIds(conversationId: string) {
+  const { data } = await admin
+    .from("messages")
+    .select("id")
+    .eq("conversation_id", conversationId)
+    .eq("role", "tutor");
+  return (data ?? []).map((row) => row.id);
+}
+
+/** Quita el aviso de lectura, como en las conversaciones anteriores a él. */
+export async function removeReaderNotice(userId: string) {
+  const { error } = await admin.from("conversations").update({ tutor_can_read: false }).eq("user_id", userId);
+  if (error) throw error;
+}
+
+/** Respuestas de ayer a mediodía, en los minutos indicados. */
+export async function addUsageYesterday(userId: string, minutes: number[], costUsd: number) {
+  const noon = new Date();
+  noon.setUTCDate(noon.getUTCDate() - 1);
+  noon.setUTCHours(12, 0, 0, 0);
+  const { error } = await admin.from("ai_usage").insert(
+    minutes.map((minute) => ({
+      user_id: userId,
+      provider: "prueba",
+      model: "prueba",
+      cost_usd: costUsd,
+      created_at: new Date(noon.getTime() + minute * 60_000).toISOString(),
+    })),
+  );
+  if (error) throw error;
 }
 
 /** Simula que una persona ya ha agotado sus respuestas de hoy. */

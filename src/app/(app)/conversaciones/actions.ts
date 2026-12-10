@@ -31,10 +31,10 @@ export async function startConversationAction(_prev: StartState, formData: FormD
   if (!topic.success) return { error: topic.error.issues[0]?.message, topic: raw };
 
   const provider = getTutorProvider();
-  const limits = await checkLimits(profile.id, provider);
+  const limits = await checkLimits(profile, provider);
   if (!limits.ok) return { error: limits.reason, topic: raw };
 
-  const conversation = await createConversation(profile.id, topic.data);
+  const conversation = await createConversation(profile, topic.data);
   try {
     // Solo hace falta que termine: la página mostrará el saludo guardado.
     for await (const event of runTutorTurn({ provider, profile, conversation, kind: "inicio" })) {
@@ -72,5 +72,5 @@ export async function deleteConversationAction(
   const conversation = await getOwnedConversation(conversationId, profile.id);
   if (!conversation) return { error: "Esta conversación no existe." };
   await deleteConversation(conversation.id, profile.id);
-  redirect("/conversaciones?aviso=borrada");
+  redirect("/historial?aviso=borrada");
 }

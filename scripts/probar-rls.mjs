@@ -202,9 +202,51 @@ try {
     .select("id")
     .eq("conversation_id", conversation.id);
   check(
-    "el administrador no lee las conversaciones de los alumnos",
+    "el administrador no lee una conversación sin el aviso de lectura",
     (adminConversations ?? []).length === 0 && (adminMessages ?? []).length === 0,
   );
+
+  const { error: selfNotice } = await adminClient
+    .from("conversations")
+    .update({ tutor_can_read: true })
+    .eq("id", conversation.id);
+  check("el administrador no puede quitar esa protección desde el navegador", Boolean(selfNotice));
+
+  await admin.from("conversations").update({ tutor_can_read: true }).eq("id", conversation.id);
+  const { data: noticedConversations } = await adminClient
+    .from("conversations")
+    .select("id")
+    .eq("id", conversation.id);
+  const { data: noticedMessages } = await adminClient
+    .from("messages")
+    .select("id")
+    .eq("conversation_id", conversation.id);
+  check(
+    "el administrador, como tutor, lee una conversación con el aviso",
+    noticedConversations?.length === 1 && noticedMessages?.length === 2,
+  );
+  const { data: teenNoticed } = await teenClient.from("messages").select("id").eq("conversation_id", conversation.id);
+  check("otro alumno sigue sin verla", (teenNoticed ?? []).length === 0);
+
+  const { error: limitByUser } = await kidClient
+    .from("profiles")
+    .update({ daily_reply_limit: 200 })
+    .eq("id", kid.id);
+  check("un alumno no puede subirse el límite diario", Boolean(limitByUser));
+
+  const { error: dailyByUser } = await kidClient.rpc("ai_usage_daily", { p_days: 7 });
+  check("un alumno no puede llamar a ai_usage_daily", Boolean(dailyByUser));
+
+  const voiceRow = { user_id: kid.id, provider: "prueba", voice: "prueba", characters: 10 };
+  const { error: voiceByServer } = await admin.from("voice_usage").insert(voiceRow);
+  check("el servidor registra el uso de la voz", !voiceByServer);
+  const { error: voiceByUser } = await kidClient.from("voice_usage").insert(voiceRow);
+  check("un alumno no puede escribir en voice_usage", Boolean(voiceByUser));
+  const { data: ownVoice } = await kidClient.from("voice_usage").select("id");
+  const { data: otherVoice } = await teenClient.from("voice_usage").select("id");
+  check("cada alumno ve solo su uso de la voz", ownVoice?.length === 1 && otherVoice?.length === 0);
+  const { error: voiceSummaryByUser } = await kidClient.rpc("voice_usage_summary", { p_user_id: kid.id });
+  check("un alumno no puede llamar a voice_usage_summary", Boolean(voiceSummaryByUser));
 
   const { data: adminUsage } = await adminClient.from("ai_usage").select("user_id").eq("user_id", kid.id);
   const { data: teenUsage } = await teenClient.from("ai_usage").select("user_id").eq("user_id", kid.id);
