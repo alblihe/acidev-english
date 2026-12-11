@@ -8,6 +8,7 @@ import { MAX_MESSAGE_LENGTH, REVIEW_EVERY, REVIEW_POSTPONE } from "@/lib/convers
 import { reviewChoiceAction } from "../actions";
 import styles from "../conversaciones.module.css";
 import { MessageItem, type ChatMessage } from "./MessageItem";
+import { MicButton } from "./MicButton";
 
 type TurnKind = "mensaje" | "explicacion" | "repaso";
 
@@ -21,12 +22,15 @@ export function Chat({
   initialMessages,
   initialNextReviewAt,
   naturalVoice,
+  microphone,
   notice,
 }: {
   conversationId: string;
   initialMessages: ChatMessage[];
   initialNextReviewAt: number | null;
   naturalVoice: boolean;
+  /** Puede usar el micrófono (D-031). */
+  microphone: boolean;
   /** Quién puede leerla: siempre a la vista, encima de los mensajes. */
   notice: ReactNode;
 }) {
@@ -132,6 +136,13 @@ export function Chat({
       setPending(false);
       textareaRef.current?.focus();
     }
+  }
+
+  // El texto del micrófono se añade a lo escrito, para revisarlo antes de enviar.
+  function addSpokenText(text: string) {
+    setDraft((current) => (current.trim() ? `${current.trimEnd()} ${text}` : text).slice(0, MAX_MESSAGE_LENGTH));
+    setAnnouncement("Texto añadido al mensaje. Revísalo y pulsa Enviar.");
+    textareaRef.current?.focus();
   }
 
   function handleSubmit(event: FormEvent) {
@@ -247,6 +258,7 @@ export function Chat({
         <div className="field">
           <label htmlFor={inputId}>Tu mensaje (en inglés si puedes)</label>
           <p id={hintId} className="field-hint">
+            {microphone && "También puedes pulsar «Hablar»: lo que digas aparecerá aquí para que lo revises. "}
             Intro envía y Mayús+Intro añade una línea. {draft.length}/{MAX_MESSAGE_LENGTH} caracteres.
           </p>
           <textarea
@@ -265,6 +277,7 @@ export function Chat({
           <button type="submit" className="button button-primary" disabled={pending}>
             {pending ? "Lemon está escribiendo…" : "Enviar"}
           </button>
+          {microphone && <MicButton disabled={pending} onText={addSpokenText} onError={setError} />}
         </div>
       </form>
     </section>

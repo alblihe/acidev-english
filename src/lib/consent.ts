@@ -1,16 +1,16 @@
 import type { AgeBand } from "@/lib/accounts";
 
 /**
- * Permisos del tutor para menores de edad (D-026 y D-030).
+ * Permisos del tutor para menores de edad (D-026, D-030 y D-031).
  * Si cambia cualquier texto, sube la versión y guárdala en docs/PRIVACIDAD.md.
  */
 
-export const CONSENT_VERSION = "2026-12-v3";
+export const CONSENT_VERSION = "2026-12-v4";
 
-/** Versiones cuyo permiso 1 es el actual: de la v2 a la v3 solo se añadió el permiso 3. */
-export const CURRENT_ACCOUNT_VERSIONS = ["2026-12-v2", CONSENT_VERSION];
+/** Versiones cuyo permiso 1 es el actual: desde la v2 solo se han añadido los permisos 3 y 4. */
+export const CURRENT_ACCOUNT_VERSIONS = ["2026-12-v2", "2026-12-v3", CONSENT_VERSION];
 
-export type ConsentPurpose = "cuenta" | "voz_natural" | "ia";
+export type ConsentPurpose = "cuenta" | "voz_natural" | "ia" | "microfono";
 
 export const CONSENT_PERMISSIONS: { purpose: ConsentPurpose; field: string; title: string; text: string }[] = [
   {
@@ -31,12 +31,20 @@ export const CONSENT_PERMISSIONS: { purpose: ConsentPurpose; field: string; titl
     title: "3. Respuestas con inteligencia artificial",
     text: "Autorizo que el tema, el tramo de edad y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas de ejemplo.",
   },
+  {
+    purpose: "microfono",
+    field: "permiso_microfono",
+    title: "4. Micrófono",
+    text: "Autorizo que la voz del alumno se grabe cuando pulse el micrófono y se envíe a OpenAI para pasarla a texto, también fuera de la Unión Europea. Acidev English no guarda la grabación, solo el texto que el alumno envíe. OpenAI indica que tampoco la guarda. Sin este permiso, el alumno puede escribir.",
+  },
 ];
 
-/** Menores de 14: todos los permisos. De 14 a 17: solo la IA, que exige el contrato de OpenAI. */
+export const ALL_PURPOSES = CONSENT_PERMISSIONS.map(({ purpose }) => purpose);
+
+/** Menores de 14: todos los permisos. De 14 a 17: los de OpenAI, porque su contrato exige el del tutor. */
 export function permissionsFor(ageBand: AgeBand | null | undefined): ConsentPurpose[] {
-  if (ageBand === "6_9" || ageBand === "10_13") return ["cuenta", "voz_natural", "ia"];
-  if (ageBand === "14_17") return ["ia"];
+  if (ageBand === "6_9" || ageBand === "10_13") return ["cuenta", "voz_natural", "ia", "microfono"];
+  if (ageBand === "14_17") return ["ia", "microfono"];
   return [];
 }
 
@@ -51,7 +59,7 @@ export function managedPurposes(ageBand: AgeBand | null | undefined, hasAccountC
 
 export function consentIntro(ageBand: AgeBand | null | undefined) {
   return ageBand === "14_17"
-    ? "Con 14 años o más, el alumno puede usar su cuenta sin tu permiso. Para que Lemon responda con inteligencia artificial, OpenAI exige además el de su madre, padre o tutor."
+    ? "Con 14 años o más, el alumno puede usar su cuenta sin tu permiso. Para que Lemon responda con inteligencia artificial y para usar el micrófono, OpenAI exige además el de su madre, padre o tutor. Los dos son opcionales."
     : "Puedes aceptar solo una parte. El permiso 1 es necesario para tener cuenta; los demás son opcionales.";
 }
 

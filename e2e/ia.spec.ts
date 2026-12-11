@@ -112,7 +112,8 @@ test("un menor sin el permiso 3 sigue en modo demostración y no envía nada", a
   await expect(adminPage).toHaveURL(/\/$/);
   await adminPage.goto(`/admin/cuentas/${teen.id}`);
   const panel = adminPage.getByRole("region", { name: "Permisos del tutor" });
-  await expect(panel.getByRole("checkbox")).toHaveCount(2);
+  // Permisos 3 y 4, más la declaración del tutor.
+  await expect(panel.getByRole("checkbox")).toHaveCount(3);
   await panel.getByLabel("3. Respuestas con inteligencia artificial").check();
   await panel.getByRole("button", { name: "Guardar permisos" }).click();
   await expect(panel.getByText(/hace falta|Marca/)).toBeVisible();
@@ -120,7 +121,7 @@ test("un menor sin el permiso 3 sigue en modo demostración y no envía nada", a
   await panel.getByLabel("Declaro que soy madre, padre o tutor legal de este alumno.").check();
   await panel.getByRole("button", { name: "Guardar permisos" }).click();
   await expect(adminPage.getByRole("status")).toHaveText("Permisos guardados.");
-  expect(await getConsents(teen.id)).toEqual(["ia 2026-12-v3 vigente"]);
+  expect(await getConsents(teen.id)).toEqual(["ia 2026-12-v4 vigente"]);
 
   await page.reload();
   await expect(page.getByText("Modo demostración.")).toHaveCount(0);
@@ -179,12 +180,12 @@ test("al llegar al presupuesto del mes, Lemon no responde y no se llama a OpenAI
   }
 });
 
-test("crear una cuenta de 14 a 17 con el permiso 3 opcional", async ({ page }) => {
+test("crear una cuenta de 14 a 17 con los permisos 3 y 4 opcionales", async ({ page }) => {
   await login(page, adminAccount.username, adminAccount.password);
   await expect(page).toHaveURL(/\/$/);
   await page.goto("/admin/cuentas/nueva");
   await page.getByLabel("14 a 17 años").check();
   const consent = page.getByRole("group", { name: "Consentimiento de madre, padre o tutor legal" });
-  await expect(consent.getByRole("checkbox")).toHaveCount(2);
+  await expect(consent.getByRole("checkbox")).toHaveCount(3);
   await expect(consent).toContainText("Con 14 años o más, el alumno puede usar su cuenta sin tu permiso.");
 });

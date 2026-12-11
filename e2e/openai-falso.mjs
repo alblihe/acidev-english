@@ -1,8 +1,20 @@
 // Imita la API Responses de OpenAI en las pruebas: nunca se llama al servicio real.
 // GET devuelve las peticiones recibidas; DELETE las olvida.
+// PUT /transcripcion/<modo> cambia la respuesta del micrófono: ok, averia o vacia.
 import { createServer } from "node:http";
 
 const requests = [];
+let transcriptionMode = "ok";
+
+/** Campos de texto y nombre del archivo de un formulario multipart, sin el audio. */
+function readMultipart(raw) {
+  const fields = {};
+  for (const [, name, value] of raw.matchAll(/name="([^"]+)"\r\n\r\n([^\r]*)/g)) {
+    fields[name] = fields[name] ? [].concat(fields[name], value) : value;
+  }
+  const file = raw.match(/name="file"; filename="([^"]+)"\r\nContent-Type: ([^\r]+)/);
+  return { fields, filename: file?.[1], contentType: file?.[2], bytes: raw.length };
+}
 
 function send(response, events) {
   response.writeHead(200, { "Content-Type": "text/event-stream" });
@@ -17,12 +29,30 @@ createServer((request, response) => {
   }
   if (request.method === "DELETE") {
     requests.length = 0;
+    transcriptionMode = "ok";
+    return response.end();
+  }
+  if (request.method === "PUT") {
+    transcriptionMode = request.url.split("/").at(-1);
     return response.end();
   }
   let raw = "";
+  // latin1 conserva cada byte del audio como un carácter.
+  request.setEncoding("latin1");
   request.on("data", (chunk) => (raw += chunk));
   request.on("end", () => {
-    const body = JSON.parse(raw);
+    if (request.url === "/v1/audio/transcriptions") {
+      requests.push({ multipart: readMultipart(raw), authorization: request.headers.authorization, path: request.url });
+      if (transcriptionMode === "averia") {
+        response.statusCode = 500;
+        return response.end('{"error":{"message":"fallo simulado"}}');
+      }
+      response.setHeader("Content-Type", "application/json");
+      const text = transcriptionMode === "vacia" ? "" : "I like trains";
+      return response.end(JSON.stringify({ text, languages: [{ code: "en" }], usage: { type: "duration", seconds: 2 } }));
+    }
+
+    const body = JSON.parse(Buffer.from(raw, "latin1").toString("utf8"));
     requests.push({ body, authorization: request.headers.authorization, path: request.url });
     const last = body.input.at(-1)?.content ?? "";
 

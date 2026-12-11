@@ -248,6 +248,17 @@ try {
   const { error: voiceSummaryByUser } = await kidClient.rpc("voice_usage_summary", { p_user_id: kid.id });
   check("un alumno no puede llamar a voice_usage_summary", Boolean(voiceSummaryByUser));
 
+  const micRow = { user_id: kid.id, provider: "prueba", model: "prueba", seconds: 5 };
+  const { error: micByServer } = await admin.from("transcription_usage").insert(micRow);
+  check("el servidor registra el uso del micrófono", !micByServer);
+  const { error: micByUser } = await kidClient.from("transcription_usage").insert(micRow);
+  check("un alumno no puede escribir en transcription_usage", Boolean(micByUser));
+  const { data: ownMic } = await kidClient.from("transcription_usage").select("id");
+  const { data: otherMic } = await teenClient.from("transcription_usage").select("id");
+  check("cada alumno ve solo su uso del micrófono", ownMic?.length === 1 && otherMic?.length === 0);
+  const { error: micSummaryByUser } = await kidClient.rpc("transcription_seconds_today", { p_user_id: kid.id });
+  check("un alumno no puede llamar a transcription_seconds_today", Boolean(micSummaryByUser));
+
   const { data: adminUsage } = await adminClient.from("ai_usage").select("user_id").eq("user_id", kid.id);
   const { data: teenUsage } = await teenClient.from("ai_usage").select("user_id").eq("user_id", kid.id);
   check(
@@ -295,6 +306,7 @@ try {
   // Al borrar una cuenta su uso queda anónimo: se quita antes para no acumularlo.
   await admin.from("ai_usage").delete().in("user_id", created);
   await admin.from("voice_usage").delete().in("user_id", created);
+  await admin.from("transcription_usage").delete().in("user_id", created);
   for (const id of [...created].reverse()) await admin.auth.admin.deleteUser(id);
   console.log(`\nCuentas de prueba borradas: ${created.length}`);
 }

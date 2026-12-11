@@ -88,8 +88,8 @@ test("crear un menor de 14: exige consentimiento y el alumno entra con la tempor
   await expect(page.getByRole("status")).toContainText("Cuenta creada.");
   await expect(page.getByRole("heading", { level: 1, name: username })).toBeVisible();
   // Solo el permiso marcado: el de la voz es opcional y no viene dado.
-  await expect(page.getByText(/Dado el .* \(texto 2026-12-v3\)/)).toHaveCount(1);
-  await expect(page.getByText("Sin permiso", { exact: true })).toHaveCount(2);
+  await expect(page.getByText(/Dado el .* \(texto 2026-12-v4\)/)).toHaveCount(1);
+  await expect(page.getByText("Sin permiso", { exact: true })).toHaveCount(3);
   await expect(page.getByText("Temporal, pendiente de cambiar")).toBeVisible();
 
   // La contraseña no se guarda en la base de datos de la app.
@@ -292,9 +292,9 @@ test("permisos: texto nuevo, voz natural, retirada y reactivación", async ({ pa
   await panel.getByRole("button", { name: "Guardar permisos" }).click();
   await expect(page.getByRole("status")).toHaveText("Permisos guardados.");
   expect((await getConsents(student.id)).sort()).toEqual([
-    "cuenta 2026-12-v3 vigente",
+    "cuenta 2026-12-v4 vigente",
     "cuenta prueba retirado",
-    "voz_natural 2026-12-v3 vigente",
+    "voz_natural 2026-12-v4 vigente",
   ]);
   expect(await sample()).toBe(200);
 
@@ -341,7 +341,7 @@ test("crear un menor con la voz natural ya autorizada", async ({ page }) => {
   await page.getByRole("button", { name: "Crear cuenta" }).click();
   await expect(page.getByRole("status")).toContainText("Cuenta creada.");
   const profile = await getProfileByUsername(username);
-  expect(await getConsents(profile!.id)).toEqual(["cuenta 2026-12-v3 vigente", "voz_natural 2026-12-v3 vigente"]);
+  expect(await getConsents(profile!.id)).toEqual(["cuenta 2026-12-v4 vigente", "voz_natural 2026-12-v4 vigente"]);
 });
 
 test("borrar una cuenta: pide el nombre, elimina sus datos y deja el uso anónimo", async ({ page, browser }) => {

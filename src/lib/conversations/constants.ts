@@ -16,3 +16,6 @@ export const TOPIC_IDEAS = [
   "Animales y mascotas",
   "De viaje: en el hotel",
 ];
+
+/** Micrófono (D-031): duración máxima de cada grabación, en segundos. */
+export const MAX_RECORDING_SECONDS = 60;

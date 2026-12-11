@@ -17,7 +17,7 @@ import {
 import { newPasswordSchema } from "@/lib/auth/password";
 import { requireAdmin } from "@/lib/auth/session";
 import { usernameSchema } from "@/lib/auth/username";
-import { readConsent, type ConsentInput, type ConsentPurpose } from "@/lib/consent";
+import { ALL_PURPOSES, readConsent, type ConsentInput, type ConsentPurpose } from "@/lib/consent";
 
 export type FieldName = "username" | "ageBand" | "password" | "consent" | "limit" | "confirmation";
 
@@ -181,11 +181,12 @@ export async function withdrawConsentAction(
 ): Promise<AdminFormState> {
   await requireAdmin();
   // Los argumentos de una acción llegan del navegador: no basta con el tipo.
-  if (!["cuenta", "voz_natural", "ia"].includes(purpose)) return { error: "Ese permiso no existe." };
+  if (!ALL_PURPOSES.includes(purpose)) return { error: "Ese permiso no existe." };
   const result = await withdrawStudentConsent(id, purpose);
   if (!result.ok) return { error: result.error };
 
-  redirect(`/admin/cuentas/${id}?aviso=${purpose === "cuenta" ? "sin-permiso" : purpose === "ia" ? "sin-ia" : "sin-voz"}`);
+  const notice = { cuenta: "sin-permiso", voz_natural: "sin-voz", ia: "sin-ia", microfono: "sin-microfono" }[purpose];
+  redirect(`/admin/cuentas/${id}?aviso=${notice}`);
 }
 
 export async function deleteAccountAction(

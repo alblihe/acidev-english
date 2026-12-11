@@ -30,18 +30,24 @@ const MAX_OUTPUT_TOKENS: Record<TutorRequest["kind"], number> = {
 };
 const TIMEOUT_MS = 45_000;
 
-function config() {
+/** Clave y dirección de la API. También las usa la transcripción del micrófono. */
+export function openaiConnection() {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey) throw new Error("Falta OPENAI_API_KEY.");
-  const model = process.env.OPENAI_MODEL?.trim() || DEFAULT_MODEL;
-  const price = PRICES[model];
-  if (!price) throw new Error(`OPENAI_MODEL="${model}" no tiene precio conocido en src/lib/ai/openai.ts.`);
   // Solo las pruebas cambian la dirección, y solo hacia este equipo.
   const testUrl = process.env.OPENAI_TEST_URL?.trim();
   if (testUrl && !/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(testUrl)) {
     throw new Error("OPENAI_TEST_URL solo puede apuntar a este equipo.");
   }
-  return { apiKey, model, price, url: `${testUrl || "https://api.openai.com"}/v1/responses` };
+  return { apiKey, baseUrl: testUrl || "https://api.openai.com" };
+}
+
+function config() {
+  const { apiKey, baseUrl } = openaiConnection();
+  const model = process.env.OPENAI_MODEL?.trim() || DEFAULT_MODEL;
+  const price = PRICES[model];
+  if (!price) throw new Error(`OPENAI_MODEL="${model}" no tiene precio conocido en src/lib/ai/openai.ts.`);
+  return { apiKey, model, price, url: `${baseUrl}/v1/responses` };
 }
 
 function cost(price: (typeof PRICES)[string], input: number, cached: number, output: number) {

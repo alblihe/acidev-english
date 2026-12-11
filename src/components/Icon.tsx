@@ -19,6 +19,8 @@ const PATHS = {
   headphones: (
     <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h4v6H6a2 2 0 0 1-2-2v-4ZM20 14h-4v6h2a2 2 0 0 0 2-2v-4Z" />
   ),
+  mic: <path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0V6ZM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" />,
+  stop: <path d="M7 7h10v10H7V7Z" />,
   game: (
     <path d="M8 8h8a5 5 0 0 1 4.5 7.2l-1 2A2 2 0 0 1 16 18l-2-2h-4l-2 2a2 2 0 0 1-3.5-.8l-1-2A5 5 0 0 1 8 8ZM7 12v3M5.5 13.5h3M16 12h.01M18 14h.01" />
   ),

@@ -136,13 +136,13 @@ export async function addVoiceUsage(userId: string, characters: number, voice = 
 
 /** Todo lo que queda unido a una cuenta. Vacío tras borrarla. */
 export async function countLinkedRows(userId: string) {
-  const count = async (table: "ai_usage" | "voice_usage" | "conversations") =>
+  const count = async (table: "ai_usage" | "voice_usage" | "transcription_usage" | "conversations") =>
     (await admin.from(table).select("id", { count: "exact", head: true }).eq("user_id", userId)).count;
   const { data: auth } = await admin.auth.admin.getUserById(userId);
   return {
     account: auth.user ? 1 : 0,
     conversations: await count("conversations"),
-    usage: (await count("ai_usage"))! + (await count("voice_usage"))!,
+    usage: (await count("ai_usage"))! + (await count("voice_usage"))! + (await count("transcription_usage"))!,
     consents: (await admin.from("guardian_consents").select("id").eq("student_id", userId)).data?.length,
   };
 }
@@ -237,6 +237,7 @@ export async function deleteTestAccounts() {
   // Al borrar una cuenta su uso queda anónimo: sin esto se acumularía en los topes mensuales.
   await admin.from("ai_usage").delete().in("user_id", ids);
   await admin.from("voice_usage").delete().in("user_id", ids);
+  await admin.from("transcription_usage").delete().in("user_id", ids);
   for (const id of ids) {
     const { error } = await admin.auth.admin.deleteUser(id);
     // Alguna prueba ya la ha borrado desde el panel.
@@ -248,6 +249,24 @@ export async function deleteTestAccounts() {
 /** Peticiones que ha recibido el OpenAI falso (e2e/openai-falso.mjs). */
 export async function openaiRequests(): Promise<{ body: Record<string, unknown> & { input: { role: string; content: string }[]; instructions: string }; authorization: string; path: string }[]> {
   return (await fetch(process.env.OPENAI_TEST_URL!)).json();
+}
+
+/** Respuesta del micrófono en el OpenAI falso. clearOpenaiRequests la devuelve a «ok». */
+export async function setTranscription(mode: "ok" | "averia" | "vacia") {
+  await fetch(`${process.env.OPENAI_TEST_URL}/transcripcion/${mode}`, { method: "PUT" });
+}
+
+export async function getTranscriptionUsage(userId: string) {
+  const { data } = await admin.from("transcription_usage").select("model, seconds, cost_usd").eq("user_id", userId);
+  return data ?? [];
+}
+
+/** Da un permiso del tutor directamente en la base de datos. */
+export async function grantTestConsent(studentId: string, guardianId: string, purpose: string) {
+  const { error } = await admin
+    .from("guardian_consents")
+    .insert({ student_id: studentId, granted_by: guardianId, purpose, consent_text_version: "prueba" });
+  if (error) throw error;
 }
 
 export async function clearOpenaiRequests() {

@@ -95,7 +95,7 @@ Cada fase debe dejar la app ejecutable y utilizable.
    - Acceso de menores sin correo y RLS en todas las tablas.
    - Despliegue en Vercel.
 2. **Conversación por texto con el tutor**, con historial, opción de continuar, modo de demostración sin claves y límites de uso.
-3. **Perfil, ejercicios y progreso.**
+3. **Perfil, ejercicios y progreso.** Incluye un pequeño **test de nivel al empezar**, para valorar a cada alumno y que Lemon se adapte a su nivel (pedido el 2026-12-11).
 4. **Voz.**
 5. **Canciones, juegos y expresiones.**
 6. **Estadísticas del administrador**, con la definición de cada métrica.

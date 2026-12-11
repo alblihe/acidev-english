@@ -8,6 +8,7 @@ import { getTutorProvider, isRealProviderConfigured } from "@/lib/ai";
 import { requireUser } from "@/lib/auth/session";
 import { getConversationWithMessages, toChatMessages } from "@/lib/conversations/queries";
 import { canUseNaturalVoice } from "@/lib/voice/service";
+import { canUseMicrophone } from "@/lib/ai/transcription";
 import { Chat } from "../_components/Chat";
 import { DeleteConversationForm } from "../_components/DeleteConversationForm";
 import { AnyQuestionNotice, DemoNotice, PrivacyReminder, ReaderNotice } from "../_components/DemoNotice";
@@ -43,6 +44,7 @@ async function Conversation({ params }: Pick<PageProps<"/conversaciones/[id]">, 
           initialMessages={toChatMessages(messages)}
           initialNextReviewAt={conversation.next_review_at}
           naturalVoice={await canUseNaturalVoice(profile)}
+          microphone={await canUseMicrophone(profile)}
           notice={profile.role === "alumno" && <ReaderNotice tutorCanRead={conversation.tutor_can_read} />}
         />
         <aside className={styles.side} aria-label="Sobre esta conversación">

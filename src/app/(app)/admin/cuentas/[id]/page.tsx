@@ -25,6 +25,7 @@ const NOTICES: Record<string, string> = {
   permisos: "Permisos guardados.",
   "sin-ia": "Permiso retirado. Lemon solo dará respuestas de ejemplo a esta cuenta.",
   "sin-voz": "Permiso retirado. Ahora usa la voz de su dispositivo.",
+  "sin-microfono": "Permiso retirado. Ya no puede usar el micrófono; puede seguir escribiendo.",
   "sin-permiso": "Permisos retirados y cuenta desactivada. Si quieres eliminar también sus datos, borra la cuenta.",
   limite: "Límite diario guardado.",
   reactivada: "Cuenta reactivada. Ya puede volver a entrar.",
@@ -53,8 +54,8 @@ async function Account({
   if (!student) notFound();
 
   const notice = typeof aviso === "string" ? NOTICES[aviso] : undefined;
-  const { accountConsent, voiceConsent, aiConsent } = student;
-  const consents = { cuenta: accountConsent, voz_natural: voiceConsent, ia: aiConsent };
+  const { accountConsent, voiceConsent, aiConsent, micConsent } = student;
+  const consents = { cuenta: accountConsent, voz_natural: voiceConsent, ia: aiConsent, microfono: micConsent };
   const accountIsCurrent = CURRENT_ACCOUNT_VERSIONS.includes(accountConsent?.consent_text_version ?? "");
   const purposes = permissionsFor(student.age_band);
   // Un permiso 1 antiguo se vuelve a pedir con el texto nuevo.
@@ -120,6 +121,9 @@ async function Account({
             <WithdrawOptionalForm id={student.id} purpose="voz_natural" label="Retirar el permiso de la voz" />
           )}
           {aiConsent && <WithdrawOptionalForm id={student.id} purpose="ia" label="Retirar el permiso de la IA" />}
+          {micConsent && (
+            <WithdrawOptionalForm id={student.id} purpose="microfono" label="Retirar el permiso del micrófono" />
+          )}
           {accountConsent && <WithdrawAccountForm id={student.id} username={student.username} />}
         </section>
       )}

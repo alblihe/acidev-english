@@ -8,7 +8,7 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 
 ## Estado actual (11 de diciembre de 2026)
 
-- [x] Supabase de producción en Frankfurt, con las nueve migraciones aplicadas y los permisos verificados.
+- [x] Supabase de producción en Frankfurt, con las diez migraciones aplicadas y los permisos verificados.
 - [x] Vercel desplegado desde `main` en https://acidev-english.vercel.app, con las variables solo en Production.
 - [x] Cuenta de administrador de producción creada y probada.
 - [x] Recurso de Azure Speech creado en Germany West Central, plan F0, y probado en local.
@@ -16,6 +16,9 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 - [x] OpenAI conectado y probado en local con una clave real (D-030).
 - [x] OpenAI en producción: clave `vercel` propia (Service account, límite estricto de 10 $, caduca a los 180 días, hacia el 9 de junio de 2027) y variables solo en Production. Lemon responde con la IA en la web.
 - [x] Permiso 3 dado a los tres menores de producción (versión 2026-12-v3).
+- [x] Micrófono probado en local con una clave real (D-031).
+- [ ] **Permiso de audio en la clave `vercel`**: en OpenAI, *Model capabilities* → *Audio* en *Request*. Sin él, «Hablar» falla en la web.
+- [ ] **Permiso 4** en las fichas de los menores de producción que vayan a usar el micrófono.
 - [ ] **CNAME `english` en Cloudflare**: pendiente de recuperar el acceso a la cuenta. El dominio ya está añadido en Vercel; falta crear `english` → `1303cde3259e8cdb.vercel-dns-017.com` en «DNS only».
 
 ## Antes de empezar

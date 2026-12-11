@@ -129,6 +129,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"transcription_usage": {
+                  Row: {
+                    "cost_usd": number,"created_at": string,"id": number,"model": string,"provider": string,"seconds": number,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cost_usd"?: number,"created_at"?: string,"id"?: never,"model": string,"provider": string,"seconds": number,"user_id"?: string | null
+                  }
+                  Update: {
+                    "cost_usd"?: number,"created_at"?: string,"id"?: never,"model"?: string,"provider"?: string,"seconds"?: number,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "transcription_usage_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"voice_usage": {
                   Row: {
                     "characters": number,"created_at": string,"id": number,"provider": string,"user_id": string | null,"voice": string
@@ -170,6 +190,9 @@ isOneToOne: false
 { Args: { "p_user_id": string }; Returns: {
               "cost_this_month": number,"replies_today": number
             }[]
+                           },
+"transcription_seconds_today":
+{ Args: { "p_user_id": string }; Returns: number
                            },
 "voice_usage_summary":
 { Args: { "p_user_id": string }; Returns: {

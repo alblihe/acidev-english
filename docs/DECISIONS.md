@@ -269,13 +269,13 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 
 ## D-023 · Voz por turnos
 
-**Fecha:** 2026-12-10 · **Estado:** aceptada; hecha la parte de escuchar
+**Fecha:** 2026-12-10 · **Estado:** aceptada; hechas las dos partes (hablar, el 2026-12-11)
 
 - **Escuchar:** voz natural de Azure en las cuentas que pueden usarla (D-025). En el resto, y como reserva, síntesis de voz del navegador, solo con voces instaladas en el dispositivo (`localService`). Es gratis y el texto no sale del equipo. Sin una voz inglesa local, la pantalla explica que hay que instalarla; no se usa una remota.
 - **Acento:** en Ajustes (`/ajustes`), con una frase de prueba, cada persona elige entre las voces inglesas instaladas; por defecto, la británica y después la estadounidense. Se guarda en el navegador (`acidev-english-voz`), porque cada dispositivo tiene sus voces.
 - Solo se leen los mensajes en inglés. Las explicaciones y los repasos mezclan español.
 - No se usan las voces de OpenAI: retira sus modelos actuales de texto a voz el 2027-01-06.
-- **Hablar (pendiente):** grabar, transcribir en el servidor con OpenAI, revisar el texto y enviarlo. La app no guardará el audio. El micrófono se activará por cuenta y estará apagado para los menores de 14 hasta que el tutor dé el permiso 4 (D-026).
+- **Hablar:** hecho el 2026-12-11 (D-031). Se graba, se pasa a texto en el servidor con OpenAI, el alumno lo revisa y lo envía. La app no guarda el audio.
 - **Descartado:** la conversación de voz en directo, por coste (unos 100 $ al mes), y la transcripción en el dispositivo, porque no funciona en Safari ni en móviles.
 
 ## D-024 · La interfaz sigue el prototipo de Figma
@@ -292,7 +292,7 @@ Las primeras pantallas se habían apartado del prototipo (`design/figma/project`
 
 **Diferencias que se mantienen:**
 - Canciones, Juegos y Expresiones se anuncian como «Próximamente», sin enlace, y no están en el menú. «Mi progreso», el nivel y la racha llegarán con la fase 3.
-- El botón del micrófono llegará cuando se pueda hablar (D-023).
+- El botón «Hablar» sigue el del prototipo: con icono de micrófono, se vuelve rojo mientras escucha y debajo se ve el estado (D-031).
 - Los textos pequeños son más grandes que en el prototipo, que usa 9–11 px.
 - El panel de administración conserva sus pantallas separadas, dentro de la navegación nueva.
 
@@ -316,7 +316,7 @@ Antes de crear una pantalla nueva, se mira su equivalente en el prototipo.
 
 **Fecha:** 2026-12-10 · **Estado:** aceptada
 
-- El tutor de un menor de 14 años acepta por separado la cuenta (obligatorio) y la voz natural (opcional). El permiso de IA llegó con la v3 (D-030), también para los de 14 a 17 años. El de micrófono se añadirá cuando exista esa función.
+- El tutor de un menor de 14 años acepta por separado la cuenta (obligatorio) y la voz natural (opcional). El permiso de IA llegó con la v3 (D-030), también para los de 14 a 17 años. El de micrófono llegó con la v4 (D-031), también para los de 14 a 17 años.
 - **Registro:** una fila de `guardian_consents` por permiso (`purpose`), con un solo registro vigente de cada uno. Al aceptar un texto nuevo, el anterior queda cerrado, no borrado.
 - **Nada marcado de partida**, y siempre con la declaración de ser madre, padre o tutor.
 - **La voz se comprueba en cada petición** con el registro vigente. Si no se puede leer, no se envía nada a Microsoft.
@@ -370,3 +370,19 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Fallos:** si la respuesta falla o se corta, no se guarda ni se cobra, y la pantalla ofrece «Reintentar». Si el filtro de OpenAI rechaza la petición (`invalid_prompt`), el aviso es otro: «Lemon no puede responder a esto. Prueba con otro mensaje o empieza otra conversación.» Si el modelo se niega, su negativa se muestra como una respuesta normal.
 - **Pruebas:** un OpenAI falso (`e2e/openai-falso.mjs`). El servidor de pruebas funciona con `AI_PROVIDER=openai`, así que los menores sin permiso siguen en modo demostración, como en la realidad.
 - **Pendiente:** moderar los mensajes antes de enviarlos, con la API de moderación de OpenAI, si el uso real lo pide.
+
+## D-031 · Micrófono con transcripción de OpenAI
+
+**Fecha:** 2026-12-11 · **Estado:** aceptada; publicada el 2026-12-11
+
+- **Cómo funciona:** el botón «Hablar» graba en el navegador (`MediaRecorder`), hasta 60 segundos. Al pulsar «Terminar», la grabación va a `/api/transcripcion`, el servidor la pasa a OpenAI y el texto aparece en el cuadro de mensaje. **No se envía solo:** el alumno lo revisa, lo corrige si hace falta y pulsa «Enviar». «Cancelar» descarta la grabación sin enviar nada.
+- **Por qué revisar antes de enviar:** la transcripción puede equivocarse, sobre todo con acento o pronunciación de principiante, y leer lo que ha dicho también ayuda a aprender.
+- **Modelo:** `gpt-transcribe`, el recomendado por OpenAI el 2026-12-11. Cuesta 0,0045 $ por minuto. Los anteriores (`whisper-1` y los `gpt-4o-*-transcribe`) se retiran el 2027-02-26. Se le indican los idiomas `en` y `es` y una pista fija en inglés.
+- **Privacidad:** el audio no se guarda en ningún sitio de la app. OpenAI indica que su servicio de transcripción no conserva nada, ni siquiera para vigilar abusos. No se envía el nombre de usuario ni la conversación.
+- **Quién lo tiene:** con `AI_PROVIDER=openai`, los adultos, el administrador y los menores con el **permiso 4** (versión de textos `2026-12-v4`), también de 14 a 17 años. Sin él, el botón no aparece y la ruta responde 403.
+- **Límites:** 10 minutos de grabación al día por persona y archivos de hasta 3 MB. El coste cuenta en el mismo presupuesto mensual que las respuestas (`ai_usage_summary` suma las dos tablas).
+- **Uso:** tabla `transcription_usage` (segundos y coste, sin el audio ni el texto). Los segundos los mide el navegador; el tamaño máximo del archivo limita lo que se puede declarar de menos. Se cobra también si OpenAI no entiende nada, porque ha procesado el audio.
+- **Errores:** sin permiso del navegador, sin micrófono, fallo de OpenAI o sin texto reconocido, se explica qué pasa y lo escrito en el cuadro se conserva.
+- **Claves:** la clave de OpenAI necesita permiso de audio además de Responses.
+- **Pruebas:** micrófono simulado de Chromium y transcripción en el OpenAI falso (`e2e/microfono.spec.ts`).
+- **Pendiente:** el panel de uso por persona aún no muestra los minutos de micrófono; el presupuesto del mes sí los incluye.

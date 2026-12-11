@@ -4,6 +4,7 @@ import { needsGuardianConsent, type AgeBand } from "@/lib/accounts";
 import { usernameToInternalEmail } from "@/lib/auth/username";
 import type { Profile } from "@/lib/auth/session";
 import {
+  ALL_PURPOSES,
   CONSENT_VERSION,
   CURRENT_ACCOUNT_VERSIONS,
   managedPurposes,
@@ -261,7 +262,7 @@ export async function withdrawStudentConsent(id: string, purpose: ConsentPurpose
     const result = await setStudentActive(id, false);
     if (!result.ok) return result;
   }
-  if (!(await revokeConsents(id, purpose === "cuenta" ? ["cuenta", "voz_natural", "ia"] : [purpose]))) {
+  if (!(await revokeConsents(id, purpose === "cuenta" ? ALL_PURPOSES : [purpose]))) {
     return { ok: false, error: "No se ha podido retirar el permiso. Inténtalo de nuevo." };
   }
   return { ok: true, id };
