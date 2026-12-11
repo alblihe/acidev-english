@@ -2,34 +2,36 @@
 
 import { useId, useState } from "react";
 
-import { AGE_BANDS, needsGuardianConsent, type AgeBand } from "@/lib/accounts";
-import type { ConsentInput } from "@/lib/consent";
+import { AGE_BANDS, type AgeBand } from "@/lib/accounts";
+import { permissionsFor, type ConsentInput, type ConsentPurpose } from "@/lib/consent";
 import { ConsentFields } from "./ConsentFields";
 import styles from "./admin-forms.module.css";
 
 type Props = {
   defaultValue?: string;
   defaultConsent?: ConsentInput;
-  /** Los permisos de esta cuenta se gestionan en su propio apartado. */
-  consentElsewhere?: boolean;
+  /** Permisos que ya se gestionan en «Permisos del tutor». */
+  managed?: ConsentPurpose[];
   error?: string;
   consentError?: string;
 };
 
 /**
- * Tramo de edad. Si es menor de 14 años y la cuenta aún no tiene permisos,
- * pide el consentimiento del tutor. El servidor y la base de datos lo vuelven a exigir.
+ * Tramo de edad. Si es menor de edad y la cuenta aún no tiene permisos, pide
+ * los del tutor: obligatorios para menores de 14 y opcionales de 14 a 17.
+ * El servidor y la base de datos lo vuelven a exigir.
  */
 export function AgeBandFieldset({
   defaultValue,
   defaultConsent,
-  consentElsewhere = false,
+  managed = [],
   error,
   consentError,
 }: Props) {
   const id = useId();
   const [ageBand, setAgeBand] = useState<string | undefined>(defaultValue);
-  const needsConsent = needsGuardianConsent(ageBand as AgeBand);
+  const all = permissionsFor(ageBand as AgeBand);
+  const purposes = all.filter((purpose) => !managed.includes(purpose));
   const errorId = error ? `${id}-error` : undefined;
 
   return (
@@ -58,10 +60,12 @@ export function AgeBandFieldset({
         )}
       </fieldset>
 
-      {needsConsent && consentElsewhere && (
+      {purposes.length < all.length && (
         <p className={styles.consentNote}>Sus permisos se cambian en «Permisos del tutor».</p>
       )}
-      {needsConsent && !consentElsewhere && <ConsentFields values={defaultConsent} error={consentError} />}
+      {purposes.length > 0 && (
+        <ConsentFields ageBand={ageBand as AgeBand} purposes={purposes} values={defaultConsent} error={consentError} />
+      )}
     </>
   );
 }

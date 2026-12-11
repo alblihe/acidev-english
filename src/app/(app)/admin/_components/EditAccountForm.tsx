@@ -4,6 +4,7 @@ import { useActionState } from "react";
 
 import { FormError } from "@/components/forms/FormError";
 import { TextField } from "@/components/forms/TextField";
+import type { ConsentPurpose } from "@/lib/consent";
 import { updateAccountAction, type AdminFormState } from "../actions";
 import { AgeBandFieldset } from "./AgeBandFieldset";
 import styles from "./admin-forms.module.css";
@@ -12,10 +13,10 @@ type Props = {
   id: string;
   username: string;
   ageBand: string | null;
-  consentElsewhere: boolean;
+  managed: ConsentPurpose[];
 };
 
-export function EditAccountForm({ id, username, ageBand, consentElsewhere }: Props) {
+export function EditAccountForm({ id, username, ageBand, managed }: Props) {
   const [state, action, pending] = useActionState<AdminFormState, FormData>(
     updateAccountAction.bind(null, id),
     {},
@@ -42,7 +43,7 @@ export function EditAccountForm({ id, username, ageBand, consentElsewhere }: Pro
         <AgeBandFieldset
           defaultValue={values.ageBand}
           defaultConsent={state.values?.consent}
-          consentElsewhere={consentElsewhere}
+          managed={managed}
           error={state.fieldErrors?.ageBand}
           consentError={state.fieldErrors?.consent}
         />

@@ -4,13 +4,13 @@ import { Suspense } from "react";
 import { z } from "zod";
 
 import { PageHeader } from "@/components/PageHeader";
-import { getTutorProvider } from "@/lib/ai";
+import { getTutorProvider, isRealProviderConfigured } from "@/lib/ai";
 import { requireUser } from "@/lib/auth/session";
 import { getConversationWithMessages, toChatMessages } from "@/lib/conversations/queries";
 import { canUseNaturalVoice } from "@/lib/voice/service";
 import { Chat } from "../_components/Chat";
 import { DeleteConversationForm } from "../_components/DeleteConversationForm";
-import { DemoNotice, PrivacyReminder, ReaderNotice } from "../_components/DemoNotice";
+import { AnyQuestionNotice, DemoNotice, PrivacyReminder, ReaderNotice } from "../_components/DemoNotice";
 import styles from "../conversaciones.module.css";
 
 export const metadata: Metadata = { title: "Conversación con Lemon" };
@@ -31,12 +31,12 @@ async function Conversation({ params }: Pick<PageProps<"/conversaciones/[id]">, 
   const data = await getConversationWithMessages(id, profile.id);
   if (!data) notFound();
   const { conversation, messages } = data;
-  const isDemo = getTutorProvider().isDemo;
+  const isDemo = (await getTutorProvider(profile)).isDemo;
 
   return (
     <>
       <PageHeader eyebrow="Conversación" title={conversation.topic} />
-      {isDemo && <DemoNotice />}
+      {isDemo && <DemoNotice waitingForConsent={isRealProviderConfigured()} />}
       <div className={styles.layout}>
         <Chat
           conversationId={conversation.id}
@@ -49,6 +49,7 @@ async function Conversation({ params }: Pick<PageProps<"/conversaciones/[id]">, 
           <span className="pixel-badge" data-tone="orange">
             Recuerda
           </span>
+          {!isDemo && <AnyQuestionNotice />}
           <PrivacyReminder />
           <h2>Borrar la conversación</h2>
           <DeleteConversationForm id={conversation.id} />

@@ -1,10 +1,16 @@
-/** Aviso del modo demostración (D-020). Nunca se presenta como una IA real. */
-export function DemoNotice() {
+/**
+ * Aviso del modo demostración (D-020). Nunca se presenta como una IA real.
+ * Con la IA conectada, solo lo ven los menores sin el permiso de su tutor (D-030).
+ */
+export function DemoNotice({ waitingForConsent = false }: { waitingForConsent?: boolean }) {
   return (
     <div role="note" className="alert alert-info">
       <p>
         <strong>Modo demostración.</strong> Lemon responde con mensajes de ejemplo escritos de
-        antemano: todavía no hay ninguna IA conectada y no entiende lo que escribes.
+        antemano y no entiende lo que escribes.{" "}
+        {waitingForConsent
+          ? "Responderá de verdad cuando tu madre, padre o tutor dé su permiso."
+          : "Todavía no hay ninguna IA conectada."}
       </p>
     </div>
   );
@@ -19,6 +25,16 @@ export function ReaderNotice({ tutorCanRead }: { tutorCanRead: boolean }) {
       ) : (
         "Esta conversación es anterior al aviso de lectura: solo la ves tú."
       )}
+    </p>
+  );
+}
+
+/** Con la IA, Lemon responde preguntas generales, siempre en inglés (D-030). */
+export function AnyQuestionNotice() {
+  return (
+    <p className="field-hint">
+      <strong>Puedes preguntarle lo que quieras:</strong> te responderá siempre en inglés, para que
+      practiques. Si no lo entiendes, pulsa «Explícamelo en español».
     </p>
   );
 }

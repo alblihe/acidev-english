@@ -30,7 +30,7 @@ export async function startConversationAction(_prev: StartState, formData: FormD
   const topic = topicSchema.safeParse(raw);
   if (!topic.success) return { error: topic.error.issues[0]?.message, topic: raw };
 
-  const provider = getTutorProvider();
+  const provider = await getTutorProvider(profile);
   const limits = await checkLimits(profile, provider);
   if (!limits.ok) return { error: limits.reason, topic: raw };
 

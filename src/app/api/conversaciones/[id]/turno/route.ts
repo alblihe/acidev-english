@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { getTutorProvider } from "@/lib/ai";
 import { checkLimits } from "@/lib/ai/limits";
+import { TutorDeclinedError } from "@/lib/ai/types";
 import { getCurrentProfile } from "@/lib/auth/session";
 import {
   addStudentMessage,
@@ -62,7 +63,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/conversacio
   const conversation = await getOwnedConversation(id, profile.id);
   if (!conversation) return jsonError(404, "Esta conversación no existe.");
 
-  const provider = getTutorProvider();
+  const provider = await getTutorProvider(profile);
   const limits = await checkLimits(profile, provider);
   if (!limits.ok) return jsonError(429, limits.reason);
 
@@ -100,7 +101,13 @@ export async function POST(request: Request, ctx: RouteContext<"/api/conversacio
         if (request.signal.aborted) return;
         console.error("Turno de conversación fallido", error);
         controller.enqueue(
-          line({ type: "error", error: "Lemon no ha podido responder. Inténtalo otra vez." }),
+          line({
+            type: "error",
+            error:
+              error instanceof TutorDeclinedError
+                ? "Lemon no puede responder a esto. Prueba con otro mensaje o empieza otra conversación."
+                : "Lemon no ha podido responder. Inténtalo otra vez.",
+          }),
         );
       }
       controller.close();

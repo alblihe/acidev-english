@@ -6,13 +6,15 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 - **Coste:** 0 € con los planes gratuitos de Supabase (Free) y Vercel (Hobby).
 - **Comprobado** contra la documentación oficial el 4 de diciembre de 2026. Los menús de los paneles cambian a menudo: si un nombre no coincide exactamente, busca el más parecido.
 
-## Estado actual (10 de diciembre de 2026)
+## Estado actual (11 de diciembre de 2026)
 
-- [x] Supabase de producción en Frankfurt, con las ocho migraciones aplicadas y los permisos verificados.
+- [x] Supabase de producción en Frankfurt, con las nueve migraciones aplicadas y los permisos verificados.
 - [x] Vercel desplegado desde `main` en https://acidev-english.vercel.app, con las variables solo en Production.
 - [x] Cuenta de administrador de producción creada y probada.
 - [x] Recurso de Azure Speech creado en Germany West Central, plan F0, y probado en local.
 - [x] Variables de Azure en Vercel, solo en Production. La voz natural funciona en la web.
+- [x] OpenAI conectado y probado en local con una clave real (D-030).
+- [ ] **Clave de OpenAI en Vercel**: crear una clave solo para Vercel y añadir `AI_PROVIDER`, `OPENAI_API_KEY` y `AI_MONTHLY_BUDGET_USD` en Production. Sin ellas, la web sigue en modo demostración.
 - [ ] **CNAME `english` en Cloudflare**: pendiente de recuperar el acceso a la cuenta. El dominio ya está añadido en Vercel; falta crear `english` → `1303cde3259e8cdb.vercel-dns-017.com` en «DNS only».
 
 ## Antes de empezar
@@ -104,12 +106,14 @@ Si prefieres que lo haga yo: ejecuta tú `npx supabase login`, que necesita tu n
    | `SUPABASE_SECRET_KEY` | `sb_secret_…` | Márcala como **Sensitive** |
    | `ACCOUNT_EMAIL_DOMAIN` | `cuentas.english.acidev.dev` | Igual que en local |
 
-   Desde la fase 2 hay dos variables opcionales del tutor. Sin ellas, la app funciona en modo demostración:
+   Variables del tutor. Sin ellas, la app funciona en modo demostración:
 
    | Variable | Valor por defecto | Nota |
    |---|---|---|
-   | `AI_PROVIDER` | `demo` | Cambiará cuando se elija un proveedor real (D-018) |
-   | `AI_MONTHLY_BUDGET_USD` | `0` | Sin presupuesto, un proveedor real no responde |
+   | `AI_PROVIDER` | `openai` | `demo` o vacío: sin IA (D-030) |
+   | `OPENAI_API_KEY` | Clave del proyecto de OpenAI | Secreta: marcar como *Sensitive* |
+   | `AI_MONTHLY_BUDGET_USD` | `20` | Sin presupuesto, la IA no responde |
+   | `OPENAI_MODEL` | Vacío (`gpt-6-luna`) | Opcional |
 
    Y dos para la voz natural. Sin ellas, se usan las voces del dispositivo:
 

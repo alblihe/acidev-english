@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 
-import { ageBandLabel, defaultDailyReplies, needsGuardianConsent } from "@/lib/accounts";
+import { ageBandLabel, defaultDailyReplies } from "@/lib/accounts";
 import { formatDate, getStudent } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/session";
-import { CONSENT_VERSION } from "@/lib/consent";
+import { CONSENT_PERMISSIONS, CURRENT_ACCOUNT_VERSIONS, managedPurposes, permissionsFor } from "@/lib/consent";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
-import { GiveConsentForm, WithdrawAccountForm, WithdrawVoiceForm } from "../../_components/ConsentForms";
+import { GiveConsentForm, WithdrawAccountForm, WithdrawOptionalForm } from "../../_components/ConsentForms";
 import { DeleteAccountForm } from "../../_components/DeleteAccountForm";
 import { EditAccountForm } from "../../_components/EditAccountForm";
 import { DailyLimitForm } from "../../_components/DailyLimitForm";
@@ -23,6 +23,7 @@ const NOTICES: Record<string, string> = {
   restablecida: "Contraseña restablecida. La anterior ya no funciona; tendrá que cambiar esta al entrar.",
   desactivada: "Cuenta desactivada. Ya no puede entrar.",
   permisos: "Permisos guardados.",
+  "sin-ia": "Permiso retirado. Lemon solo dará respuestas de ejemplo a esta cuenta.",
   "sin-voz": "Permiso retirado. Ahora usa la voz de su dispositivo.",
   "sin-permiso": "Permisos retirados y cuenta desactivada. Si quieres eliminar también sus datos, borra la cuenta.",
   limite: "Límite diario guardado.",
@@ -52,9 +53,12 @@ async function Account({
   if (!student) notFound();
 
   const notice = typeof aviso === "string" ? NOTICES[aviso] : undefined;
-  const isYoung = needsGuardianConsent(student.age_band);
-  const { accountConsent, voiceConsent } = student;
-  const accountIsCurrent = accountConsent?.consent_text_version === CONSENT_VERSION;
+  const { accountConsent, voiceConsent, aiConsent } = student;
+  const consents = { cuenta: accountConsent, voz_natural: voiceConsent, ia: aiConsent };
+  const accountIsCurrent = CURRENT_ACCOUNT_VERSIONS.includes(accountConsent?.consent_text_version ?? "");
+  const purposes = permissionsFor(student.age_band);
+  // Un permiso 1 antiguo se vuelve a pedir con el texto nuevo.
+  const missing = purposes.filter((purpose) => (purpose === "cuenta" ? !accountIsCurrent : !consents[purpose]));
 
   return (
     <>
@@ -92,14 +96,16 @@ async function Account({
         </dl>
       </section>
 
-      {isYoung && (
+      {purposes.length > 0 && (
         <section className={styles.panel} aria-labelledby="permisos">
           <h2 id="permisos">Permisos del tutor</h2>
           <dl className={styles.details}>
-            <dt>1. Cuenta y conversaciones</dt>
-            <dd>{describeConsent(accountConsent)}</dd>
-            <dt>2. Voz natural de Lemon</dt>
-            <dd>{describeConsent(voiceConsent)}</dd>
+            {CONSENT_PERMISSIONS.filter(({ purpose }) => purposes.includes(purpose)).map(({ purpose, title }) => (
+              <Fragment key={purpose}>
+                <dt>{title}</dt>
+                <dd>{describeConsent(consents[purpose])}</dd>
+              </Fragment>
+            ))}
           </dl>
           {accountConsent && !accountIsCurrent && (
             <p className={styles.spaced}>
@@ -107,10 +113,13 @@ async function Account({
               nuevo: explica quién lee las conversaciones y permite activar la voz natural.
             </p>
           )}
-          {(!accountIsCurrent || !voiceConsent) && (
-            <GiveConsentForm id={student.id} onlyOptional={accountIsCurrent} />
+          {missing.length > 0 && (
+            <GiveConsentForm id={student.id} ageBand={student.age_band!} purposes={missing} />
           )}
-          {voiceConsent && <WithdrawVoiceForm id={student.id} />}
+          {voiceConsent && (
+            <WithdrawOptionalForm id={student.id} purpose="voz_natural" label="Retirar el permiso de la voz" />
+          )}
+          {aiConsent && <WithdrawOptionalForm id={student.id} purpose="ia" label="Retirar el permiso de la IA" />}
           {accountConsent && <WithdrawAccountForm id={student.id} username={student.username} />}
         </section>
       )}
@@ -138,7 +147,7 @@ async function Account({
           id={student.id}
           username={student.username}
           ageBand={student.age_band}
-          consentElsewhere={isYoung || Boolean(accountConsent)}
+          managed={managedPurposes(student.age_band, Boolean(accountConsent))}
         />
       </section>
 

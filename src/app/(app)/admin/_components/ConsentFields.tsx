@@ -1,28 +1,32 @@
 import { useId } from "react";
 
+import type { AgeBand } from "@/lib/accounts";
 import {
-  CONSENT_INTRO,
   CONSENT_PERMISSIONS,
   CONSENT_RIGHTS,
   CONSENT_VERSION,
+  consentIntro,
   GUARDIAN_FIELD,
   GUARDIAN_STATEMENT,
   type ConsentInput,
+  type ConsentPurpose,
 } from "@/lib/consent";
 import styles from "./admin-forms.module.css";
 
 type Props = {
+  ageBand: AgeBand;
+  /** Permisos que se piden. */
+  purposes: ConsentPurpose[];
   /** Lo enviado antes de un error. Nunca se marca nada por defecto. */
   values?: ConsentInput;
   error?: string;
-  /** El permiso de la cuenta ya está dado con el texto actual. */
-  onlyOptional?: boolean;
 };
 
 /** Texto y casillas del consentimiento. El servidor vuelve a comprobarlas. */
-export function ConsentFields({ values, error, onlyOptional = false }: Props) {
+export function ConsentFields({ ageBand, purposes, values, error }: Props) {
   const id = useId();
-  const permissions = CONSENT_PERMISSIONS.filter(({ purpose }) => !onlyOptional || purpose !== "cuenta");
+  const permissions = CONSENT_PERMISSIONS.filter(({ purpose }) => purposes.includes(purpose));
+  const young = ageBand !== "14_17";
 
   return (
     <fieldset
@@ -31,9 +35,12 @@ export function ConsentFields({ values, error, onlyOptional = false }: Props) {
     >
       <legend className={styles.legend}>Consentimiento de madre, padre o tutor legal</legend>
       <p className="field-hint">
-        La ley lo exige para menores de 14 años (LOPDGDD, art. 7). Versión del texto: {CONSENT_VERSION}.
+        {young
+          ? "La ley lo exige para menores de 14 años (LOPDGDD, art. 7)."
+          : "Lo exige el contrato de OpenAI para los menores de edad."}{" "}
+        Versión del texto: {CONSENT_VERSION}.
       </p>
-      {!onlyOptional && <p>{CONSENT_INTRO}</p>}
+      {(!young || purposes.includes("cuenta")) && <p>{consentIntro(ageBand)}</p>}
 
       {permissions.map(({ purpose, field, title, text }) => (
         <div key={purpose} className={styles.permission}>

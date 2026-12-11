@@ -21,22 +21,32 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 - La base de datos no deja crear la cuenta de un menor de 14 años sin ese registro.
 - **Si algún día la usan otras familias:** cada familia necesitará su propio tutor que dé el consentimiento. Además, habrá que revisar este documento, el texto del consentimiento y la base legal antes de abrir el acceso.
 
-### Texto del consentimiento, versión `2026-12-v2` (actual)
+### Texto del consentimiento, versión `2026-12-v3` (actual)
 
 Cada permiso tiene su casilla, sin marcar de partida (D-026). Está en `src/lib/consent.ts`.
 
-> Puedes aceptar solo una parte. El permiso 1 es necesario para tener cuenta; el 2 es opcional.
+- **Menores de 14:** los permisos 1, 2 y 3. El 1 es obligatorio.
+- **De 14 a 17:** solo el 3, que exige el contrato de OpenAI (D-030). Para lo demás deciden ellos (LOPDGDD, art. 7).
+
+> Puedes aceptar solo una parte. El permiso 1 es necesario para tener cuenta; los demás son opcionales.
 >
 > **1. Cuenta y conversaciones.** Autorizo que Acidev English guarde el nombre de usuario, el tramo de edad, las conversaciones con Lemon y los datos de uso y progreso de este alumno, para que aprenda inglés. No se piden su nombre real ni su fecha de nacimiento. Los datos se alojan en Supabase y la web funciona en Vercel. Sé que quien administra la app puede leer las conversaciones, como tutor, y que el alumno ve un aviso.
 >
 > **2. Voz natural de Lemon.** Autorizo que los mensajes de Lemon que el alumno quiera escuchar se envíen a Microsoft para convertirlos en voz, en la Unión Europea. Pueden repetir algo que haya escrito el alumno. Microsoft indica que no guarda el texto ni el audio. Sin este permiso se usa la voz del dispositivo.
 >
+> **3. Respuestas con inteligencia artificial.** Autorizo que el tema, el tramo de edad y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas de ejemplo.
+>
 > **Tus derechos.** Puedes retirar cualquier permiso cuando quieras, sin que afecte a lo hecho hasta entonces. También puedes pedir ver, corregir o borrar los datos a quien administra la app, y reclamar ante la Agencia Española de Protección de Datos (aepd.es). Las conversaciones se guardan hasta que se borren o se elimine la cuenta.
 >
 > Declaro que soy madre, padre o tutor legal de este alumno.
 
-- **Retirar el permiso 2:** la voz natural se apaga al momento.
+- **Introducción para 14 a 17 años:** «Con 14 años o más, el alumno puede usar su cuenta sin tu permiso. Para que Lemon responda con inteligencia artificial, OpenAI exige además el de su madre, padre o tutor.»
+- **Retirar el permiso 2 o el 3:** se aplica en la siguiente petición; sin el 3, Lemon vuelve a las respuestas de ejemplo.
 - **Retirar el permiso 1:** retira también los demás y desactiva la cuenta. No se puede reactivar sin volver a darlo.
+
+### Versión `2026-12-v2` (anterior)
+
+Igual que la v3, sin el permiso 3. Su permiso 1 sigue siendo válido.
 
 ### Versión `2026-12-v1` (anterior)
 
@@ -65,7 +75,22 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 | Caracteres leídos con la voz natural: fecha, voz y cantidad, sin contenido | `voice_usage` | Límites de la voz |
 
 - Cada persona puede borrar sus conversaciones. El registro de uso se conserva sin el contenido, porque cuenta para el presupuesto.
-- **En modo demostración, la IA no recibe ningún dato.** Lo único que puede salir de la app es el texto de la voz natural.
+- **En modo demostración, la IA no recibe ningún dato.**
+
+### Respuestas de Lemon (OpenAI)
+
+Comprobado en la documentación y los contratos oficiales de OpenAI el 2026-12-11 (acuerdo de tratamiento de datos y contrato de servicios, en vigor desde el 2026-01-01).
+
+- **Quién:** adultos, el administrador y los menores con el permiso 3. El resto recibe respuestas de ejemplo, y no se envía nada.
+- **Qué recibe:** el tema, el tramo de edad, las instrucciones de Lemon y los últimos 40 mensajes de la conversación. Nunca el nombre de usuario.
+- **Identificador de seguridad:** un resumen SHA-256 del identificador interno de la cuenta, que no permite saber quién es. OpenAI lo pide para detectar abusos sin bloquear la app entera.
+- **Papel de OpenAI:** encargado del tratamiento. Su acuerdo de tratamiento de datos se acepta al usar la API y forma parte del contrato. Para el Espacio Económico Europeo, la otra parte es OpenAI Ireland Ltd.
+- **Dónde:** fuera de la UE, también en Estados Unidos. La transferencia se ampara en las cláusulas contractuales tipo de la Comisión Europea (2021), incluidas en ese acuerdo. El procesamiento en Europa solo está disponible para organizaciones que apruebe su equipo de ventas.
+- **Cuánto tiempo:** hasta 30 días en sus registros de vigilancia de abusos. La app pide `store: false` para que no guarde además la respuesta (30 días por defecto).
+- **Entrenamiento:** no usa los datos de la API para entrenar, salvo que se autorice expresamente. La app no lo autoriza.
+- **Menores:** su contrato (3.3.c) exige el consentimiento de madre, padre o tutor para que un menor use sus servicios, sin fijar edad. Por eso se pide el permiso 3 hasta los 17 años.
+- **Encargados de OpenAI:** lista en platform.openai.com/subprocessors. Avisa de los cambios con 30 días para oponerse.
+- **Al terminar el contrato:** borra los datos en un plazo de 30 días.
 
 ### Voz natural (Microsoft Azure)
 
@@ -95,27 +120,8 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 
 ## Pendiente para fases posteriores
 
-- **Permisos de IA y micrófono:** borrador aprobado el 2026-12-10. Se pedirán cuando esas funciones existan, también a los tutores de los alumnos de 14 a 17 años, porque lo exige el contrato de OpenAI. Antes hay que revisar su acuerdo de tratamiento de datos, y el texto puede cambiar:
+- **Permiso de micrófono:** borrador aprobado el 2026-12-10. Se pedirá cuando exista esa función, también a los tutores de los alumnos de 14 a 17 años, y el texto puede cambiar.
 
-  > **3. Respuestas con inteligencia artificial.** Autorizo que el tema, el tramo de edad y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas de ejemplo.
-  >
   > **4. Micrófono.** Autorizo que la voz del alumno se grabe cuando pulse el micrófono y se envíe a OpenAI para pasarla a texto, también fuera de la Unión Europea. Acidev English no guarda la grabación, solo el texto que el alumno envíe. OpenAI indica que tampoco la guarda. Sin este permiso, el alumno puede escribir.
 
-- **Proveedor de IA y voz:** elegido OpenAI (2026-12-10), todavía sin conectar. Requisitos:
-  - que no use las conversaciones para entrenar;
-  - dónde procesa los datos;
-  - cuánto tiempo los retiene.
-
-  Comprobado en su documentación oficial el 2026-12-09:
-
-  | | Anthropic (Claude) | OpenAI |
-  |---|---|---|
-  | Entrena con los datos de la API | No, por defecto | No, por defecto |
-  | Retención por defecto | 30 días. Hasta 2 años si se marca por infringir sus normas | 30 días (registros de vigilancia de abusos) |
-  | Procesamiento en la UE | No disponible: solo `global` o `us` | Disponible para organizaciones «elegibles» tras hablar con ventas; +10 % de precio |
-
-  - Sin procesamiento en la UE, habrá que documentar aquí la transferencia internacional y el acuerdo de tratamiento de datos del proveedor.
-  - **Menores:** el contrato de servicios de OpenAI (3.3.c) no permite que los usen sin el consentimiento de madre, padre o tutor. Falta revisar su acuerdo de tratamiento de datos.
-  - **Audio:** según su documentación, OpenAI no retiene lo que recibe para transcribir ni entrena con ello (comprobado el 2026-12-10).
-  - Al proveedor nunca se le envía el nombre de usuario (D-019).
 - **Voz de menores:** decidido enviar el audio a OpenAI para transcribirlo, sin guardarlo en la app y solo con el permiso 4 (D-023). Pendiente de construir.

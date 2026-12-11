@@ -49,7 +49,7 @@ export async function getStudent(id: string) {
     .is("revoked_at", null);
 
   const active = (purpose: ConsentPurpose) => consents?.find((consent) => consent.purpose === purpose) ?? null;
-  return { ...student, accountConsent: active("cuenta"), voiceConsent: active("voz_natural") };
+  return { ...student, accountConsent: active("cuenta"), voiceConsent: active("voz_natural"), aiConsent: active("ia") };
 }
 
 /** Formato de fecha en español, en la zona horaria de la familia. */

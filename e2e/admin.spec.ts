@@ -88,8 +88,8 @@ test("crear un menor de 14: exige consentimiento y el alumno entra con la tempor
   await expect(page.getByRole("status")).toContainText("Cuenta creada.");
   await expect(page.getByRole("heading", { level: 1, name: username })).toBeVisible();
   // Solo el permiso marcado: el de la voz es opcional y no viene dado.
-  await expect(page.getByText(/Dado el .* \(texto 2026-12-v2\)/)).toHaveCount(1);
-  await expect(page.getByText("Sin permiso", { exact: true })).toHaveCount(1);
+  await expect(page.getByText(/Dado el .* \(texto 2026-12-v3\)/)).toHaveCount(1);
+  await expect(page.getByText("Sin permiso", { exact: true })).toHaveCount(2);
   await expect(page.getByText("Temporal, pendiente de cambiar")).toBeVisible();
 
   // La contraseña no se guarda en la base de datos de la app.
@@ -198,13 +198,16 @@ test("pasar a un tramo de menor de 14 pide consentimiento", async ({ page }) => 
   await loginAsAdmin(page);
   await openStudent(page, student.username);
 
-  await page.getByLabel("6 a 9 años").check();
-  await page.getByRole("button", { name: "Guardar cambios" }).click();
+  // De 14 a 17 solo existe el permiso de la IA, en su propio apartado.
+  const edit = page.getByRole("region", { name: "Editar datos" });
+  await expect(edit.getByText("Sus permisos se cambian en «Permisos del tutor».")).toBeVisible();
+  await edit.getByLabel("6 a 9 años").check();
+  await edit.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByText("Para un menor de 14 años hacen falta el permiso 1 y tu declaración como madre, padre o tutor.")).toBeVisible();
 
-  await page.getByLabel("1. Cuenta y conversaciones").check();
-  await page.getByLabel(GUARDIAN).check();
-  await page.getByRole("button", { name: "Guardar cambios" }).click();
+  await edit.getByLabel("1. Cuenta y conversaciones").check();
+  await edit.getByLabel(GUARDIAN).check();
+  await edit.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByRole("status")).toHaveText("Cambios guardados.");
   await expect(page.getByText("6 a 9 años", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Sus permisos se cambian en «Permisos del tutor».")).toBeVisible();
@@ -289,9 +292,9 @@ test("permisos: texto nuevo, voz natural, retirada y reactivación", async ({ pa
   await panel.getByRole("button", { name: "Guardar permisos" }).click();
   await expect(page.getByRole("status")).toHaveText("Permisos guardados.");
   expect((await getConsents(student.id)).sort()).toEqual([
-    "cuenta 2026-12-v2 vigente",
+    "cuenta 2026-12-v3 vigente",
     "cuenta prueba retirado",
-    "voz_natural 2026-12-v2 vigente",
+    "voz_natural 2026-12-v3 vigente",
   ]);
   expect(await sample()).toBe(200);
 
@@ -338,7 +341,7 @@ test("crear un menor con la voz natural ya autorizada", async ({ page }) => {
   await page.getByRole("button", { name: "Crear cuenta" }).click();
   await expect(page.getByRole("status")).toContainText("Cuenta creada.");
   const profile = await getProfileByUsername(username);
-  expect(await getConsents(profile!.id)).toEqual(["cuenta 2026-12-v2 vigente", "voz_natural 2026-12-v2 vigente"]);
+  expect(await getConsents(profile!.id)).toEqual(["cuenta 2026-12-v3 vigente", "voz_natural 2026-12-v3 vigente"]);
 });
 
 test("borrar una cuenta: pide el nombre, elimina sus datos y deja el uso anónimo", async ({ page, browser }) => {

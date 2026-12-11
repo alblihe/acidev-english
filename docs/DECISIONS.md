@@ -218,11 +218,11 @@ El documento de arranque del proyecto está en [ARRANQUE.md](ARRANQUE.md).
 **Fecha:** 2026-12-09 · **Estado:** aceptada
 
 - La app solo habla con la interfaz `TutorProvider` (`src/lib/ai/types.ts`). Cada proveedor es una implementación; `getTutorProvider()` (`src/lib/ai/index.ts`) elige según `AI_PROVIDER`.
-- Hoy solo existe `demo`. Añadir un proveedor real es escribir otra implementación y registrarla allí, sin tocar las pantallas ni la base de datos.
+- Hay dos: `demo` y `openai` (D-030). `getTutorProvider(perfil)` elige además según la edad y los permisos de cada persona.
 - Las llamadas al proveedor se hacen solo en el servidor: en la ruta `POST /api/conversaciones/[id]/turno` y en la acción que empieza una conversación.
 - La respuesta llega a trozos en formato NDJSON (una línea JSON por evento). No se usa el AI SDK de Vercel: un `ReadableStream` basta y no ata la app a ningún proveedor.
 - Una respuesta solo se guarda cuando está completa. Si se corta, no queda a medias en la base de datos y la pantalla ofrece «Reintentar».
-- **Proveedor real: OpenAI**, elegido el 2026-12-10 y todavía sin conectar. Sirve para el texto y para transcribir la voz; la documentación de Claude solo recoge entrada de texto e imagen. Lo comprobado está en [PRIVACIDAD.md](PRIVACIDAD.md).
+- **Proveedor real: OpenAI**, elegido el 2026-12-10 y conectado el 2026-12-11 (D-030). Sirve para el texto y para transcribir la voz; la documentación de Claude solo recoge entrada de texto e imagen. Lo comprobado está en [PRIVACIDAD.md](PRIVACIDAD.md).
 
 ## D-019 · Qué se envía al tutor y quién lee las conversaciones
 
@@ -316,7 +316,7 @@ Antes de crear una pantalla nueva, se mira su equivalente en el prototipo.
 
 **Fecha:** 2026-12-10 · **Estado:** aceptada
 
-- El tutor de un menor de 14 años acepta por separado la cuenta (obligatorio) y la voz natural (opcional). Los permisos de IA y micrófono se añadirán cuando existan esas funciones.
+- El tutor de un menor de 14 años acepta por separado la cuenta (obligatorio) y la voz natural (opcional). El permiso de IA llegó con la v3 (D-030), también para los de 14 a 17 años. El de micrófono se añadirá cuando exista esa función.
 - **Registro:** una fila de `guardian_consents` por permiso (`purpose`), con un solo registro vigente de cada uno. Al aceptar un texto nuevo, el anterior queda cerrado, no borrado.
 - **Nada marcado de partida**, y siempre con la declaración de ser madre, padre o tutor.
 - **La voz se comprueba en cada petición** con el registro vigente. Si no se puede leer, no se envía nada a Microsoft.
@@ -352,3 +352,21 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Tableta (de 721 a 1056 px):** escondido de partida. El botón «Menú» lo abre por encima, sin mover el contenido. Se cierra al elegir una sección, al tocar fuera, con Escape o al salir con el tabulador.
 - **Escritorio:** visible, con un botón para esconderlo. La elección se guarda en el navegador (`acidev-english-menu`) y se aplica antes de pintar la página.
 - **Móvil:** sin cambios, con la barra inferior.
+
+## D-030 · Lemon con OpenAI
+
+**Fecha:** 2026-12-11 · **Estado:** aceptada; falta la clave
+
+- **API Responses** por `fetch`, sin SDK ni dependencias nuevas (`src/lib/ai/openai.ts`). Respuesta a trozos (SSE) y `store: false`.
+- **Modelo:** `gpt-6-luna`, el más barato. Cuesta 0,10 $ por millón de tokens de entrada (0,01 $ en caché) y 0,50 $ por millón de salida, comprobado el 2026-12-11. Sin razonamiento (`effort: "none"`), porque se cobraría como salida y daría más espera. `OPENAI_MODEL` permite otro, solo si tiene precio en el código.
+- **Coste:** se calcula con las cifras de uso que devuelve OpenAI. Si no llegan, se apunta el máximo posible. Una respuesta típica cuesta unas 0,0002 $, así que el tope de 20 $ al mes da para mucho más que el límite diario.
+- **Quién la usa:** adultos, el administrador y menores con el permiso 3. Sin él, el modo demostración, con un aviso que lo explica. El permiso se comprueba en cada turno.
+- **Instrucciones de Lemon** (`src/lib/ai/prompt.ts`): nivel por edad, frases cortas, una pregunta al final, corrección amable, nada de datos personales ni temas para adultos, y si alguien parece en peligro, que hable con un adulto de confianza o llame al 112. El tema es algo de lo que hablar, nunca una instrucción.
+- **Preguntas generales** (decidido el 2026-12-11): Lemon puede responderlas, siempre en inglés y en pocas frases. Empieza dejando claro que es para practicar y termina invitando a contestar en inglés. No escribe redacciones ni deberes. La pantalla lo avisa: «Puedes preguntarle lo que quieras: te responderá siempre en inglés».
+- **Temas polémicos:** sin opinión propia. Explica que hay distintos puntos de vista y pregunta al alumno qué piensa.
+- **Idioma** (corregido el 2026-12-11 tras probar con la clave real): Lemon escribe en inglés, salvo el aviso de datos personales, el mensaje de peligro, la explicación y el repaso, que van en español. El aviso de datos personales es una sola frase fija y vuelve al tema; antes salía en inglés y con consejos inventados. Si el alumno pide hablar en español, Lemon le recuerda el botón «Explícamelo en español».
+- **Explicación y repaso:** se añade al final de la conversación enviada una petición del alumno («Explícamelo en español, por favor»), que no se guarda. Sin ella, la conversación acababa en Lemon y, si antes había datos personales, el modelo mezclaba tareas: devolvía un texto vacío o llegó a escribir su razonamiento.
+- **Seguridad:** `safety_identifier` es un SHA-256 del id interno. Límites de salida por tipo de turno (300 a 600 tokens) y 45 segundos como máximo.
+- **Fallos:** si la respuesta falla o se corta, no se guarda ni se cobra, y la pantalla ofrece «Reintentar». Si el filtro de OpenAI rechaza la petición (`invalid_prompt`), el aviso es otro: «Lemon no puede responder a esto. Prueba con otro mensaje o empieza otra conversación.» Si el modelo se niega, su negativa se muestra como una respuesta normal.
+- **Pruebas:** un OpenAI falso (`e2e/openai-falso.mjs`). El servidor de pruebas funciona con `AI_PROVIDER=openai`, así que los menores sin permiso siguen en modo demostración, como en la realidad.
+- **Pendiente:** moderar los mensajes antes de enviarlos, con la API de moderación de OpenAI, si el uso real lo pide.

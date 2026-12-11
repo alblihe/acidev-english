@@ -3,7 +3,14 @@ import "server-only";
 import { needsGuardianConsent, type AgeBand } from "@/lib/accounts";
 import { usernameToInternalEmail } from "@/lib/auth/username";
 import type { Profile } from "@/lib/auth/session";
-import { CONSENT_VERSION, type ConsentInput, type ConsentPurpose } from "@/lib/consent";
+import {
+  CONSENT_VERSION,
+  CURRENT_ACCOUNT_VERSIONS,
+  managedPurposes,
+  permissionsFor,
+  type ConsentInput,
+  type ConsentPurpose,
+} from "@/lib/consent";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getActiveConsents, grantConsents, hasActiveConsent, revokeConsents } from "./consents";
 
@@ -43,6 +50,14 @@ function allowsAccount(consent: ConsentInput) {
   return consent.guardian && consent.purposes.includes("cuenta");
 }
 
+const GUARDIAN_NEEDED = "Para dar un permiso, marca también tu declaración como madre, padre o tutor.";
+
+/** Los permisos marcados que corresponden a su edad. Sin la declaración, error. */
+function requestedPurposes(ageBand: AgeBand, consent: ConsentInput, skip: ConsentPurpose[] = []) {
+  const purposes = consent.purposes.filter((purpose) => permissionsFor(ageBand).includes(purpose) && !skip.includes(purpose));
+  return purposes.length > 0 && !consent.guardian ? null : purposes;
+}
+
 export async function createStudent(
   actor: Profile,
   input: { username: string; ageBand: AgeBand; password: string; consent: ConsentInput },
@@ -50,6 +65,9 @@ export async function createStudent(
   if (needsGuardianConsent(input.ageBand) && !allowsAccount(input.consent)) {
     return { ok: false, field: "consent", error: CONSENT_NEEDED };
   }
+  // El permiso de la cuenta lo guarda admin_create_profile.
+  const optional = requestedPurposes(input.ageBand, input.consent, ["cuenta"]);
+  if (!optional) return { ok: false, field: "consent", error: GUARDIAN_NEEDED };
   if (await usernameExists(input.username)) {
     return { ok: false, field: "username", error: USERNAME_TAKEN };
   }
@@ -85,9 +103,7 @@ export async function createStudent(
     return { ok: false, error: "No se ha podido guardar el perfil. No se ha creado la cuenta." };
   }
 
-  // El permiso de la cuenta ya lo ha guardado admin_create_profile.
-  const optional = input.consent.purposes.filter((purpose) => purpose !== "cuenta");
-  if (consent && optional.length > 0 && !(await grantConsents(data.user.id, actor.id, optional))) {
+  if (optional.length > 0 && !(await grantConsents(data.user.id, actor.id, optional))) {
     await admin.auth.admin.deleteUser(data.user.id);
     return { ok: false, error: "No se han podido guardar los permisos. No se ha creado la cuenta." };
   }
@@ -112,6 +128,10 @@ export async function updateStudent(
   if (needsConsent && !allowsAccount(input.consent)) {
     return { ok: false, field: "consent", error: CONSENT_NEEDED };
   }
+  // Los mismos que muestra el formulario: los que aún no tienen apartado propio.
+  const managed = managedPurposes(student.age_band, await hasActiveConsent(id, "cuenta"));
+  const purposes = requestedPurposes(input.ageBand, input.consent, managed);
+  if (!purposes) return { ok: false, field: "consent", error: GUARDIAN_NEEDED };
 
   const usernameChanged = input.username !== student.username;
   if (usernameChanged && (await usernameExists(input.username, id))) {
@@ -130,7 +150,7 @@ export async function updateStudent(
     }
   }
 
-  if (needsConsent && !(await grantConsents(id, actor.id, input.consent.purposes))) {
+  if (purposes.length > 0 && !(await grantConsents(id, actor.id, purposes))) {
     return { ok: false, error: "No se han podido guardar los permisos." };
   }
 
@@ -213,17 +233,20 @@ export async function resetStudentPassword(id: string, password: string): Promis
 /** Da permisos nuevos o acepta el texto actual en lugar de uno anterior (D-026). */
 export async function giveStudentConsents(actor: Profile, id: string, input: ConsentInput): Promise<AdminResult> {
   const student = await getStudent(id);
-  if (!student || !needsGuardianConsent(student.age_band)) return { ok: false, error: NOT_FOUND };
+  if (!student || permissionsFor(student.age_band).length === 0) return { ok: false, error: NOT_FOUND };
 
   const accountIsCurrent = (await getActiveConsents(id)).some(
-    (consent) => consent.purpose === "cuenta" && consent.consent_text_version === CONSENT_VERSION,
+    (consent) => consent.purpose === "cuenta" && CURRENT_ACCOUNT_VERSIONS.includes(consent.consent_text_version),
   );
-  if (!accountIsCurrent && !allowsAccount(input)) return { ok: false, field: "consent", error: CONSENT_NEEDED };
-  if (!input.guardian || input.purposes.length === 0) {
+  if (needsGuardianConsent(student.age_band) && !accountIsCurrent && !allowsAccount(input)) {
+    return { ok: false, field: "consent", error: CONSENT_NEEDED };
+  }
+  const purposes = requestedPurposes(student.age_band!, input);
+  if (!purposes || purposes.length === 0) {
     return { ok: false, field: "consent", error: "Marca el permiso y tu declaración como madre, padre o tutor." };
   }
 
-  if (!(await grantConsents(id, actor.id, input.purposes))) {
+  if (!(await grantConsents(id, actor.id, purposes))) {
     return { ok: false, error: "No se han podido guardar los permisos." };
   }
   return { ok: true, id };
@@ -238,7 +261,7 @@ export async function withdrawStudentConsent(id: string, purpose: ConsentPurpose
     const result = await setStudentActive(id, false);
     if (!result.ok) return result;
   }
-  if (!(await revokeConsents(id, purpose === "cuenta" ? ["cuenta", "voz_natural"] : [purpose]))) {
+  if (!(await revokeConsents(id, purpose === "cuenta" ? ["cuenta", "voz_natural", "ia"] : [purpose]))) {
     return { ok: false, error: "No se ha podido retirar el permiso. Inténtalo de nuevo." };
   }
   return { ok: true, id };

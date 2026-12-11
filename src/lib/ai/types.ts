@@ -43,6 +43,12 @@ export type TutorUsage = {
 
 export type TutorChunk = { type: "text"; text: string } | { type: "done"; usage: TutorUsage };
 
+/**
+ * El proveedor se ha negado a responder por sus normas de uso. No es una
+ * avería: repetir lo mismo suele dar igual, así que se avisa de otra forma.
+ */
+export class TutorDeclinedError extends Error {}
+
 export interface TutorProvider {
   /** Identificador que se guarda en messages.provider y ai_usage.provider. */
   readonly id: string;

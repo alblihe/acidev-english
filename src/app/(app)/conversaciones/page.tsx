@@ -4,9 +4,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { PageHeader } from "@/components/PageHeader";
-import { getTutorProvider } from "@/lib/ai";
+import { getTutorProvider, isRealProviderConfigured } from "@/lib/ai";
 import { requireUser } from "@/lib/auth/session";
-import { DemoNotice, PrivacyReminder } from "./_components/DemoNotice";
+import { AnyQuestionNotice, DemoNotice, PrivacyReminder } from "./_components/DemoNotice";
 import { StartConversationForm } from "./_components/StartConversationForm";
 import styles from "./conversaciones.module.css";
 
@@ -22,7 +22,7 @@ export default function ConversationsPage() {
 
 async function StartConversation() {
   const profile = await requireUser();
-  const isDemo = getTutorProvider().isDemo;
+  const isDemo = (await getTutorProvider(profile)).isDemo;
 
   return (
     <>
@@ -43,13 +43,14 @@ async function StartConversation() {
             necesites.
           </p>
         </div>
-        {isDemo && <DemoNotice />}
+        {isDemo && <DemoNotice waitingForConsent={isRealProviderConfigured()} />}
         <StartConversationForm />
         {profile.role === "alumno" && (
           <p className="field-hint">
             <strong>Tu tutor podrá leer las conversaciones que empieces, para ayudarte a aprender.</strong>
           </p>
         )}
+        {!isDemo && <AnyQuestionNotice />}
         <PrivacyReminder />
       </section>
     </>

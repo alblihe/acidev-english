@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { ageBandLabel, needsGuardianConsent } from "@/lib/accounts";
 import { listStudents } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/session";
-import { CONSENT_VERSION } from "@/lib/consent";
+import { CURRENT_ACCOUNT_VERSIONS } from "@/lib/consent";
 import styles from "./admin.module.css";
 
 export const metadata: Metadata = { title: "Administración" };
@@ -85,7 +85,7 @@ async function AccountList() {
               </th>
               <td data-label="Tramo de edad">
                 {ageBandLabel(student.age_band)}
-                {needsGuardianConsent(student.age_band) && student.consentVersion !== CONSENT_VERSION && (
+                {needsGuardianConsent(student.age_band) && !CURRENT_ACCOUNT_VERSIONS.includes(student.consentVersion ?? "") && (
                   <span className={styles.warning}>
                     {student.consentVersion ? " · Falta aceptar el texto nuevo" : " · Falta el consentimiento"}
                   </span>

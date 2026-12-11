@@ -181,11 +181,11 @@ export async function withdrawConsentAction(
 ): Promise<AdminFormState> {
   await requireAdmin();
   // Los argumentos de una acción llegan del navegador: no basta con el tipo.
-  if (purpose !== "cuenta" && purpose !== "voz_natural") return { error: "Ese permiso no existe." };
+  if (!["cuenta", "voz_natural", "ia"].includes(purpose)) return { error: "Ese permiso no existe." };
   const result = await withdrawStudentConsent(id, purpose);
   if (!result.ok) return { error: result.error };
 
-  redirect(`/admin/cuentas/${id}?aviso=${purpose === "cuenta" ? "sin-permiso" : "sin-voz"}`);
+  redirect(`/admin/cuentas/${id}?aviso=${purpose === "cuenta" ? "sin-permiso" : purpose === "ia" ? "sin-ia" : "sin-voz"}`);
 }
 
 export async function deleteAccountAction(

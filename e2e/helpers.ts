@@ -22,7 +22,7 @@ const created: string[] = [];
 
 /** Crea un alumno de prueba con una contraseña temporal. Con guardianId, menor de 14. */
 export async function createTestStudent(
-  options: { active?: boolean; mustChangePassword?: boolean; guardianId?: string } = {},
+  options: { active?: boolean; mustChangePassword?: boolean; guardianId?: string; ageBand?: "14_17" | "18_mas" } = {},
 ): Promise<TestAccount> {
   const username = `prueba_e2e_${randomBytes(3).toString("hex")}`;
   const password = `Temporal${randomBytes(4).toString("hex")}7`;
@@ -39,7 +39,7 @@ export async function createTestStudent(
     p_user_id: data.user.id,
     p_username: username,
     p_role: "alumno",
-    p_age_band: options.guardianId ? "10_13" : "14_17",
+    p_age_band: options.guardianId ? "10_13" : (options.ageBand ?? "14_17"),
     p_granted_by: options.guardianId,
     p_consent_text_version: options.guardianId && "prueba",
   });
@@ -243,4 +243,28 @@ export async function deleteTestAccounts() {
     if (error?.code === "user_not_found") continue;
     if (error) throw new Error(`No se ha podido borrar la cuenta de prueba ${id}: ${error.message}`);
   }
+}
+
+/** Peticiones que ha recibido el OpenAI falso (e2e/openai-falso.mjs). */
+export async function openaiRequests(): Promise<{ body: Record<string, unknown> & { input: { role: string; content: string }[]; instructions: string }; authorization: string; path: string }[]> {
+  return (await fetch(process.env.OPENAI_TEST_URL!)).json();
+}
+
+export async function clearOpenaiRequests() {
+  await fetch(process.env.OPENAI_TEST_URL!, { method: "DELETE" });
+}
+
+export async function getUsageRows(userId: string) {
+  const { data } = await admin.from("ai_usage").select("provider, model, input_tokens, output_tokens, cost_usd").eq("user_id", userId);
+  return data ?? [];
+}
+
+/** Gasto de hoy; deleteUsage lo quita para no afectar al presupuesto de otras pruebas. */
+export async function addCostToday(userId: string, costUsd: number) {
+  const { error } = await admin.from("ai_usage").insert({ user_id: userId, provider: "prueba", model: "prueba", cost_usd: costUsd });
+  if (error) throw error;
+}
+
+export async function deleteUsage(userId: string) {
+  await admin.from("ai_usage").delete().eq("user_id", userId);
 }

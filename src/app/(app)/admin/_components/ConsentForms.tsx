@@ -3,12 +3,14 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 
 import { FormError } from "@/components/forms/FormError";
+import type { AgeBand } from "@/lib/accounts";
+import type { ConsentPurpose } from "@/lib/consent";
 import { giveConsentsAction, withdrawConsentAction, type AdminFormState } from "../actions";
 import { ConsentFields } from "./ConsentFields";
 import styles from "./admin-forms.module.css";
 
 /** Da los permisos que faltan. */
-export function GiveConsentForm({ id, onlyOptional }: { id: string; onlyOptional: boolean }) {
+export function GiveConsentForm({ id, ageBand, purposes }: { id: string; ageBand: AgeBand; purposes: ConsentPurpose[] }) {
   const [state, action, pending] = useActionState<AdminFormState, FormData>(
     giveConsentsAction.bind(null, id),
     {},
@@ -19,9 +21,10 @@ export function GiveConsentForm({ id, onlyOptional }: { id: string; onlyOptional
       <FormError message={state.error} state={state} />
       <ConsentFields
         key={JSON.stringify(state.values ?? {})}
+        ageBand={ageBand}
+        purposes={purposes}
         values={state.values?.consent}
         error={state.fieldErrors?.consent}
-        onlyOptional={onlyOptional}
       />
       <button type="submit" className="button button-primary" disabled={pending}>
         {pending ? "Guardando…" : "Guardar permisos"}
@@ -30,9 +33,10 @@ export function GiveConsentForm({ id, onlyOptional }: { id: string; onlyOptional
   );
 }
 
-export function WithdrawVoiceForm({ id }: { id: string }) {
+/** Retirar un permiso opcional: tiene efecto en la siguiente petición. */
+export function WithdrawOptionalForm({ id, purpose, label }: { id: string; purpose: ConsentPurpose; label: string }) {
   const [state, action, pending] = useActionState<AdminFormState, FormData>(
-    withdrawConsentAction.bind(null, id, "voz_natural"),
+    withdrawConsentAction.bind(null, id, purpose),
     {},
   );
 
@@ -40,7 +44,7 @@ export function WithdrawVoiceForm({ id }: { id: string }) {
     <form action={action} className={styles.spaced}>
       <FormError message={state.error} state={state} />
       <button type="submit" className="button button-secondary" disabled={pending}>
-        {pending ? "Retirando…" : "Retirar el permiso de la voz"}
+        {pending ? "Retirando…" : label}
       </button>
     </form>
   );
