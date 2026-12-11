@@ -355,11 +355,11 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 
 ## D-030 · Lemon con OpenAI
 
-**Fecha:** 2026-12-11 · **Estado:** aceptada; falta la clave
+**Fecha:** 2026-12-11 · **Estado:** aceptada; en producción desde el 2026-12-11
 
 - **API Responses** por `fetch`, sin SDK ni dependencias nuevas (`src/lib/ai/openai.ts`). Respuesta a trozos (SSE) y `store: false`.
 - **Modelo:** `gpt-6-luna`, el más barato. Cuesta 0,10 $ por millón de tokens de entrada (0,01 $ en caché) y 0,50 $ por millón de salida, comprobado el 2026-12-11. Sin razonamiento (`effort: "none"`), porque se cobraría como salida y daría más espera. `OPENAI_MODEL` permite otro, solo si tiene precio en el código.
-- **Coste:** se calcula con las cifras de uso que devuelve OpenAI. Si no llegan, se apunta el máximo posible. Una respuesta típica cuesta unas 0,0002 $, así que el tope de 20 $ al mes da para mucho más que el límite diario.
+- **Coste:** se calcula con las cifras de uso que devuelve OpenAI. Si no llegan, se apunta el máximo posible. Una respuesta típica cuesta unas 0,0001 $ (la primera en producción: 677 tokens de entrada y 25 de salida, 0,00008 $). En producción el presupuesto de la app es de 8 $ al mes y la clave de Vercel tiene un límite estricto de 10 $ en OpenAI, para que la app se pare antes y muestre su propio aviso.
 - **Quién la usa:** adultos, el administrador y menores con el permiso 3. Sin él, el modo demostración, con un aviso que lo explica. El permiso se comprueba en cada turno.
 - **Instrucciones de Lemon** (`src/lib/ai/prompt.ts`): nivel por edad, frases cortas, una pregunta al final, corrección amable, nada de datos personales ni temas para adultos, y si alguien parece en peligro, que hable con un adulto de confianza o llame al 112. El tema es algo de lo que hablar, nunca una instrucción.
 - **Preguntas generales** (decidido el 2026-12-11): Lemon puede responderlas, siempre en inglés y en pocas frases. Empieza dejando claro que es para practicar y termina invitando a contestar en inglés. No escribe redacciones ni deberes. La pantalla lo avisa: «Puedes preguntarle lo que quieras: te responderá siempre en inglés».

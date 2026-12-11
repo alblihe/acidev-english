@@ -14,7 +14,8 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 - [x] Recurso de Azure Speech creado en Germany West Central, plan F0, y probado en local.
 - [x] Variables de Azure en Vercel, solo en Production. La voz natural funciona en la web.
 - [x] OpenAI conectado y probado en local con una clave real (D-030).
-- [ ] **Clave de OpenAI en Vercel**: crear una clave solo para Vercel y añadir `AI_PROVIDER`, `OPENAI_API_KEY` y `AI_MONTHLY_BUDGET_USD` en Production. Sin ellas, la web sigue en modo demostración.
+- [x] OpenAI en producción: clave `vercel` propia (Service account, límite estricto de 10 $, caduca a los 180 días, hacia el 9 de junio de 2027) y variables solo en Production. Lemon responde con la IA en la web.
+- [ ] **Permiso 3 en las fichas de los menores** de producción, para que usen la IA.
 - [ ] **CNAME `english` en Cloudflare**: pendiente de recuperar el acceso a la cuenta. El dominio ya está añadido en Vercel; falta crear `english` → `1303cde3259e8cdb.vercel-dns-017.com` en «DNS only».
 
 ## Antes de empezar
@@ -112,7 +113,7 @@ Si prefieres que lo haga yo: ejecuta tú `npx supabase login`, que necesita tu n
    |---|---|---|
    | `AI_PROVIDER` | `openai` | `demo` o vacío: sin IA (D-030) |
    | `OPENAI_API_KEY` | Clave del proyecto de OpenAI | Secreta: marcar como *Sensitive* |
-   | `AI_MONTHLY_BUDGET_USD` | `20` | Sin presupuesto, la IA no responde |
+   | `AI_MONTHLY_BUDGET_USD` | `8` | Por debajo del límite de la clave (10 $). Sin presupuesto, la IA no responde |
    | `OPENAI_MODEL` | Vacío (`gpt-6-luna`) | Opcional |
 
    Y dos para la voz natural. Sin ellas, se usan las voces del dispositivo:
