@@ -21,7 +21,8 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 - [ ] **Permiso 4** en las fichas de los menores de producción que vayan a usar el micrófono.
 - [ ] **Permiso 3 con el texto v5** para los tres menores de producción, para que Lemon use su nivel y sus objetivos (D-032).
 - [x] Perfil inicial y test de nivel publicados: los alumnos lo completan la próxima vez que entren.
-- [ ] **CNAME `english` en Cloudflare**: pendiente de recuperar el acceso a la cuenta. El dominio ya está añadido en Vercel; falta crear `english` → `1303cde3259e8cdb.vercel-dns-017.com` en «DNS only».
+- [x] CNAME `english` → `1303cde3259e8cdb.vercel-dns-017.com` en Cloudflare, en «Solo DNS». Vercel da el dominio por válido y `https://english.acidev.dev` responde con certificado.
+- [x] Site URL de Supabase en `https://english.acidev.dev`. No hacen falta *Redirect URLs*: la app no usa enlaces por correo ni inicio de sesión con otros servicios.
 
 ## Antes de empezar
 
