@@ -15,7 +15,7 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 - [x] Variables de Azure en Vercel, solo en Production. La voz natural funciona en la web.
 - [x] OpenAI conectado y probado en local con una clave real (D-030).
 - [x] OpenAI en producción: clave `vercel` propia (Service account, límite estricto de 10 $, caduca a los 180 días, hacia el 9 de junio de 2027) y variables solo en Production. Lemon responde con la IA en la web.
-- [ ] **Permiso 3 en las fichas de los menores** de producción, para que usen la IA.
+- [x] Permiso 3 dado a los tres menores de producción (versión 2026-12-v3).
 - [ ] **CNAME `english` en Cloudflare**: pendiente de recuperar el acceso a la cuenta. El dominio ya está añadido en Vercel; falta crear `english` → `1303cde3259e8cdb.vercel-dns-017.com` en «DNS only».
 
 ## Antes de empezar
