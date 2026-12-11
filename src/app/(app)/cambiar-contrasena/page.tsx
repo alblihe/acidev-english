@@ -20,7 +20,7 @@ export default function ChangePasswordPage() {
 }
 
 async function ChangePassword() {
-  const profile = await requireUser({ allowPendingPasswordChange: true });
+  const profile = await requireUser({ allowPendingPasswordChange: true, allowPendingOnboarding: true });
   const forced = profile.must_change_password;
 
   return (

@@ -22,7 +22,14 @@ const created: string[] = [];
 
 /** Crea un alumno de prueba con una contraseña temporal. Con guardianId, menor de 14. */
 export async function createTestStudent(
-  options: { active?: boolean; mustChangePassword?: boolean; guardianId?: string; ageBand?: "14_17" | "18_mas" } = {},
+  options: {
+    active?: boolean;
+    mustChangePassword?: boolean;
+    guardianId?: string;
+    ageBand?: "6_9" | "14_17" | "18_mas";
+    /** Por defecto ya ha completado el perfil inicial, para no pasar por él en cada prueba. */
+    onboarded?: boolean;
+  } = {},
 ): Promise<TestAccount> {
   const username = `prueba_e2e_${randomBytes(3).toString("hex")}`;
   const password = `Temporal${randomBytes(4).toString("hex")}7`;
@@ -39,7 +46,7 @@ export async function createTestStudent(
     p_user_id: data.user.id,
     p_username: username,
     p_role: "alumno",
-    p_age_band: options.guardianId ? "10_13" : (options.ageBand ?? "14_17"),
+    p_age_band: options.ageBand === "6_9" ? "6_9" : options.guardianId ? "10_13" : (options.ageBand ?? "14_17"),
     p_granted_by: options.guardianId,
     p_consent_text_version: options.guardianId && "prueba",
   });
@@ -50,6 +57,7 @@ export async function createTestStudent(
     .update({
       active: options.active ?? true,
       must_change_password: options.mustChangePassword ?? true,
+      onboarded_at: options.onboarded === false ? null : new Date().toISOString(),
     })
     .eq("id", data.user.id);
 

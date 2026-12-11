@@ -22,12 +22,18 @@ export default function Home({ searchParams }: PageProps<"/">) {
   );
 }
 
+const NOTICES: Record<string, string> = {
+  contrasena: "Contraseña guardada. A partir de ahora entra con la nueva.",
+  perfil: "Perfil guardado. Lemon se adaptará a tu nivel desde la próxima respuesta.",
+};
+
 async function Notice({ searchParams }: { searchParams: PageProps<"/">["searchParams"] }) {
   const { aviso } = await searchParams;
-  if (aviso !== "contrasena") return null;
+  const text = NOTICES[String(aviso)];
+  if (!text) return null;
   return (
     <div role="status" className="alert alert-success">
-      Contraseña guardada. A partir de ahora entra con la nueva.
+      {text}
     </div>
   );
 }

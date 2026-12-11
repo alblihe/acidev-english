@@ -248,6 +248,18 @@ try {
   const { error: voiceSummaryByUser } = await kidClient.rpc("voice_usage_summary", { p_user_id: kid.id });
   check("un alumno no puede llamar a voice_usage_summary", Boolean(voiceSummaryByUser));
 
+  const testRow = { user_id: kid.id, kind: "corto", correct: 4, answered: 5, total: 5, suggested_level: "a1_a2" };
+  const { error: testByServer } = await admin.from("level_tests").insert(testRow);
+  check("el servidor guarda el test de nivel", !testByServer);
+  const { error: testByUser } = await kidClient.from("level_tests").insert(testRow);
+  check("un alumno no puede escribir sus resultados del test", Boolean(testByUser));
+  const { data: ownTests } = await kidClient.from("level_tests").select("id");
+  const { data: otherTests } = await teenClient.from("level_tests").select("id");
+  check("cada alumno ve solo sus tests", ownTests?.length === 1 && otherTests?.length === 0);
+  const { error: levelByUser } = await kidClient.from("profiles").update({ english_level: "c1_c2" }).eq("id", kid.id);
+  const { data: kidLevel } = await admin.from("profiles").select("english_level").eq("id", kid.id).single();
+  check("un alumno no puede cambiarse el nivel sin pasar por el servidor", Boolean(levelByUser) || kidLevel?.english_level !== "c1_c2");
+
   const micRow = { user_id: kid.id, provider: "prueba", model: "prueba", seconds: 5 };
   const { error: micByServer } = await admin.from("transcription_usage").insert(micRow);
   check("el servidor registra el uso del micrófono", !micByServer);

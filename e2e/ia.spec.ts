@@ -121,7 +121,7 @@ test("un menor sin el permiso 3 sigue en modo demostración y no envía nada", a
   await panel.getByLabel("Declaro que soy madre, padre o tutor legal de este alumno.").check();
   await panel.getByRole("button", { name: "Guardar permisos" }).click();
   await expect(adminPage.getByRole("status")).toHaveText("Permisos guardados.");
-  expect(await getConsents(teen.id)).toEqual(["ia 2026-12-v4 vigente"]);
+  expect(await getConsents(teen.id)).toEqual(["ia 2026-12-v5 vigente"]);
 
   await page.reload();
   await expect(page.getByText("Modo demostración.")).toHaveCount(0);

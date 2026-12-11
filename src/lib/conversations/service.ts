@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { Profile } from "@/lib/auth/session";
-import type { TutorProvider, TutorRequestKind, TutorTurn } from "@/lib/ai";
+import { canShareLearnerProfile, type TutorProvider, type TutorRequestKind, type TutorTurn } from "@/lib/ai";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Database } from "@/lib/supabase/database.types";
 import { REVIEW_EVERY, REVIEW_POSTPONE } from "./constants";
@@ -151,7 +151,15 @@ export async function* runTutorTurn(options: {
   let text = "";
   let usage = null;
   for await (const chunk of provider.reply(
-    { kind, topic: conversation.topic, ageBand: profile.age_band, history },
+    {
+      kind,
+      topic: conversation.topic,
+      ageBand: profile.age_band,
+      history,
+      learner: (await canShareLearnerProfile(profile))
+        ? { level: profile.english_level, goals: profile.learning_goals, spanishHelp: profile.spanish_help }
+        : undefined,
+    },
     signal,
   )) {
     if (chunk.type === "text") {

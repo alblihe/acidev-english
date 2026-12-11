@@ -6,6 +6,7 @@ import { VoicePicker } from "@/components/ListenButtons";
 import { PageHeader } from "@/components/PageHeader";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 import { requireUser } from "@/lib/auth/session";
+import { goalLabels, levelLabel, spanishHelpLabel } from "@/lib/learning";
 import { canUseNaturalVoice } from "@/lib/voice/service";
 import { LogoutForm } from "../_components/LogoutForm";
 import styles from "./page.module.css";
@@ -28,6 +29,21 @@ async function Settings() {
     <>
       <PageHeader eyebrow="A tu gusto" title="Ajustes" />
       <p className={styles.lead}>La voz y el tema se guardan solo en este dispositivo.</p>
+
+      <section id="perfil" className={styles.panel} aria-labelledby="perfil-titulo">
+        <h2 id="perfil-titulo">Tu perfil de aprendizaje</h2>
+        <dl className={styles.details}>
+          <dt>Nivel de inglés</dt>
+          <dd>{levelLabel(profile.english_level)}</dd>
+          <dt>Objetivos</dt>
+          <dd>{goalLabels(profile.learning_goals).join(", ") || "Sin indicar"}</dd>
+          <dt>Ayuda en español</dt>
+          <dd>{spanishHelpLabel(profile.spanish_help)}</dd>
+        </dl>
+        <Link href="/empezar" className="button button-secondary">
+          Cambiar mi perfil o hacer el test
+        </Link>
+      </section>
 
       <section id="voz" className={styles.panel} aria-labelledby="voz-titulo">
         <h2 id="voz-titulo">Voz</h2>

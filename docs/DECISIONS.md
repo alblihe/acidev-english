@@ -386,3 +386,19 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Claves:** la clave de OpenAI necesita permiso de audio además de Responses.
 - **Pruebas:** micrófono simulado de Chromium y transcripción en el OpenAI falso (`e2e/microfono.spec.ts`).
 - **Pendiente:** el panel de uso por persona aún no muestra los minutos de micrófono; el presupuesto del mes sí los incluye.
+
+## D-032 · Perfil inicial y test de nivel
+
+**Fecha:** 2026-12-11 · **Estado:** aceptada; publicada el 2026-12-11
+
+- **Qué es:** la primera vez que un alumno entra (tras cambiar la contraseña), `/empezar` le pide en 3 pasos, como en el prototipo: su nivel de inglés, sus objetivos y cuánto español quiere. Hasta completarlo, el resto de la app lleva ahí (`requireUser`). El administrador no tiene que hacerlo, pero puede. Las cuentas que ya existían también pasan por él.
+- **Pantalla completa, sin menú,** como la configuración inicial del prototipo. Después se cambia desde Ajustes, en la misma pantalla.
+- **Niveles:** principiante absoluto, A1–A2, B1, B2 y C1–C2 (los de ARRANQUE). Los de 6 a 9 años solo eligen entre los dos primeros.
+- **Test de nivel** (decidido el 2026-12-11): opcional, con «No lo sé: hacer un test corto». **Preguntas fijas y originales**, no generadas por IA: es gratis, todos hacen el mismo test y funciona sin permiso de IA (`src/lib/level-test.ts`).
+  - **Completo:** 10 preguntas de 3 opciones, dos por nivel de A1 a C1. Si se fallan las dos de un nivel, se para. Aciertos → nivel: 0–1 principiante absoluto, 2–4 A1–A2, 5–6 B1, 7–8 B2, 9–10 C1–C2.
+  - **Corto (6 a 9 años):** 5 preguntas de escuchar y elegir el dibujo, sin escribir y casi sin leer. 4 o 5 aciertos → A1–A2; si no, principiante absoluto.
+  - Propone un nivel y el alumno puede elegir otro. El servidor vuelve a calcular el resultado con las respuestas.
+  - Se guardan solo los aciertos, las preguntas contestadas y el nivel sugerido (`level_tests`), no las respuestas.
+- **Lemon** recibe el nivel, los objetivos y la ayuda en español (opciones fijas, sin texto libre). En menores, solo si el permiso 3 es de la versión `2026-12-v5`, cuyo texto ya lo menciona (aprobado el 2026-12-11); con uno anterior, Lemon responde sin esos datos y la ficha pide volver a darlo. El nivel manda sobre el orientativo de la edad; la edad sigue fijando el tono y la longitud. Con «Bastante al principio», puede añadir una línea «Pista:» en español.
+- **Panel:** la ficha muestra el perfil y el último test. El administrador puede fijar el nivel y pedir que se repita el perfil inicial.
+- **Al guardar se recarga la portada entera** (`window.location.assign`). Next 16 guarda en memoria la portada visitada al entrar, que llevaba a `/empezar`, y una navegación normal la reutilizaba aunque se llamara a `refresh()` y `revalidatePath`. Lo detectaron las pruebas.

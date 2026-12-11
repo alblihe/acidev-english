@@ -21,7 +21,7 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 - La base de datos no deja crear la cuenta de un menor de 14 años sin ese registro.
 - **Si algún día la usan otras familias:** cada familia necesitará su propio tutor que dé el consentimiento. Además, habrá que revisar este documento, el texto del consentimiento y la base legal antes de abrir el acceso.
 
-### Texto del consentimiento, versión `2026-12-v4` (actual)
+### Texto del consentimiento, versión `2026-12-v5` (actual)
 
 Cada permiso tiene su casilla, sin marcar de partida (D-026). Está en `src/lib/consent.ts`.
 
@@ -34,7 +34,7 @@ Cada permiso tiene su casilla, sin marcar de partida (D-026). Está en `src/lib/
 >
 > **2. Voz natural de Lemon.** Autorizo que los mensajes de Lemon que el alumno quiera escuchar se envíen a Microsoft para convertirlos en voz, en la Unión Europea. Pueden repetir algo que haya escrito el alumno. Microsoft indica que no guarda el texto ni el audio. Sin este permiso se usa la voz del dispositivo.
 >
-> **3. Respuestas con inteligencia artificial.** Autorizo que el tema, el tramo de edad y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas de ejemplo.
+> **3. Respuestas con inteligencia artificial.** Autorizo que el tema, el tramo de edad, el nivel de inglés y los objetivos de aprendizaje que haya elegido y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas de ejemplo.
 >
 > **4. Micrófono.** Autorizo que la voz del alumno se grabe cuando pulse el micrófono y se envíe a OpenAI para pasarla a texto, también fuera de la Unión Europea. Acidev English no guarda la grabación, solo el texto que el alumno envíe. OpenAI indica que tampoco la guarda. Sin este permiso, el alumno puede escribir.
 >
@@ -46,9 +46,11 @@ Cada permiso tiene su casilla, sin marcar de partida (D-026). Está en `src/lib/
 - **Retirar el permiso 2, el 3 o el 4:** se aplica en la siguiente petición. Sin el 3, Lemon vuelve a las respuestas de ejemplo; sin el 4, desaparece el botón «Hablar».
 - **Retirar el permiso 1:** retira también los demás y desactiva la cuenta. No se puede reactivar sin volver a darlo.
 
-### Versiones `2026-12-v3` y `2026-12-v2` (anteriores)
+### Versiones `2026-12-v4`, `2026-12-v3` y `2026-12-v2` (anteriores)
 
-Igual que la v4: la v3, sin el permiso 4; la v2, sin el 3 ni el 4. Su permiso 1 sigue siendo válido.
+- **v4:** igual que la v5, pero el permiso 3 no mencionaba el nivel ni los objetivos. Con un permiso 3 de la v4 o anterior, Lemon sigue respondiendo, pero **no se envían a OpenAI el nivel, los objetivos ni la ayuda en español** hasta que el tutor lo vuelva a dar (D-032). La ficha del alumno lo avisa.
+- **v3:** sin el permiso 4. **v2:** sin el 3 ni el 4.
+- En todas, el permiso 1 sigue siendo válido.
 
 ### Versión `2026-12-v1` (anterior)
 
@@ -75,6 +77,8 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 | Mensajes del alumno y respuestas de Lemon | `messages` | Ver y continuar la conversación |
 | Cifras de uso: fecha, proveedor, modelo, tokens y coste, sin contenido | `ai_usage` | Límites diarios, presupuesto y, más adelante, estadísticas |
 | Caracteres leídos con la voz natural: fecha, voz y cantidad, sin contenido | `voice_usage` | Límites de la voz |
+| Nivel de inglés, objetivos de aprendizaje y ayuda en español (opciones fijas, sin texto libre) | `profiles` | Adaptar a Lemon y las actividades (D-032) |
+| Resultado del test de nivel: aciertos, preguntas contestadas y nivel sugerido, sin las respuestas | `level_tests` | Orientar el nivel inicial. Se borra con la cuenta |
 | Segundos grabados con el micrófono: fecha, modelo, segundos y coste, sin el audio ni el texto | `transcription_usage` | Límite diario del micrófono y presupuesto |
 
 - Cada persona puede borrar sus conversaciones. El registro de uso se conserva sin el contenido, porque cuenta para el presupuesto.
@@ -85,7 +89,7 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 Comprobado en la documentación y los contratos oficiales de OpenAI el 2026-12-11 (acuerdo de tratamiento de datos y contrato de servicios, en vigor desde el 2026-01-01).
 
 - **Quién:** adultos, el administrador y los menores con el permiso 3. El resto recibe respuestas de ejemplo, y no se envía nada.
-- **Qué recibe:** el tema, el tramo de edad, las instrucciones de Lemon y los últimos 40 mensajes de la conversación. Nunca el nombre de usuario.
+- **Qué recibe:** el tema, el tramo de edad, el nivel de inglés, los objetivos y la ayuda en español elegidos (D-032; en menores, solo con el permiso 3 de la v5), las instrucciones de Lemon y los últimos 40 mensajes de la conversación. Nunca el nombre de usuario.
 - **Identificador de seguridad:** un resumen SHA-256 del identificador interno de la cuenta, que no permite saber quién es. OpenAI lo pide para detectar abusos sin bloquear la app entera.
 - **Papel de OpenAI:** encargado del tratamiento. Su acuerdo de tratamiento de datos se acepta al usar la API y forma parte del contrato. Para el Espacio Económico Europeo, la otra parte es OpenAI Ireland Ltd.
 - **Dónde:** fuera de la UE, también en Estados Unidos. La transferencia se ampara en las cláusulas contractuales tipo de la Comisión Europea (2021), incluidas en ese acuerdo. El procesamiento en Europa solo está disponible para organizaciones que apruebe su equipo de ventas.
@@ -132,6 +136,3 @@ Comprobado en la documentación oficial de OpenAI el 2026-12-11.
 - **Lo que queda:** las cifras de uso, sin contenido ni vínculo con la persona, para el presupuesto y los topes mensuales.
 - **Conservación:** las conversaciones se guardan hasta que se borren o se elimine la cuenta. No hay borrado automático (decidido el 2026-12-10).
 
-## Pendiente para fases posteriores
-
-- **Test de nivel** (fase 3): revisar aquí qué se guarda del resultado antes de construirlo.

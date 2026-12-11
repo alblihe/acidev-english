@@ -19,7 +19,7 @@ export async function changePassword(
   formData: FormData,
 ): Promise<ChangePasswordState> {
   // La acción vuelve a comprobar la sesión: no se fía del formulario.
-  const profile = await requireUser({ allowPendingPasswordChange: true });
+  const profile = await requireUser({ allowPendingPasswordChange: true, allowPendingOnboarding: true });
   const forced = profile.must_change_password;
 
   const current = String(formData.get("actual") ?? "");

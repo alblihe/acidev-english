@@ -12,6 +12,7 @@ import {
   type ConsentInput,
   type ConsentPurpose,
 } from "@/lib/consent";
+import type { EnglishLevel } from "@/lib/learning";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getActiveConsents, grantConsents, hasActiveConsent, revokeConsents } from "./consents";
 
@@ -173,6 +174,26 @@ export async function updateStudent(
   }
 
   return { ok: true, id };
+}
+
+/** El administrador fija el nivel de inglés (D-032). */
+export async function setStudentLevel(id: string, level: EnglishLevel): Promise<AdminResult> {
+  const { error } = await createAdminClient()
+    .from("profiles")
+    .update({ english_level: level, english_level_source: "admin" })
+    .eq("id", id)
+    .eq("role", "alumno");
+  return error ? { ok: false, error: "No se ha podido guardar el nivel." } : { ok: true, id };
+}
+
+/** Al volver a entrar, el alumno repetirá el perfil inicial, con lo que eligió ya marcado. */
+export async function resetStudentOnboarding(id: string): Promise<AdminResult> {
+  const { error } = await createAdminClient()
+    .from("profiles")
+    .update({ onboarded_at: null })
+    .eq("id", id)
+    .eq("role", "alumno");
+  return error ? { ok: false, error: "No se ha podido pedir el perfil inicial." } : { ok: true, id };
 }
 
 export async function setStudentActive(id: string, active: boolean): Promise<AdminResult> {

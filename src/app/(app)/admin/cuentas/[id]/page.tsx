@@ -6,12 +6,20 @@ import { Fragment, Suspense } from "react";
 import { ageBandLabel, defaultDailyReplies } from "@/lib/accounts";
 import { formatDate, getStudent } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/session";
-import { CONSENT_PERMISSIONS, CURRENT_ACCOUNT_VERSIONS, managedPurposes, permissionsFor } from "@/lib/consent";
+import {
+  AI_PROFILE_VERSIONS,
+  CONSENT_PERMISSIONS,
+  CURRENT_ACCOUNT_VERSIONS,
+  managedPurposes,
+  permissionsFor,
+} from "@/lib/consent";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
 import { GiveConsentForm, WithdrawAccountForm, WithdrawOptionalForm } from "../../_components/ConsentForms";
 import { DeleteAccountForm } from "../../_components/DeleteAccountForm";
 import { EditAccountForm } from "../../_components/EditAccountForm";
 import { DailyLimitForm } from "../../_components/DailyLimitForm";
+import { LevelForm, ResetOnboardingForm } from "../../_components/LearningProfileForms";
+import { goalLabels, levelLabel, spanishHelpLabel } from "@/lib/learning";
 import { ResetPasswordForm } from "../../_components/ResetPasswordForm";
 import styles from "../../admin.module.css";
 
@@ -28,6 +36,8 @@ const NOTICES: Record<string, string> = {
   "sin-microfono": "Permiso retirado. Ya no puede usar el micrófono; puede seguir escribiendo.",
   "sin-permiso": "Permisos retirados y cuenta desactivada. Si quieres eliminar también sus datos, borra la cuenta.",
   limite: "Límite diario guardado.",
+  nivel: "Nivel guardado. Lemon lo usará desde su próxima respuesta.",
+  "perfil-inicial": "Cuando vuelva a entrar, repetirá el perfil inicial con lo que eligió ya marcado.",
   reactivada: "Cuenta reactivada. Ya puede volver a entrar.",
 };
 
@@ -38,6 +48,12 @@ export default function AccountPage({ params, searchParams }: PageProps<"/admin/
     </Suspense>
   );
 }
+
+const LEVEL_SOURCES: Record<string, string> = {
+  alumno: "lo eligió el alumno",
+  test: "según el test",
+  admin: "lo fijaste tú",
+};
 
 function describeConsent(consent: { granted_at: string; consent_text_version: string } | null) {
   if (!consent) return "Sin permiso";
@@ -59,7 +75,10 @@ async function Account({
   const accountIsCurrent = CURRENT_ACCOUNT_VERSIONS.includes(accountConsent?.consent_text_version ?? "");
   const purposes = permissionsFor(student.age_band);
   // Un permiso 1 antiguo se vuelve a pedir con el texto nuevo.
-  const missing = purposes.filter((purpose) => (purpose === "cuenta" ? !accountIsCurrent : !consents[purpose]));
+  const aiIsCurrent = AI_PROFILE_VERSIONS.includes(aiConsent?.consent_text_version ?? "");
+  const missing = purposes.filter((purpose) =>
+    purpose === "cuenta" ? !accountIsCurrent : purpose === "ia" ? !aiIsCurrent : !consents[purpose],
+  );
 
   return (
     <>
@@ -114,6 +133,12 @@ async function Account({
               nuevo: explica quién lee las conversaciones y permite activar la voz natural.
             </p>
           )}
+          {aiConsent && !aiIsCurrent && (
+            <p className={styles.spaced}>
+              El permiso 3 es de un texto anterior. Lemon sigue respondiendo, pero sin tener en cuenta su nivel ni
+              sus objetivos. Para que los use, vuelve a darlo con el texto nuevo.
+            </p>
+          )}
           {missing.length > 0 && (
             <GiveConsentForm id={student.id} ageBand={student.age_band!} purposes={missing} />
           )}
@@ -127,6 +152,31 @@ async function Account({
           {accountConsent && <WithdrawAccountForm id={student.id} username={student.username} />}
         </section>
       )}
+
+      <section className={styles.panel} aria-labelledby="aprendizaje">
+        <h2 id="aprendizaje">Perfil de aprendizaje</h2>
+        <dl className={styles.details}>
+          <dt>Nivel de inglés</dt>
+          <dd>
+            {levelLabel(student.english_level)}
+            {student.english_level_source && ` · ${LEVEL_SOURCES[student.english_level_source] ?? ""}`}
+          </dd>
+          <dt>Objetivos</dt>
+          <dd>{goalLabels(student.learning_goals).join(", ") || "Sin indicar"}</dd>
+          <dt>Ayuda en español</dt>
+          <dd>{spanishHelpLabel(student.spanish_help)}</dd>
+          <dt>Perfil inicial</dt>
+          <dd>{student.onboarded_at ? `Completado el ${formatDate(student.onboarded_at)}` : "Pendiente: lo hará al entrar"}</dd>
+          <dt>Último test de nivel</dt>
+          <dd>
+            {student.lastTest
+              ? `${formatDate(student.lastTest.created_at)}: ${student.lastTest.correct} de ${student.lastTest.answered} aciertos (test ${student.lastTest.kind}), sugiere ${levelLabel(student.lastTest.suggested_level)}`
+              : "No lo ha hecho"}
+          </dd>
+        </dl>
+        <LevelForm id={student.id} level={student.english_level} />
+        {student.onboarded_at && <ResetOnboardingForm id={student.id} />}
+      </section>
 
       <section className={styles.panel} aria-labelledby="conversaciones">
         <h2 id="conversaciones">Conversaciones con Lemon</h2>

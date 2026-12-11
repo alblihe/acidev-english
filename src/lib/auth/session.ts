@@ -34,15 +34,21 @@ export const getCurrentProfile = cache(async (): Promise<Profile | null> => {
 
 /**
  * Exige una sesión con una cuenta activa.
- * Si la cuenta debe cambiar la contraseña, solo deja ver /cambiar-contrasena.
+ * - Si la cuenta debe cambiar la contraseña, solo deja ver /cambiar-contrasena.
+ * - Si un alumno no ha completado el perfil inicial, lo lleva a /empezar (D-032).
  */
-export async function requireUser(options: { allowPendingPasswordChange?: boolean } = {}) {
+export async function requireUser(
+  options: { allowPendingPasswordChange?: boolean; allowPendingOnboarding?: boolean } = {},
+) {
   const profile = await getCurrentProfile();
 
   if (!profile) redirect("/acceso");
   if (!profile.active) redirect("/acceso?motivo=desactivada");
   if (profile.must_change_password && !options.allowPendingPasswordChange) {
     redirect("/cambiar-contrasena");
+  }
+  if (profile.role === "alumno" && !profile.onboarded_at && !options.allowPendingOnboarding) {
+    redirect("/empezar");
   }
 
   return profile;

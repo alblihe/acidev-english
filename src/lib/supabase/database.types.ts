@@ -95,6 +95,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"level_tests": {
+                  Row: {
+                    "answered": number,"correct": number,"created_at": string,"id": number,"kind": string,"suggested_level": string,"total": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answered": number,"correct": number,"created_at"?: string,"id"?: never,"kind": string,"suggested_level": string,"total": number,"user_id": string
+                  }
+                  Update: {
+                    "answered"?: number,"correct"?: number,"created_at"?: string,"id"?: never,"kind"?: string,"suggested_level"?: string,"total"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "level_tests_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"messages": {
                   Row: {
                     "content": string,"conversation_id": string,"created_at": string,"id": number,"kind": string,"provider": string | null,"role": string
@@ -117,14 +137,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"created_at": string,"daily_reply_limit": number | null,"id": string,"must_change_password": boolean,"role": Database["public"]['Enums']["app_role"],"updated_at": string,"username": string
+                    "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"created_at": string,"daily_reply_limit": number | null,"english_level": string | null,"english_level_source": string | null,"id": string,"learning_goals": (string)[],"must_change_password": boolean,"onboarded_at": string | null,"role": Database["public"]['Enums']["app_role"],"spanish_help": string,"updated_at": string,"username": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"daily_reply_limit"?: number | null,"id": string,"must_change_password"?: boolean,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string,"username": string
+                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id": string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username": string
                   }
                   Update: {
-                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"daily_reply_limit"?: number | null,"id"?: string,"must_change_password"?: boolean,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string,"username"?: string
+                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id"?: string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username"?: string
                   }
                   Relationships: [
                     

@@ -7,9 +7,11 @@ import {
   createStudent,
   deleteStudent,
   giveStudentConsents,
+  resetStudentOnboarding,
   resetStudentPassword,
   setStudentDailyLimit,
   setStudentActive,
+  setStudentLevel,
   updateStudent,
   withdrawStudentConsent,
   type AdminResult,
@@ -18,6 +20,7 @@ import { newPasswordSchema } from "@/lib/auth/password";
 import { requireAdmin } from "@/lib/auth/session";
 import { usernameSchema } from "@/lib/auth/username";
 import { ALL_PURPOSES, readConsent, type ConsentInput, type ConsentPurpose } from "@/lib/consent";
+import { isEnglishLevel } from "@/lib/learning";
 
 export type FieldName = "username" | "ageBand" | "password" | "consent" | "limit" | "confirmation";
 
@@ -145,6 +148,32 @@ export async function setDailyLimitAction(
   if (!result.ok) return fromResult(result, { limit: raw });
 
   redirect(`/admin/cuentas/${id}?aviso=limite`);
+}
+
+export async function setLevelAction(
+  id: string,
+  _prev: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  const level = formData.get("nivel");
+  if (!isEnglishLevel(level)) return { error: "Elige un nivel." };
+  const result = await setStudentLevel(id, level);
+  if (!result.ok) return { error: result.error };
+
+  redirect(`/admin/cuentas/${id}?aviso=nivel`);
+}
+
+export async function resetOnboardingAction(
+  id: string,
+  _prev: AdminFormState,
+  _formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  const result = await resetStudentOnboarding(id);
+  if (!result.ok) return { error: result.error };
+
+  redirect(`/admin/cuentas/${id}?aviso=perfil-inicial`);
 }
 
 export async function setActiveAction(

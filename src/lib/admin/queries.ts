@@ -36,7 +36,9 @@ export async function getStudent(id: string) {
   const supabase = await createClient();
   const { data: student } = await supabase
     .from("profiles")
-    .select("id, username, role, age_band, active, must_change_password, created_at, daily_reply_limit")
+    .select(
+      "id, username, role, age_band, active, must_change_password, created_at, daily_reply_limit, english_level, english_level_source, learning_goals, spanish_help, onboarded_at",
+    )
     .eq("id", id)
     .eq("role", "alumno")
     .maybeSingle();
@@ -48,6 +50,14 @@ export async function getStudent(id: string) {
     .eq("student_id", id)
     .is("revoked_at", null);
 
+  const { data: lastTest } = await supabase
+    .from("level_tests")
+    .select("kind, correct, answered, total, suggested_level, created_at")
+    .eq("user_id", id)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
   const active = (purpose: ConsentPurpose) => consents?.find((consent) => consent.purpose === purpose) ?? null;
   return {
     ...student,
@@ -55,6 +65,7 @@ export async function getStudent(id: string) {
     voiceConsent: active("voz_natural"),
     aiConsent: active("ia"),
     micConsent: active("microfono"),
+    lastTest,
   };
 }
 

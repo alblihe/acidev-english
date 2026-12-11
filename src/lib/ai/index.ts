@@ -1,8 +1,8 @@
 import "server-only";
 
-import { hasActiveConsent } from "@/lib/admin/consents";
+import { getActiveConsents, hasActiveConsent } from "@/lib/admin/consents";
 import type { Profile } from "@/lib/auth/session";
-import { permissionsFor } from "@/lib/consent";
+import { AI_PROFILE_VERSIONS, permissionsFor } from "@/lib/consent";
 import { demoTutor } from "./demo";
 import { createOpenAITutor } from "./openai";
 import type { TutorProvider } from "./types";
@@ -24,6 +24,18 @@ export async function getTutorProvider(profile: Profile): Promise<TutorProvider>
   const needsConsent = permissionsFor(profile.age_band).includes("ia");
   if (needsConsent && !(await hasActiveConsent(profile.id, "ia"))) return demoTutor;
   return createOpenAITutor(profile.id);
+}
+
+/**
+ * El nivel, los objetivos y la ayuda en español se envían a la IA si es adulto
+ * o si el permiso 3 de su tutor ya los incluye (versión 2026-12-v5, D-032).
+ */
+export async function canShareLearnerProfile(profile: Profile) {
+  if (!permissionsFor(profile.age_band).includes("ia")) return true;
+  const consents = await getActiveConsents(profile.id);
+  return consents.some(
+    (consent) => consent.purpose === "ia" && AI_PROFILE_VERSIONS.includes(consent.consent_text_version),
+  );
 }
 
 /** Hay una IA real configurada, aunque esta persona no pueda usarla. */

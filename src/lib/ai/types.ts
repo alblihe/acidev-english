@@ -32,6 +32,8 @@ export type TutorRequest = {
   ageBand: AgeBand | null;
   /** Conversación hasta ahora, de la más antigua a la más reciente. */
   history: TutorTurn[];
+  /** Perfil de aprendizaje (D-032). Sin datos personales: solo opciones fijas. */
+  learner?: { level: string | null; goals: string[]; spanishHelp: string };
 };
 
 export type TutorUsage = {
