@@ -13,7 +13,7 @@ import {
   setStudentActive,
   setStudentLevel,
   updateStudent,
-  withdrawStudentConsent,
+  withdrawStudentConsents,
   type AdminResult,
 } from "@/lib/admin/accounts";
 import { newPasswordSchema } from "@/lib/auth/password";
@@ -202,19 +202,33 @@ export async function giveConsentsAction(
   redirect(`/admin/cuentas/${id}?aviso=permisos`);
 }
 
-export async function withdrawConsentAction(
+const WITHDRAWN_NOTICE: Record<ConsentPurpose, string> = {
+  cuenta: "sin-permiso",
+  voz_natural: "sin-voz",
+  ia: "sin-ia",
+  microfono: "sin-microfono",
+};
+
+export async function withdrawConsentsAction(
   id: string,
-  purpose: ConsentPurpose,
   _prev: AdminFormState,
-  _formData: FormData,
+  formData: FormData,
 ): Promise<AdminFormState> {
   await requireAdmin();
-  // Los argumentos de una acción llegan del navegador: no basta con el tipo.
-  if (!ALL_PURPOSES.includes(purpose)) return { error: "Ese permiso no existe." };
-  const result = await withdrawStudentConsent(id, purpose);
+  // Lo que llega del navegador se comprueba aquí: no basta con el tipo.
+  const sent = [...new Set(formData.getAll("permiso").map(String))];
+  const purposes = ALL_PURPOSES.filter((purpose) => sent.includes(purpose));
+  if (purposes.length === 0 || purposes.length !== sent.length) {
+    return { error: "Marca al menos un permiso para retirarlo." };
+  }
+  const result = await withdrawStudentConsents(id, purposes);
   if (!result.ok) return { error: result.error };
 
-  const notice = { cuenta: "sin-permiso", voz_natural: "sin-voz", ia: "sin-ia", microfono: "sin-microfono" }[purpose];
+  const notice = purposes.includes("cuenta")
+    ? WITHDRAWN_NOTICE.cuenta
+    : purposes.length === 1
+      ? WITHDRAWN_NOTICE[purposes[0]]
+      : "sin-varios";
   redirect(`/admin/cuentas/${id}?aviso=${notice}`);
 }
 

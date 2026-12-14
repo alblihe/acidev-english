@@ -4,7 +4,9 @@ import { useActionState } from "react";
 
 import { FormError } from "@/components/forms/FormError";
 import { TextField } from "@/components/forms/TextField";
+import { Icon } from "@/components/Icon";
 import { deleteAccountAction, type AdminFormState } from "../actions";
+import { CancelButton } from "./ActionMenu";
 import styles from "./admin-forms.module.css";
 
 /** Borrado definitivo. Hay que escribir el nombre de usuario para confirmarlo. */
@@ -30,9 +32,11 @@ export function DeleteAccountForm({ id, username }: { id: string; username: stri
         spellCheck={false}
       />
       <div className={styles.actions}>
-        <button type="submit" className="button button-secondary" disabled={pending}>
+        <button type="submit" className="button button-secondary button-small button-danger" disabled={pending}>
+          <Icon name="trash" size={18} />
           {pending ? "Borrando…" : "Borrar para siempre"}
         </button>
+        <CancelButton />
       </div>
     </form>
   );

@@ -55,7 +55,7 @@ test("el tutor lee la conversación de un alumno avisado, sin mezclarla con las 
   await expect(page.getByRole("heading", { level: 1, name: "No encontramos esta página" })).toBeVisible();
 
   await page.goto(`/admin/cuentas/${student.id}`);
-  await page.getByRole("link", { name: "Ver sus conversaciones" }).click();
+  await page.getByRole("link", { name: "Ver conversaciones" }).click();
   await page.getByRole("link", { name: /Mis aficiones/ }).click();
   await expect(page.getByText("Solo lectura")).toBeVisible();
   await expect(page.getByRole("list", { name: "Mensajes de la conversación" })).toContainText("Hi! I'm Lemon");
@@ -82,6 +82,7 @@ test("el límite diario se ajusta por cuenta y se aplica", async ({ page, browse
   await page.goto(`/admin/cuentas/${student.id}`);
 
   const limit = page.getByLabel("Respuestas de Lemon al día");
+  await page.getByRole("button", { name: "Límite diario" }).click();
   await limit.fill("0");
   await page.getByRole("button", { name: "Guardar límite" }).click();
   await expect(page.getByText("Escribe un número entero entre 1 y 200")).toBeVisible();
@@ -90,14 +91,14 @@ test("el límite diario se ajusta por cuenta y se aplica", async ({ page, browse
   await limit.fill("1");
   await page.getByRole("button", { name: "Guardar límite" }).click();
   await expect(page.locator(".alert-success")).toHaveText("Límite diario guardado.");
-  await expect(limit).toHaveValue("1");
+  await expect(page.getByRole("region", { name: "Resumen" })).toContainText("1 respuesta de Lemon (lo fijaste tú)");
 
   await studentPage.getByLabel("Tu mensaje (en inglés si puedes)").fill("Hello");
   await studentPage.getByRole("button", { name: "Enviar" }).click();
   await expect(appAlert(studentPage)).toContainText("¡Mañana seguimos!");
 
   // Vacío: vuelve al límite de su edad.
-  await page.goto(`/admin/cuentas/${student.id}`);
+  await page.goto(`/admin/cuentas/${student.id}?abrir=limite`);
   await limit.fill("");
   await page.getByRole("button", { name: "Guardar límite" }).click();
   await expect(page.locator(".alert-success")).toHaveText("Límite diario guardado.");

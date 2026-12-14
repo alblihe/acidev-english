@@ -275,16 +275,18 @@ export async function giveStudentConsents(actor: Profile, id: string, input: Con
 }
 
 /** Sin el permiso de la cuenta no se puede usar la app: se desactiva y se retiran todos. */
-export async function withdrawStudentConsent(id: string, purpose: ConsentPurpose): Promise<AdminResult> {
+/** Retirar el permiso de la cuenta retira todos y la desactiva: sin él no puede usar la app. */
+export async function withdrawStudentConsents(id: string, purposes: ConsentPurpose[]): Promise<AdminResult> {
   const student = await getStudent(id);
   if (!student) return { ok: false, error: NOT_FOUND };
 
-  if (purpose === "cuenta") {
+  const all = purposes.includes("cuenta");
+  if (all) {
     const result = await setStudentActive(id, false);
     if (!result.ok) return result;
   }
-  if (!(await revokeConsents(id, purpose === "cuenta" ? ALL_PURPOSES : [purpose]))) {
-    return { ok: false, error: "No se ha podido retirar el permiso. Inténtalo de nuevo." };
+  if (!(await revokeConsents(id, all ? ALL_PURPOSES : purposes))) {
+    return { ok: false, error: "No se han podido retirar los permisos. Inténtalo de nuevo." };
   }
   return { ok: true, id };
 }

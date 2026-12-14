@@ -4,8 +4,10 @@ import { useActionState } from "react";
 
 import { FormError } from "@/components/forms/FormError";
 import { PasswordField } from "@/components/forms/PasswordField";
+import { Icon } from "@/components/Icon";
 import { PASSWORD_RULES_TEXT } from "@/lib/auth/password";
 import { resetPasswordAction, type AdminFormState } from "../actions";
+import { CancelButton } from "./ActionMenu";
 import styles from "./admin-forms.module.css";
 
 export function ResetPasswordForm({ id, username }: { id: string; username: string }) {
@@ -25,9 +27,11 @@ export function ResetPasswordForm({ id, username }: { id: string; username: stri
         error={state.fieldErrors?.password}
       />
       <div className={styles.actions}>
-        <button type="submit" className="button button-secondary" disabled={pending}>
+        <button type="submit" className="button button-primary button-small" disabled={pending}>
+          <Icon name="key" size={18} />
           {pending ? "Restableciendo…" : "Restablecer contraseña"}
         </button>
+        <CancelButton />
       </div>
     </form>
   );

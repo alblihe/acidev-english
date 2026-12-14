@@ -48,7 +48,7 @@ async function Usage({ searchParams }: Pick<PageProps<"/admin/uso">, "searchPara
               key={days}
               href={`/admin/uso?dias=${days}`}
               aria-current={days === period ? "page" : undefined}
-              className={`button ${days === period ? "button-primary" : "button-secondary"}`}
+              className={`button button-small ${days === period ? "button-primary" : "button-secondary"}`}
             >
               {days} días
             </Link>
@@ -155,7 +155,7 @@ async function Usage({ searchParams }: Pick<PageProps<"/admin/uso">, "searchPara
                 </details>
               )}
               <p>
-                <Link href={`/admin/cuentas/${person.id}#limite`}>Cambiar el límite de {person.username}</Link>
+                <Link href={`/admin/cuentas/${person.id}?abrir=limite`}>Cambiar el límite de {person.username}</Link>
               </p>
             </section>
           ))}

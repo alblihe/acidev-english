@@ -147,7 +147,8 @@ test("el tutor ve el permiso 4 en la ficha y puede retirarlo", async ({ page }) 
 
   const permissions = page.getByRole("region", { name: "Permisos del tutor" });
   await expect(permissions.getByText("4. Micrófono")).toBeVisible();
-  await permissions.getByRole("button", { name: "Retirar el permiso del micrófono" }).click();
+  await permissions.getByLabel("Seleccionar 4. Micrófono").check();
+  await permissions.getByRole("button", { name: "Retirar seleccionados (1)" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Ya no puede usar el micrófono" })).toBeVisible();
-  await expect(permissions.getByRole("button", { name: "Retirar el permiso del micrófono" })).toHaveCount(0);
+  await expect(permissions.getByLabel("Seleccionar 4. Micrófono")).toHaveCount(0);
 });

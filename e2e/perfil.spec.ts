@@ -164,12 +164,14 @@ test("el alumno cambia su perfil desde Ajustes, y el tutor lo ve y lo ajusta", a
   await expect(section).toContainText("Intermedio alto (B2) · lo eligió el alumno");
   await expect(section).toContainText("No lo ha hecho");
 
+  await section.getByRole("button", { name: "Cambiar nivel" }).click();
   await section.getByLabel("Nivel de inglés").selectOption("a1_a2");
   await section.getByRole("button", { name: "Guardar nivel" }).click();
   await expect(adminPage.getByRole("status")).toContainText("Nivel guardado.");
   await expect(section).toContainText("Principiante (A1–A2) · lo fijaste tú");
 
-  await section.getByRole("button", { name: "Pedir que repita el perfil inicial" }).click();
+  await section.getByRole("button", { name: "Repetir perfil inicial" }).click();
+  await section.getByRole("button", { name: "Pedir que lo repita" }).click();
   await expect(adminPage.getByRole("status")).toContainText("repetirá el perfil inicial");
   await context.close();
 
@@ -200,8 +202,9 @@ test("con el permiso 3 anterior, Lemon no recibe el nivel hasta que el tutor da 
   await adminPage.goto(`/admin/cuentas/${teen.id}`);
   const permissions = adminPage.getByRole("region", { name: "Permisos del tutor" });
   await expect(permissions).toContainText("El permiso 3 es de un texto anterior.");
+  await permissions.getByRole("button", { name: "Dar permisos que faltan" }).click();
   await expect(permissions).toContainText("el nivel de inglés y los objetivos de aprendizaje que haya elegido");
-  await permissions.getByLabel("3. Respuestas con inteligencia artificial").check();
+  await permissions.getByLabel("3. Respuestas con inteligencia artificial", { exact: true }).check();
   await permissions.getByLabel("Declaro que soy madre, padre o tutor legal de este alumno.").check();
   await permissions.getByRole("button", { name: "Guardar permisos" }).click();
   await expect(adminPage.getByRole("status")).toHaveText("Permisos guardados.");

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { Icon } from "@/components/Icon";
 import { ageBandLabel, needsGuardianConsent } from "@/lib/accounts";
 import { listStudents } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/session";
-import { CURRENT_ACCOUNT_VERSIONS } from "@/lib/consent";
+import { AI_PROFILE_VERSIONS, CURRENT_ACCOUNT_VERSIONS } from "@/lib/consent";
 import styles from "./admin.module.css";
 
 export const metadata: Metadata = { title: "Administración" };
@@ -37,10 +38,12 @@ async function AdminContent({ searchParams }: Pick<PageProps<"/admin">, "searchP
           <h1 className={styles.title}>Panel de administración</h1>
         </div>
         <div className={styles.headerLinks}>
-          <Link href="/admin/uso" className="button button-secondary">
+          <Link href="/admin/uso" className="button button-secondary button-small">
+            <Icon name="chart" size={18} />
             Uso y límites
           </Link>
-          <Link href="/admin/cuentas/nueva" className="button button-primary">
+          <Link href="/admin/cuentas/nueva" className="button button-primary button-small">
+            <Icon name="plus" size={18} />
             Crear cuenta
           </Link>
         </div>
@@ -49,6 +52,22 @@ async function AdminContent({ searchParams }: Pick<PageProps<"/admin">, "searchP
 
     </>
   );
+}
+
+type Student = Awaited<ReturnType<typeof listStudents>>[number];
+
+/** Lo que el tutor tiene que revisar en cada cuenta, para no tener que abrirlas todas. */
+function pendingTasks(student: Student) {
+  const tasks: string[] = [];
+  if (needsGuardianConsent(student.age_band) && !CURRENT_ACCOUNT_VERSIONS.includes(student.consentVersion ?? "")) {
+    tasks.push(student.consentVersion ? "Falta aceptar el texto nuevo" : "Falta el consentimiento");
+  }
+  if (student.aiConsentVersion && !AI_PROFILE_VERSIONS.includes(student.aiConsentVersion)) {
+    tasks.push("Permiso 3 con texto anterior");
+  }
+  if (!student.onboarded_at) tasks.push("Perfil inicial sin hacer");
+  if (student.must_change_password) tasks.push("Contraseña temporal sin cambiar");
+  return tasks;
 }
 
 async function AccountList() {
@@ -74,7 +93,7 @@ async function AccountList() {
             <th scope="col">Usuario</th>
             <th scope="col">Tramo de edad</th>
             <th scope="col">Estado</th>
-            <th scope="col">Contraseña</th>
+            <th scope="col">Pendiente</th>
           </tr>
         </thead>
         <tbody>
@@ -83,26 +102,30 @@ async function AccountList() {
               <th scope="row" data-label="Usuario">
                 <Link href={`/admin/cuentas/${student.id}`}>{student.username}</Link>
               </th>
-              <td data-label="Tramo de edad">
-                {ageBandLabel(student.age_band)}
-                {needsGuardianConsent(student.age_band) && !CURRENT_ACCOUNT_VERSIONS.includes(student.consentVersion ?? "") && (
-                  <span className={styles.warning}>
-                    {student.consentVersion ? " · Falta aceptar el texto nuevo" : " · Falta el consentimiento"}
-                  </span>
-                )}
-              </td>
+              <td data-label="Tramo de edad">{ageBandLabel(student.age_band)}</td>
               <td data-label="Estado">
                 <span className={`${styles.status} ${student.active ? styles.active : styles.inactive}`}>
                   {student.active ? "Activa" : "Desactivada"}
                 </span>
               </td>
-              <td data-label="Contraseña">
-                {student.must_change_password ? "Pendiente de cambiar" : "Elegida por el alumno"}
+              <td data-label="Pendiente">
+                <PendingList tasks={pendingTasks(student)} />
               </td>
             </tr>
           ))}
         </tbody>
       </table>
     </section>
+  );
+}
+
+function PendingList({ tasks }: { tasks: string[] }) {
+  if (tasks.length === 0) return <span className={styles.note}>Nada</span>;
+  return (
+    <ul className={styles.pending}>
+      {tasks.map((task) => (
+        <li key={task}>{task}</li>
+      ))}
+    </ul>
   );
 }

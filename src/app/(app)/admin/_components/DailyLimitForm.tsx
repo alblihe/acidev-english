@@ -4,7 +4,9 @@ import { useActionState } from "react";
 
 import { FormError } from "@/components/forms/FormError";
 import { TextField } from "@/components/forms/TextField";
+import { Icon } from "@/components/Icon";
 import { setDailyLimitAction, type AdminFormState } from "../actions";
+import { CancelButton } from "./ActionMenu";
 import styles from "./admin-forms.module.css";
 
 type Props = { id: string; customLimit: number | null; ageDefault: number };
@@ -29,9 +31,11 @@ export function DailyLimitForm({ id, customLimit, ageDefault }: Props) {
         error={state.fieldErrors?.limit}
       />
       <div className={styles.actions}>
-        <button type="submit" className="button button-secondary" disabled={pending}>
+        <button type="submit" className="button button-primary button-small" disabled={pending}>
+          <Icon name="check" size={18} />
           {pending ? "Guardando…" : "Guardar límite"}
         </button>
+        <CancelButton />
       </div>
     </form>
   );

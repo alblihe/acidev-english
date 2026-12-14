@@ -38,6 +38,11 @@ async function openStudent(page: Page, username: string) {
   await expect(page.getByRole("heading", { level: 1, name: username })).toBeVisible();
 }
 
+/** Abre un formulario del menú de acciones de la ficha. */
+async function openAction(page: Page, name: string) {
+  await page.getByRole("button", { name, exact: true }).click();
+}
+
 function formAlert(page: Page) {
   return page.locator(".alert[role=alert]");
 }
@@ -164,6 +169,7 @@ test("cambiar solo una mayúscula del nombre cambia con cuál se entra", async (
   await loginAsAdmin(page);
   await openStudent(page, student.username);
   for (const name of [renamed, renamed.toLowerCase(), renamed]) {
+    await openAction(page, "Editar datos");
     await page.getByLabel("Nombre de usuario").fill(name);
     await page.getByRole("button", { name: "Guardar cambios" }).click();
     await expect(page.getByRole("heading", { level: 1, name, exact: true })).toBeVisible();
@@ -181,6 +187,7 @@ test("editar el nombre de usuario: el alumno entra con el nuevo", async ({ page 
 
   await loginAsAdmin(page);
   await openStudent(page, student.username);
+  await openAction(page, "Editar datos");
   await page.getByLabel("Nombre de usuario").fill(renamed);
   await page.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByRole("status")).toHaveText("Cambios guardados.");
@@ -199,6 +206,7 @@ test("pasar a un tramo de menor de 14 pide consentimiento", async ({ page }) => 
   await openStudent(page, student.username);
 
   // De 14 a 17 solo existe el permiso de la IA, en su propio apartado.
+  await openAction(page, "Editar datos");
   const edit = page.getByRole("region", { name: "Editar datos" });
   await expect(edit.getByText("Sus permisos se cambian en «Permisos del tutor».")).toBeVisible();
   await edit.getByLabel("6 a 9 años").check();
@@ -210,6 +218,7 @@ test("pasar a un tramo de menor de 14 pide consentimiento", async ({ page }) => 
   await edit.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByRole("status")).toHaveText("Cambios guardados.");
   await expect(page.getByText("6 a 9 años", { exact: true }).first()).toBeVisible();
+  await openAction(page, "Editar datos");
   await expect(page.getByText("Sus permisos se cambian en «Permisos del tutor».")).toBeVisible();
 });
 
@@ -219,6 +228,7 @@ test("restablecer la contraseña: la anterior deja de valer y pide cambiarla", a
 
   await loginAsAdmin(page);
   await openStudent(page, student.username);
+  await openAction(page, "Contraseña");
   await page.getByLabel("Nueva contraseña temporal").fill("corta");
   await page.getByRole("button", { name: "Restablecer contraseña" }).click();
   await expect(page.getByText("Tiene que tener al menos 10 caracteres.")).toBeVisible();
@@ -241,15 +251,16 @@ test("desactivar con confirmación y reactivar", async ({ page }) => {
   await openStudent(page, student.username);
 
   // Cancelar no cambia nada.
-  await page.getByRole("button", { name: "Desactivar cuenta" }).click();
+  await openAction(page, "Desactivar");
   await expect(page.getByRole("button", { name: "Sí, desactivar" })).toBeFocused();
-  await page.getByRole("button", { name: "No, cancelar" }).click();
-  await expect(page.getByRole("button", { name: "Desactivar cuenta" })).toBeVisible();
+  await page.getByRole("region", { name: "Desactivar" }).getByRole("button", { name: "Cancelar" }).click();
+  await expect(page.getByRole("button", { name: "Sí, desactivar" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Desactivar", exact: true })).toHaveAttribute("aria-expanded", "false");
 
-  await page.getByRole("button", { name: "Desactivar cuenta" }).click();
+  await openAction(page, "Desactivar");
   await page.getByRole("button", { name: "Sí, desactivar" }).click();
   await expect(page.getByRole("status")).toHaveText("Cuenta desactivada. Ya no puede entrar.");
-  await expect(page.getByRole("button", { name: "Reactivar cuenta" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reactivar", exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Cerrar sesión" }).click();
   await login(page, student.username, student.password);
@@ -257,7 +268,8 @@ test("desactivar con confirmación y reactivar", async ({ page }) => {
 
   await loginAsAdmin(page);
   await openStudent(page, student.username);
-  await page.getByRole("button", { name: "Reactivar cuenta" }).click();
+  await openAction(page, "Reactivar");
+  await page.getByRole("button", { name: "Sí, reactivar" }).click();
   await expect(page.getByRole("status")).toHaveText("Cuenta reactivada. Ya puede volver a entrar.");
 
   await page.getByRole("button", { name: "Cerrar sesión" }).click();
@@ -279,15 +291,17 @@ test("permisos: texto nuevo, voz natural, retirada y reactivación", async ({ pa
   await expect(page.getByRole("row").filter({ hasText: student.username })).toContainText("Falta aceptar el texto nuevo");
   await openStudent(page, student.username);
   const panel = page.getByRole("region", { name: "Permisos del tutor" });
+  await expect(panel.getByRole("button", { name: "Retirar seleccionados (0)" })).toBeDisabled();
+  await openAction(page, "Dar permisos que faltan");
   for (const checkbox of await panel.getByRole("checkbox").all()) await expect(checkbox).not.toBeChecked();
 
   // Solo la voz, sin el permiso 1 ni la declaración: no se guarda nada.
-  await panel.getByLabel("2. Voz natural de Lemon").check();
+  await panel.getByLabel("2. Voz natural de Lemon", { exact: true }).check();
   await panel.getByRole("button", { name: "Guardar permisos" }).click();
   await expect(panel.getByText(/hacen falta el permiso 1/)).toBeVisible();
   expect(await getConsents(student.id)).toEqual(["cuenta prueba vigente"]);
 
-  await panel.getByLabel("1. Cuenta y conversaciones").check();
+  await panel.getByLabel("1. Cuenta y conversaciones", { exact: true }).check();
   await panel.getByLabel(GUARDIAN).check();
   await panel.getByRole("button", { name: "Guardar permisos" }).click();
   await expect(page.getByRole("status")).toHaveText("Permisos guardados.");
@@ -299,31 +313,40 @@ test("permisos: texto nuevo, voz natural, retirada y reactivación", async ({ pa
   expect(await sample()).toBe(200);
 
   // Retirar la voz tiene efecto inmediato, y se puede volver a dar sola.
-  await panel.getByRole("button", { name: "Retirar el permiso de la voz" }).click();
+  await panel.getByLabel("Seleccionar 2. Voz natural de Lemon").check();
+  await panel.getByRole("button", { name: "Retirar seleccionados (1)" }).click();
   await expect(page.getByRole("status")).toContainText("Permiso retirado.");
   expect(await sample()).toBe(403);
-  await expect(panel.getByLabel("1. Cuenta y conversaciones")).toHaveCount(0);
-  await panel.getByLabel("2. Voz natural de Lemon").check();
+  await openAction(page, "Dar permisos que faltan");
+  await expect(panel.getByLabel("1. Cuenta y conversaciones", { exact: true })).toHaveCount(0);
+  await panel.getByLabel("2. Voz natural de Lemon", { exact: true }).check();
   await panel.getByLabel(GUARDIAN).check();
   await panel.getByRole("button", { name: "Guardar permisos" }).click();
   await expect(page.getByRole("status")).toHaveText("Permisos guardados.");
   expect(await sample()).toBe(200);
 
   // Retirar el de la cuenta la desactiva y no deja reactivarla sin permiso.
-  await panel.getByRole("button", { name: "Retirar todos los permisos" }).click();
+  // Marcar el permiso 1 marca también los demás.
+  await panel.getByLabel("Seleccionar 1. Cuenta y conversaciones").check();
+  await expect(panel.getByLabel("Seleccionar 2. Voz natural de Lemon")).toBeChecked();
+  await expect(panel.getByLabel("Seleccionar todos")).toBeChecked();
+  await panel.getByRole("button", { name: "Retirar seleccionados (2)" }).click();
   await panel.getByRole("button", { name: "Sí, retirar y desactivar" }).click();
   await expect(page.getByRole("status")).toContainText("Permisos retirados y cuenta desactivada.");
   expect((await getConsents(student.id)).filter((row) => row.endsWith("vigente"))).toEqual([]);
   await studentPage.goto("/");
   await expect(studentPage).toHaveURL(/\/acceso/);
-  await page.getByRole("button", { name: "Reactivar cuenta" }).click();
+  await openAction(page, "Reactivar");
+  await page.getByRole("button", { name: "Sí, reactivar" }).click();
   await expect(formAlert(page)).toHaveText("Antes de reactivarla, da el permiso 1 en «Permisos del tutor».");
 
-  await panel.getByLabel("1. Cuenta y conversaciones").check();
+  // Sin el permiso 1, el formulario para darlos ya está abierto.
+  await panel.getByLabel("1. Cuenta y conversaciones", { exact: true }).check();
   await panel.getByLabel(GUARDIAN).check();
   await panel.getByRole("button", { name: "Guardar permisos" }).click();
   await expect(page.getByRole("status")).toHaveText("Permisos guardados.");
-  await page.getByRole("button", { name: "Reactivar cuenta" }).click();
+  await openAction(page, "Reactivar");
+  await page.getByRole("button", { name: "Sí, reactivar" }).click();
   await expect(page.getByRole("status")).toContainText("Cuenta reactivada.");
   await context.close();
 });
@@ -359,6 +382,7 @@ test("borrar una cuenta: pide el nombre, elimina sus datos y deja el uso anónim
 
   await loginAsAdmin(page);
   await openStudent(page, student.username);
+  await openAction(page, "Borrar la cuenta");
   const panel = page.getByRole("region", { name: "Borrar la cuenta" });
   await panel.getByRole("textbox").fill(other.username);
   await panel.getByRole("button", { name: "Borrar para siempre" }).click();

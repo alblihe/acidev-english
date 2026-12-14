@@ -21,6 +21,18 @@ const PATHS = {
   ),
   mic: <path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0V6ZM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" />,
   stop: <path d="M7 7h10v10H7V7Z" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  check: <path d="m5 12 5 5L20 7" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  edit: <path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4" />,
+  key: <path d="M8 15a4 4 0 1 1 3.5-6H21v3h-2v3h-3v-3h-4.5A4 4 0 0 1 8 15ZM7 11h.01" />,
+  power: <path d="M12 3v8M7 6.3a8 8 0 1 0 10 0" />,
+  refresh: <path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4" />,
+  trash: <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />,
+  shield: <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3ZM9 12l2 2 4-4" />,
+  gauge: <path d="M4 18a8 8 0 1 1 16 0M12 18l4-6M4 18h16" />,
+  chart: <path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6" />,
+  level: <path d="M5 20v-4M10 20v-8M15 20V8M20 20V4" />,
   game: (
     <path d="M8 8h8a5 5 0 0 1 4.5 7.2l-1 2A2 2 0 0 1 16 18l-2-2h-4l-2 2a2 2 0 0 1-3.5-.8l-1-2A5 5 0 0 1 8 8ZM7 12v3M5.5 13.5h3M16 12h.01M18 14h.01" />
   ),

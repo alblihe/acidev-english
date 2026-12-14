@@ -113,6 +113,7 @@ test("un menor sin el permiso 3 sigue en modo demostración y no envía nada", a
   await adminPage.goto(`/admin/cuentas/${teen.id}`);
   const panel = adminPage.getByRole("region", { name: "Permisos del tutor" });
   // Permisos 3 y 4, más la declaración del tutor.
+  await panel.getByRole("button", { name: "Dar permisos que faltan" }).click();
   await expect(panel.getByRole("checkbox")).toHaveCount(3);
   await panel.getByLabel("3. Respuestas con inteligencia artificial").check();
   await panel.getByRole("button", { name: "Guardar permisos" }).click();
@@ -131,7 +132,8 @@ test("un menor sin el permiso 3 sigue en modo demostración y no envía nada", a
   expect((await openaiRequests())[0].body.instructions).toContain("14 to 17 years old");
 
   // Al retirarlo, vuelve el modo demostración en la siguiente respuesta.
-  await adminPage.getByRole("button", { name: "Retirar el permiso de la IA" }).click();
+  await panel.getByLabel("Seleccionar 3. Respuestas con inteligencia artificial").check();
+  await panel.getByRole("button", { name: "Retirar seleccionados (1)" }).click();
   await expect(adminPage.getByRole("status")).toContainText("Lemon solo dará respuestas de ejemplo");
   await write(page, "And you?");
   await expect(messages(page)).toHaveCount(5);

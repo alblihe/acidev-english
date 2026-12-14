@@ -4,8 +4,10 @@ import { useActionState } from "react";
 
 import { FormError } from "@/components/forms/FormError";
 import { TextField } from "@/components/forms/TextField";
+import { Icon } from "@/components/Icon";
 import type { ConsentPurpose } from "@/lib/consent";
 import { updateAccountAction, type AdminFormState } from "../actions";
+import { CancelButton } from "./ActionMenu";
 import { AgeBandFieldset } from "./AgeBandFieldset";
 import styles from "./admin-forms.module.css";
 
@@ -50,9 +52,11 @@ export function EditAccountForm({ id, username, ageBand, managed }: Props) {
       </div>
 
       <div className={styles.actions}>
-        <button type="submit" className="button button-primary" disabled={pending}>
+        <button type="submit" className="button button-primary button-small" disabled={pending}>
+          <Icon name="check" size={18} />
           {pending ? "Guardando…" : "Guardar cambios"}
         </button>
+        <CancelButton />
       </div>
     </form>
   );

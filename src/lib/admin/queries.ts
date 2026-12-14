@@ -13,22 +13,31 @@ export async function listStudents() {
   const [{ data: students, error }, { data: consents }] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, username, age_band, active, must_change_password, created_at, daily_reply_limit")
+      .select("id, username, age_band, active, must_change_password, created_at, daily_reply_limit, onboarded_at")
       .eq("role", "alumno")
       .order("username"),
     supabase
       .from("guardian_consents")
-      .select("student_id, consent_text_version")
-      .eq("purpose", "cuenta")
+      .select("student_id, purpose, consent_text_version")
+      .in("purpose", ["cuenta", "ia"])
       .is("revoked_at", null),
   ]);
 
   if (error) throw new Error("No se han podido cargar las cuentas.");
-  const versions = new Map((consents ?? []).map((consent) => [consent.student_id, consent.consent_text_version]));
+  const versionOf = (purpose: string) =>
+    new Map(
+      (consents ?? [])
+        .filter((consent) => consent.purpose === purpose)
+        .map((consent) => [consent.student_id, consent.consent_text_version]),
+    );
+  const account = versionOf("cuenta");
+  const ai = versionOf("ia");
   return (students ?? []).map((student) => ({
     ...student,
     /** Versión del texto aceptado para la cuenta, o null si no hay permiso vigente. */
-    consentVersion: versions.get(student.id) ?? null,
+    consentVersion: account.get(student.id) ?? null,
+    /** Versión del permiso de la IA, o null si no lo tiene. */
+    aiConsentVersion: ai.get(student.id) ?? null,
   }));
 }
 

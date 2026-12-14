@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Fragment, Suspense } from "react";
+import { Suspense } from "react";
 
+import { Icon } from "@/components/Icon";
 import { ageBandLabel, defaultDailyReplies } from "@/lib/accounts";
 import { formatDate, getStudent } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/session";
@@ -14,7 +15,8 @@ import {
   permissionsFor,
 } from "@/lib/consent";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
-import { GiveConsentForm, WithdrawAccountForm, WithdrawOptionalForm } from "../../_components/ConsentForms";
+import { ActionMenu } from "../../_components/ActionMenu";
+import { GiveConsentForm, WithdrawConsentsForm } from "../../_components/ConsentForms";
 import { DeleteAccountForm } from "../../_components/DeleteAccountForm";
 import { EditAccountForm } from "../../_components/EditAccountForm";
 import { DailyLimitForm } from "../../_components/DailyLimitForm";
@@ -35,6 +37,7 @@ const NOTICES: Record<string, string> = {
   "sin-voz": "Permiso retirado. Ahora usa la voz de su dispositivo.",
   "sin-microfono": "Permiso retirado. Ya no puede usar el micrófono; puede seguir escribiendo.",
   "sin-permiso": "Permisos retirados y cuenta desactivada. Si quieres eliminar también sus datos, borra la cuenta.",
+  "sin-varios": "Permisos retirados. La cuenta sigue funcionando con lo que queda autorizado.",
   limite: "Límite diario guardado.",
   nivel: "Nivel guardado. Lemon lo usará desde su próxima respuesta.",
   "perfil-inicial": "Cuando vuelva a entrar, repetirá el perfil inicial con lo que eligió ya marcado.",
@@ -65,7 +68,7 @@ async function Account({
   searchParams,
 }: Pick<PageProps<"/admin/cuentas/[id]">, "params" | "searchParams">) {
   await requireAdmin();
-  const [{ id }, { aviso }] = await Promise.all([params, searchParams]);
+  const [{ id }, { aviso, abrir }] = await Promise.all([params, searchParams]);
   const student = await getStudent(id);
   if (!student) notFound();
 
@@ -79,6 +82,15 @@ async function Account({
   const missing = purposes.filter((purpose) =>
     purpose === "cuenta" ? !accountIsCurrent : purpose === "ia" ? !aiIsCurrent : !consents[purpose],
   );
+
+  const limit = student.daily_reply_limit ?? defaultDailyReplies(student.age_band);
+  const rows = CONSENT_PERMISSIONS.filter(({ purpose }) => purposes.includes(purpose)).map(({ purpose, title }) => ({
+    purpose,
+    title,
+    status: describeConsent(consents[purpose]),
+    given: Boolean(consents[purpose]),
+  }));
+  const opened = typeof abrir === "string" ? abrir : undefined;
 
   return (
     <>
@@ -99,9 +111,15 @@ async function Account({
           </span>
           <h1 className={styles.title}>{student.username}</h1>
         </div>
-        <span className={`${styles.status} ${student.active ? styles.active : styles.inactive}`}>
-          {student.active ? "Activa" : "Desactivada"}
-        </span>
+        <div className={styles.headerActions}>
+          <span className={`${styles.status} ${student.active ? styles.active : styles.inactive}`}>
+            {student.active ? "Activa" : "Desactivada"}
+          </span>
+          <Link href={`/admin/cuentas/${student.id}/conversaciones`} className="button button-secondary button-small">
+            <Icon name="chat" size={18} />
+            Ver conversaciones
+          </Link>
+        </div>
       </div>
 
       <section className={styles.panel} aria-labelledby="resumen">
@@ -111,6 +129,11 @@ async function Account({
           <dd>{ageBandLabel(student.age_band)}</dd>
           <dt>Contraseña</dt>
           <dd>{student.must_change_password ? "Temporal, pendiente de cambiar" : "Elegida por el alumno"}</dd>
+          <dt>Límite diario</dt>
+          <dd>
+            {limit} {limit === 1 ? "respuesta" : "respuestas"} de Lemon
+            {student.daily_reply_limit === null ? " (el de su edad)" : " (lo fijaste tú)"}
+          </dd>
           <dt>Cuenta creada</dt>
           <dd>{formatDate(student.created_at)}</dd>
         </dl>
@@ -119,14 +142,7 @@ async function Account({
       {purposes.length > 0 && (
         <section className={styles.panel} aria-labelledby="permisos">
           <h2 id="permisos">Permisos del tutor</h2>
-          <dl className={styles.details}>
-            {CONSENT_PERMISSIONS.filter(({ purpose }) => purposes.includes(purpose)).map(({ purpose, title }) => (
-              <Fragment key={purpose}>
-                <dt>{title}</dt>
-                <dd>{describeConsent(consents[purpose])}</dd>
-              </Fragment>
-            ))}
-          </dl>
+          <WithdrawConsentsForm id={student.id} username={student.username} rows={rows} />
           {accountConsent && !accountIsCurrent && (
             <p className={styles.spaced}>
               Aceptaste un texto anterior. La cuenta sigue funcionando, pero conviene que leas y aceptes el
@@ -140,16 +156,19 @@ async function Account({
             </p>
           )}
           {missing.length > 0 && (
-            <GiveConsentForm id={student.id} ageBand={student.age_band!} purposes={missing} />
+            <ActionMenu
+              label="Dar permisos"
+              defaultOpen={(purposes.includes("cuenta") && !accountConsent) || opened === "permisos" ? "permisos" : undefined}
+              items={[
+                {
+                  key: "permisos",
+                  label: "Dar permisos que faltan",
+                  icon: "shield",
+                  content: <GiveConsentForm id={student.id} ageBand={student.age_band!} purposes={missing} />,
+                },
+              ]}
+            />
           )}
-          {voiceConsent && (
-            <WithdrawOptionalForm id={student.id} purpose="voz_natural" label="Retirar el permiso de la voz" />
-          )}
-          {aiConsent && <WithdrawOptionalForm id={student.id} purpose="ia" label="Retirar el permiso de la IA" />}
-          {micConsent && (
-            <WithdrawOptionalForm id={student.id} purpose="microfono" label="Retirar el permiso del micrófono" />
-          )}
-          {accountConsent && <WithdrawAccountForm id={student.id} username={student.username} />}
         </section>
       )}
 
@@ -174,50 +193,82 @@ async function Account({
               : "No lo ha hecho"}
           </dd>
         </dl>
-        <LevelForm id={student.id} level={student.english_level} />
-        {student.onboarded_at && <ResetOnboardingForm id={student.id} />}
-      </section>
-
-      <section className={styles.panel} aria-labelledby="conversaciones">
-        <h2 id="conversaciones">Conversaciones con Lemon</h2>
-        <p>Como tutor puedes leerlas, sin cambiarlas. El alumno ve un aviso en cada una.</p>
-        <Link href={`/admin/cuentas/${student.id}/conversaciones`} className="button button-secondary">
-          Ver sus conversaciones
-        </Link>
-      </section>
-
-      <section className={styles.panel} aria-labelledby="limite">
-        <h2 id="limite">Límite diario</h2>
-        <DailyLimitForm
-          id={student.id}
-          customLimit={student.daily_reply_limit}
-          ageDefault={defaultDailyReplies(student.age_band)}
+        <ActionMenu
+          label="Acciones del perfil de aprendizaje"
+          defaultOpen={opened}
+          items={[
+            {
+              key: "nivel",
+              label: "Cambiar nivel",
+              icon: "level",
+              content: <LevelForm id={student.id} level={student.english_level} />,
+            },
+            ...(student.onboarded_at
+              ? [
+                  {
+                    key: "perfil-inicial",
+                    label: "Repetir perfil inicial",
+                    icon: "refresh" as const,
+                    content: <ResetOnboardingForm id={student.id} />,
+                  },
+                ]
+              : []),
+          ]}
         />
       </section>
 
-      <section className={styles.panel} aria-labelledby="datos">
-        <h2 id="datos">Editar datos</h2>
-        <EditAccountForm
-          id={student.id}
-          username={student.username}
-          ageBand={student.age_band}
-          managed={managedPurposes(student.age_band, Boolean(accountConsent))}
+      <section className={styles.panel} aria-labelledby="acciones">
+        <h2 id="acciones">Acciones de la cuenta</h2>
+        <ActionMenu
+          label="Acciones de la cuenta"
+          defaultOpen={opened}
+          items={[
+            {
+              key: "datos",
+              label: "Editar datos",
+              icon: "edit",
+              content: (
+                <EditAccountForm
+                  id={student.id}
+                  username={student.username}
+                  ageBand={student.age_band}
+                  managed={managedPurposes(student.age_band, Boolean(accountConsent))}
+                />
+              ),
+            },
+            {
+              key: "limite",
+              label: "Límite diario",
+              icon: "gauge",
+              content: (
+                <DailyLimitForm
+                  id={student.id}
+                  customLimit={student.daily_reply_limit}
+                  ageDefault={defaultDailyReplies(student.age_band)}
+                />
+              ),
+            },
+            {
+              key: "contrasena",
+              label: "Contraseña",
+              icon: "key",
+              content: <ResetPasswordForm id={student.id} username={student.username} />,
+            },
+            {
+              key: "estado",
+              label: student.active ? "Desactivar" : "Reactivar",
+              icon: student.active ? "power" : "refresh",
+              content: <AccountStatusForm id={student.id} username={student.username} active={student.active} />,
+            },
+            {
+              key: "borrar",
+              label: "Borrar la cuenta",
+              icon: "trash",
+              danger: true,
+              content: <DeleteAccountForm id={student.id} username={student.username} />,
+            },
+          ]}
         />
-      </section>
-
-      <section className={styles.panel} aria-labelledby="contrasena">
-        <h2 id="contrasena">Restablecer contraseña</h2>
-        <ResetPasswordForm id={student.id} username={student.username} />
-      </section>
-
-      <section className={styles.panel} aria-labelledby="estado">
-        <h2 id="estado">Estado de la cuenta</h2>
-        <AccountStatusForm id={student.id} username={student.username} active={student.active} />
-      </section>
-
-      <section className={styles.panel} aria-labelledby="borrar">
-        <h2 id="borrar">Borrar la cuenta</h2>
-        <DeleteAccountForm id={student.id} username={student.username} />
       </section>
     </>
   );

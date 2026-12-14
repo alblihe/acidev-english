@@ -402,3 +402,14 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Lemon** recibe el nivel, los objetivos y la ayuda en español (opciones fijas, sin texto libre). En menores, solo si el permiso 3 es de la versión `2026-12-v5`, cuyo texto ya lo menciona (aprobado el 2026-12-11); con uno anterior, Lemon responde sin esos datos y la ficha pide volver a darlo. El nivel manda sobre el orientativo de la edad; la edad sigue fijando el tono y la longitud. Con «Bastante al principio», puede añadir una línea «Pista:» en español.
 - **Panel:** la ficha muestra el perfil y el último test. El administrador puede fijar el nivel y pedir que se repita el perfil inicial.
 - **Al guardar se recarga la portada entera** (`window.location.assign`). Next 16 guarda en memoria la portada visitada al entrar, que llevaba a `/empezar`, y una navegación normal la reutilizaba aunque se llamara a `refresh()` y `revalidatePath`. Lo detectaron las pruebas.
+
+## D-033 · Panel de administración más simple
+
+**Fecha:** 2026-12-14 · **Estado:** aceptada; publicada el 2026-12-14
+
+- **Ficha del alumno en 4 bloques** (antes 9): Resumen (con el límite diario), Permisos del tutor, Perfil de aprendizaje y Acciones de la cuenta. «Ver conversaciones» pasa a la cabecera.
+- **Acciones plegables,** como en el prototipo: una fila de botones pequeños con icono (Editar datos, Límite diario, Contraseña, Desactivar/Reactivar, Borrar la cuenta). Cada uno abre su formulario debajo, solo uno a la vez, con «Cancelar». Igual para «Cambiar nivel» y «Repetir perfil inicial». `?abrir=limite` abre uno al llegar (lo usa «Uso y límites»).
+- **Permisos con casillas:** se marcan uno a uno o con «Seleccionar todos» y se retiran a la vez con «Retirar seleccionados (n)», desactivado sin nada marcado. Marcar el permiso 1 marca todos, porque sin él la cuenta no funciona, y pide confirmación antes de desactivarla. Retirar el 2, el 3 o el 4 no pide confirmación, como antes. Dar permisos sigue mostrando el texto completo, plegado en «Dar permisos que faltan»; se abre solo si a un menor de 14 le falta el permiso 1.
+- **Lista de cuentas con columna «Pendiente»:** consentimiento que falta o con texto anterior, permiso 3 con texto anterior, perfil inicial sin hacer y contraseña temporal sin cambiar. Sustituye a la columna «Contraseña».
+- **Botones compactos** (`button-small`, 40 px de alto) en todo el panel. La app de los alumnos no cambia.
+- Sin cambios en la base de datos ni en los textos legales.

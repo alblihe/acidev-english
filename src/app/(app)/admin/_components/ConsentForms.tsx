@@ -3,13 +3,15 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 
 import { FormError } from "@/components/forms/FormError";
+import { Icon } from "@/components/Icon";
 import type { AgeBand } from "@/lib/accounts";
 import type { ConsentPurpose } from "@/lib/consent";
-import { giveConsentsAction, withdrawConsentAction, type AdminFormState } from "../actions";
+import { giveConsentsAction, withdrawConsentsAction, type AdminFormState } from "../actions";
+import { CancelButton } from "./ActionMenu";
 import { ConsentFields } from "./ConsentFields";
 import styles from "./admin-forms.module.css";
 
-/** Da los permisos que faltan. */
+/** Da los permisos que faltan, con su texto completo: hay que leerlo antes de aceptarlo. */
 export function GiveConsentForm({ id, ageBand, purposes }: { id: string; ageBand: AgeBand; purposes: ConsentPurpose[] }) {
   const [state, action, pending] = useActionState<AdminFormState, FormData>(
     giveConsentsAction.bind(null, id),
@@ -17,7 +19,7 @@ export function GiveConsentForm({ id, ageBand, purposes }: { id: string; ageBand
   );
 
   return (
-    <form action={action} noValidate className={styles.spaced}>
+    <form action={action} noValidate>
       <FormError message={state.error} state={state} />
       <ConsentFields
         key={JSON.stringify(state.values ?? {})}
@@ -26,65 +28,162 @@ export function GiveConsentForm({ id, ageBand, purposes }: { id: string; ageBand
         values={state.values?.consent}
         error={state.fieldErrors?.consent}
       />
-      <button type="submit" className="button button-primary" disabled={pending}>
-        {pending ? "Guardando…" : "Guardar permisos"}
-      </button>
+      <div className={styles.actions}>
+        <button type="submit" className="button button-primary button-small" disabled={pending}>
+          <Icon name="check" size={18} />
+          {pending ? "Guardando…" : "Guardar permisos"}
+        </button>
+        <CancelButton />
+      </div>
     </form>
   );
 }
 
-/** Retirar un permiso opcional: tiene efecto en la siguiente petición. */
-export function WithdrawOptionalForm({ id, purpose, label }: { id: string; purpose: ConsentPurpose; label: string }) {
+export type PermissionRow = { purpose: ConsentPurpose; title: string; status: string; given: boolean };
+
+/**
+ * Lista de permisos con casillas para retirar varios a la vez.
+ * Sin el permiso 1 la cuenta no funciona: marcarlo marca todos y pide confirmación.
+ */
+export function WithdrawConsentsForm({ id, username, rows }: { id: string; username: string; rows: PermissionRow[] }) {
   const [state, action, pending] = useActionState<AdminFormState, FormData>(
-    withdrawConsentAction.bind(null, id, purpose),
+    withdrawConsentsAction.bind(null, id),
     {},
   );
-
-  return (
-    <form action={action} className={styles.spaced}>
-      <FormError message={state.error} state={state} />
-      <button type="submit" className="button button-secondary" disabled={pending}>
-        {pending ? "Retirando…" : label}
-      </button>
-    </form>
-  );
-}
-
-/** Retirar el permiso de la cuenta la desactiva, así que pide confirmación. */
-export function WithdrawAccountForm({ id, username }: { id: string; username: string }) {
-  const [state, action, pending] = useActionState<AdminFormState, FormData>(
-    withdrawConsentAction.bind(null, id, "cuenta"),
-    {},
-  );
+  const [selected, setSelected] = useState<ConsentPurpose[]>([]);
   const [confirming, setConfirming] = useState(false);
+  const selectAllRef = useRef<HTMLInputElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
+
+  const given = rows.filter((row) => row.given).map((row) => row.purpose);
+  const accountSelected = selected.includes("cuenta");
+  // Con el permiso 1 marcado se retiran todos, aunque alguno esté desmarcado.
+  const toWithdraw = accountSelected ? given : selected;
+  const allSelected = given.length > 0 && toWithdraw.length === given.length;
+
+  useEffect(() => {
+    if (selectAllRef.current) selectAllRef.current.indeterminate = toWithdraw.length > 0 && !allSelected;
+  }, [toWithdraw.length, allSelected]);
 
   useEffect(() => {
     if (confirming) confirmRef.current?.focus();
   }, [confirming]);
 
+  function toggle(purpose: ConsentPurpose, checked: boolean) {
+    setConfirming(false);
+    setSelected((current) => (checked ? [...current, purpose] : current.filter((item) => item !== purpose)));
+  }
+
+  function toggleAll(checked: boolean) {
+    setConfirming(false);
+    setSelected(checked ? given : []);
+  }
+
   return (
-    <form action={action} className={styles.spaced}>
+    <form action={action}>
       <FormError message={state.error} state={state} />
-      {!confirming ? (
-        <button type="button" className="button button-secondary" onClick={() => setConfirming(true)}>
-          Retirar todos los permisos
-        </button>
-      ) : (
+      {toWithdraw.map((purpose) => (
+        <input key={purpose} type="hidden" name="permiso" value={purpose} />
+      ))}
+
+      {given.length > 1 && (
+        <label className={`${styles.checkbox} ${styles.selectAll}`}>
+          <input
+            ref={selectAllRef}
+            type="checkbox"
+            checked={allSelected}
+            onChange={(event) => toggleAll(event.target.checked)}
+          />
+          Seleccionar todos
+        </label>
+      )}
+
+      <ul className={`${styles.permissionList} ${given.length > 1 ? styles.spaced : ""}`}>
+        {rows.map((row) => {
+          const inputId = `retirar-${row.purpose}`;
+          const implied = accountSelected && row.purpose !== "cuenta";
+          return (
+            <li key={row.purpose} className={styles.permissionRow}>
+              {row.given ? (
+                <input
+                  id={inputId}
+                  type="checkbox"
+                  checked={toWithdraw.includes(row.purpose)}
+                  disabled={implied}
+                  aria-describedby={`${inputId}-estado`}
+                  onChange={(event) => toggle(row.purpose, event.target.checked)}
+                />
+              ) : (
+                <span />
+              )}
+              {row.given ? (
+                <label htmlFor={inputId}>
+                  <span className="visually-hidden">Seleccionar </span>
+                  {row.title}
+                </label>
+              ) : (
+                <span className={styles.permissionTitle}>{row.title}</span>
+              )}
+              <span id={`${inputId}-estado`} className={styles.permissionStatus}>
+                {row.status}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+
+      {accountSelected && given.length > 1 && (
+        <p className={styles.spaced}>Sin el permiso 1 no puede usar la app, así que se retiran todos.</p>
+      )}
+
+      {confirming ? (
         <div className={`alert alert-error ${styles.confirm}`} role="group" aria-label="Confirmar retirada">
           <p>
-            Sin el permiso 1, {username} no puede usar la app: la cuenta se desactivará. Sus datos se
-            conservan hasta que la borres.
+            Sin el permiso 1, {username} no puede usar la app: la cuenta se desactivará. Sus datos se conservan hasta
+            que la borres.
           </p>
           <div className={styles.actions}>
-            <button ref={confirmRef} type="submit" className="button button-primary" disabled={pending}>
+            <button ref={confirmRef} type="submit" className="button button-primary button-small" disabled={pending}>
+              <Icon name="check" size={18} />
               {pending ? "Retirando…" : "Sí, retirar y desactivar"}
             </button>
-            <button type="button" className="button button-secondary" onClick={() => setConfirming(false)}>
+            <button type="button" className="button button-secondary button-small" onClick={() => setConfirming(false)}>
+              <Icon name="close" size={18} />
               No, cancelar
             </button>
           </div>
         </div>
+      ) : (
+        given.length > 0 && (
+          <div className={styles.selectionBar}>
+            <span className={styles.permissionStatus} aria-live="polite">
+              {toWithdraw.length === 0
+                ? "Marca los permisos que quieras retirar."
+                : toWithdraw.length === 1
+                  ? "1 permiso marcado."
+                  : `${toWithdraw.length} permisos marcados.`}
+            </span>
+            {accountSelected ? (
+              <button
+                type="button"
+                className="button button-secondary button-small button-danger"
+                onClick={() => setConfirming(true)}
+              >
+                <Icon name="close" size={18} />
+                Retirar seleccionados ({toWithdraw.length})
+              </button>
+            ) : (
+              <button
+                type="submit"
+                className="button button-secondary button-small button-danger"
+                disabled={pending || toWithdraw.length === 0}
+              >
+                <Icon name="close" size={18} />
+                {pending ? "Retirando…" : `Retirar seleccionados (${toWithdraw.length})`}
+              </button>
+            )}
+          </div>
+        )
       )}
     </form>
   );

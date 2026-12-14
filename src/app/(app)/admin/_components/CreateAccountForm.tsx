@@ -6,6 +6,7 @@ import { useActionState } from "react";
 import { FormError } from "@/components/forms/FormError";
 import { PasswordField } from "@/components/forms/PasswordField";
 import { TextField } from "@/components/forms/TextField";
+import { Icon } from "@/components/Icon";
 import { PASSWORD_RULES_TEXT } from "@/lib/auth/password";
 import { createAccountAction, type AdminFormState } from "../actions";
 import { AgeBandFieldset } from "./AgeBandFieldset";
@@ -51,10 +52,14 @@ export function CreateAccountForm() {
       />
 
       <div className={styles.actions}>
-        <button type="submit" className="button button-primary" disabled={pending}>
+        <button type="submit" className="button button-primary button-small" disabled={pending}>
+          <Icon name="plus" size={18} />
           {pending ? "Creando…" : "Crear cuenta"}
         </button>
-        <Link href="/admin">Cancelar</Link>
+        <Link href="/admin" className="button button-secondary button-small">
+          <Icon name="close" size={18} />
+          Cancelar
+        </Link>
       </div>
     </form>
   );

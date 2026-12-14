@@ -251,6 +251,29 @@ textarea {
   width: 100%;
 }
 
+.button svg {
+  flex: none;
+}
+
+/* Botones compactos del panel de administración: 40px de alto, por encima del mínimo de 24px. */
+.button-small {
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.button-secondary[aria-expanded="true"] {
+  border-color: var(--color-lime);
+  background: var(--color-lime-bg);
+}
+
+.button-danger {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger);
+}
+
 .link-button {
   padding: 0;
   border: 0;
