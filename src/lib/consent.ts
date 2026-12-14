@@ -2,7 +2,8 @@ import type { AgeBand } from "@/lib/accounts";
 
 /**
  * Permisos del tutor para menores de edad (D-026, D-030 y D-031).
- * Si cambia cualquier texto, sube la versión y guárdala en docs/PRIVACIDAD.md.
+ * Si cambia cualquier texto, sube la versión, guárdala en docs/PRIVACIDAD.md y
+ * añade el texto anterior a PREVIOUS_TEXTS (más abajo), para que la ficha lo siga enseñando.
  */
 
 export const CONSENT_VERSION = "2026-12-v5";
@@ -74,6 +75,43 @@ export const CONSENT_RIGHTS =
 
 export const GUARDIAN_FIELD = "soy_tutor";
 export const GUARDIAN_STATEMENT = "Declaro que soy madre, padre o tutor legal de este alumno.";
+
+/* ---------- Textos de versiones anteriores ---------- */
+
+const PREFIX = "2026-12-v";
+
+/** Primera versión en la que existe cada permiso. */
+const FIRST_VERSION: Record<ConsentPurpose, number> = { cuenta: 1, voz_natural: 2, ia: 3, microfono: 4 };
+
+/** Permiso 3 de la v3 y la v4: aún no mencionaba el nivel ni los objetivos. */
+const AI_TEXT_V3 =
+  "Autorizo que el tema, el tramo de edad y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas de ejemplo.";
+
+/**
+ * Solo los textos que cambiaron, sacados del historial de git (D-034). Si una
+ * versión no está aquí, su texto es el actual.
+ */
+const PREVIOUS_TEXTS: Partial<Record<ConsentPurpose, Record<string, { text: string; statement?: string }>>> = {
+  cuenta: {
+    "2026-12-v1": {
+      text: "Como madre, padre o tutor legal, autorizo que Acidev English trate los datos mínimos de esta cuenta (nombre de usuario, tramo de edad, actividad y progreso) para que pueda aprender inglés con la app. Sé que puedo pedir que se borren en cualquier momento.",
+      statement: "Doy mi consentimiento como madre, padre o tutor legal.",
+    },
+  },
+  ia: { "2026-12-v3": { text: AI_TEXT_V3 }, "2026-12-v4": { text: AI_TEXT_V3 } },
+};
+
+/** El texto que se aceptó con esa versión, o null si no es una versión conocida. */
+export function acceptedConsentText(purpose: ConsentPurpose, version: string) {
+  const number = version.startsWith(PREFIX) ? Number(version.slice(PREFIX.length)) : NaN;
+  const current = Number(CONSENT_VERSION.slice(PREFIX.length));
+  if (!Number.isInteger(number) || number < FIRST_VERSION[purpose] || number > current) return null;
+  const previous = PREVIOUS_TEXTS[purpose]?.[version];
+  return {
+    text: previous?.text ?? CONSENT_PERMISSIONS.find((permission) => permission.purpose === purpose)!.text,
+    statement: previous?.statement ?? GUARDIAN_STATEMENT,
+  };
+}
 
 /** Lo marcado en el formulario. */
 export type ConsentInput = { purposes: ConsentPurpose[]; guardian: boolean };

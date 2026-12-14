@@ -413,3 +413,15 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Lista de cuentas con columna «Pendiente»:** consentimiento que falta o con texto anterior, permiso 3 con texto anterior, perfil inicial sin hacer y contraseña temporal sin cambiar. Sustituye a la columna «Contraseña».
 - **Botones compactos** (`button-small`, 40 px de alto) en todo el panel. La app de los alumnos no cambia.
 - Sin cambios en la base de datos ni en los textos legales.
+
+## D-034 · Ver el texto de cada permiso en la ficha
+
+**Fecha:** 2026-12-14 · **Estado:** aceptada; publicada el 2026-12-14
+
+- Cada permiso de la ficha tiene un botón **«Ver texto»** que despliega la cláusula debajo de su fila:
+  - **Dado:** el texto de la versión que se aceptó. Si ha cambiado, también el actual, para compararlos. Si no ha cambiado, «Es igual que el texto actual».
+  - **Sin dar:** el texto actual, para leerlo antes de darlo.
+  - **Versión desconocida:** lo dice y enseña el actual.
+- Una fila más, **«Derechos y declaración del tutor»**, muestra lo que es común a todos los permisos.
+- Los textos anteriores están en `src/lib/consent.ts` (`acceptedConsentText`). Solo se guardan los que cambiaron, copiados del historial de git: el permiso 1 de la v1 (con su declaración) y el permiso 3 de la v3 y la v4. Si un texto cambia, hay que añadir allí el anterior.
+- Sin cambios en la base de datos.

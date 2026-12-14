@@ -150,7 +150,7 @@
 
 .permissionRow {
   display: grid;
-  grid-template-columns: 1.75rem minmax(0, 21rem) 1fr;
+  grid-template-columns: 1.75rem minmax(0, 21rem) 1fr auto;
   align-items: center;
   gap: 0.5rem 0.75rem;
   min-height: 44px;
@@ -192,13 +192,46 @@
   margin-top: 0.75rem;
 }
 
+.textToggle {
+  justify-self: end;
+}
+
+.clause {
+  grid-column: 1 / -1;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-2);
+  border-left: 4px solid var(--color-orange);
+  border-radius: 4px;
+}
+
+.clause p {
+  margin: 0 0 0.35rem;
+}
+
+.clause blockquote {
+  margin: 0 0 0.75rem;
+}
+
+.clause > div:last-child blockquote {
+  margin-bottom: 0;
+}
+
+.clauseLabel {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
 @media (max-width: 40rem) {
   .permissionRow {
     grid-template-columns: 1.75rem 1fr;
   }
 
-  .permissionStatus {
+  .permissionStatus,
+  .textToggle {
     grid-column: 2;
+    justify-self: start;
   }
 }
 

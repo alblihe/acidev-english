@@ -8,15 +8,20 @@ import { ageBandLabel, defaultDailyReplies } from "@/lib/accounts";
 import { formatDate, getStudent } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/session";
 import {
+  acceptedConsentText,
   AI_PROFILE_VERSIONS,
   CONSENT_PERMISSIONS,
+  CONSENT_RIGHTS,
+  CONSENT_VERSION,
+  GUARDIAN_STATEMENT,
   CURRENT_ACCOUNT_VERSIONS,
   managedPurposes,
   permissionsFor,
+  type ConsentPurpose,
 } from "@/lib/consent";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
 import { ActionMenu } from "../../_components/ActionMenu";
-import { GiveConsentForm, WithdrawConsentsForm } from "../../_components/ConsentForms";
+import { GiveConsentForm, WithdrawConsentsForm, type ConsentTextBlock } from "../../_components/ConsentForms";
 import { DeleteAccountForm } from "../../_components/DeleteAccountForm";
 import { EditAccountForm } from "../../_components/EditAccountForm";
 import { DailyLimitForm } from "../../_components/DailyLimitForm";
@@ -58,6 +63,27 @@ const LEVEL_SOURCES: Record<string, string> = {
   admin: "lo fijaste tú",
 };
 
+/** Qué cláusula enseñar: la que se aceptó y, si ha cambiado, también la actual. */
+function consentTexts(
+  purpose: ConsentPurpose,
+  current: string,
+  consent: { consent_text_version: string } | null,
+): { texts: ConsentTextBlock[]; note?: string } {
+  const currentBlock = { label: `Texto actual (${CONSENT_VERSION})`, body: current };
+  if (!consent) return { texts: [currentBlock] };
+
+  const version = consent.consent_text_version;
+  const accepted = acceptedConsentText(purpose, version);
+  if (!accepted) return { texts: [currentBlock], note: `No se conserva el texto de la versión ${version}.` };
+
+  const texts = [{ label: `Texto aceptado (${version})`, body: accepted.text }];
+  if (accepted.statement !== GUARDIAN_STATEMENT) {
+    texts.push({ label: "Declaración aceptada", body: accepted.statement });
+  }
+  if (accepted.text !== current) return { texts: [...texts, currentBlock] };
+  return { texts, note: version === CONSENT_VERSION ? undefined : "Es igual que el texto actual." };
+}
+
 function describeConsent(consent: { granted_at: string; consent_text_version: string } | null) {
   if (!consent) return "Sin permiso";
   return `Dado el ${formatDate(consent.granted_at)} (texto ${consent.consent_text_version})`;
@@ -84,12 +110,17 @@ async function Account({
   );
 
   const limit = student.daily_reply_limit ?? defaultDailyReplies(student.age_band);
-  const rows = CONSENT_PERMISSIONS.filter(({ purpose }) => purposes.includes(purpose)).map(({ purpose, title }) => ({
+  const rows = CONSENT_PERMISSIONS.filter(({ purpose }) => purposes.includes(purpose)).map(({ purpose, title, text }) => ({
     purpose,
     title,
     status: describeConsent(consents[purpose]),
     given: Boolean(consents[purpose]),
+    ...consentTexts(purpose, text, consents[purpose]),
   }));
+  const commonTexts = [
+    { label: "Tus derechos", body: CONSENT_RIGHTS },
+    { label: "Declaración del tutor", body: GUARDIAN_STATEMENT },
+  ];
   const opened = typeof abrir === "string" ? abrir : undefined;
 
   return (
@@ -142,7 +173,7 @@ async function Account({
       {purposes.length > 0 && (
         <section className={styles.panel} aria-labelledby="permisos">
           <h2 id="permisos">Permisos del tutor</h2>
-          <WithdrawConsentsForm id={student.id} username={student.username} rows={rows} />
+          <WithdrawConsentsForm id={student.id} username={student.username} rows={rows} common={commonTexts} />
           {accountConsent && !accountIsCurrent && (
             <p className={styles.spaced}>
               Aceptaste un texto anterior. La cuenta sigue funcionando, pero conviene que leas y aceptes el

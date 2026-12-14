@@ -39,19 +39,72 @@ export function GiveConsentForm({ id, ageBand, purposes }: { id: string; ageBand
   );
 }
 
-export type PermissionRow = { purpose: ConsentPurpose; title: string; status: string; given: boolean };
+export type ConsentTextBlock = { label: string; body: string };
+
+export type PermissionRow = {
+  purpose: ConsentPurpose;
+  title: string;
+  status: string;
+  given: boolean;
+  /** Texto aceptado y, si ha cambiado, el actual; o el actual si no se ha dado. */
+  texts: ConsentTextBlock[];
+  note?: string;
+};
+
+/** Botón «Ver texto» que despliega una cláusula debajo de su fila. */
+function TextToggle({ id, open, onToggle, label }: { id: string; open: boolean; onToggle: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      className={`button button-secondary button-small ${styles.textToggle}`}
+      aria-expanded={open}
+      aria-controls={open ? id : undefined}
+      onClick={onToggle}
+    >
+      <Icon name="doc" size={18} />
+      {open ? "Ocultar texto" : "Ver texto"}
+      <span className="visually-hidden"> {label}</span>
+    </button>
+  );
+}
+
+function TextBlocks({ id, blocks, note }: { id: string; blocks: ConsentTextBlock[]; note?: string }) {
+  return (
+    <div id={id} className={styles.clause}>
+      {note && <p className={styles.permissionStatus}>{note}</p>}
+      {blocks.map((block) => (
+        <div key={block.label}>
+          <p className={styles.clauseLabel}>{block.label}</p>
+          <blockquote>{block.body}</blockquote>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /**
  * Lista de permisos con casillas para retirar varios a la vez.
  * Sin el permiso 1 la cuenta no funciona: marcarlo marca todos y pide confirmación.
  */
-export function WithdrawConsentsForm({ id, username, rows }: { id: string; username: string; rows: PermissionRow[] }) {
+export function WithdrawConsentsForm({
+  id,
+  username,
+  rows,
+  common,
+}: {
+  id: string;
+  username: string;
+  rows: PermissionRow[];
+  /** Derechos y declaración del tutor, comunes a todos los permisos. */
+  common: ConsentTextBlock[];
+}) {
   const [state, action, pending] = useActionState<AdminFormState, FormData>(
     withdrawConsentsAction.bind(null, id),
     {},
   );
   const [selected, setSelected] = useState<ConsentPurpose[]>([]);
   const [confirming, setConfirming] = useState(false);
+  const [shown, setShown] = useState<string[]>([]);
   const selectAllRef = useRef<HTMLInputElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
 
@@ -72,6 +125,10 @@ export function WithdrawConsentsForm({ id, username, rows }: { id: string; usern
   function toggle(purpose: ConsentPurpose, checked: boolean) {
     setConfirming(false);
     setSelected((current) => (checked ? [...current, purpose] : current.filter((item) => item !== purpose)));
+  }
+
+  function toggleText(key: string) {
+    setShown((current) => (current.includes(key) ? current.filter((item) => item !== key) : [...current, key]));
   }
 
   function toggleAll(checked: boolean) {
@@ -127,9 +184,30 @@ export function WithdrawConsentsForm({ id, username, rows }: { id: string; usern
               <span id={`${inputId}-estado`} className={styles.permissionStatus}>
                 {row.status}
               </span>
+              <TextToggle
+                id={`texto-${row.purpose}`}
+                open={shown.includes(row.purpose)}
+                onToggle={() => toggleText(row.purpose)}
+                label={`del permiso ${row.title}`}
+              />
+              {shown.includes(row.purpose) && (
+                <TextBlocks id={`texto-${row.purpose}`} blocks={row.texts} note={row.note} />
+              )}
             </li>
           );
         })}
+        <li className={styles.permissionRow}>
+          <span />
+          <span className={styles.permissionTitle}>Derechos y declaración del tutor</span>
+          <span />
+          <TextToggle
+            id="texto-comun"
+            open={shown.includes("comun")}
+            onToggle={() => toggleText("comun")}
+            label="de los derechos y la declaración del tutor"
+          />
+          {shown.includes("comun") && <TextBlocks id="texto-comun" blocks={common} />}
+        </li>
       </ul>
 
       {accountSelected && given.length > 1 && (

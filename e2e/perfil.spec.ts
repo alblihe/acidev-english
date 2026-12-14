@@ -219,3 +219,40 @@ test("con el permiso 3 anterior, Lemon no recibe el nivel hasta que el tutor da 
   expect(after.body.instructions).toContain("Their English level is upper intermediate (CEFR B2).");
   expect(after.body.instructions).toContain("Their goals: understanding films and series.");
 });
+
+test("la ficha enseña el texto aceptado de cada permiso y el actual si ha cambiado", async ({ page }) => {
+  const teen = await createTestStudent({ mustChangePassword: false, ageBand: "14_17" });
+  await grantTestConsent(teen.id, adminAccount.id, "ia");
+  await admin
+    .from("guardian_consents")
+    .update({ consent_text_version: "2026-12-v4" })
+    .eq("student_id", teen.id)
+    .eq("purpose", "ia");
+  await grantTestConsent(teen.id, adminAccount.id, "microfono");
+
+  await login(page, adminAccount.username, adminAccount.password);
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto(`/admin/cuentas/${teen.id}`);
+  const permissions = page.getByRole("region", { name: "Permisos del tutor" });
+
+  // Permiso 3 de la v4: su texto y el nuevo, que añade el nivel y los objetivos.
+  const ai = permissions.getByRole("button", { name: /texto del permiso 3\./ });
+  await expect(ai).toHaveAccessibleName("Ver texto del permiso 3. Respuestas con inteligencia artificial");
+  await ai.click();
+  await expect(ai).toHaveAttribute("aria-expanded", "true");
+  await expect(ai).toHaveAccessibleName(/^Ocultar texto/);
+  await expect(permissions).toContainText("Texto aceptado (2026-12-v4)");
+  await expect(permissions).toContainText("Autorizo que el tema, el tramo de edad y los últimos mensajes");
+  await expect(permissions).toContainText("Texto actual (2026-12-v5)");
+
+  // Una versión desconocida lo dice y enseña el actual.
+  await permissions.getByRole("button", { name: "Ver texto del permiso 4. Micrófono" }).click();
+  await expect(permissions).toContainText("No se conserva el texto de la versión prueba.");
+
+  await permissions.getByRole("button", { name: /Ver texto de los derechos/ }).click();
+  await expect(permissions).toContainText("aepd.es");
+  await expect(permissions).toContainText("Declaro que soy madre, padre o tutor legal de este alumno.");
+
+  await ai.click();
+  await expect(permissions).not.toContainText("Texto aceptado (2026-12-v4)");
+});
