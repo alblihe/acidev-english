@@ -181,16 +181,56 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"profiles": {
+                },"practice_days": {
                   Row: {
-                    "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"created_at": string,"daily_reply_limit": number | null,"english_level": string | null,"english_level_source": string | null,"id": string,"learning_goals": (string)[],"must_change_password": boolean,"onboarded_at": string | null,"role": Database["public"]['Enums']["app_role"],"spanish_help": string,"updated_at": string,"username": string
+                    "conversation_answers": number,"conversation_correct": number,"day": string,"messages": number,"perfect_rounds": number,"points": number,"rounds": number,"seconds": number,"timed_until": string | null,"topic_answers": number,"topic_correct": number,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id": string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username": string
+                    "conversation_answers"?: number,"conversation_correct"?: number,"day": string,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id": string
                   }
                   Update: {
-                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id"?: string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username"?: string
+                    "conversation_answers"?: number,"conversation_correct"?: number,"day"?: string,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "practice_days_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"practice_weeks": {
+                  Row: {
+                    "goal": number,"met_on": string,"user_id": string,"week": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "goal": number,"met_on": string,"user_id": string,"week": string
+                  }
+                  Update: {
+                    "goal"?: number,"met_on"?: string,"user_id"?: string,"week"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "practice_weeks_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
+                  Row: {
+                    "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"created_at": string,"daily_reply_limit": number | null,"english_level": string | null,"english_level_source": string | null,"id": string,"learning_goals": (string)[],"must_change_password": boolean,"onboarded_at": string | null,"role": Database["public"]['Enums']["app_role"],"spanish_help": string,"updated_at": string,"username": string,"weekly_goal": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id": string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username": string,"weekly_goal"?: number
+                  }
+                  Update: {
+                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id"?: string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username"?: string,"weekly_goal"?: number
                   }
                   Relationships: [
                     
@@ -256,6 +296,15 @@ isOneToOne: false
 { Args: { "p_user_id": string }; Returns: {
               "cost_this_month": number,"replies_today": number
             }[]
+                           },
+"check_weekly_goal":
+{ Args: { "p_day": string,"p_user_id": string }; Returns: undefined
+                           },
+"record_practice_time":
+{ Args: { "p_seconds": number,"p_user_id": string }; Returns: undefined
+                           },
+"set_weekly_goal":
+{ Args: { "p_goal": number,"p_user_id": string }; Returns: undefined
                            },
 "transcription_seconds_today":
 { Args: { "p_user_id": string }; Returns: number

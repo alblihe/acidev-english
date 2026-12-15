@@ -20,6 +20,7 @@ import {
   permissionsFor,
   type ConsentPurpose,
 } from "@/lib/consent";
+import { formatDuration, getProgress, getWeakTopics, percentage, plural } from "@/lib/progress";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
 import { ActionMenu } from "../../_components/ActionMenu";
 import { GiveConsentForm, WithdrawConsentsForm, type ConsentTextBlock } from "../../_components/ConsentForms";
@@ -98,6 +99,11 @@ async function Account({
   const [{ id }, { aviso, abrir }] = await Promise.all([params, searchParams]);
   const student = await getStudent(id);
   if (!student) notFound();
+  const [{ current: month, all, week, weeksMet, achievements }, weakTopics] = await Promise.all([
+    getProgress(id, "mes"),
+    getWeakTopics(id),
+  ]);
+  const earned = achievements.filter((item) => item.earnedOn);
 
   const notice = typeof aviso === "string" ? NOTICES[aviso] : undefined;
   const { accountConsent, voiceConsent, aiConsent, micConsent } = student;
@@ -250,6 +256,40 @@ async function Account({
               : []),
           ]}
         />
+      </section>
+
+      <section className={styles.panel} aria-labelledby="progreso">
+        <h2 id="progreso">Progreso</h2>
+        <dl className={styles.details}>
+          <dt>Días practicados</dt>
+          <dd>
+            {month.days} este mes · {all.days} en total
+          </dd>
+          <dt>Tiempo de práctica</dt>
+          <dd>
+            {formatDuration(month.seconds)} este mes · {formatDuration(all.seconds)} en total
+          </dd>
+          <dt>Retos este mes</dt>
+          <dd>{plural(month.rounds, "ronda completada", "rondas completadas")}</dd>
+          <dt>Aciertos este mes</dt>
+          <dd>
+            Conversaciones: {percentage(month.conversation)} · Temas: {percentage(month.topic)}
+          </dd>
+          <dt>Temas para repasar</dt>
+          <dd>{weakTopics.map((item) => `${item.topic} (${item.correct} de ${item.total})`).join(" · ") || "Ninguno"}</dd>
+          <dt>Puntos</dt>
+          <dd>{all.points.toLocaleString("es-ES")} en total</dd>
+          <dt>Objetivo semanal</dt>
+          <dd>
+            {week.days} de {plural(student.weekly_goal, "día", "días")} esta semana ·{" "}
+            {plural(weeksMet, "semana cumplida", "semanas cumplidas")} en total
+          </dd>
+          <dt>Logros</dt>
+          <dd>
+            {earned.length} de {achievements.length}
+            {earned.length > 0 && `: ${earned.map((item) => item.name).join(" · ")}`}
+          </dd>
+        </dl>
       </section>
 
       <section className={styles.panel} aria-labelledby="retos">

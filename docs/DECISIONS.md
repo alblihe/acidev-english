@@ -453,5 +453,30 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Controles:** pausar y seguir, −5 y +5 minutos (entre 5 y 60, sin bajar de lo ya practicado) y reiniciar. El tiempo elegido se recuerda por persona en ese dispositivo.
 - **Cuándo cuenta:** empieza con el primer mensaje o al elegir la primera opción de un reto, o con «Iniciar». Solo suma con la práctica a la vista: se detiene al ir a otra sección o a otra pestaña. Si alguien lo pausa, no vuelve a arrancar solo. No detecta si la persona se aleja con la página abierta.
 - **Al llegar a cero** no corta nada ni penaliza: felicita y ofrece «5 minutos más» (solo para hoy) o «Terminar por hoy». Sin sonido.
-- **Solo en el navegador:** nada se guarda en el servidor ni lo ve el tutor. El tiempo por días se decidirá con «Mi progreso» (fase 3.4).
+- **Solo en el navegador:** nada se guarda en el servidor ni lo ve el tutor. *Sustituido por D-037: el tiempo practicado se guarda por días.*
 - **Empieza de cero** cada día, en cada pestaña nueva y al cambiar de cuenta.
+
+## D-037 · «Mi progreso»
+
+**Fecha:** 2026-12-15 · **Estado:** aceptada; publicada el 2026-12-15. El objetivo y los logros, en D-038
+
+- **Pantalla `/progreso`,** como la del prototipo, por semana (de lunes a domingo) o por mes: nivel, días practicados, tiempo, puntos, minutos por día, aciertos en los retos y temas para repasar.
+- **Sin cifras inventadas:** no se muestran «68 % hacia B1» ni el número de palabras del prototipo, porque no se miden.
+- **Puntos:** 2 por mensaje, 5 por reto contestado y 5 más si se acierta. Nunca bajan. Sin clasificación entre personas.
+- **Día practicado:** al menos un mensaje, un reto o un minuto de reloj.
+- **Temas para repasar:** los de «Practicar un tema» con menos del 70 % de aciertos en las dos últimas rondas terminadas, tres como mucho. «Repasar» abre el formulario con el tema escrito.
+- **Datos:** `practice_days`, un resumen por persona y día, sin textos. Los mensajes y los retos se suman con disparadores de la base de datos. Borrar una conversación no cambia el progreso. Al aplicar la migración se recupera lo que sigue guardado, salvo el tiempo, que empieza en cero.
+- **Tiempo:** el reloj (D-036) envía los segundos practicados cada 30 segundos y al pausar o salir. La base de datos no suma más que el tiempo real, ni cuenta dos veces el mismo momento en varias pestañas. Con el reloj en pausa o terminado no se suma.
+- **Tutor:** ve el resumen en la ficha del alumno, y el alumno tiene un aviso. Lo cubre el permiso 1 («datos de uso y progreso»).
+
+## D-038 · Objetivo semanal y logros
+
+**Fecha:** 2026-12-15 · **Estado:** aceptada; publicada el 2026-12-15
+
+- **Objetivo semanal:** días practicados de lunes a domingo, 3 por defecto y de 1 a 7 a elección de cada persona, en «Mi progreso».
+- **Sin presión:** no hay racha que se rompa ni avisos por no llegar. Solo se cuentan las semanas cumplidas.
+- **Semanas cumplidas:** se guardan en `practice_weeks` al conseguirlas, con el objetivo de ese momento. Cambiar el objetivo no quita semanas ni da por cumplidas las anteriores; al bajarlo, la semana actual sí puede quedar cumplida.
+- **Ocho logros:** primera conversación, primera ronda, ronda perfecta, primera semana cumplida, 10 días, 100 mensajes, 100 retos contestados y 5 horas. Los pendientes muestran cuánto se lleva.
+- **No se guardan aparte:** se calculan con cifras que nunca bajan, así que no se pierden al borrar conversaciones. Por eso `practice_days` cuenta también las rondas perfectas.
+- **Historial:** al aplicar la migración se recuperan las rondas perfectas que siguen guardadas y las semanas con 3 días o más.
+- **Tutor:** ve el objetivo, las semanas cumplidas y los logros en la ficha. No puede cambiar el objetivo.

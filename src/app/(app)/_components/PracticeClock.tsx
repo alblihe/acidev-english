@@ -12,6 +12,7 @@ import {
   clockSnapshot,
   extendClock,
   loadClock,
+  reportPracticeTime,
   resetClock,
   subscribeToClock,
   tickClock,
@@ -53,13 +54,18 @@ export function PracticeClock({ ownerId, defaultMinutes }: { ownerId: string; de
     }, 1000);
     const onVisibility = () => {
       // Al irse se suma lo pendiente; al volver se empieza a contar desde ahora.
-      if (document.visibilityState === "hidden") count();
-      else last = Date.now();
+      if (document.visibilityState === "hidden") {
+        count();
+        reportPracticeTime();
+      } else {
+        last = Date.now();
+      }
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisibility);
+      reportPracticeTime();
     };
   }, [running]);
 

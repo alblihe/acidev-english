@@ -2,12 +2,17 @@ import type { AgeBand } from "@/lib/accounts";
 
 /**
  * Reloj de práctica (D-036): una cuenta atrás compartida por la conversación y los retos.
- * Vive solo en el navegador: la cuenta, en esta pestaña; los minutos elegidos, en este dispositivo.
+ * La cuenta vive en esta pestaña y los minutos elegidos, en este dispositivo. Al servidor solo
+ * llegan los segundos practicados, para «Mi progreso» (D-037).
  */
 
 export const CLOCK_STEP = 5;
 export const MIN_MINUTES = 5;
 export const MAX_MINUTES = 60;
+
+/** Cada cuánto se envía el tiempo, y lo máximo que admite un envío. */
+const REPORT_EVERY_MS = 30_000;
+export const MAX_REPORT_SECONDS = 300;
 
 /** Minutos por edad, orientativos. El administrador puede no tener tramo: cuenta como adulto. */
 const DEFAULT_MINUTES: Record<AgeBand, number> = { "6_9": 10, "10_13": 15, "14_17": 20, "18_mas": 20 };
@@ -23,6 +28,8 @@ export type ClockState = {
   defaultMinutes: number;
   minutes: number;
   elapsedMs: number;
+  /** Practicado y todavía sin enviar. */
+  unsentMs: number;
   status: "idle" | "running" | "paused" | "done";
 };
 
@@ -84,8 +91,30 @@ function fresh(owner: string, defaultMinutes: number): ClockState {
     defaultMinutes,
     minutes: validMinutes(chosen) ? chosen : defaultMinutes,
     elapsedMs: 0,
+    unsentMs: 0,
     status: "idle",
   };
+}
+
+const validUnsent = (ms: unknown) =>
+  typeof ms === "number" && ms >= 0 ? Math.min(ms, MAX_REPORT_SECONDS * 1000) : 0;
+
+/** Envía lo practicado desde la última vez. Si falla la conexión, se guarda para el siguiente envío. */
+export function reportPracticeTime() {
+  if (!state) return;
+  const { owner } = state;
+  const ms = Math.floor(state.unsentMs / 1000) * 1000;
+  if (ms === 0) return;
+  update({ ...state, unsentMs: state.unsentMs - ms });
+  // keepalive: llega aunque se esté cerrando la página.
+  fetch("/api/practica/tiempo", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ seconds: ms / 1000 }),
+    keepalive: true,
+  }).catch(() => {
+    if (state?.owner === owner) update({ ...state, unsentMs: validUnsent(state.unsentMs + ms) });
+  });
 }
 
 /** Recupera la cuenta de esta pestaña si es de la misma persona y de hoy. */
@@ -99,7 +128,7 @@ export function loadClock(owner: string, defaultMinutes: number) {
     Number.isFinite(saved.elapsedMs) &&
     saved.elapsedMs >= 0 &&
     STATUSES.includes(saved.status);
-  update(usable ? { ...saved, defaultMinutes } : fresh(owner, defaultMinutes));
+  update(usable ? { ...saved, defaultMinutes, unsentMs: validUnsent(saved.unsentMs) } : fresh(owner, defaultMinutes));
 }
 
 /** Al practicar (mensaje o reto) arranca solo si no había empezado: respeta la pausa. */
@@ -109,14 +138,19 @@ export function startClockOnPractice() {
 
 export function toggleClock() {
   if (!state || state.status === "done") return;
-  update({ ...state, status: state.status === "running" ? "paused" : "running" });
+  const pausing = state.status === "running";
+  update({ ...state, status: pausing ? "paused" : "running" });
+  if (pausing) reportPracticeTime();
 }
 
 export function tickClock(ms: number) {
   if (state?.status !== "running") return;
   const goalMs = state.minutes * 60_000;
   const elapsedMs = Math.min(state.elapsedMs + ms, goalMs);
-  update({ ...state, elapsedMs, status: elapsedMs >= goalMs ? "done" : "running" });
+  const done = elapsedMs >= goalMs;
+  const unsentMs = validUnsent(state.unsentMs + elapsedMs - state.elapsedMs);
+  update({ ...state, elapsedMs, unsentMs, status: done ? "done" : "running" });
+  if (done || unsentMs >= REPORT_EVERY_MS) reportPracticeTime();
 }
 
 /** No se puede bajar hasta un tiempo que ya se ha practicado. */
@@ -139,5 +173,7 @@ export function extendClock() {
 }
 
 export function resetClock() {
-  if (state) update(fresh(state.owner, state.defaultMinutes));
+  if (!state) return;
+  reportPracticeTime();
+  update(fresh(state.owner, state.defaultMinutes));
 }

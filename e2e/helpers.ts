@@ -310,3 +310,14 @@ export async function addCostToday(userId: string, costUsd: number) {
 export async function deleteUsage(userId: string) {
   await admin.from("ai_usage").delete().eq("user_id", userId);
 }
+
+export async function getPracticeDays(userId: string) {
+  const { data } = await admin.from("practice_days").select("*").eq("user_id", userId).order("day");
+  return data ?? [];
+}
+
+/** Práctica de un día concreto (AAAA-MM-DD), para ver el progreso con datos. */
+export async function setPracticeDay(userId: string, day: string, values: { seconds?: number; messages?: number; topic_answers?: number }) {
+  const { error } = await admin.from("practice_days").upsert({ user_id: userId, day, ...values });
+  if (error) throw error;
+}

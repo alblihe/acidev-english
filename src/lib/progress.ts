@@ -1,0 +1,234 @@
+import "server-only";
+
+import { createClient } from "@/lib/supabase/server";
+import type { Database } from "@/lib/supabase/database.types";
+
+/**
+ * «Mi progreso» (D-037), objetivo semanal y logros (D-038). Lecturas con la sesión, protegidas por RLS: cada
+ * persona lee lo suyo y el administrador, lo de todos. Siempre se filtra por id.
+ */
+
+type Row = Database["public"]["Tables"]["practice_days"]["Row"];
+
+export type Period = "semana" | "mes";
+
+export type ChartDay = { day: string; minutes: number; isToday: boolean; isFuture: boolean };
+
+type Score = { answers: number; correct: number };
+
+type Totals = {
+  days: number;
+  seconds: number;
+  points: number;
+  rounds: number;
+  conversation: Score;
+  topic: Score;
+};
+
+const DAY_MS = 86_400_000;
+
+function todayInMadrid() {
+  // en-CA da el formato AAAA-MM-DD, el mismo que devuelve la base de datos.
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+}
+
+const toDate = (day: string) => new Date(`${day}T00:00:00Z`);
+const toDay = (date: Date) => date.toISOString().slice(0, 10);
+
+/** Los días de esta semana (de lunes a domingo) o de este mes. */
+function periodDays(period: Period, today: string): string[] {
+  const now = toDate(today);
+  const start =
+    period === "semana"
+      ? new Date(now.getTime() - ((now.getUTCDay() + 6) % 7) * DAY_MS)
+      : new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const count =
+    period === "semana" ? 7 : new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate();
+  return Array.from({ length: count }, (_, i) => toDay(new Date(start.getTime() + i * DAY_MS)));
+}
+
+/** Abrir la app sin hacer nada no es practicar: hace falta un mensaje, un reto o un minuto. */
+const practised = (row: Row) => row.points > 0 || row.seconds >= 60;
+
+type Counter =
+  | "seconds"
+  | "points"
+  | "rounds"
+  | "conversation_answers"
+  | "conversation_correct"
+  | "topic_answers"
+  | "topic_correct";
+
+function sum(rows: Row[]): Totals {
+  const total = (key: Counter) => rows.reduce((value, row) => value + row[key], 0);
+  return {
+    days: rows.filter(practised).length,
+    seconds: total("seconds"),
+    points: total("points"),
+    rounds: total("rounds"),
+    conversation: { answers: total("conversation_answers"), correct: total("conversation_correct") },
+    topic: { answers: total("topic_answers"), correct: total("topic_correct") },
+  };
+}
+
+async function loadDays(userId: string): Promise<Row[]> {
+  const supabase = await createClient();
+  const rows: Row[] = [];
+  const size = 1000; // Lo máximo que devuelve Supabase de una vez.
+  for (;;) {
+    const { data, error } = await supabase
+      .from("practice_days")
+      .select("*")
+      .eq("user_id", userId)
+      .order("day")
+      .range(rows.length, rows.length + size - 1);
+    if (error) throw new Error(`No se ha podido leer el progreso: ${error.message}`);
+    rows.push(...data);
+    if (data.length < size) return rows;
+  }
+}
+
+async function loadWeeks(userId: string) {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("practice_weeks")
+    .select("week, met_on")
+    .eq("user_id", userId)
+    .order("week");
+  if (error) throw new Error(`No se han podido leer las semanas: ${error.message}`);
+  return data;
+}
+
+type Achievement = {
+  name: string;
+  detail: string;
+  target: number;
+  /** Cuánto lleva, sin pasar de target. */
+  value: number;
+  /** Día en que se consiguió (AAAA-MM-DD), o null. */
+  earnedOn: string | null;
+};
+
+const ACHIEVEMENTS: { name: string; detail: string; target: number; amount: (row: Row) => number }[] = [
+  { name: "Primera conversación", detail: "Escribe tu primer mensaje a Lemon", target: 1, amount: (row) => row.messages },
+  { name: "Primera ronda", detail: "Completa una ronda de retos", target: 1, amount: (row) => row.rounds },
+  { name: "Ronda perfecta", detail: "Acierta todos los retos de una ronda", target: 1, amount: (row) => row.perfect_rounds },
+  { name: "Diez días", detail: "Practica 10 días, seguidos o no", target: 10, amount: (row) => Number(practised(row)) },
+  { name: "Cien mensajes", detail: "Escribe 100 mensajes a Lemon", target: 100, amount: (row) => row.messages },
+  {
+    name: "Cien retos",
+    detail: "Contesta 100 retos, aciertes o no",
+    target: 100,
+    amount: (row) => row.conversation_answers + row.topic_answers,
+  },
+  { name: "Cinco horas", detail: "Practica 5 horas en total", target: 5, amount: (row) => row.seconds / 3600 },
+];
+
+/**
+ * Los logros salen de cifras que nunca bajan, así que no se pueden perder ni
+ * hace falta guardarlos. La fecha es la del día en que se llegó a la cifra.
+ */
+function achievements(rows: Row[], weeks: { met_on: string }[]): Achievement[] {
+  const list: Achievement[] = ACHIEVEMENTS.map(({ amount, ...item }) => {
+    let total = 0;
+    let earnedOn: string | null = null;
+    for (const row of rows) {
+      total += amount(row);
+      if (total >= item.target) {
+        earnedOn = row.day;
+        break;
+      }
+    }
+    return { ...item, value: Math.min(item.target, Math.floor(total)), earnedOn };
+  });
+  list.splice(3, 0, {
+    name: "Primera semana",
+    detail: "Cumple tu objetivo semanal",
+    target: 1,
+    value: Math.min(1, weeks.length),
+    earnedOn: weeks[0]?.met_on ?? null,
+  });
+  return list;
+}
+
+export async function getProgress(userId: string, period: Period) {
+  const [rows, weeks] = await Promise.all([loadDays(userId), loadWeeks(userId)]);
+  const today = todayInMadrid();
+  const days = periodDays(period, today);
+  const byDay = new Map(rows.map((row) => [row.day, row]));
+  const chart: ChartDay[] = days.map((day) => ({
+    day,
+    minutes: Math.round((byDay.get(day)?.seconds ?? 0) / 60),
+    isToday: day === today,
+    isFuture: day > today,
+  }));
+  const week = periodDays("semana", today);
+  return {
+    chart,
+    current: sum(days.flatMap((day) => byDay.get(day) ?? [])),
+    all: sum(rows),
+    week: {
+      days: sum(week.flatMap((day) => byDay.get(day) ?? [])).days,
+      met: weeks.some((item) => item.week === week[0]),
+    },
+    weeksMet: weeks.length,
+    achievements: achievements(rows, weeks),
+  };
+}
+
+const WEAK_BELOW = 0.7;
+
+/**
+ * Temas para repasar: los que pide el alumno con menos del 70 % de aciertos en
+ * sus dos últimas rondas terminadas. Al mejorar, desaparecen.
+ */
+export async function getWeakTopics(userId: string) {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("exercise_sets")
+    .select("topic, total, correct")
+    .eq("user_id", userId)
+    .eq("source", "tema")
+    .not("completed_at", "is", null)
+    .order("completed_at", { ascending: false })
+    .limit(60);
+  if (error) throw new Error(`No se han podido leer los temas: ${error.message}`);
+
+  const topics = new Map<string, { topic: string; rounds: number; total: number; correct: number }>();
+  for (const round of data) {
+    const key = round.topic.toLowerCase();
+    const entry = topics.get(key) ?? { topic: round.topic, rounds: 0, total: 0, correct: 0 };
+    if (entry.rounds === 2) continue;
+    topics.set(key, {
+      ...entry,
+      rounds: entry.rounds + 1,
+      total: entry.total + round.total,
+      correct: entry.correct + round.correct,
+    });
+  }
+  return [...topics.values()]
+    .filter((entry) => entry.correct / entry.total < WEAK_BELOW)
+    .sort((a, b) => a.correct / a.total - b.correct / b.total)
+    .slice(0, 3);
+}
+
+/** «15 de diciembre de 2026», a partir de AAAA-MM-DD. */
+export function formatDay(day: string) {
+  return toDate(day).toLocaleDateString("es-ES", { dateStyle: "long", timeZone: "UTC" });
+}
+
+/** «6 h 40 min», «12 min». */
+export function formatDuration(seconds: number) {
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  if (!hours) return `${minutes} min`;
+  return minutes % 60 ? `${hours} h ${minutes % 60} min` : `${hours} h`;
+}
+
+export function percentage({ answers, correct }: Score) {
+  return answers ? `${Math.round((correct / answers) * 100)} %` : "—";
+}
+
+export function plural(value: number, singular: string, pluralForm: string) {
+  return `${value.toLocaleString("es-ES")} ${value === 1 ? singular : pluralForm}`;
+}

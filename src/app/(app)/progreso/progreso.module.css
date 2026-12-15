@@ -1,0 +1,472 @@
+/* Mi progreso (D-037), según la pantalla del prototipo. */
+.periods {
+  display: flex;
+  padding: 3px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-field-border);
+  border-radius: 8px;
+}
+
+.periods a {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 1rem;
+  color: var(--color-text-muted);
+  border-radius: 5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.periods a:hover {
+  color: var(--color-text);
+}
+
+.periods a[aria-current] {
+  color: var(--color-text);
+  background: var(--color-lime-bg);
+  box-shadow: inset 0 -3px var(--color-lime);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1.1rem;
+}
+
+.stats > div,
+.card {
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+
+.stats dt {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.stats dd {
+  margin: 0;
+}
+
+.stats strong {
+  display: block;
+  margin: 0.35rem 0 0.15rem;
+  color: var(--color-lime);
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.stats > div:first-child strong {
+  font-size: 1.4rem;
+}
+
+.stats span {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.stats a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  font-size: 0.95rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.side {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.muted {
+  margin: 0 0 1rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Gráfico ---------- */
+.chart {
+  display: grid;
+  grid-template: 12rem auto / auto minmax(0, 1fr);
+  gap: 0.4rem 0.6rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.axis {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.axis span:first-child {
+  margin-top: -0.4rem;
+}
+
+.axis span:last-child {
+  margin-bottom: -0.4rem;
+}
+
+.plot {
+  display: flex;
+  background:
+    linear-gradient(var(--color-line), var(--color-line)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 0 50% / 100% 1px no-repeat;
+  border-bottom: 1px solid var(--color-field-border);
+}
+
+/* Toda la columna reacciona al puntero, no solo la barra. */
+.column {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 1px;
+}
+
+.column i {
+  width: min(1.5rem, 100%);
+  min-height: 3px;
+  background: var(--color-cyan);
+  border-radius: 4px 4px 0 0;
+}
+
+.column[data-today] i {
+  background: var(--color-lime);
+}
+
+.column:hover {
+  background: var(--color-surface-2);
+}
+
+.tip {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 0.25rem);
+  left: 50%;
+  display: none;
+  padding: 0.4rem 0.6rem;
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-field-border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tip strong {
+  display: block;
+}
+
+.column:hover .tip {
+  display: block;
+}
+
+/* En los extremos, hacia dentro, para no salirse de la tarjeta. */
+.chart:not([data-monthly]) .column:nth-child(-n + 2) .tip,
+.chart[data-monthly] .column:nth-child(-n + 8) .tip {
+  left: 0;
+  transform: none;
+}
+
+.chart:not([data-monthly]) .column:nth-last-child(-n + 2) .tip,
+.chart[data-monthly] .column:nth-last-child(-n + 8) .tip {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.labels {
+  grid-column: 2;
+  display: flex;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.labels span {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.labels span[data-today] {
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+.more summary {
+  min-height: 44px;
+  padding: 0.6rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.more ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.45rem 0.25rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.table td,
+.table th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table tbody th {
+  font-weight: 400;
+  text-align: left;
+}
+
+/* ---------- Resultados ---------- */
+.results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.results li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.results li > a {
+  flex: none;
+}
+
+.results b,
+.results small {
+  display: block;
+}
+
+.results small {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.results strong {
+  flex: none;
+  color: var(--color-lime);
+  font-size: 1.2rem;
+  text-align: right;
+}
+
+@media (max-width: 62rem) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 45rem) {
+  .stats > div,
+  .card {
+    padding: 1rem;
+  }
+
+  .stats strong,
+  .stats > div:first-child strong {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- Objetivo semanal y logros (D-038) ---------- */
+.goal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.goal p {
+  margin: 0 0 0.35rem;
+}
+
+.goalText {
+  font-size: 1.1rem;
+}
+
+.goalText strong {
+  color: var(--color-lime);
+  font-size: 1.5rem;
+}
+
+.steps {
+  display: flex;
+  gap: 4px;
+  max-width: 24rem;
+  margin: 0.6rem 0;
+}
+
+.steps i {
+  flex: 1;
+  height: 0.8rem;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-field-border);
+  border-radius: 4px;
+}
+
+.steps i[data-done] {
+  background: var(--color-lime);
+  border-color: var(--color-lime);
+}
+
+.met {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-lime);
+  font-size: 1.1rem;
+}
+
+.goalForm {
+  grid-column: 1 / -1;
+}
+
+.goalForm fieldset {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.goalForm legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+.goalOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.goalOptions label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  background: var(--color-surface-2);
+  border: 2px solid var(--color-field-border);
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.goalOptions input {
+  margin: 0;
+  accent-color: var(--color-lime);
+}
+
+.goalOptions label:has(input:checked) {
+  background: var(--color-lime-bg);
+  border-color: var(--color-lime);
+}
+
+.goalOptions label:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.achievements {
+  margin-bottom: 1rem;
+}
+
+.achievements ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achievements li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px dashed var(--color-field-border);
+  border-radius: 8px;
+}
+
+.achievements li > svg {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+.achievements li[data-earned] {
+  background: var(--color-lime-bg);
+  border: 1px solid var(--color-lime);
+}
+
+.achievements li[data-earned] > svg {
+  color: var(--color-lime);
+}
+
+.achievements b,
+.achievements small {
+  display: block;
+}
+
+.achievements small {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 45rem) {
+  .goal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

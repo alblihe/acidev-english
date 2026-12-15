@@ -20,9 +20,9 @@ const splitTopics = (value: string) =>
     .filter(Boolean);
 
 /** Uno o varios temas, escritos o elegidos de las ideas, y cuántos retos. */
-export function TopicForm({ ideas }: { ideas: string[] }) {
+export function TopicForm({ ideas, initialTopic = "" }: { ideas: string[]; initialTopic?: string }) {
   const [state, action, pending] = useActionState<PracticeState, FormData>(startTopicPracticeAction, {});
-  const [topic, setTopic] = useState("");
+  const [topic, setTopic] = useState(initialTopic);
   const [size, setSize] = useState<RoundSize>(4);
   const chosen = splitTopics(topic);
 

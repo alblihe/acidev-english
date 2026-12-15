@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { isRealProviderConfigured } from "@/lib/ai";
 import { requireUser } from "@/lib/auth/session";
 import { formatDateTime } from "@/lib/conversations/queries";
-import { topicIdeas } from "@/lib/exercises/content";
+import { TOPIC_MAX_LENGTH, topicIdeas } from "@/lib/exercises/content";
 import { exerciseMode, listTopicRounds } from "@/lib/exercises/service";
 import { PrivacyReminder } from "../conversaciones/_components/DemoNotice";
 import { TopicForm } from "./_components/TopicForm";
@@ -14,16 +14,19 @@ import styles from "./practicar.module.css";
 
 export const metadata: Metadata = { title: "Practicar un tema" };
 
-export default function PracticePage() {
+export default function PracticePage({ searchParams }: PageProps<"/practicar">) {
   return (
     <Suspense fallback={<p role="status">Cargando…</p>}>
-      <Practice />
+      <Practice searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Practice() {
+async function Practice({ searchParams }: Pick<PageProps<"/practicar">, "searchParams">) {
   const profile = await requireUser();
+  // Desde «Temas para repasar» el tema llega ya escrito.
+  const { tema } = await searchParams;
+  const topic = typeof tema === "string" ? tema.slice(0, TOPIC_MAX_LENGTH) : "";
   const [mode, rounds] = await Promise.all([exerciseMode(profile), listTopicRounds(profile.id)]);
 
   return (
@@ -32,7 +35,11 @@ async function Practice() {
       <div className={styles.summary}>
         {mode === "ia" ? (
           <section className={styles.card} aria-label="Elegir el tema">
-            <TopicForm ideas={topicIdeas(profile.age_band, profile.english_level)} />
+            <TopicForm
+              key={topic}
+              ideas={topicIdeas(profile.age_band, profile.english_level)}
+              initialTopic={topic}
+            />
             <PrivacyReminder />
             {profile.role === "alumno" && (
               <p className="field-hint">Tu tutor puede ver los temas que practicas y tus resultados.</p>

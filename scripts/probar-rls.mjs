@@ -292,6 +292,44 @@ try {
   const { data: adminRounds } = await adminClient.from("exercise_sets").select("id").eq("user_id", kid.id);
   check("el administrador ve las rondas del alumno", adminRounds?.length === 1);
 
+  // «Mi progreso» (D-037): el mensaje del alumno ya se ha sumado solo.
+  await admin
+    .from("exercise_items")
+    .update({ chosen_index: 0, answered_at: new Date().toISOString() })
+    .eq("set_id", round?.id);
+  const { data: ownDays } = await kidClient.from("practice_days").select("messages, topic_correct, points");
+  check(
+    "los mensajes y los retos suman al progreso",
+    ownDays?.length === 1 && ownDays[0].messages === 1 && ownDays[0].topic_correct === 1 && ownDays[0].points === 12,
+  );
+  const { data: otherDays } = await teenClient.from("practice_days").select("day");
+  const { data: adminDays } = await adminClient.from("practice_days").select("day").eq("user_id", kid.id);
+  check("el progreso lo ven su dueño y el administrador", otherDays?.length === 0 && adminDays?.length === 1);
+  const { error: daysByUser } = await kidClient.from("practice_days").update({ messages: 999 }).eq("user_id", kid.id);
+  check("un alumno no puede cambiar su progreso", Boolean(daysByUser));
+  const { error: timeByUser } = await kidClient.rpc("record_practice_time", { p_user_id: kid.id, p_seconds: 300 });
+  check("un alumno no puede sumarse tiempo con su sesión", Boolean(timeByUser));
+  for (let i = 0; i < 4; i += 1) await admin.rpc("record_practice_time", { p_user_id: kid.id, p_seconds: 200 });
+  const { data: timed } = await admin.from("practice_days").select("seconds").eq("user_id", kid.id).single();
+  check("el tiempo no suma más que el transcurrido", timed?.seconds >= 300 && timed?.seconds < 310);
+
+  const { error: goalByUser } = await kidClient.rpc("set_weekly_goal", { p_user_id: kid.id, p_goal: 1 });
+  check("un alumno no puede cambiar el objetivo sin pasar por el servidor", Boolean(goalByUser));
+  await admin.rpc("set_weekly_goal", { p_user_id: kid.id, p_goal: 1 });
+  const { error: badGoal } = await admin.rpc("set_weekly_goal", { p_user_id: kid.id, p_goal: 8 });
+  check("el objetivo semanal va de 1 a 7 días", Boolean(badGoal));
+  const { data: ownWeeks } = await kidClient.from("practice_weeks").select("week");
+  const { data: otherWeeks } = await teenClient.from("practice_weeks").select("week");
+  const { data: adminWeeks } = await adminClient.from("practice_weeks").select("week").eq("user_id", kid.id);
+  check(
+    "las semanas cumplidas las ven su dueño y el administrador",
+    ownWeeks?.length === 1 && otherWeeks?.length === 0 && adminWeeks?.length === 1,
+  );
+  const { error: weekByUser } = await kidClient
+    .from("practice_weeks")
+    .insert({ user_id: kid.id, week: "2026-01-05", goal: 1, met_on: "2026-01-05" });
+  check("un alumno no puede apuntarse semanas", Boolean(weekByUser));
+
   const micRow = { user_id: kid.id, provider: "prueba", model: "prueba", seconds: 5 };
   const { error: micByServer } = await admin.from("transcription_usage").insert(micRow);
   check("el servidor registra el uso del micrófono", !micByServer);

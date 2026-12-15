@@ -84,8 +84,10 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 | Resultado del test de nivel: aciertos, preguntas contestadas y nivel sugerido, sin las respuestas | `level_tests` | Orientar el nivel inicial. Se borra con la cuenta |
 | Segundos grabados con el micrófono: fecha, modelo, segundos y coste, sin el audio ni el texto | `transcription_usage` | Límite diario del micrófono y presupuesto |
 | Rondas de retos: de qué conversación o tema, los retos, la opción elegida y los aciertos | `exercise_sets`, `exercise_items` | Practicar y ver el progreso (D-035). Las de una conversación se borran con ella; las de un tema, con la cuenta |
+| Progreso por día: tiempo practicado, mensajes, retos contestados y acertados, rondas y puntos, sin textos | `practice_days` | «Mi progreso» (D-037). No cambia al borrar una conversación; se borra con la cuenta |
+| Objetivo semanal (de 1 a 7 días) y semanas cumplidas | `profiles`, `practice_weeks` | Objetivo y logros (D-038). Los logros se calculan, no se guardan. Se borra con la cuenta |
 
-- **Solo en el navegador, sin llegar al servidor:** el tema de color, el menú, la voz elegida y el reloj de práctica (D-036). Del reloj se guardan el tiempo que llevas hoy, hasta cerrar la pestaña, y los minutos elegidos, junto al identificador interno de la cuenta para no mezclar a quienes comparten dispositivo.
+- **Solo en el navegador, sin llegar al servidor:** el tema de color, el menú, la voz elegida y el reloj de práctica (D-036). Del reloj se guardan la cuenta atrás, hasta cerrar la pestaña, y los minutos elegidos, junto al identificador interno de la cuenta para no mezclar a quienes comparten dispositivo. Los segundos practicados sí se envían (ver la tabla).
 - Cada persona puede borrar sus conversaciones. El registro de uso se conserva sin el contenido, porque cuenta para el presupuesto.
 - **En modo demostración, la IA no recibe ningún dato.**
 
@@ -132,7 +134,7 @@ Comprobado en la documentación oficial de OpenAI el 2026-12-11.
 ## Quién ve qué
 
 - **Cada alumno:** su propio perfil, sus conversaciones, sus retos y sus cifras de uso. Con su sesión no puede leer la respuesta correcta de un reto antes de contestarlo: la comprueba el servidor.
-- **El administrador:** todos los perfiles, los consentimientos, los resultados de los retos y las cifras de uso. Como tutor, **también lee las conversaciones de todos los alumnos**, sin poder cambiarlas (D-019). Cada alumno ve un aviso, y las conversaciones anteriores a ese aviso siguen siendo privadas.
+- **El administrador:** todos los perfiles, los consentimientos, los resultados de los retos, el progreso y las cifras de uso. Como tutor, **también lee las conversaciones de todos los alumnos**, sin poder cambiarlas (D-019). Cada alumno ve un aviso, y las conversaciones anteriores a ese aviso siguen siendo privadas.
 - **Sin sesión:** nada.
 - Las reglas están en la base de datos (RLS) y se comprueban con `npm run test:rls`.
 

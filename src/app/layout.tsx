@@ -47,7 +47,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript + ";" + menuInitScript }} />
       </head>
-      <body>
+      {/* Algunas extensiones del navegador añaden atributos a <body>. */}
+      <body suppressHydrationWarning>
         <a className="skip-link" href="#contenido">
           Saltar al contenido
         </a>
