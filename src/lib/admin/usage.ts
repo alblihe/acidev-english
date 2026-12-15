@@ -10,9 +10,20 @@ import { listStudents } from "./queries";
  * Usan la clave secreta: quien llama TIENE que haber pasado por requireAdmin().
  */
 
-export type UsageDay = { day: string; replies: number; minutes: number; cost: number };
+export type UsageDay = {
+  day: string;
+  replies: number;
+  minutes: number;
+  /** Coste de las respuestas, sin el micrófono. */
+  cost: number;
+  micSeconds: number;
+  micCost: number;
+};
 
-/** Medias por día con actividad: los días sin practicar no cuentan. */
+/**
+ * Medias por día con respuestas de Lemon: los días sin practicar no cuentan. El
+ * micrófono va aparte para no cambiar el coste por respuesta.
+ */
 export type UsageTotals = {
   activeDays: number;
   replies: number;
@@ -21,12 +32,16 @@ export type UsageTotals = {
   repliesPerDay: number;
   minutesPerDay: number;
   costPerReply: number;
+  micSeconds: number;
+  /** Respuestas y micrófono. */
+  totalCost: number;
 };
 
 function summarize(days: UsageDay[]): UsageTotals {
-  const sum = (key: "replies" | "minutes" | "cost") => days.reduce((total, day) => total + day[key], 0);
+  const sum = (key: Exclude<keyof UsageDay, "day">) => days.reduce((total, day) => total + day[key], 0);
   const [replies, minutes, cost] = [sum("replies"), sum("minutes"), sum("cost")];
-  const activeDays = days.length;
+  // Cada día con respuestas suma al menos un minuto.
+  const activeDays = days.filter((day) => day.minutes > 0).length;
   return {
     activeDays,
     replies,
@@ -35,6 +50,8 @@ function summarize(days: UsageDay[]): UsageTotals {
     repliesPerDay: activeDays ? replies / activeDays : 0,
     minutesPerDay: activeDays ? minutes / activeDays : 0,
     costPerReply: replies ? cost / replies : 0,
+    micSeconds: sum("micSeconds"),
+    totalCost: cost + sum("micCost"),
   };
 }
 
@@ -45,30 +62,43 @@ function todayInMadrid() {
 
 export async function getUsagePanel(adminId: string, periodDays: number) {
   const admin = createAdminClient();
-  const [students, summary, { data: rows, error }] = await Promise.all([
+  const [students, summary, { data: rows, error }, mic, micMonth] = await Promise.all([
     listStudents(),
     getUsageSummary(adminId),
     admin.rpc("ai_usage_daily", { p_days: periodDays }),
+    admin.rpc("transcription_usage_daily", { p_days: periodDays }),
+    admin.rpc("transcription_usage_month").single(),
   ]);
   if (error) throw new Error(`No se ha podido leer el uso: ${error.message}`);
+  const micError = mic.error ?? micMonth.error;
+  if (micError) throw new Error(`No se ha podido leer el uso del micrófono: ${micError.message}`);
+  const micRows = mic.data ?? [];
 
   const today = todayInMadrid();
   const people = students.map((student) => {
-    const days: UsageDay[] = rows
-      .filter((row) => row.user_id === student.id)
-      .map((row) => ({
-        day: row.day,
-        replies: row.replies,
-        minutes: Number(row.minutes),
-        cost: Number(row.cost_usd),
+    const replies = new Map(rows.filter((row) => row.user_id === student.id).map((row) => [row.day, row]));
+    const voice = new Map(micRows.filter((row) => row.user_id === student.id).map((row) => [row.day, row]));
+    // Un día puede tener solo micrófono, si al final no se envió el mensaje.
+    const days: UsageDay[] = [...new Set([...replies.keys(), ...voice.keys()])]
+      .sort()
+      .reverse()
+      .map((day) => ({
+        day,
+        replies: replies.get(day)?.replies ?? 0,
+        minutes: Number(replies.get(day)?.minutes ?? 0),
+        cost: Number(replies.get(day)?.cost_usd ?? 0),
+        micSeconds: voice.get(day)?.seconds ?? 0,
+        micCost: Number(voice.get(day)?.cost_usd ?? 0),
       }));
+    const todayUsage = days.find((day) => day.day === today);
     return {
       id: student.id,
       username: student.username,
       ageBand: student.age_band as AgeBand,
       customLimit: student.daily_reply_limit,
       limit: dailyReplyLimit(student),
-      repliesToday: days.find((day) => day.day === today)?.replies ?? 0,
+      repliesToday: todayUsage?.replies ?? 0,
+      micSecondsToday: todayUsage?.micSeconds ?? 0,
       days,
       totals: summarize(days),
     };
@@ -83,7 +113,13 @@ export async function getUsagePanel(adminId: string, periodDays: number) {
     };
   }).filter((group) => group.people > 0);
 
-  return { people, byAge, costThisMonth: summary.costThisMonth, budget: monthlyBudgetUsd() };
+  return {
+    people,
+    byAge,
+    costThisMonth: summary.costThisMonth,
+    budget: monthlyBudgetUsd(),
+    micThisMonth: { seconds: micMonth.data?.seconds ?? 0, cost: Number(micMonth.data?.cost_usd ?? 0) },
+  };
 }
 
 const dayFormat = new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
@@ -100,6 +136,14 @@ export function formatNumber(value: number) {
 export function formatCount(value: number, singular: string) {
   const text = formatNumber(value);
   return `${text} ${singular}${text === "1" ? "" : "s"}`;
+}
+
+/** Las grabaciones son cortas, así que hacen falta los segundos: «45 s», «3 min 20 s». */
+export function formatRecording(seconds: number) {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  if (!minutes) return `${rest} s`;
+  return rest ? `${minutes} min ${rest} s` : `${minutes} min`;
 }
 
 export function formatUsd(value: number, digits = 2) {

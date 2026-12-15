@@ -340,6 +340,9 @@ try {
   check("cada alumno ve solo su uso del micrófono", ownMic?.length === 1 && otherMic?.length === 0);
   const { error: micSummaryByUser } = await kidClient.rpc("transcription_seconds_today", { p_user_id: kid.id });
   check("un alumno no puede llamar a transcription_seconds_today", Boolean(micSummaryByUser));
+  const { error: micDailyByUser } = await kidClient.rpc("transcription_usage_daily", { p_days: 7 });
+  const { error: micMonthByUser } = await kidClient.rpc("transcription_usage_month");
+  check("un alumno no puede leer las cifras de micrófono del panel", Boolean(micDailyByUser && micMonthByUser));
 
   const { data: adminUsage } = await adminClient.from("ai_usage").select("user_id").eq("user_id", kid.id);
   const { data: teenUsage } = await teenClient.from("ai_usage").select("user_id").eq("user_id", kid.id);

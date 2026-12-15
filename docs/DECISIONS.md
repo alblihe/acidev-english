@@ -385,7 +385,7 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Errores:** sin permiso del navegador, sin micrófono, fallo de OpenAI o sin texto reconocido, se explica qué pasa y lo escrito en el cuadro se conserva.
 - **Claves:** la clave de OpenAI necesita permiso de audio además de Responses.
 - **Pruebas:** micrófono simulado de Chromium y transcripción en el OpenAI falso (`e2e/microfono.spec.ts`).
-- **Pendiente:** el panel de uso por persona aún no muestra los minutos de micrófono; el presupuesto del mes sí los incluye.
+- **Panel de uso** (publicado el 2026-12-15): `/admin/uso` muestra el micrófono del mes, el de hoy frente a los 10 minutos, el del periodo y el de cada día. Su coste entra en el de la persona, pero no en el coste por respuesta. Un día con solo micrófono no cuenta como día con práctica en ese panel. De paso se corrige que una ronda de 8 retos salía como 1 respuesta en vez de 2.
 
 ## D-032 · Perfil inicial y test de nivel
 

@@ -269,6 +269,25 @@ export async function getTranscriptionUsage(userId: string) {
   return data ?? [];
 }
 
+/** Grabaciones de hace unos días (0 es hoy), para ver el panel con datos. */
+export async function addTranscriptionUsage(userId: string, daysAgo: number, seconds: number, costUsd: number) {
+  const { error } = await admin.from("transcription_usage").insert({
+    user_id: userId,
+    provider: "prueba",
+    model: "prueba",
+    seconds,
+    cost_usd: costUsd,
+    created_at: new Date(Date.now() - daysAgo * 86_400_000).toISOString(),
+  });
+  if (error) throw error;
+}
+
+/** Una ronda de 8 retos: una petición que gasta 2 respuestas. */
+export async function addRoundUsage(userId: string) {
+  const { error } = await admin.from("ai_usage").insert({ user_id: userId, provider: "prueba", model: "prueba", replies: 2 });
+  if (error) throw error;
+}
+
 /** Da un permiso del tutor directamente en la base de datos. */
 export async function grantTestConsent(studentId: string, guardianId: string, purpose: string, version = "prueba") {
   const { error } = await admin

@@ -20,7 +20,7 @@ const MODEL = "gpt-transcribe";
 const PRICE_PER_MINUTE = 0.0045;
 /** Un minuto en los formatos de los navegadores ocupa menos de 1 MB; se deja margen. */
 const MAX_AUDIO_BYTES = 3 * 1024 * 1024;
-const DAILY_SECONDS_PER_PERSON = 10 * 60;
+export const DAILY_SECONDS_PER_PERSON = 10 * 60;
 const TIMEOUT_MS = 30_000;
 /** Pista para el modelo, en inglés como pide su documentación. */
 const PROMPT = "A Spanish-speaking learner practising English. They may mix in some Spanish words.";

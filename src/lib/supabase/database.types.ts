@@ -309,6 +309,16 @@ isOneToOne: false
 "transcription_seconds_today":
 { Args: { "p_user_id": string }; Returns: number
                            },
+"transcription_usage_daily":
+{ Args: { "p_days": number }; Returns: {
+              "cost_usd": number,"day": string,"seconds": number,"user_id": string
+            }[]
+                           },
+"transcription_usage_month":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "cost_usd": number,"seconds": number
+            }[]
+                           },
 "voice_usage_summary":
 { Args: { "p_user_id": string }; Returns: {
               "characters_this_month": number,"characters_today": number

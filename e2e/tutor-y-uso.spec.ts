@@ -1,6 +1,8 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 
 import {
+  addRoundUsage,
+  addTranscriptionUsage,
   addUsageYesterday,
   addVoiceUsage,
   appAlert,
@@ -131,6 +133,35 @@ test("el panel muestra respuestas, minutos, coste y límite de cada persona", as
 
   await page.getByRole("link", { name: "30 días" }).click();
   await expect(card).toContainText("1 de 30");
+});
+
+test("el panel muestra el micrófono de cada persona sin cambiar las medias", async ({ page }) => {
+  const student = await createTestStudent({ mustChangePassword: false });
+  await addRoundUsage(student.id);
+  await addTranscriptionUsage(student.id, 0, 45, 0.02);
+  await addTranscriptionUsage(student.id, 0, 40, 0.02);
+  // Un día con micrófono pero sin respuestas, y otro fuera de los 7 días.
+  await addTranscriptionUsage(student.id, 3, 60, 0.03);
+  await addTranscriptionUsage(student.id, 10, 30, 0.01);
+  await enter(page, await createTestAdmin());
+  await page.goto("/admin/uso");
+
+  await expect(page.getByRole("region", { name: "Gasto de este mes" })).toContainText(/Micrófono: .+ de grabación/);
+  const card = page.getByRole("region", { name: student.username });
+  await expect(card).toContainText("2 de 35 respuestas");
+  await expect(card).toContainText("1 de 7");
+  await expect(card).toContainText("Hoy, 1 min 25 s de 10 min · 2 min 25 s en 7 días");
+  await expect(card).toContainText("0,07 $");
+  await card.getByText("Ver día a día").click();
+  await expect(card.getByRole("row")).toHaveCount(3);
+  await expect(card.getByRole("row").nth(2)).toContainText("1 min");
+  if (process.env.CAPTURAS) await card.screenshot({ path: `${process.env.CAPTURAS}/45-microfono-panel.png` });
+  await page.setViewportSize({ width: 320, height: 900 });
+  await expectNoHorizontalScroll(page);
+  if (process.env.CAPTURAS) await card.screenshot({ path: `${process.env.CAPTURAS}/46-microfono-panel-movil.png` });
+
+  await page.getByRole("link", { name: "30 días" }).click();
+  await expect(card).toContainText("2 min 55 s en 30 días");
 });
 
 test("un alumno no entra en el panel de uso ni en las conversaciones de otro", async ({ page }) => {

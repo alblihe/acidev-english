@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ageBandLabel } from "@/lib/accounts";
-import { formatCount, formatDay, formatNumber, formatUsd, getUsagePanel } from "@/lib/admin/usage";
+import { formatCount, formatDay, formatNumber, formatRecording, formatUsd, getUsagePanel } from "@/lib/admin/usage";
+import { DAILY_SECONDS_PER_PERSON } from "@/lib/ai/transcription";
 import { requireAdmin } from "@/lib/auth/session";
 import { getVoiceUsage, MONTHLY_CHARACTERS } from "@/lib/voice/service";
 import styles from "../admin.module.css";
@@ -24,7 +25,7 @@ async function Usage({ searchParams }: Pick<PageProps<"/admin/uso">, "searchPara
   const profile = await requireAdmin();
   const { dias } = await searchParams;
   const period = PERIODS.find((days) => String(days) === dias) ?? PERIODS[0];
-  const [{ people, byAge, costThisMonth, budget }, voice] = await Promise.all([
+  const [{ people, byAge, costThisMonth, budget, micThisMonth }, voice] = await Promise.all([
     getUsagePanel(profile.id, period),
     getVoiceUsage(profile.id),
   ]);
@@ -63,6 +64,10 @@ async function Usage({ searchParams }: Pick<PageProps<"/admin/uso">, "searchPara
           {budget > 0 ? `de un máximo de ${formatUsd(budget)}.` : "· Todavía no hay un presupuesto fijado."}
         </p>
         <p className={styles.note}>Incluye toda la app. Las respuestas del modo demostración cuestan 0 $.</p>
+        <p>
+          Micrófono: <strong>{formatRecording(micThisMonth.seconds)}</strong> de grabación,{" "}
+          {formatUsd(micThisMonth.cost)} ya incluidos en el gasto.
+        </p>
         <p>
           Voz natural: <strong>{voice.thisMonth.toLocaleString("es-ES")}</strong> de{" "}
           {MONTHLY_CHARACTERS.toLocaleString("es-ES")} caracteres.
@@ -126,8 +131,13 @@ async function Usage({ searchParams }: Pick<PageProps<"/admin/uso">, "searchPara
                   {formatCount(person.totals.repliesPerDay, "respuesta")} y{" "}
                   {formatCount(person.totals.minutesPerDay, "minuto")}
                 </dd>
+                <dt>Micrófono</dt>
+                <dd>
+                  Hoy, {formatRecording(person.micSecondsToday)} de {formatRecording(DAILY_SECONDS_PER_PERSON)} ·{" "}
+                  {formatRecording(person.totals.micSeconds)} en {period} días
+                </dd>
                 <dt>Coste del periodo</dt>
-                <dd>{formatUsd(person.totals.cost)}</dd>
+                <dd>{formatUsd(person.totals.totalCost)}</dd>
               </dl>
               {person.days.length > 0 && (
                 <details>
@@ -138,6 +148,7 @@ async function Usage({ searchParams }: Pick<PageProps<"/admin/uso">, "searchPara
                         <th scope="col">Día</th>
                         <th scope="col">Respuestas</th>
                         <th scope="col">Minutos</th>
+                        <th scope="col">Micrófono</th>
                         <th scope="col">Coste</th>
                       </tr>
                     </thead>
@@ -147,7 +158,8 @@ async function Usage({ searchParams }: Pick<PageProps<"/admin/uso">, "searchPara
                           <th scope="row">{formatDay(day.day)}</th>
                           <td data-label="Respuestas">{day.replies}</td>
                           <td data-label="Minutos">{formatNumber(day.minutes)}</td>
-                          <td data-label="Coste">{formatUsd(day.cost, 4)}</td>
+                          <td data-label="Micrófono">{day.micSeconds > 0 ? formatRecording(day.micSeconds) : "—"}</td>
+                          <td data-label="Coste">{formatUsd(day.cost + day.micCost, 4)}</td>
                         </tr>
                       ))}
                     </tbody>
