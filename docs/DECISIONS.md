@@ -436,6 +436,7 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
     - Puede poner varios temas separados por comas, o pulsar ideas según su edad y su nivel.
     - «Otra ronda» repite el tema con retos nuevos: a Lemon se le pasan las frases de las 2 últimas rondas para que no las repita.
 - **Retos de elegir una opción entre tres,** sin escribir, para que sirvan también a los de 6 a 9 años. Tres tipos: completar la frase, qué significa y qué responderías. Cada uno con contexto, «Escuchar», «Ayuda en español» opcional y una explicación en español al comprobarlo.
+- **Escuchar un reto** (corregido el 2026-12-15): lee la frase con la opción elegida, que también se ve en el hueco; una vez comprobada, con la correcta. En «Qué significa» solo lee la frase, porque las opciones están en español.
 - **Lemon los prepara con una sola petición** con formato fijo (Structured Outputs, `json_schema` estricto, comprobado el 2026-12-14). El servidor vuelve a comprobarlo todo y baraja las opciones. Si la respuesta no es válida, no se guarda nada y se avisa.
 - **El servidor corrige:** la respuesta correcta y la explicación no llegan al navegador hasta contestar, y con la sesión no se pueden leer (permisos por columna). Cada reto se contesta una vez; al recargar se sigue donde se dejó.
 - **Sin IA** (modo demostración o menor sin el permiso 3 de la v6): retos fijos de ejemplo según la edad y el nivel, marcados como tales. «Practicar un tema» no está disponible.

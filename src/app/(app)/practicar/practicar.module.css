@@ -101,6 +101,7 @@
   min-width: 4.5rem;
   margin: 0 0.2rem;
   border-bottom: 3px solid currentColor;
+  text-align: center;
   vertical-align: baseline;
 }
 
@@ -180,7 +181,8 @@
   background: var(--color-lime-bg);
 }
 
-.option.wrong {
+/* :has(input) iguala la prioridad de la opción marcada, que es verde. */
+.option.wrong:has(input) {
   color: var(--color-danger);
   border-color: var(--color-danger);
   background: var(--color-danger-bg);

@@ -340,3 +340,24 @@ export async function setPracticeDay(userId: string, day: string, values: { seco
   const { error } = await admin.from("practice_days").upsert({ user_id: userId, day, ...values });
   if (error) throw error;
 }
+
+/** Sustituye la síntesis de voz del navegador por una que apunta lo que le piden. */
+export async function fakeVoices(page: Page, voices: { name: string; lang: string; localService: boolean }[]) {
+  await page.addInitScript((list) => {
+    const spoken: unknown[] = [];
+    class FakeUtterance {
+      voice: { name: string } | null = null;
+      lang = "";
+      rate = 1;
+      constructor(public text: string) {}
+    }
+    const synth = Object.assign(new EventTarget(), {
+      getVoices: () => list.map((voice) => ({ ...voice, voiceURI: voice.name })),
+      cancel: () => {},
+      speak: (u: FakeUtterance) => spoken.push({ text: u.text, voice: u.voice?.name, rate: u.rate }),
+    });
+    Object.defineProperty(window, "speechSynthesis", { value: synth });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", { value: FakeUtterance });
+    Object.defineProperty(window, "__spoken", { value: spoken });
+  }, voices);
+}

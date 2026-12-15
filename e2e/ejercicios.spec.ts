@@ -5,6 +5,7 @@ import {
   createTestAdmin,
   createTestStudent,
   deleteTestAccounts,
+  fakeVoices,
   getExerciseRounds,
   getRepliesToday,
   getUsageRows,
@@ -48,6 +49,50 @@ async function answer(page: Page, option: string | RegExp) {
   await page.getByRole("radio", { name: option }).check();
   await page.getByRole("button", { name: "Comprobar respuesta" }).click();
 }
+
+test("«Escuchar» lee la frase con la opción elegida y, al comprobar, con la correcta", async ({ page }) => {
+  await fakeVoices(page, [{ name: "Local", lang: "en-GB", localService: true }]);
+  const adult = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
+  await login(page, adult.username, adult.password);
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto("/practicar");
+  await page.getByLabel("¿Qué quieres practicar?").fill("Past simple");
+  await page.getByRole("button", { name: "Preparar los retos" }).click();
+  await expect(page.getByText("Reto 1 de 4")).toBeVisible();
+
+  const listen = async () => {
+    await page.getByRole("button", { name: /^Escuchar:/ }).click();
+    return page.evaluate(() => (window as unknown as { __spoken: { text: string }[] }).__spoken.at(-1)?.text);
+  };
+
+  // Completar: sin elegir, una pausa; después, la opción elegida, también en pantalla.
+  expect(await listen()).toBe("Fake sentence 1 with … gap.");
+  await page.getByRole("radio", { name: /wrong A 1/ }).check();
+  expect(await listen()).toBe("Fake sentence 1 with wrong A 1 gap.");
+  await expect(page.getByText("Fake sentence 1 with wrong A 1 gap.")).toBeVisible();
+  await page.getByRole("radio", { name: /wrong B 1/ }).check();
+  expect(await listen()).toBe("Fake sentence 1 with wrong B 1 gap.");
+  // Tras comprobar se sigue pudiendo escuchar, ya con la correcta.
+  await page.getByRole("button", { name: "Comprobar respuesta" }).click();
+  await expect(page.getByText("Casi. ¡Sigue así!")).toBeVisible();
+  // La elegida no se queda en verde, como si fuera la correcta.
+  const border = (option: RegExp) =>
+    page.locator("label").filter({ hasText: option }).evaluate((el) => getComputedStyle(el).borderTopColor);
+  expect(await border(/wrong B 1/)).toBe("rgb(255, 138, 149)");
+  expect(await border(/right 1/)).toBe("rgb(155, 224, 90)");
+  expect(await listen()).toBe("Fake sentence 1 with right 1 gap.");
+  if (process.env.CAPTURAS) await page.screenshot({ path: `${process.env.CAPTURAS}/52-escuchar.png`, fullPage: true });
+  await page.getByRole("button", { name: "Siguiente reto" }).click();
+
+  // Significado: las opciones están en español y no se leen.
+  await answer(page, /right 2/);
+  expect(await listen()).toBe("Fake expression 2");
+  await page.getByRole("button", { name: "Siguiente reto" }).click();
+
+  // Respuesta: la frase y lo que se contesta.
+  await page.getByRole("radio", { name: /right 3/ }).check();
+  expect(await listen()).toBe("Fake expression 3 … right 3");
+});
 
 test("un adulto practica lo de hoy: retos sobre su conversación, corregidos y guardados", async ({ page }) => {
   const adult = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
@@ -208,7 +253,7 @@ test("practicar un tema: se eligen varios, 8 retos cuentan como dos y la otra ro
   // Next conserva oculta la ronda anterior: solo cuenta la visible.
   await expect(page.getByText("Reto 1 de 8").filter({ visible: true })).toBeVisible();
   const requests = await openaiRequests();
-  expect(requests[1].body.input[0].content).toContain("Already practised, create different ones:\n- Fake sentence 1");
+  expect(requests[1].body.input[0].content).toMatch(/Already practised, create different ones:[^]*- Fake sentence 1 /);
 
   await page.goto("/practicar");
   const rounds = page.getByRole("region", { name: "Tus últimas rondas" }).getByRole("listitem");

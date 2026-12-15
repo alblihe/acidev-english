@@ -10,6 +10,7 @@ import {
   createTestStudent,
   deleteTestAccounts,
   expectNoHorizontalScroll,
+  fakeVoices,
   getTutorMessageIds,
   getVoiceUsage,
   login,
@@ -177,27 +178,6 @@ test("un alumno no entra en el panel de uso ni en las conversaciones de otro", a
 async function createYoungStudent() {
   const guardian = await createTestAdmin();
   return createTestStudent({ mustChangePassword: false, guardianId: guardian.id });
-}
-
-/** Sustituye la síntesis de voz del navegador por una que apunta lo que le piden. */
-async function fakeVoices(page: Page, voices: { name: string; lang: string; localService: boolean }[]) {
-  await page.addInitScript((list) => {
-    const spoken: unknown[] = [];
-    class FakeUtterance {
-      voice: { name: string } | null = null;
-      lang = "";
-      rate = 1;
-      constructor(public text: string) {}
-    }
-    const synth = Object.assign(new EventTarget(), {
-      getVoices: () => list.map((voice) => ({ ...voice, voiceURI: voice.name })),
-      cancel: () => {},
-      speak: (u: FakeUtterance) => spoken.push({ text: u.text, voice: u.voice?.name, rate: u.rate }),
-    });
-    Object.defineProperty(window, "speechSynthesis", { value: synth });
-    Object.defineProperty(window, "SpeechSynthesisUtterance", { value: FakeUtterance });
-    Object.defineProperty(window, "__spoken", { value: spoken });
-  }, voices);
 }
 
 test("«Escuchar» usa una voz inglesa del dispositivo, también más despacio", async ({ page }) => {

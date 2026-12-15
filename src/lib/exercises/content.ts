@@ -139,9 +139,15 @@ export function shuffle(item: ExerciseItem, random = Math.random): ExerciseItem 
   };
 }
 
-/** El texto que se lee en voz alta: el hueco se lee como una pausa. */
-export function speakable(item: Pick<ExerciseItem, "kind" | "prompt">) {
-  return item.prompt.replaceAll(GAP, "…");
+/**
+ * El texto que se lee en voz alta, con la opción que se ve en pantalla. Sin
+ * ella, el hueco es una pausa. En «significado» las opciones están en español:
+ * solo se lee la frase.
+ */
+export function speakable(item: Pick<ExerciseItem, "kind" | "prompt">, option?: string) {
+  if (item.kind === "completar") return item.prompt.replace(GAP, () => option ?? "…");
+  if (item.kind === "respuesta" && option) return `${item.prompt} … ${option}`;
+  return item.prompt;
 }
 
 // ---------------------------------------------------------------------------

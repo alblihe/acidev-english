@@ -14,15 +14,15 @@ import styles from "../practicar.module.css";
 
 const LETTERS = ["A", "B", "C"];
 
-/** La frase con el hueco resaltado. */
-function Prompt({ item }: { item: RoundItemView }) {
+/** La frase con el hueco resaltado, vacío o con la opción elegida. */
+function Prompt({ item, filling }: { item: RoundItemView; filling?: string }) {
   if (item.kind !== "completar") return <>{item.prompt}</>;
   const [before, after] = item.prompt.split(GAP);
   return (
     <>
       {before}
       <span className={styles.gap}>
-        <span className="visually-hidden">hueco</span>
+        {filling ?? <span className="visually-hidden">hueco</span>}
       </span>
       {after}
     </>
@@ -96,6 +96,10 @@ export function ExerciseRound({ round }: { round: RoundView }) {
   }
 
   const correct = result && result.chosenIndex === result.correctIndex;
+  // Se ve y se escucha la opción elegida; una vez comprobada, la correcta.
+  const shownIndex = result ? result.correctIndex : choice;
+  const shown = shownIndex === null ? undefined : item.options[shownIndex];
+  const spoken = speakable(item, shown);
 
   return (
     <div className={styles.layout}>
@@ -126,14 +130,16 @@ export function ExerciseRound({ round }: { round: RoundView }) {
 
         {item.context && <p className={styles.context}>{item.context}</p>}
 
+        {/* Fuera del fieldset: se puede escuchar también después de contestar. */}
+        <div className={styles.english}>
+          <p lang="en">
+            <Prompt item={item} filling={shown} />
+          </p>
+          <ListenButtons key={spoken} text={spoken} className={styles.listen} />
+        </div>
+
         <fieldset className={styles.fieldset} disabled={Boolean(result) || pending}>
           <legend className="visually-hidden">Elige una opción</legend>
-          <div className={styles.english}>
-            <p lang="en">
-              <Prompt item={item} />
-            </p>
-            <ListenButtons text={speakable(item)} className={styles.listen} />
-          </div>
 
           <div className={styles.options}>
             {item.options.map((option, i) => {
