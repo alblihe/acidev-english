@@ -6,14 +6,35 @@ import sharp from "sharp";
 import { lemon } from "./avatares.mjs";
 import { Canvas, OUTLINE } from "./lienzo.mjs";
 
+/** Azul que se distingue en pestañas claras y oscuras, y contrasta con el amarillo. */
+const BACKGROUND = "#2b5fb0";
+
+/** Cuadrado con las esquinas redondeadas: `corner` son los píxeles que se quitan en cada fila. */
+function rounded(size, corner) {
+  const c = new Canvas(size).rect(0, 0, size - 1, size - 1, BACKGROUND);
+  const last = size - 1;
+  corner.forEach((cut, y) => {
+    for (let x = 0; x < cut; x += 1) c.set(x, y).set(last - x, y).set(x, last - y).set(last - x, last - y);
+  });
+  return c;
+}
+
 /** A 16 píxeles no caben los detalles: versión simplificada, hecha aparte. */
 function lemon16() {
-  const c = new Canvas(16);
-  c.rect(5, 0, 8, 0, "#7ed321").rect(4, 1, 8, 1, "#4fa01c");
-  c.rows([[2, 5, 10], [3, 3, 12], [4, 2, 13], ...[5, 6, 7, 8, 9, 10].map((y) => [y, 1, 14]), [11, 2, 13], [12, 2, 13], [13, 4, 11], [14, 6, 9]], "#ffee00");
-  c.rows([[11, 11, 13], [12, 9, 13], [13, 7, 11], [14, 6, 9]], "#ffb400");
-  for (const x of [2, 9]) c.rect(x, 4, x + 4, 8, OUTLINE).rect(x + 1, 5, x + 3, 7, "#ffffff").rect(x + 2, 5, x + 2, 7, OUTLINE);
-  c.rect(7, 5, 8, 5, OUTLINE).set(5, 10, OUTLINE).rect(6, 11, 9, 11, OUTLINE).set(10, 10, OUTLINE);
+  const c = rounded(16, [2, 1]);
+  c.rect(8, 0, 11, 0, "#b9f43a").rect(7, 1, 10, 1, "#7ed321");
+  c.rows([[2, 6, 9], [3, 4, 11], [4, 3, 12], ...[5, 6, 7, 8, 9, 10].map((y) => [y, 2, 13]), [11, 3, 12], [12, 4, 11], [13, 5, 10], [14, 7, 8]], "#ffee00");
+  c.rows([[10, 13, 13], [11, 11, 12], [12, 9, 11], [13, 8, 10], [14, 7, 8]], "#ffb400");
+  for (const x of [3, 9]) c.rect(x, 5, x + 3, 8, OUTLINE).rect(x + 1, 6, x + 2, 7, "#ffffff");
+  c.rect(7, 6, 8, 6, OUTLINE).set(5, 10, OUTLINE).rect(6, 11, 9, 11, OUTLINE).set(10, 10, OUTLINE);
+  return c;
+}
+
+/** Lemon completo sobre el fondo, con `margin` píxeles alrededor. */
+function onBackground(size, corner, margin) {
+  const c = rounded(size, corner);
+  const face = lemon(null);
+  for (const [key, color] of face.px) c.set((key % face.size) + margin, Math.floor(key / face.size) + margin + 1, color);
   return c;
 }
 
@@ -23,7 +44,11 @@ const png = (canvas, size, background) => {
 };
 
 // ICO con PNG dentro: cabecera, una entrada de 16 bytes por tamaño y los archivos.
-const images = [[16, await png(lemon16(), 16)], [32, await png(lemon(null), 32)], [48, await png(lemon16(), 48)]];
+const images = [
+  [16, await png(lemon16(), 16)],
+  [32, await png(onBackground(32, [5, 3, 2, 1, 1], 0), 32)],
+  [48, await png(onBackground(48, [7, 5, 4, 3, 2, 1, 1], 8), 48)],
+];
 const header = Buffer.alloc(6 + 16 * images.length);
 header.writeUInt16LE(1, 2);
 header.writeUInt16LE(images.length, 4);
@@ -43,7 +68,7 @@ fs.writeFileSync("src/app/favicon.ico", Buffer.concat([header, ...images.map(([,
 // Pantalla de inicio del móvil: fondo lleno, porque iOS no admite transparencia.
 async function homeIcon(size, face, file) {
   const margin = (size - face) / 2;
-  await sharp({ create: { width: size, height: size, channels: 4, background: "#0b1930" } })
+  await sharp({ create: { width: size, height: size, channels: 4, background: BACKGROUND } })
     .composite([{ input: await png(lemon(null), face), left: margin, top: margin }])
     .png()
     .toFile(file);

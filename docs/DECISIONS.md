@@ -486,7 +486,7 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 
 **Fecha:** 2026-12-15 · **Estado:** aceptada; publicada el 2026-12-15
 
-- **Favicon:** la cara de Lemon. A 16 y 48 píxeles es un dibujo más sencillo. Hay iconos para la pantalla de inicio de iOS y, con `manifest.webmanifest`, de Android. La app se sigue abriendo en el navegador.
+- **Favicon:** la cara de Lemon sobre un cuadrado azul de esquinas redondeadas, porque sin fondo se perdía en las pestañas claras. A 16 píxeles es un dibujo más sencillo. Lo genera `scripts/dibujos/favicon.mjs`. Hay iconos para la pantalla de inicio de iOS y, con `manifest.webmanifest`, de Android. La app se sigue abriendo en el navegador.
 - **36 avatares con nombre:** 28 personas (dos, superhéroes) y 8 que no lo son. Dibujos propios en estilo píxel, sin imágenes de terceros.
 - **Cómo se hacen:** `scripts/dibujos/avatares.mjs` los dibuja y `lamina.mjs` los guarda en `public/avatares`. Los nombres están en `src/lib/avatars.ts`. El número no se cambia ni se reutiliza; los nuevos van al final.
 - **Nombres:** en inglés y otros idiomas, algunos como guiño a libros, leyendas y dibujos animados. Es solo el nombre de pila: los dibujos no imitan a ningún personaje existente.
