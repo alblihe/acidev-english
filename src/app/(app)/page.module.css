@@ -105,11 +105,20 @@
 
 .missions {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0.85rem;
   padding: 0;
   margin: 0;
   list-style: none;
+}
+
+/* Cinco tarjetas: las dos que ya funcionan arriba y las tres siguientes debajo. */
+.missions > li {
+  grid-column: span 2;
+}
+
+.missions > li:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 
 .mission {
@@ -263,9 +272,13 @@ a.mission:hover {
   box-shadow: 3px 3px 0 var(--button-primary-shadow);
 }
 
-@media (max-width: 75rem) {
-  .missions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 45rem) {
+  .missions > li:nth-child(n) {
+    grid-column: span 3;
+  }
+
+  .missions > li:last-child {
+    grid-column: 1 / -1;
   }
 }
 

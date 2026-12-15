@@ -6,16 +6,22 @@ import type { AgeBand } from "@/lib/accounts";
  * añade el texto anterior a PREVIOUS_TEXTS (más abajo), para que la ficha lo siga enseñando.
  */
 
-export const CONSENT_VERSION = "2026-12-v5";
+export const CONSENT_VERSION = "2026-12-v6";
 
 /** Versiones cuyo permiso 1 es el actual: desde la v2 solo han cambiado los permisos 3 y 4. */
-export const CURRENT_ACCOUNT_VERSIONS = ["2026-12-v2", "2026-12-v3", "2026-12-v4", CONSENT_VERSION];
+export const CURRENT_ACCOUNT_VERSIONS = ["2026-12-v2", "2026-12-v3", "2026-12-v4", "2026-12-v5", CONSENT_VERSION];
 
 /**
  * Versiones del permiso 3 que incluyen el nivel y los objetivos (D-032). Con
  * una anterior, Lemon sigue respondiendo, pero sin enviar esos datos a OpenAI.
  */
-export const AI_PROFILE_VERSIONS = [CONSENT_VERSION];
+export const AI_PROFILE_VERSIONS = ["2026-12-v5", CONSENT_VERSION];
+
+/**
+ * Versiones del permiso 3 que incluyen preparar ejercicios (D-035). Con una
+ * anterior, los retos son de ejemplo y no se puede practicar un tema.
+ */
+export const AI_EXERCISE_VERSIONS = [CONSENT_VERSION];
 
 export type ConsentPurpose = "cuenta" | "voz_natural" | "ia" | "microfono";
 
@@ -36,7 +42,7 @@ export const CONSENT_PERMISSIONS: { purpose: ConsentPurpose; field: string; titl
     purpose: "ia",
     field: "permiso_ia",
     title: "3. Respuestas con inteligencia artificial",
-    text: "Autorizo que el tema, el tramo de edad, el nivel de inglés y los objetivos de aprendizaje que haya elegido y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas de ejemplo.",
+    text: "Autorizo que el tema, el tramo de edad, el nivel de inglés y los objetivos de aprendizaje que haya elegido y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda y prepare ejercicios, también sobre los temas que el alumno pida practicar. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas y ejercicios de ejemplo.",
   },
   {
     purpose: "microfono",
@@ -83,7 +89,7 @@ const PREFIX = "2026-12-v";
 /** Primera versión en la que existe cada permiso. */
 const FIRST_VERSION: Record<ConsentPurpose, number> = { cuenta: 1, voz_natural: 2, ia: 3, microfono: 4 };
 
-/** Permiso 3 de la v3 y la v4: aún no mencionaba el nivel ni los objetivos. */
+/** Permiso 3 de la v3 y la v4: aún no mencionaba el nivel ni los objetivos. La v5 los añadió, sin los ejercicios. */
 const AI_TEXT_V3 =
   "Autorizo que el tema, el tramo de edad y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas de ejemplo.";
 
@@ -98,7 +104,13 @@ const PREVIOUS_TEXTS: Partial<Record<ConsentPurpose, Record<string, { text: stri
       statement: "Doy mi consentimiento como madre, padre o tutor legal.",
     },
   },
-  ia: { "2026-12-v3": { text: AI_TEXT_V3 }, "2026-12-v4": { text: AI_TEXT_V3 } },
+  ia: {
+    "2026-12-v3": { text: AI_TEXT_V3 },
+    "2026-12-v4": { text: AI_TEXT_V3 },
+    "2026-12-v5": {
+      text: "Autorizo que el tema, el tramo de edad, el nivel de inglés y los objetivos de aprendizaje que haya elegido y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas de ejemplo.",
+    },
+  },
 };
 
 /** El texto que se aceptó con esa versión, o null si no es una versión conocida. */

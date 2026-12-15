@@ -425,3 +425,33 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - Una fila más, **«Derechos y declaración del tutor»**, muestra lo que es común a todos los permisos.
 - Los textos anteriores están en `src/lib/consent.ts` (`acceptedConsentText`). Solo se guardan los que cambiaron, copiados del historial de git: el permiso 1 de la v1 (con su declaración) y el permiso 3 de la v3 y la v4. Si un texto cambia, hay que añadir allí el anterior.
 - Sin cambios en la base de datos.
+
+## D-035 · Retos: practicar una conversación o un tema
+
+**Fecha:** 2026-12-14 · **Estado:** aceptada; publicada el 2026-12-15
+
+- **Qué es:** rondas de retos breves, como las pantallas «Reto 2 de 4» y «Sesión completada» del prototipo.
+  - **«Practicar lo de hoy»**, en cada conversación: 4 retos sobre lo que se ha hablado. Hacen falta al menos 3 mensajes del alumno.
+  - **«Practicar un tema»** (pedido el 2026-12-14, para lo que se ve en clase o para un examen): el alumno escribe el tema (150 caracteres como mucho) y elige 4 u 8 retos. Solo con IA.
+    - Puede poner varios temas separados por comas, o pulsar ideas según su edad y su nivel.
+    - «Otra ronda» repite el tema con retos nuevos: a Lemon se le pasan las frases de las 2 últimas rondas para que no las repita.
+- **Retos de elegir una opción entre tres,** sin escribir, para que sirvan también a los de 6 a 9 años. Tres tipos: completar la frase, qué significa y qué responderías. Cada uno con contexto, «Escuchar», «Ayuda en español» opcional y una explicación en español al comprobarlo.
+- **Lemon los prepara con una sola petición** con formato fijo (Structured Outputs, `json_schema` estricto, comprobado el 2026-12-14). El servidor vuelve a comprobarlo todo y baraja las opciones. Si la respuesta no es válida, no se guarda nada y se avisa.
+- **El servidor corrige:** la respuesta correcta y la explicación no llegan al navegador hasta contestar, y con la sesión no se pueden leer (permisos por columna). Cada reto se contesta una vez; al recargar se sigue donde se dejó.
+- **Sin IA** (modo demostración o menor sin el permiso 3 de la v6): retos fijos de ejemplo según la edad y el nivel, marcados como tales. «Practicar un tema» no está disponible.
+- **Permiso 3, versión `2026-12-v6`** (aprobada el 2026-12-14): añade «y prepare ejercicios, también sobre los temas que el alumno pida practicar». Con la v5, Lemon sigue usando el nivel y los objetivos, pero los retos son de ejemplo.
+- **Límites:** cada ronda cuenta como una respuesta del límite diario; la de 8 retos, como dos (`ai_usage.replies`). Entra en el presupuesto mensual. Comprobar respuestas no gasta nada.
+- **Datos:** `exercise_sets` y `exercise_items`. Las rondas de una conversación se borran con ella. El tutor ve las últimas 5 en la ficha; si son de una conversación privada (anterior al aviso de D-019), sin el tema.
+- **Puntos y XP:** se dejan para «Mi progreso» (fase 3.4).
+
+## D-036 · Reloj de práctica
+
+**Fecha:** 2026-12-15 · **Estado:** aceptada; publicada el 2026-12-15
+
+- **Qué es:** una cuenta atrás siempre visible en la conversación y en los retos. Es la misma en las dos pantallas. No estaba en el prototipo.
+- **Tiempo inicial por edad,** orientativo: 10 minutos de 6 a 9 años, 15 de 10 a 13 y 20 desde los 14. El nivel de inglés no influye.
+- **Controles:** pausar y seguir, −5 y +5 minutos (entre 5 y 60, sin bajar de lo ya practicado) y reiniciar. El tiempo elegido se recuerda por persona en ese dispositivo.
+- **Cuándo cuenta:** empieza con el primer mensaje o al elegir la primera opción de un reto, o con «Iniciar». Solo suma con la práctica a la vista: se detiene al ir a otra sección o a otra pestaña. Si alguien lo pausa, no vuelve a arrancar solo. No detecta si la persona se aleja con la página abierta.
+- **Al llegar a cero** no corta nada ni penaliza: felicita y ofrece «5 minutos más» (solo para hoy) o «Terminar por hoy». Sin sonido.
+- **Solo en el navegador:** nada se guarda en el servidor ni lo ve el tutor. El tiempo por días se decidirá con «Mi progreso» (fase 3.4).
+- **Empieza de cero** cada día, en cada pestaña nueva y al cambiar de cuenta.

@@ -1,0 +1,117 @@
+/* Reloj de práctica (D-036): se queda arriba al bajar por la página. */
+.clock {
+  position: sticky;
+  z-index: 20;
+  top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+  padding: 0.55rem 0.85rem 0.8rem;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--color-hard-shadow);
+}
+
+.clock[data-status="running"] {
+  border-color: var(--color-cyan);
+}
+
+.clock[data-status="done"] {
+  border-color: var(--color-lime);
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-cyan);
+}
+
+.time p {
+  margin: 0;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.time strong {
+  display: block;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.time p span {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.controls button[disabled] {
+  cursor: not-allowed;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.mascot {
+  flex: none;
+}
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--color-surface-2);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-lime);
+}
+
+/* En el móvil los botones se quedan con el icono; el nombre sigue en aria-label. */
+@media (max-width: 45rem) {
+  .clock {
+    padding: 0.45rem 0.6rem 0.7rem;
+  }
+
+  .label {
+    display: none;
+  }
+
+  .controls > button,
+  .controls > a {
+    min-width: 40px;
+    padding-inline: 0.55rem;
+  }
+
+  .time > svg,
+  .praise,
+  .clock[data-status="done"] .controls svg {
+    display: none;
+  }
+
+  .clock[data-status="done"] .controls {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+
+  .clock[data-status="done"] .controls > * {
+    flex: 1 1 auto;
+    font-size: 0.9rem;
+  }
+}

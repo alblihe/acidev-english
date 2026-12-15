@@ -15,6 +15,8 @@ const PATHS = {
   collapse: <path d="m11 18-6-6 6-6M19 18l-6-6 6-6" />,
   arrow: <path d="m9 18 6-6-6-6" />,
   play: <path d="m8 5 11 7-11 7V5Z" />,
+  pause: <path d="M8 5v14M16 5v14" />,
+  clock: <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2" />,
   spark: <path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z" />,
   headphones: (
     <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h4v6H6a2 2 0 0 1-2-2v-4ZM20 14h-4v6h2a2 2 0 0 0 2-2v-4Z" />

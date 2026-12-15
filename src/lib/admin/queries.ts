@@ -67,6 +67,14 @@ export async function getStudent(id: string) {
     .limit(1)
     .maybeSingle();
 
+  // Las últimas rondas de retos (D-035). Con la sesión no se leen las respuestas correctas.
+  const { data: rounds } = await supabase
+    .from("exercise_sets")
+    .select("id, source, topic, provider, total, answered, correct, created_at, conversations(tutor_can_read)")
+    .eq("user_id", id)
+    .order("created_at", { ascending: false })
+    .limit(5);
+
   const active = (purpose: ConsentPurpose) => consents?.find((consent) => consent.purpose === purpose) ?? null;
   return {
     ...student,
@@ -75,6 +83,11 @@ export async function getStudent(id: string) {
     aiConsent: active("ia"),
     micConsent: active("microfono"),
     lastTest,
+    // Las conversaciones anteriores al aviso de lectura son privadas: tampoco se enseña su tema (D-019).
+    rounds: (rounds ?? []).map(({ conversations, ...round }) => ({
+      ...round,
+      topic: round.source === "tema" || conversations?.tutor_can_read ? round.topic : null,
+    })),
   };
 }
 

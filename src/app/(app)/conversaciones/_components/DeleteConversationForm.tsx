@@ -27,7 +27,7 @@ export function DeleteConversationForm({ id }: { id: string }) {
           Borrar esta conversación
         </button>
       ) : (
-        <div className="alert alert-error" role="group" aria-label="Confirmar borrado">
+        <div className={`alert alert-error ${styles.confirmDelete}`} role="group" aria-label="Confirmar borrado">
           <p>Se borrarán todos sus mensajes y no se podrán recuperar. ¿Seguro?</p>
           <div className={styles.actions}>
             <button ref={confirmRef} type="submit" className="button button-primary" disabled={pending}>

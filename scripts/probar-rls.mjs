@@ -260,6 +260,38 @@ try {
   const { data: kidLevel } = await admin.from("profiles").select("english_level").eq("id", kid.id).single();
   check("un alumno no puede cambiarse el nivel sin pasar por el servidor", Boolean(levelByUser) || kidLevel?.english_level !== "c1_c2");
 
+  const roundRow = { user_id: kid.id, source: "tema", topic: "prueba", provider: "demo", total: 4 };
+  const { data: round, error: roundByServer } = await admin.from("exercise_sets").insert(roundRow).select("id").single();
+  check("el servidor guarda una ronda de retos", !roundByServer);
+  const itemRow = {
+    set_id: round?.id,
+    position: 1,
+    kind: "completar",
+    context: "",
+    prompt: "I ___ a dog.",
+    options: ["have", "has", "am"],
+    correct_index: 0,
+    explanation: "prueba",
+    hint: "",
+  };
+  const { error: itemByServer } = await admin.from("exercise_items").insert(itemRow);
+  check("el servidor guarda los retos", !itemByServer);
+  const { error: roundByUser } = await kidClient.from("exercise_sets").insert(roundRow);
+  check("un alumno no puede crear rondas", Boolean(roundByUser));
+  const { error: answerByUser } = await kidClient
+    .from("exercise_items")
+    .update({ chosen_index: 0, answered_at: new Date().toISOString() })
+    .eq("set_id", round?.id);
+  const { data: itemAfter } = await admin.from("exercise_items").select("chosen_index").eq("set_id", round?.id).single();
+  check("un alumno no puede contestar sin pasar por el servidor", Boolean(answerByUser) || itemAfter?.chosen_index === null);
+  const { data: ownItems } = await kidClient.from("exercise_items").select("prompt");
+  const { data: otherItems } = await teenClient.from("exercise_items").select("prompt");
+  check("cada alumno ve solo sus retos", ownItems?.length === 1 && otherItems?.length === 0);
+  const { error: answerKeyByUser } = await kidClient.from("exercise_items").select("correct_index, explanation, option_feedback");
+  check("un alumno no puede leer la respuesta correcta con su sesión", Boolean(answerKeyByUser));
+  const { data: adminRounds } = await adminClient.from("exercise_sets").select("id").eq("user_id", kid.id);
+  check("el administrador ve las rondas del alumno", adminRounds?.length === 1);
+
   const micRow = { user_id: kid.id, provider: "prueba", model: "prueba", seconds: 5 };
   const { error: micByServer } = await admin.from("transcription_usage").insert(micRow);
   check("el servidor registra el uso del micrófono", !micByServer);

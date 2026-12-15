@@ -117,6 +117,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* El reloj de práctica fijo no tapa lo que recibe el foco. */
+html:has([data-practice-clock]) {
+  scroll-padding-top: 6rem;
+}
+
 /* En móvil, la barra inferior no debe tapar el elemento con el foco. */
 @media (max-width: 45rem) {
   html {

@@ -28,7 +28,7 @@ export async function getTutorProvider(profile: Profile): Promise<TutorProvider>
 
 /**
  * El nivel, los objetivos y la ayuda en español se envían a la IA si es adulto
- * o si el permiso 3 de su tutor ya los incluye (versión 2026-12-v5, D-032).
+ * o si el permiso 3 de su tutor ya los incluye (versión 2026-12-v5 o posterior, D-032).
  */
 export async function canShareLearnerProfile(profile: Profile) {
   if (!permissionsFor(profile.age_band).includes("ia")) return true;

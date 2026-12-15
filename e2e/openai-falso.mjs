@@ -16,6 +16,45 @@ function readMultipart(raw) {
   return { fields, filename: file?.[1], contentType: file?.[2], bytes: raw.length };
 }
 
+/** Retos con formato fijo: siempre la primera opción es la correcta. */
+function exercises(size) {
+  const kinds = ["completar", "significado", "respuesta"];
+  return {
+    items: Array.from({ length: size }, (_, i) => {
+      const kind = kinds[i % 3];
+      return {
+        kind,
+        context: kind === "respuesta" ? `Situación de prueba ${i + 1}.` : "",
+        prompt: kind === "completar" ? `Fake sentence ${i + 1} with ___ gap.` : `Fake expression ${i + 1}`,
+        options: [`right ${i + 1}`, `wrong A ${i + 1}`, `wrong B ${i + 1}`],
+        correct_index: 0,
+        explanation: `Explicación de prueba ${i + 1}.`,
+        option_feedback: [`Por qué vale right ${i + 1}.`, `Por qué falla wrong A ${i + 1}.`, `Por qué falla wrong B ${i + 1}.`],
+        hint: `Pista de prueba ${i + 1}.`,
+      };
+    }),
+  };
+}
+
+function structured(response, body) {
+  const input = body.input.at(-1)?.content ?? "";
+  if (input.includes("averia")) {
+    response.statusCode = 500;
+    return response.end('{"error":{"message":"fallo simulado"}}');
+  }
+  response.setHeader("Content-Type", "application/json");
+  const content = input.includes("negativa")
+    ? [{ type: "refusal", refusal: "Sorry, I can't help with that." }]
+    : [{ type: "output_text", text: JSON.stringify(exercises(body.text.format.schema.properties.items.minItems)) }];
+  response.end(
+    JSON.stringify({
+      status: "completed",
+      output: [{ type: "message", role: "assistant", content }],
+      usage: { input_tokens: 2000, output_tokens: 700 },
+    }),
+  );
+}
+
 function send(response, events) {
   response.writeHead(200, { "Content-Type": "text/event-stream" });
   for (const event of events) response.write(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`);
@@ -54,6 +93,7 @@ createServer((request, response) => {
 
     const body = JSON.parse(Buffer.from(raw, "latin1").toString("utf8"));
     requests.push({ body, authorization: request.headers.authorization, path: request.url });
+    if (body.text?.format?.type === "json_schema") return structured(response, body);
     const last = body.input.at(-1)?.content ?? "";
 
     // Mensajes que contienen estas palabras simulan averías.

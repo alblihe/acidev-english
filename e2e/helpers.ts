@@ -26,7 +26,7 @@ export async function createTestStudent(
     active?: boolean;
     mustChangePassword?: boolean;
     guardianId?: string;
-    ageBand?: "6_9" | "14_17" | "18_mas";
+    ageBand?: "6_9" | "10_13" | "14_17" | "18_mas";
     /** Por defecto ya ha completado el perfil inicial, para no pasar por él en cada prueba. */
     onboarded?: boolean;
   } = {},
@@ -270,10 +270,10 @@ export async function getTranscriptionUsage(userId: string) {
 }
 
 /** Da un permiso del tutor directamente en la base de datos. */
-export async function grantTestConsent(studentId: string, guardianId: string, purpose: string) {
+export async function grantTestConsent(studentId: string, guardianId: string, purpose: string, version = "prueba") {
   const { error } = await admin
     .from("guardian_consents")
-    .insert({ student_id: studentId, granted_by: guardianId, purpose, consent_text_version: "prueba" });
+    .insert({ student_id: studentId, granted_by: guardianId, purpose, consent_text_version: version });
   if (error) throw error;
 }
 
@@ -284,6 +284,21 @@ export async function clearOpenaiRequests() {
 export async function getUsageRows(userId: string) {
   const { data } = await admin.from("ai_usage").select("provider, model, input_tokens, output_tokens, cost_usd").eq("user_id", userId);
   return data ?? [];
+}
+
+/** Rondas de retos de una cuenta, de la más antigua a la más reciente. */
+export async function getExerciseRounds(userId: string) {
+  const { data } = await admin
+    .from("exercise_sets")
+    .select("source, topic, provider, total, answered, correct, completed_at, conversation_id")
+    .eq("user_id", userId)
+    .order("created_at");
+  return data ?? [];
+}
+
+export async function getRepliesToday(userId: string) {
+  const { data } = await admin.rpc("ai_usage_summary", { p_user_id: userId }).single();
+  return data?.replies_today ?? 0;
 }
 
 /** Gasto de hoy; deleteUsage lo quita para no afectar al presupuesto de otras pruebas. */

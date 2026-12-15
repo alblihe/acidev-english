@@ -236,6 +236,6 @@
 }
 
 /* Sin nada marcado el botón está desactivado: no es una espera. */
-.selectionBar .button[disabled] {
+.selectionBar button[disabled] {
   cursor: not-allowed;
 }

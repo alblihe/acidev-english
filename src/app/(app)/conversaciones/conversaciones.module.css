@@ -359,3 +359,34 @@
     max-width: 100%;
   }
 }
+
+/* «Practicar lo de hoy», como el panel «Tu misión» del prototipo. */
+.practice {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.practice h2 {
+  margin: 0.75rem 0 0.35rem;
+}
+
+.practice p {
+  margin: 0 0 1rem;
+}
+
+/* Confirmar el borrado en el panel estrecho: texto arriba y botones debajo, a lo ancho. */
+.confirmDelete {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.confirmDelete .actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Separa el aviso del botón (y de su sombra). */
+.practice form + p {
+  margin: 1.1rem 0 0;
+}

@@ -221,8 +221,4 @@
   .three:not(.pictures) {
     grid-template-columns: 1fr;
   }
-
-  .footer .button {
-    min-height: 48px;
-  }
 }

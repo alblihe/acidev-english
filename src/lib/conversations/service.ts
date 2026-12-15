@@ -74,7 +74,7 @@ export async function getTutorMessage(conversationId: string, messageId: number)
   return data;
 }
 
-async function loadHistory(conversationId: string): Promise<TutorTurn[]> {
+export async function loadHistory(conversationId: string): Promise<TutorTurn[]> {
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("messages")

@@ -9,8 +9,12 @@ import { requireUser } from "@/lib/auth/session";
 import { getConversationWithMessages, toChatMessages } from "@/lib/conversations/queries";
 import { canUseNaturalVoice } from "@/lib/voice/service";
 import { canUseMicrophone } from "@/lib/ai/transcription";
+import { exerciseMode } from "@/lib/exercises/service";
+import { defaultPracticeMinutes } from "@/lib/practice-clock";
+import { PracticeClock } from "../../_components/PracticeClock";
 import { Chat } from "../_components/Chat";
 import { DeleteConversationForm } from "../_components/DeleteConversationForm";
+import { PracticeButton } from "../_components/PracticeButton";
 import { AnyQuestionNotice, DemoNotice, PrivacyReminder, ReaderNotice } from "../_components/DemoNotice";
 import styles from "../conversaciones.module.css";
 
@@ -36,6 +40,7 @@ async function Conversation({ params }: Pick<PageProps<"/conversaciones/[id]">, 
 
   return (
     <>
+      <PracticeClock ownerId={profile.id} defaultMinutes={defaultPracticeMinutes(profile.age_band)} />
       <PageHeader eyebrow="Conversación" title={conversation.topic} />
       {isDemo && <DemoNotice waitingForConsent={isRealProviderConfigured()} />}
       <div className={styles.layout}>
@@ -48,6 +53,7 @@ async function Conversation({ params }: Pick<PageProps<"/conversaciones/[id]">, 
           notice={profile.role === "alumno" && <ReaderNotice tutorCanRead={conversation.tutor_can_read} />}
         />
         <aside className={styles.side} aria-label="Sobre esta conversación">
+          <PracticeButton conversationId={conversation.id} isDemo={(await exerciseMode(profile)) === "demo"} />
           <span className="pixel-badge" data-tone="orange">
             Recuerda
           </span>

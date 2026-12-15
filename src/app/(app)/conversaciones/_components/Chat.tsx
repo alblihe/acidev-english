@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent,
 
 import { VoiceHint } from "@/components/ListenButtons";
 import { MAX_MESSAGE_LENGTH, REVIEW_EVERY, REVIEW_POSTPONE } from "@/lib/conversations/constants";
+import { startClockOnPractice } from "@/lib/practice-clock";
 import { reviewChoiceAction } from "../actions";
 import styles from "../conversaciones.module.css";
 import { MessageItem, type ChatMessage } from "./MessageItem";
@@ -66,6 +67,7 @@ export function Chat({
   }, [error]);
 
   async function runTurn(kind: TurnKind, content?: string) {
+    startClockOnPractice();
     setPending(true);
     setError(null);
     setAnnouncement("");

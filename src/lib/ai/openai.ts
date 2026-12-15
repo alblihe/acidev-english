@@ -163,3 +163,72 @@ export function createOpenAITutor(userId: string): TutorProvider {
     },
   };
 }
+
+type StructuredOutput = {
+  status?: string;
+  incomplete_details?: { reason?: string };
+  output?: { type: string; content?: { type: string; text?: string; refusal?: string }[] }[];
+  usage?: ResponseUsage;
+};
+
+/**
+ * Una respuesta con formato fijo (Structured Outputs, comprobado el 2026-12-14):
+ * text.format de tipo json_schema con strict. Sin flujo: se espera la respuesta
+ * entera. Devuelve el JSON sin validar; quien llama lo comprueba.
+ */
+export async function createStructuredResponse(
+  userId: string,
+  options: {
+    instructions: string;
+    input: string;
+    schemaName: string;
+    schema: Record<string, unknown>;
+    maxOutputTokens: number;
+  },
+): Promise<{ data: unknown; usage: TutorUsage }> {
+  const { apiKey, model, price, url } = config();
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model,
+      instructions: options.instructions,
+      input: [{ role: "user", content: options.input }],
+      store: false,
+      max_output_tokens: options.maxOutputTokens,
+      reasoning: { effort: "none" },
+      text: { format: { type: "json_schema", name: options.schemaName, schema: options.schema, strict: true } },
+      safety_identifier: safetyIdentifier(userId),
+    }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  const raw = await response.text();
+  if (!response.ok) {
+    if (/invalid_prompt|flagged/.test(raw)) {
+      throw new TutorDeclinedError(`OpenAI ha rechazado la petición: ${raw.slice(0, 300)}`);
+    }
+    throw new Error(`OpenAI ha respondido ${response.status}: ${raw.slice(0, 300)}`);
+  }
+
+  const body = JSON.parse(raw) as StructuredOutput;
+  if (body.status === "incomplete") {
+    throw new Error(`OpenAI no ha terminado la respuesta: ${body.incomplete_details?.reason ?? "sin motivo"}`);
+  }
+  const parts = (body.output ?? []).filter((item) => item.type === "message").flatMap((item) => item.content ?? []);
+  // Una negativa no sigue el formato: llega como «refusal».
+  const refusal = parts.find((part) => part.type === "refusal");
+  if (refusal) throw new TutorDeclinedError(`OpenAI se ha negado: ${refusal.refusal?.slice(0, 300)}`);
+  const text = parts
+    .filter((part) => part.type === "output_text")
+    .map((part) => part.text ?? "")
+    .join("");
+  if (!text) throw new Error("OpenAI no ha devuelto texto.");
+
+  const inputTokens = body.usage?.input_tokens ?? Math.ceil((options.instructions.length + options.input.length) / 2);
+  const outputTokens = body.usage?.output_tokens ?? options.maxOutputTokens;
+  const cachedTokens = Math.min(body.usage?.input_tokens_details?.cached_tokens ?? 0, inputTokens);
+  return {
+    data: JSON.parse(text),
+    usage: { model, inputTokens, outputTokens, costUsd: cost(price, inputTokens, cachedTokens, outputTokens) },
+  };
+}

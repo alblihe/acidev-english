@@ -9,6 +9,7 @@ import { formatDate, getStudent } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/session";
 import {
   acceptedConsentText,
+  AI_EXERCISE_VERSIONS,
   AI_PROFILE_VERSIONS,
   CONSENT_PERMISSIONS,
   CONSENT_RIGHTS,
@@ -104,7 +105,9 @@ async function Account({
   const accountIsCurrent = CURRENT_ACCOUNT_VERSIONS.includes(accountConsent?.consent_text_version ?? "");
   const purposes = permissionsFor(student.age_band);
   // Un permiso 1 antiguo se vuelve a pedir con el texto nuevo.
-  const aiIsCurrent = AI_PROFILE_VERSIONS.includes(aiConsent?.consent_text_version ?? "");
+  const aiVersion = aiConsent?.consent_text_version ?? "";
+  const aiIsCurrent = AI_EXERCISE_VERSIONS.includes(aiVersion);
+  const aiHasProfile = AI_PROFILE_VERSIONS.includes(aiVersion);
   const missing = purposes.filter((purpose) =>
     purpose === "cuenta" ? !accountIsCurrent : purpose === "ia" ? !aiIsCurrent : !consents[purpose],
   );
@@ -182,8 +185,9 @@ async function Account({
           )}
           {aiConsent && !aiIsCurrent && (
             <p className={styles.spaced}>
-              El permiso 3 es de un texto anterior. Lemon sigue respondiendo, pero sin tener en cuenta su nivel ni
-              sus objetivos. Para que los use, vuelve a darlo con el texto nuevo.
+              {aiHasProfile
+                ? "El permiso 3 es de un texto anterior. Lemon sigue respondiendo según su nivel y sus objetivos, pero los ejercicios son de ejemplo y no puede practicar un tema. Para que los prepare Lemon, vuelve a darlo con el texto nuevo."
+                : "El permiso 3 es de un texto anterior. Lemon sigue respondiendo, pero sin tener en cuenta su nivel ni sus objetivos, y los ejercicios son de ejemplo. Para que los use, vuelve a darlo con el texto nuevo."}
             </p>
           )}
           {missing.length > 0 && (
@@ -246,6 +250,44 @@ async function Account({
               : []),
           ]}
         />
+      </section>
+
+      <section className={styles.panel} aria-labelledby="retos">
+        <h2 id="retos">Retos</h2>
+        {student.rounds.length === 0 ? (
+          <p>Todavía no ha hecho ninguna ronda.</p>
+        ) : (
+          <table className={styles.table}>
+            <caption className="visually-hidden">Últimas rondas de retos</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Sobre</th>
+                <th scope="col">Resultado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {student.rounds.map((round) => (
+                <tr key={round.id}>
+                  <th scope="row" data-label="Fecha">
+                    {formatDate(round.created_at)}
+                  </th>
+                  <td data-label="Sobre">
+                    {round.topic === null
+                      ? "Conversación privada"
+                      : `${round.source === "tema" ? "Tema" : "Conversación"}: ${round.topic}`}
+                    {round.provider === "demo" && " (de ejemplo)"}
+                  </td>
+                  <td data-label="Resultado">
+                    {round.answered < round.total
+                      ? `Sin terminar: ${round.correct} de ${round.answered} contestados`
+                      : `${round.correct} de ${round.total} aciertos`}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </section>
 
       <section className={styles.panel} aria-labelledby="acciones">

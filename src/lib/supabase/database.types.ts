@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "ai_usage": {
                   Row: {
-                    "conversation_id": string | null,"cost_usd": number,"created_at": string,"id": number,"input_tokens": number,"model": string,"output_tokens": number,"provider": string,"user_id": string | null
+                    "conversation_id": string | null,"cost_usd": number,"created_at": string,"id": number,"input_tokens": number,"model": string,"output_tokens": number,"provider": string,"replies": number,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "conversation_id"?: string | null,"cost_usd"?: number,"created_at"?: string,"id"?: never,"input_tokens"?: number,"model": string,"output_tokens"?: number,"provider": string,"user_id"?: string | null
+                    "conversation_id"?: string | null,"cost_usd"?: number,"created_at"?: string,"id"?: never,"input_tokens"?: number,"model": string,"output_tokens"?: number,"provider": string,"replies"?: number,"user_id"?: string | null
                   }
                   Update: {
-                    "conversation_id"?: string | null,"cost_usd"?: number,"created_at"?: string,"id"?: never,"input_tokens"?: number,"model"?: string,"output_tokens"?: number,"provider"?: string,"user_id"?: string | null
+                    "conversation_id"?: string | null,"cost_usd"?: number,"created_at"?: string,"id"?: never,"input_tokens"?: number,"model"?: string,"output_tokens"?: number,"provider"?: string,"replies"?: number,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -63,6 +63,52 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "conversations_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"exercise_items": {
+                  Row: {
+                    "answered_at": string | null,"chosen_index": number | null,"context": string,"correct_index": number,"explanation": string,"hint": string,"id": number,"kind": string,"option_feedback": (string)[],"options": (string)[],"position": number,"prompt": string,"set_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answered_at"?: string | null,"chosen_index"?: number | null,"context": string,"correct_index": number,"explanation": string,"hint": string,"id"?: never,"kind": string,"option_feedback"?: (string)[],"options": (string)[],"position": number,"prompt": string,"set_id": string
+                  }
+                  Update: {
+                    "answered_at"?: string | null,"chosen_index"?: number | null,"context"?: string,"correct_index"?: number,"explanation"?: string,"hint"?: string,"id"?: never,"kind"?: string,"option_feedback"?: (string)[],"options"?: (string)[],"position"?: number,"prompt"?: string,"set_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "exercise_items_set_id_fkey"
+      columns: ["set_id"]
+isOneToOne: false
+      referencedRelation: "exercise_sets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"exercise_sets": {
+                  Row: {
+                    "answered": number,"completed_at": string | null,"conversation_id": string | null,"correct": number,"created_at": string,"id": string,"provider": string,"source": string,"topic": string,"total": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answered"?: number,"completed_at"?: string | null,"conversation_id"?: string | null,"correct"?: number,"created_at"?: string,"id"?: string,"provider": string,"source": string,"topic": string,"total": number,"user_id": string
+                  }
+                  Update: {
+                    "answered"?: number,"completed_at"?: string | null,"conversation_id"?: string | null,"correct"?: number,"created_at"?: string,"id"?: string,"provider"?: string,"source"?: string,"topic"?: string,"total"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "exercise_sets_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_sets_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
