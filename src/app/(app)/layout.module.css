@@ -126,18 +126,6 @@
   color: var(--color-text-muted);
 }
 
-.avatar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  color: var(--color-cyan);
-  background: var(--color-cyan-bg);
-  border: 1px solid currentColor;
-  border-radius: 8px;
-}
-
 /* ---------- Botón para abrir el menú ---------- */
 .topbar {
   display: none;

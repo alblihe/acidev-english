@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { Avatar } from "@/components/Avatar";
 import { Icon } from "@/components/Icon";
 import { ageBandLabel, defaultDailyReplies } from "@/lib/accounts";
 import { formatDate, getStudent } from "@/lib/admin/queries";
@@ -149,7 +150,10 @@ async function Account({
           <span className="pixel-badge" data-tone="cyan">
             Cuenta de alumno
           </span>
-          <h1 className={styles.title}>{student.username}</h1>
+          <div className={styles.person}>
+            <Avatar id={student.avatar} size={56} />
+            <h1 className={styles.title}>{student.username}</h1>
+          </div>
         </div>
         <div className={styles.headerActions}>
           <span className={`${styles.status} ${student.active ? styles.active : styles.inactive}`}>

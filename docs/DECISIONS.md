@@ -480,3 +480,15 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **No se guardan aparte:** se calculan con cifras que nunca bajan, así que no se pierden al borrar conversaciones. Por eso `practice_days` cuenta también las rondas perfectas.
 - **Historial:** al aplicar la migración se recuperan las rondas perfectas que siguen guardadas y las semanas con 3 días o más.
 - **Tutor:** ve el objetivo, las semanas cumplidas y los logros en la ficha. No puede cambiar el objetivo.
+
+## D-039 · Avatares y favicon
+
+**Fecha:** 2026-12-15 · **Estado:** aceptada; publicada el 2026-12-15
+
+- **Favicon:** la cara de Lemon. A 16 y 48 píxeles es un dibujo más sencillo. Hay iconos para la pantalla de inicio de iOS y, con `manifest.webmanifest`, de Android. La app se sigue abriendo en el navegador.
+- **36 avatares con nombre:** 28 personas (dos, superhéroes) y 8 que no lo son. Dibujos propios en estilo píxel, sin imágenes de terceros.
+- **Cómo se hacen:** `scripts/dibujos/avatares.mjs` los dibuja y `lamina.mjs` los guarda en `public/avatares`. Los nombres están en `src/lib/avatars.ts`. El número no se cambia ni se reutiliza; los nuevos van al final.
+- **Nombres:** en inglés y otros idiomas, algunos como guiño a libros, leyendas y dibujos animados. Es solo el nombre de pila: los dibujos no imitan a ningún personaje existente.
+- **Dónde:** se eligen o se quitan en Ajustes. Se ven en el menú, en Inicio y, para el tutor, en la lista y la ficha. Sin avatar se ve el icono de siempre.
+- **Privacidad:** algunos dibujos llevan audífono, silla de ruedas o pañuelo, y elegirlos podría sugerir algo de la persona. Por eso la pantalla dice «el dibujo que más te guste», no los agrupa por edad, sexo ni condición, y solo se guarda el número. No se envía a la IA ni se usa para adaptar nada. No se pueden subir fotos.
+- **Accesibilidad:** cada opción tiene una descripción del dibujo para lectores de pantalla.

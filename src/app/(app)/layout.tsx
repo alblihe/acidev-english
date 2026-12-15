@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { Icon } from "@/components/Icon";
+import { Avatar } from "@/components/Avatar";
 import { Logo } from "@/components/Logo";
 import { ThemeSync } from "@/components/theme/ThemeSwitcher";
 import { ageBandLabel } from "@/lib/accounts";
@@ -70,9 +70,7 @@ async function MiniProfile() {
   if (!profile) return null;
   return (
     <div className={styles.profile}>
-      <span className={styles.avatar}>
-        <Icon name="user" />
-      </span>
+      <Avatar id={profile.avatar} />
       <p>
         <strong>{profile.username}</strong>
         <span>{profile.role === "admin" ? "Administración" : ageBandLabel(profile.age_band)}</span>

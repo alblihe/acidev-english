@@ -313,6 +313,8 @@ try {
   const { data: timed } = await admin.from("practice_days").select("seconds").eq("user_id", kid.id).single();
   check("el tiempo no suma más que el transcurrido", timed?.seconds >= 300 && timed?.seconds < 310);
 
+  const { error: avatarByUser } = await kidClient.from("profiles").update({ avatar: 1 }).eq("id", kid.id);
+  check("un alumno no puede cambiar su perfil sin pasar por el servidor", Boolean(avatarByUser));
   const { error: goalByUser } = await kidClient.rpc("set_weekly_goal", { p_user_id: kid.id, p_goal: 1 });
   check("un alumno no puede cambiar el objetivo sin pasar por el servidor", Boolean(goalByUser));
   await admin.rpc("set_weekly_goal", { p_user_id: kid.id, p_goal: 1 });

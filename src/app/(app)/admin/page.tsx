@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { Avatar } from "@/components/Avatar";
 import { Icon } from "@/components/Icon";
 import { ageBandLabel, needsGuardianConsent } from "@/lib/accounts";
 import { listStudents } from "@/lib/admin/queries";
@@ -100,7 +101,10 @@ async function AccountList() {
           {students.map((student) => (
             <tr key={student.id}>
               <th scope="row" data-label="Usuario">
-                <Link href={`/admin/cuentas/${student.id}`}>{student.username}</Link>
+                <span className={styles.person}>
+                  <Avatar id={student.avatar} size={36} />
+                  <Link href={`/admin/cuentas/${student.id}`}>{student.username}</Link>
+                </span>
               </th>
               <td data-label="Tramo de edad">{ageBandLabel(student.age_band)}</td>
               <td data-label="Estado">

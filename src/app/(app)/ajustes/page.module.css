@@ -12,6 +12,11 @@
   border-radius: 10px;
 }
 
+.after {
+  margin: 1rem 0 0;
+  color: var(--color-text-muted);
+}
+
 .panel h2 {
   margin: 0 0 1rem;
   font-size: 1.25rem;

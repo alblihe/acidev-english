@@ -9,6 +9,7 @@ import { requireUser } from "@/lib/auth/session";
 import { goalLabels, levelLabel, spanishHelpLabel } from "@/lib/learning";
 import { canUseNaturalVoice } from "@/lib/voice/service";
 import { LogoutForm } from "../_components/LogoutForm";
+import { AvatarForm } from "./_components/AvatarForm";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Ajustes" };
@@ -43,6 +44,12 @@ async function Settings() {
         <Link href="/empezar" className="button button-secondary">
           Cambiar mi perfil o hacer el test
         </Link>
+      </section>
+
+      <section id="avatar" className={styles.panel} aria-labelledby="avatar-titulo">
+        <h2 id="avatar-titulo">Tu avatar</h2>
+        <AvatarForm current={profile.avatar} />
+        {profile.role === "alumno" && <p className={styles.after}>Tu tutor también ve el dibujo que elijas.</p>}
       </section>
 
       <section id="voz" className={styles.panel} aria-labelledby="voz-titulo">

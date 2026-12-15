@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { Avatar } from "@/components/Avatar";
 import { Icon, type IconName } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
 import { isRealProviderConfigured } from "@/lib/ai";
@@ -75,7 +76,11 @@ async function Welcome() {
 
   return (
     <>
-      <PageHeader eyebrow={todayFormat.format(new Date())} title={`¡Hola, ${profile.username}!`} />
+      <PageHeader
+        eyebrow={todayFormat.format(new Date())}
+        title={`¡Hola, ${profile.username}!`}
+        image={profile.avatar ? <Avatar id={profile.avatar} size={64} /> : undefined}
+      />
 
       <section className={styles.hero} aria-labelledby="aprender">
         <div className={styles.heroCopy}>
