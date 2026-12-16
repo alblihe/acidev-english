@@ -291,10 +291,8 @@ test("un menor practica un tema solo con el permiso 3 nuevo", async ({ page }) =
   const teen = await createTestStudent({ mustChangePassword: false, ageBand: "14_17" });
   await login(page, teen.username, teen.password);
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByText("Necesita el permiso de tu tutor")).toBeVisible();
-  await expect(page.getByRole("link", { name: /Practicar un tema/ })).toHaveCount(0);
-  await page.goto("/practicar");
-  await expect(page.getByText("Todavía no está disponible.")).toBeVisible();
+  await page.getByRole("link", { name: /Practicar un tema/ }).click();
+  await expect(page.getByText("Todavía no puedes pedir un tema.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Preparar los retos" })).toHaveCount(0);
 
   await grantTestConsent(teen.id, adminAccount.id, "ia", "2026-12-v6");

@@ -5,10 +5,8 @@ import { Suspense } from "react";
 import { Avatar } from "@/components/Avatar";
 import { Icon, type IconName } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
-import { isRealProviderConfigured } from "@/lib/ai";
 import { requireUser } from "@/lib/auth/session";
 import { formatDateTime, listConversations } from "@/lib/conversations/queries";
-import { exerciseMode } from "@/lib/exercises/service";
 import { QuickTopicForm } from "./_components/QuickTopicForm";
 import styles from "./page.module.css";
 
@@ -42,7 +40,7 @@ async function Notice({ searchParams }: { searchParams: PageProps<"/">["searchPa
 }
 
 // Las misiones sin enlace todavía no existen: se anuncian, pero no son botones.
-type Mission = { title: string; text: string; icon: IconName; tone: string; href?: string; note?: string };
+type Mission = { title: string; text: string; icon: IconName; tone: string; href?: string };
 
 const MISSIONS: Mission[] = [
   { title: "Conversación", text: "Habla con Lemon", icon: "chat", tone: "cyan", href: "/conversaciones" },
@@ -62,17 +60,7 @@ const todayFormat = new Intl.DateTimeFormat("es-ES", {
 // Lee la sesión, así que va dentro de <Suspense> (D-009).
 async function Welcome() {
   const profile = await requireUser();
-  const [[lastConversation], mode] = await Promise.all([listConversations(profile.id, 1), exerciseMode(profile)]);
-  // Sin IA no se pueden preparar retos de un tema: la tarjeta dice por qué.
-  const missions = MISSIONS.map((mission) =>
-    mission.href === "/practicar" && mode === "demo"
-      ? {
-          ...mission,
-          href: undefined,
-          note: isRealProviderConfigured() ? "Necesita el permiso de tu tutor" : "No disponible en modo demostración",
-        }
-      : mission,
-  );
+  const [lastConversation] = await listConversations(profile.id, 1);
 
   return (
     <>
@@ -102,7 +90,7 @@ async function Welcome() {
           <h2 id="misiones">Prácticas rápidas</h2>
         </div>
         <ul className={styles.missions}>
-          {missions.map((mission) => {
+          {MISSIONS.map((mission) => {
             const content = (
               <>
                 <span className={styles.missionIcon} data-tone={mission.tone}>
@@ -111,7 +99,7 @@ async function Welcome() {
                 <span className={styles.missionText}>
                   <strong>{mission.title}</strong>
                   <span>{mission.text}</span>
-                  {!mission.href && <em>{mission.note ?? "Próximamente"}</em>}
+                  {!mission.href && <em>Próximamente</em>}
                 </span>
                 {mission.href && <Icon name="arrow" />}
               </>

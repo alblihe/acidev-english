@@ -39,7 +39,7 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
   const earned = achievements.filter((item) => item.earnedOn).length;
   const results = [
     { label: "Sobre tus conversaciones", score: current.conversation },
-    { label: "Sobre un tema", score: current.topic },
+    { label: "Sobre temas y niveles", score: current.topic },
     { label: "Sobre escenas", score: current.scene },
   ];
 
@@ -141,7 +141,7 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
               <li>2 puntos por cada mensaje que escribes a Lemon.</li>
               <li>5 puntos por contestar un reto, aunque falles.</li>
               <li>5 puntos más si lo aciertas.</li>
-              <li>Los retos de una escena suman una vez al día: repetirlos es para repasar.</li>
+              <li>Los retos de una escena o de un nivel suman una vez al día: repetirlos es para repasar.</li>
             </ul>
             <p>Los puntos nunca bajan, aunque estés días sin practicar o borres una conversación.</p>
           </details>
@@ -193,7 +193,7 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
                       </small>
                     </span>
                     <Link
-                      href={`/practicar?tema=${encodeURIComponent(item.topic)}`}
+                      href={item.scene ? `/practicar#${item.scene}` : `/practicar?tema=${encodeURIComponent(item.topic)}`}
                       className="button button-secondary button-small"
                       aria-label={`Repasar ${item.topic}`}
                     >

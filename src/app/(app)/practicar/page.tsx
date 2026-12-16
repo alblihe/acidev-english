@@ -7,8 +7,10 @@ import { isRealProviderConfigured } from "@/lib/ai";
 import { requireUser } from "@/lib/auth/session";
 import { formatDateTime } from "@/lib/conversations/queries";
 import { TOPIC_MAX_LENGTH, topicIdeas } from "@/lib/exercises/content";
-import { exerciseMode, listTopicRounds } from "@/lib/exercises/service";
+import { exerciseMode, getWrittenResults, listTopicRounds } from "@/lib/exercises/service";
+import { packGroupsFor } from "@/lib/levels/packs";
 import { PrivacyReminder } from "../conversaciones/_components/DemoNotice";
+import { PackForm } from "./_components/PackForm";
 import { TopicForm } from "./_components/TopicForm";
 import styles from "./practicar.module.css";
 
@@ -27,7 +29,11 @@ async function Practice({ searchParams }: Pick<PageProps<"/practicar">, "searchP
   // Desde «Temas para repasar» el tema llega ya escrito.
   const { tema } = await searchParams;
   const topic = typeof tema === "string" ? tema.slice(0, TOPIC_MAX_LENGTH) : "";
-  const [mode, rounds] = await Promise.all([exerciseMode(profile), listTopicRounds(profile.id)]);
+  const [mode, rounds, results] = await Promise.all([
+    exerciseMode(profile),
+    listTopicRounds(profile.id),
+    getWrittenResults(profile.id),
+  ]);
 
   return (
     <>
@@ -48,13 +54,55 @@ async function Practice({ searchParams }: Pick<PageProps<"/practicar">, "searchP
         ) : (
           <div role="note" className="alert alert-info">
             <p>
-              <strong>Todavía no está disponible.</strong>{" "}
+              <strong>Todavía no puedes pedir un tema.</strong>{" "}
               {isRealProviderConfigured()
                 ? "Para que Lemon prepare retos sobre un tema, tu madre, padre o tutor tiene que dar el permiso 3 con el texto nuevo."
-                : "La app está en modo demostración: no hay ninguna IA conectada que prepare los retos."}
+                : "La app está en modo demostración: no hay ninguna IA conectada que prepare los retos."}{" "}
+              Los retos por nivel, aquí debajo, sí puedes hacerlos.
             </p>
           </div>
         )}
+
+        <section id="niveles" aria-labelledby="niveles-titulo">
+          <h2 id="niveles-titulo" className={styles.subtitle}>
+            Retos por nivel
+          </h2>
+          <p>
+            Rondas de 8 retos con explicaciones, que no gastan tus respuestas de Lemon. Son práctica para el examen, no un
+            simulacro. Si los repites el mismo día, solo suman puntos la primera vez.
+          </p>
+          {packGroupsFor(profile.english_level).map((group) => (
+            <section key={group.id} aria-labelledby={`nivel-${group.id}`}>
+              <h3 id={`nivel-${group.id}`} className={styles.packTitle}>
+                {group.title}
+              </h3>
+              <p className={styles.packDetail}>{group.detail}</p>
+              <ul className={styles.packs}>
+                {group.packs.map((pack) => {
+                  const result = results.get(pack.slug);
+                  return (
+                    <li key={pack.slug} id={pack.slug}>
+                      <div>
+                        <strong>{pack.title}</strong>
+                        <span>{pack.detail}</span>
+                        {result?.best != null && (
+                          <small>
+                            Tu mejor resultado: {result.best} de {result.total}
+                          </small>
+                        )}
+                      </div>
+                      <PackForm
+                        slug={pack.slug}
+                        label={result?.open ? "Seguir" : result ? "Repetir" : "Empezar"}
+                        name={`${group.id.toUpperCase()}, ${pack.title}`}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </section>
 
         {rounds.length > 0 && (
           <section aria-labelledby="rondas">

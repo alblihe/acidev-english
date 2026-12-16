@@ -506,3 +506,14 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Los audios no se guardan en el servidor:** las páginas de Microsoft consultadas no dejan claro si el plan gratuito lo permite. Se piden al pulsar y cuentan para los límites de D-025.
 - **«Hablar de esto con Lemon»** abre una conversación normal con la escena como tema, con sus límites y permisos de siempre.
 - **Menú:** en el lateral. En la barra del móvil no cabe: se entra desde Inicio.
+
+## D-041 · Retos por nivel
+
+**Fecha:** 2026-12-16 · **Estado:** B1 y B2 publicados. Faltan Secundaria y Primaria
+
+- **Qué es:** en «Practicar un tema», grupos de 8 retos escritos para la app: 8 para preparar el B1 y 8 para el B2, 128 retos. Sin IA: no gastan respuestas de Lemon ni necesitan el permiso 3. Por eso la tarjeta de Inicio ya está siempre activa.
+- **De dónde salen:** de los tipos de ejercicio que publica Cambridge (B1 Preliminary y B2 First) y de la lista de gramática del British Council. No se han copiado ejercicios de libros ni de exámenes, que tienen derechos de autor.
+- **No es un simulacro,** y la pantalla lo dice: hay tres opciones y no se escribe. La app no tiene relación con Cambridge, así que no se usa su nombre.
+- **Tipo nuevo, «¿Qué frase significa lo mismo?»,** para avisos y transformaciones. La IA no lo usa.
+- **Puntos:** como en las escenas, una vez al día por grupo. En «Mi progreso» cuentan junto a los temas, y los grupos con menos del 70 % salen en «Temas para repasar».
+- **Dónde están:** `src/lib/levels`. El slug de un grupo se guarda en las rondas, así que no se cambia.

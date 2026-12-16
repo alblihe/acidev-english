@@ -184,24 +184,24 @@ const WEAK_BELOW = 0.7;
 
 /**
  * Temas para repasar: los que pide el alumno con menos del 70 % de aciertos en
- * sus dos últimas rondas terminadas. Al mejorar, desaparecen.
+ * sus dos últimas rondas terminadas. Al mejorar, desaparecen. También los retos por nivel.
  */
 export async function getWeakTopics(userId: string) {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("exercise_sets")
-    .select("topic, total, correct")
+    .select("topic, scene, total, correct")
     .eq("user_id", userId)
-    .eq("source", "tema")
+    .in("source", ["tema", "nivel"])
     .not("completed_at", "is", null)
     .order("completed_at", { ascending: false })
     .limit(60);
   if (error) throw new Error(`No se han podido leer los temas: ${error.message}`);
 
-  const topics = new Map<string, { topic: string; rounds: number; total: number; correct: number }>();
+  const topics = new Map<string, { topic: string; scene: string | null; rounds: number; total: number; correct: number }>();
   for (const round of data) {
     const key = round.topic.toLowerCase();
-    const entry = topics.get(key) ?? { topic: round.topic, rounds: 0, total: 0, correct: 0 };
+    const entry = topics.get(key) ?? { topic: round.topic, scene: round.scene, rounds: 0, total: 0, correct: 0 };
     if (entry.rounds === 2) continue;
     topics.set(key, {
       ...entry,

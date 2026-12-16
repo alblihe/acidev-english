@@ -7,13 +7,16 @@ import type { AgeBand } from "@/lib/accounts";
  * también a los de 6 a 9 años, y corregidos por el servidor sin gastar nada.
  */
 
+/** Los que puede preparar la IA. */
 export const EXERCISE_KINDS = ["completar", "significado", "respuesta"] as const;
-export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
+/** «equivale» solo está en los retos escritos para la app. */
+export type ExerciseKind = (typeof EXERCISE_KINDS)[number] | "equivale";
 
 export const KIND_TITLES: Record<ExerciseKind, string> = {
   completar: "Completa la frase",
   significado: "¿Qué significa?",
   respuesta: "¿Qué responderías?",
+  equivale: "¿Qué frase significa lo mismo?",
 };
 
 /** El hueco de «Completa la frase». */

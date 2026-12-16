@@ -9,6 +9,9 @@ import { createStructuredResponse } from "@/lib/ai/openai";
 import { TutorDeclinedError, type TutorUsage } from "@/lib/ai/types";
 import { AI_EXERCISE_VERSIONS, permissionsFor } from "@/lib/consent";
 import { countStudentMessages, getOwnedConversation, loadHistory } from "@/lib/conversations/service";
+import { B1_EXERCISES } from "@/lib/levels/b1";
+import { B2_EXERCISES } from "@/lib/levels/b2";
+import type { findPack } from "@/lib/levels/packs";
 import type { Scene } from "@/lib/scenes/content";
 import { SCENE_EXERCISES } from "@/lib/scenes/exercises";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -259,13 +262,31 @@ export async function createTopicRound(profile: Profile, rawTopic: string, size:
   return { ok: true, id };
 }
 
-/** Los retos de una escena (D-040): ya escritos, sin IA ni límite diario. Si hay una ronda a medias, se sigue. */
-export async function startSceneRound(profile: Profile, scene: Scene): Promise<string> {
+/** Los retos de una escena (D-040). */
+export function startSceneRound(profile: Profile, scene: Scene) {
+  return startWrittenRound(profile, "escena", scene.slug, scene.title, SCENE_EXERCISES[scene.slug]);
+}
+
+const LEVEL_EXERCISES: Record<string, ExerciseItem[]> = { ...B1_EXERCISES, ...B2_EXERCISES };
+
+/** Los retos de un nivel (D-041). */
+export function startPackRound(profile: Profile, pack: NonNullable<ReturnType<typeof findPack>>) {
+  return startWrittenRound(profile, "nivel", pack.slug, pack.topic, LEVEL_EXERCISES[pack.slug]);
+}
+
+/** Retos ya escritos, sin IA ni límite diario. Si hay una ronda a medias, se sigue. */
+async function startWrittenRound(
+  profile: Profile,
+  source: "escena" | "nivel",
+  slug: string,
+  topic: string,
+  items: ExerciseItem[],
+): Promise<string> {
   const { data: open, error } = await createAdminClient()
     .from("exercise_sets")
     .select("id")
     .eq("user_id", profile.id)
-    .eq("scene", scene.slug)
+    .eq("scene", slug)
     .is("completed_at", null)
     .order("created_at", { ascending: false })
     .limit(1)
@@ -275,19 +296,19 @@ export async function startSceneRound(profile: Profile, scene: Scene): Promise<s
 
   return saveRound({
     profile,
-    source: "escena",
-    topic: scene.title,
+    source,
+    topic,
     conversationId: null,
-    scene: scene.slug,
-    items: SCENE_EXERCISES[scene.slug].map((item) => shuffle(item)),
+    scene: slug,
+    items: items.map((item) => shuffle(item)),
     provider: "app",
   });
 }
 
-export type SceneResult = { best: number | null; total: number; open: boolean };
+export type WrittenResult = { best: number | null; total: number; open: boolean };
 
-/** Por escena: el mejor resultado y si hay una ronda sin terminar. */
-export async function getSceneResults(userId: string, slug?: string): Promise<Map<string, SceneResult>> {
+/** Por escena o grupo de retos de un nivel: el mejor resultado y si hay una ronda sin terminar. */
+export async function getWrittenResults(userId: string, slug?: string): Promise<Map<string, WrittenResult>> {
   let query = createAdminClient()
     .from("exercise_sets")
     .select("scene, total, correct, completed_at")
@@ -298,7 +319,7 @@ export async function getSceneResults(userId: string, slug?: string): Promise<Ma
   const { data, error } = await query;
   if (error) throw new Error(`No se han podido leer las rondas: ${error.message}`);
 
-  const results = new Map<string, SceneResult>();
+  const results = new Map<string, WrittenResult>();
   for (const round of data) {
     const result = results.get(round.scene!) ?? { best: null, total: round.total, open: false };
     if (round.completed_at) result.best = Math.max(result.best ?? 0, round.correct);
@@ -325,9 +346,10 @@ export type RoundItemView = {
 
 export type RoundView = {
   id: string;
-  source: "conversacion" | "tema" | "escena";
+  source: "conversacion" | "tema" | "escena" | "nivel";
   topic: string;
   conversationId: string | null;
+  /** El slug de la escena o del grupo de retos de un nivel. */
   scene: string | null;
   isDemo: boolean;
   total: number;

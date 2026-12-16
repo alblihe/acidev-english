@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
 import { AVATARS } from "@/lib/avatars";
 import { MAX_TOPIC_LENGTH } from "@/lib/conversations/constants";
-import { getSceneResults } from "@/lib/exercises/service";
+import { getWrittenResults } from "@/lib/exercises/service";
 import { defaultPracticeMinutes } from "@/lib/practice-clock";
 import { expressionSpeech, findScene, SCENE_LEVELS, sceneTopic } from "@/lib/scenes/content";
 import { canUseNaturalVoice } from "@/lib/voice/service";
@@ -36,7 +36,7 @@ async function SceneView({ params }: Pick<PageProps<"/expresiones/[slug]">, "par
   const scene = findScene((await params).slug);
   if (!scene) notFound();
   const [results, naturalVoice] = await Promise.all([
-    getSceneResults(profile.id, scene.slug),
+    getWrittenResults(profile.id, scene.slug),
     canUseNaturalVoice(profile),
   ]);
   const result = results.get(scene.slug);

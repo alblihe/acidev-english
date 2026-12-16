@@ -13,6 +13,7 @@ import { startClockOnPractice } from "@/lib/practice-clock";
 import { SceneRoundForm } from "../../expresiones/_components/SceneRoundForm";
 import { answerAction, startTopicPracticeAction, type PracticeState } from "../actions";
 import styles from "../practicar.module.css";
+import { PackForm } from "./PackForm";
 
 const LETTERS = ["A", "B", "C"];
 
@@ -271,7 +272,7 @@ function Summary({
   return (
     <div className={styles.summary}>
       <section className={styles.card} aria-labelledby={`resultado-${round.id}`}>
-        <p className={styles.eyebrow}>{round.source === "conversacion" ? round.topic : `${round.source === "tema" ? "Tema" : "Escena"}: ${round.topic}`}</p>
+        <p className={styles.eyebrow}>{round.source === "conversacion" ? round.topic : `${{ tema: "Tema:", escena: "Escena:", nivel: "Nivel" }[round.source]} ${round.topic}`}</p>
         <h1 id={`resultado-${round.id}`} ref={headingRef} tabIndex={-1} className={styles.title}>
           Retos completados
         </h1>
@@ -328,6 +329,14 @@ function Summary({
                 <Icon name="spark" size={18} />
                 Elegir otra escena
               </Link>
+            </>
+          ) : round.source === "nivel" ? (
+            <>
+              <Link href="/practicar#niveles" className="button button-primary">
+                <Icon name="level" size={18} />
+                Elegir otros retos
+              </Link>
+              <PackForm slug={round.scene!} label="Repetir los retos" />
             </>
           ) : round.source === "tema" ? (
             <>

@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { Avatar } from "@/components/Avatar";
 import { PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
-import { getSceneResults, type SceneResult } from "@/lib/exercises/service";
+import { getWrittenResults, type WrittenResult } from "@/lib/exercises/service";
 import { SCENE_LEVELS, sceneLevelFor, SCENES, type Scene } from "@/lib/scenes/content";
 import styles from "./expresiones.module.css";
 
@@ -28,7 +28,7 @@ export default function ExpressionsPage() {
 
 async function SceneList() {
   const profile = await requireUser();
-  const results = await getSceneResults(profile.id);
+  const results = await getWrittenResults(profile.id);
   const level = sceneLevelFor(profile.age_band, profile.english_level);
   const order = Object.keys(SCENE_LEVELS);
   const others = SCENES.filter((scene) => scene.level !== level).sort(
@@ -54,13 +54,13 @@ async function SceneList() {
   ));
 }
 
-function resultText(result: SceneResult | undefined) {
+function resultText(result: WrittenResult | undefined) {
   if (!result) return "Sin empezar";
   if (result.best === null) return "Retos a medias";
   return `Retos: ${result.best} de ${result.total}`;
 }
 
-function SceneCard({ scene, result }: { scene: Scene; result?: SceneResult }) {
+function SceneCard({ scene, result }: { scene: Scene; result?: WrittenResult }) {
   return (
     <Link href={`/expresiones/${scene.slug}`} className={styles.scene}>
       <span className={styles.cast}>

@@ -1,24 +1,13 @@
 import "server-only";
 
 import type { ExerciseItem } from "@/lib/exercises/content";
+import { item } from "@/lib/exercises/item";
 
 /**
  * Cuatro retos por escena, escritos para la app (D-040). Solo en el servidor:
  * llevan la respuesta. Aquí la correcta es siempre la primera opción; se
  * barajan al crear la ronda.
  */
-
-type Three = [string, string, string];
-
-const item = (
-  kind: ExerciseItem["kind"],
-  context: string,
-  prompt: string,
-  options: Three,
-  explanation: string,
-  optionFeedback: Three,
-  hint: string,
-): ExerciseItem => ({ kind, context, prompt, options, correctIndex: 0, explanation, optionFeedback, hint });
 
 export const SCENE_EXERCISES: Record<string, ExerciseItem[]> = {
   "where-is-toby": [

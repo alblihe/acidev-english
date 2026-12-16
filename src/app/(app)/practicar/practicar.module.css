@@ -411,3 +411,55 @@
 .card form + p {
   margin-top: 1.25rem;
 }
+
+/* ---------- Retos por nivel ---------- */
+.packTitle {
+  margin: 1.25rem 0 0;
+  font-size: 1.1rem;
+}
+
+.packDetail {
+  margin: 0 0 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.packs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.packs li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: 8px;
+}
+
+/* Al llegar desde «Temas para repasar». */
+.packs li:target {
+  border-color: var(--color-lime);
+}
+
+.packs li > div {
+  display: grid;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.packs span {
+  color: var(--color-text-muted);
+}
+
+.packs small {
+  color: var(--color-success);
+  font-size: 0.95rem;
+  font-weight: 700;
+}

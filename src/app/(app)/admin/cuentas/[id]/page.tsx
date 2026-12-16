@@ -60,7 +60,7 @@ export default function AccountPage({ params, searchParams }: PageProps<"/admin/
   );
 }
 
-const SOURCES: Record<string, string> = { tema: "Tema", conversacion: "Conversación", escena: "Escena" };
+const SOURCES: Record<string, string> = { tema: "Tema", conversacion: "Conversación", escena: "Escena", nivel: "Nivel" };
 
 const LEVEL_SOURCES: Record<string, string> = {
   alumno: "lo eligió el alumno",

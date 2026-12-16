@@ -84,7 +84,7 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 | Resultado del test de nivel: aciertos, preguntas contestadas y nivel sugerido, sin las respuestas | `level_tests` | Orientar el nivel inicial. Se borra con la cuenta |
 | Avatar: el número de un dibujo de la app, o nada | `profiles.avatar` | Personalizar la cuenta (D-039). No se guarda qué representa, no se usa para nada más y no se envía a la IA |
 | Segundos grabados con el micrófono: fecha, modelo, segundos y coste, sin el audio ni el texto | `transcription_usage` | Límite diario del micrófono y presupuesto |
-| Rondas de retos: de qué conversación, tema o escena, los retos, la opción elegida y los aciertos | `exercise_sets`, `exercise_items` | Practicar y ver el progreso (D-035). Las de una conversación se borran con ella; las de un tema o una escena, con la cuenta |
+| Rondas de retos: de qué conversación, tema, escena o nivel, los retos, la opción elegida y los aciertos | `exercise_sets`, `exercise_items` | Practicar y ver el progreso (D-035). Las de una conversación se borran con ella; las demás, con la cuenta |
 | Progreso por día: tiempo practicado, mensajes, retos contestados y acertados, rondas y puntos, sin textos | `practice_days` | «Mi progreso» (D-037). No cambia al borrar una conversación; se borra con la cuenta |
 | Objetivo semanal (de 1 a 7 días) y semanas cumplidas | `profiles`, `practice_weeks` | Objetivo y logros (D-038). Los logros se calculan, no se guardan. Se borra con la cuenta |
 

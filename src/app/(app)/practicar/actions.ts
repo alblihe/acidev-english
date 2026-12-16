@@ -5,7 +5,8 @@ import { z } from "zod";
 
 import { requireUser } from "@/lib/auth/session";
 import { ROUND_SIZES, type RoundSize } from "@/lib/exercises/content";
-import { answerItem, createConversationRound, createTopicRound, type AnswerResult } from "@/lib/exercises/service";
+import { findPack } from "@/lib/levels/packs";
+import { answerItem, createConversationRound, createTopicRound, startPackRound, type AnswerResult } from "@/lib/exercises/service";
 
 export type PracticeState = { error?: string; topic?: string; size?: RoundSize };
 
@@ -31,6 +32,21 @@ export async function startTopicPracticeAction(_prev: PracticeState, formData: F
   const result = await createTopicRound(profile, topic, size);
   if (!result.ok) return { error: result.error, topic, size };
   redirect(`/practicar/${result.id}`);
+}
+
+/** Los ocho retos de un grupo de «Retos por nivel». */
+export async function startPackAction(slug: string, _prev: PracticeState, _formData: FormData): Promise<PracticeState> {
+  const profile = await requireUser();
+  const pack = findPack(slug);
+  if (!pack) return { error: "No encontramos estos retos." };
+  let id: string;
+  try {
+    id = await startPackRound(profile, pack);
+  } catch (error) {
+    console.error("Retos por nivel fallidos", error);
+    return { error: "No se han podido abrir los retos. Inténtalo de nuevo en un momento." };
+  }
+  redirect(`/practicar/${id}`);
 }
 
 export async function answerAction(roundId: string, position: number, choice: number): Promise<AnswerResult> {
