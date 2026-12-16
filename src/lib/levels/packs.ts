@@ -1,14 +1,53 @@
 /**
  * «Retos por nivel» (D-041): rondas de 8 retos escritos para la app, sin IA.
- * Aquí, solo lo que se enseña; los retos están en b1.ts y b2.ts, en el servidor.
+ * Aquí, solo lo que se enseña; los retos están en un archivo por nivel, en el servidor.
  */
 
-export type Pack = { slug: string; title: string; detail: string };
-export type PackGroup = { id: string; title: string; detail: string; packs: Pack[] };
+import type { AgeBand } from "@/lib/accounts";
 
+export type Pack = { slug: string; title: string; detail: string };
+/** `short` va en los botones y en el nombre de la ronda. */
+export type PackGroup = { id: string; short: string; title: string; detail: string; packs: Pack[] };
+
+/** De menos a más nivel. */
 export const PACK_GROUPS: PackGroup[] = [
   {
+    id: "primaria",
+    short: "Primaria",
+    title: "Inglés de Primaria",
+    detail: "Palabras y frases cortas para empezar o repasar lo básico.",
+    packs: [
+      { slug: "pri-presentarse", title: "Presentarse", detail: "Tu nombre, tu edad y de dónde eres" },
+      { slug: "pri-familia", title: "La familia", detail: "Mother, cousin, aunt…" },
+      { slug: "pri-casa", title: "La casa", detail: "Las habitaciones y dónde están las cosas" },
+      { slug: "pri-rutinas", title: "Cada día", detail: "Get up, have breakfast, go to school…" },
+      { slug: "pri-la-hora", title: "La hora y los días", detail: "Half past three, on Monday, in July" },
+      { slug: "pri-lugares", title: "Lugares", detail: "La ciudad y cómo llegar" },
+      { slug: "pri-descripciones", title: "Cómo es", detail: "Personas, animales, ropa y colores" },
+      { slug: "pri-tiempo-libre", title: "Tiempo libre", detail: "Can you swim? I like reading" },
+    ],
+  },
+  {
+    id: "secundaria",
+    short: "Secundaria",
+    title: "Inglés de Secundaria",
+    detail: "La gramática y el vocabulario de la ESO, por temas.",
+    packs: [
+      { slug: "sec-presente", title: "Presente", detail: "I play o I'm playing" },
+      { slug: "sec-pasado", title: "Pasado", detail: "Went, did you…?, was watching" },
+      { slug: "sec-futuro", title: "Futuro", detail: "Will, going to, if it rains…" },
+      { slug: "sec-comparativos", title: "Comparar", detail: "Newer, the best, not as… as" },
+      { slug: "sec-cantidades", title: "Cantidades", detail: "Much, many, some, enough" },
+      { slug: "sec-obligacion", title: "Obligación y permiso", detail: "Have to, mustn't, can I…?" },
+      { slug: "sec-consejos", title: "Consejos", detail: "Should, why don't you…?" },
+      { slug: "sec-salud", title: "Salud", detail: "Headache, cold, medicine…" },
+      { slug: "sec-tecnologia", title: "Tecnología", detail: "Charge, log in, password…" },
+      { slug: "sec-naturaleza", title: "Tiempo y naturaleza", detail: "El clima y el medio ambiente" },
+    ],
+  },
+  {
     id: "b1",
+    short: "B1",
     title: "Preparar el B1",
     detail: "Vocabulario, gramática y avisos, con ejercicios parecidos a los de Reading.",
     packs: [
@@ -24,6 +63,7 @@ export const PACK_GROUPS: PackGroup[] = [
   },
   {
     id: "b2",
+    short: "B2",
     title: "Preparar el B2",
     detail: "Ejercicios parecidos a los de Use of English, y la gramática del nivel.",
     packs: [
@@ -39,15 +79,30 @@ export const PACK_GROUPS: PackGroup[] = [
   },
 ];
 
-/** Los grupos, con el del nivel de la persona primero. */
-export function packGroupsFor(level: string | null) {
-  return level === "b2" || level === "c1_c2" ? PACK_GROUPS.toReversed() : PACK_GROUPS;
+/** El que encaja con la persona: por su nivel de inglés y, si empieza o no lo ha dicho, también por su edad. */
+function startingGroup(ageBand: AgeBand | null, level: string | null) {
+  if (level === "b2" || level === "c1_c2") return 3;
+  if (level === "b1") return 2;
+  if (level === "inicial" || ageBand === "10_13") return 0;
+  return 1;
+}
+
+/** Los grupos, del más cercano al nivel de la persona al más lejano. De 6 a 9 años, sin los de examen. */
+export function packGroupsFor(ageBand: AgeBand | null, level: string | null) {
+  if (ageBand === "6_9") return PACK_GROUPS.slice(0, 2);
+  const start = startingGroup(ageBand, level);
+  const distance = (group: PackGroup) => {
+    const steps = PACK_GROUPS.indexOf(group) - start;
+    // A igual distancia, primero el de más nivel.
+    return steps > 0 ? steps - 0.5 : -steps;
+  };
+  return PACK_GROUPS.toSorted((a, b) => distance(a) - distance(b));
 }
 
 export function findPack(slug: string) {
   for (const group of PACK_GROUPS) {
     const pack = group.packs.find((item) => item.slug === slug);
-    if (pack) return { ...pack, topic: `${group.id.toUpperCase()}: ${pack.title}` };
+    if (pack) return { ...pack, topic: `${group.short}: ${pack.title}` };
   }
   return null;
 }

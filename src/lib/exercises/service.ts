@@ -12,6 +12,8 @@ import { countStudentMessages, getOwnedConversation, loadHistory } from "@/lib/c
 import { B1_EXERCISES } from "@/lib/levels/b1";
 import { B2_EXERCISES } from "@/lib/levels/b2";
 import type { findPack } from "@/lib/levels/packs";
+import { PRIMARIA_EXERCISES } from "@/lib/levels/primaria";
+import { SECUNDARIA_EXERCISES } from "@/lib/levels/secundaria";
 import type { Scene } from "@/lib/scenes/content";
 import { SCENE_EXERCISES } from "@/lib/scenes/exercises";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -267,7 +269,12 @@ export function startSceneRound(profile: Profile, scene: Scene) {
   return startWrittenRound(profile, "escena", scene.slug, scene.title, SCENE_EXERCISES[scene.slug]);
 }
 
-const LEVEL_EXERCISES: Record<string, ExerciseItem[]> = { ...B1_EXERCISES, ...B2_EXERCISES };
+const LEVEL_EXERCISES: Record<string, ExerciseItem[]> = {
+  ...PRIMARIA_EXERCISES,
+  ...SECUNDARIA_EXERCISES,
+  ...B1_EXERCISES,
+  ...B2_EXERCISES,
+};
 
 /** Los retos de un nivel (D-041). */
 export function startPackRound(profile: Profile, pack: NonNullable<ReturnType<typeof findPack>>) {

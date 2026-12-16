@@ -39,12 +39,22 @@ test("una menor sin permisos hace los avisos del B1, sin gastar respuestas, y sa
   await expect(page).toHaveURL(/\/$/);
   await page.getByRole("link", { name: /Practicar un tema/ }).click();
   await expect(page.getByRole("heading", { name: "Preparar el B1" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Empezar: B[12], / })).toHaveCount(16);
+  await expect(page.getByRole("button", { name: /^Empezar: / })).toHaveCount(34);
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await expectNoHorizontalScroll(page);
     if (process.env.CAPTURAS) await page.screenshot({ path: capture(`60-niveles-${width}`), fullPage: true });
   }
+
+  // Sin nivel indicado, a los 14-17 les sale primero Secundaria.
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText([
+    "Inglés de Secundaria",
+    "Preparar el B1",
+    "Inglés de Primaria",
+    "Preparar el B2",
+  ]);
+  await page.getByRole("navigation", { name: "Niveles" }).getByRole("link", { name: "B2" }).click();
+  await expect(page.getByRole("heading", { name: "Preparar el B2" })).toBeInViewport();
 
   await page.getByRole("button", { name: "Empezar: B1, Avisos y mensajes" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "¿Qué frase significa lo mismo?" })).toBeVisible();
@@ -77,6 +87,7 @@ test("una menor sin permisos hace los avisos del B1, sin gastar respuestas, y sa
   await page.getByRole("link", { name: "Repasar B1: Avisos y mensajes" }).click();
   await expect(page).toHaveURL(/\/practicar#b1-avisos-mensajes$/);
   await expect(page.getByRole("button", { name: "Repetir: B1, Avisos y mensajes" })).toBeInViewport();
+  await expect(page.locator("#b1-avisos-mensajes")).toHaveAttribute("data-llegada", "");
 
   await page.getByRole("button", { name: "Cerrar sesión" }).click();
   await login(page, admin.username, admin.password);
@@ -85,16 +96,35 @@ test("una menor sin permisos hace los avisos del B1, sin gastar respuestas, y sa
   await expect(page.getByRole("region", { name: "Retos" })).toContainText("B1: Avisos y mensajes");
 });
 
-test("los 16 grupos se abren con 8 retos", async ({ page }) => {
-  test.setTimeout(120_000);
+test("los 34 grupos se abren con 8 retos", async ({ page }) => {
+  test.setTimeout(240_000);
   const adult = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
   await login(page, adult.username, adult.password);
   await expect(page).toHaveURL(/\/$/);
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 34; i++) {
     await page.goto("/practicar");
-    await page.getByRole("button", { name: /^(Empezar|Seguir): B[12], / }).nth(i).click();
+    await page.getByRole("button", { name: /^(Empezar|Seguir): / }).nth(i).click();
     await expect(page.getByText("Reto 1 de 8")).toBeVisible();
   }
   await page.goto("/practicar");
-  await expect(page.getByRole("button", { name: /^Seguir: B[12], / })).toHaveCount(16);
+  await expect(page.getByRole("button", { name: /^Seguir: / })).toHaveCount(34);
+});
+
+test("de 6 a 9 años: Primaria y Secundaria, sin los de examen, y una ronda de Primaria", async ({ page }) => {
+  const admin = await createTestAdmin();
+  const child = await createTestStudent({ mustChangePassword: false, ageBand: "6_9", guardianId: admin.id });
+  await login(page, child.username, child.password);
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto("/practicar");
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText(["Inglés de Primaria", "Inglés de Secundaria"]);
+  await expect(page.getByText("simulacro")).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  if (process.env.CAPTURAS) await page.screenshot({ path: capture("62-niveles-primaria"), fullPage: true });
+  await page.getByRole("button", { name: "Empezar: Primaria, Presentarse" }).click();
+  await expect(page.getByText("Reto 1 de 8 · Primaria: Presentarse")).toBeVisible();
+  await page.getByRole("radio", { name: "My name is Leo.", exact: true }).check();
+  await page.getByRole("button", { name: "Comprobar respuesta" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  if (process.env.CAPTURAS) await page.screenshot({ path: capture("63-primaria-reto"), fullPage: true });
 });

@@ -413,6 +413,12 @@
 }
 
 /* ---------- Retos por nivel ---------- */
+.packNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 .packTitle {
   margin: 1.25rem 0 0;
   font-size: 1.1rem;
@@ -444,7 +450,7 @@
 }
 
 /* Al llegar desde «Temas para repasar». */
-.packs li:target {
+.packs li[data-llegada] {
   border-color: var(--color-lime);
 }
 

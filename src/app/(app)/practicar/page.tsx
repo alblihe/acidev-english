@@ -10,6 +10,7 @@ import { TOPIC_MAX_LENGTH, topicIdeas } from "@/lib/exercises/content";
 import { exerciseMode, getWrittenResults, listTopicRounds } from "@/lib/exercises/service";
 import { packGroupsFor } from "@/lib/levels/packs";
 import { PrivacyReminder } from "../conversaciones/_components/DemoNotice";
+import { GoToPack } from "./_components/GoToPack";
 import { PackForm } from "./_components/PackForm";
 import { TopicForm } from "./_components/TopicForm";
 import styles from "./practicar.module.css";
@@ -34,6 +35,8 @@ async function Practice({ searchParams }: Pick<PageProps<"/practicar">, "searchP
     listTopicRounds(profile.id),
     getWrittenResults(profile.id),
   ]);
+
+  const groups = packGroupsFor(profile.age_band, profile.english_level);
 
   return (
     <>
@@ -64,14 +67,23 @@ async function Practice({ searchParams }: Pick<PageProps<"/practicar">, "searchP
         )}
 
         <section id="niveles" aria-labelledby="niveles-titulo">
+          <GoToPack />
           <h2 id="niveles-titulo" className={styles.subtitle}>
             Retos por nivel
           </h2>
           <p>
-            Rondas de 8 retos con explicaciones, que no gastan tus respuestas de Lemon. Son práctica para el examen, no un
-            simulacro. Si los repites el mismo día, solo suman puntos la primera vez.
+            Rondas de 8 retos con explicaciones, que no gastan tus respuestas de Lemon.
+            {groups.some((group) => group.id === "b1") && " Los de B1 y B2 son práctica para el examen, no un simulacro."} Si
+            los repites el mismo día, solo suman puntos la primera vez.
           </p>
-          {packGroupsFor(profile.english_level).map((group) => (
+          <nav aria-label="Niveles" className={styles.packNav}>
+            {groups.map((group) => (
+              <a key={group.id} href={`#nivel-${group.id}`} className="button button-secondary button-small">
+                {group.short}
+              </a>
+            ))}
+          </nav>
+          {groups.map((group) => (
             <section key={group.id} aria-labelledby={`nivel-${group.id}`}>
               <h3 id={`nivel-${group.id}`} className={styles.packTitle}>
                 {group.title}
@@ -94,7 +106,7 @@ async function Practice({ searchParams }: Pick<PageProps<"/practicar">, "searchP
                       <PackForm
                         slug={pack.slug}
                         label={result?.open ? "Seguir" : result ? "Repetir" : "Empezar"}
-                        name={`${group.id.toUpperCase()}, ${pack.title}`}
+                        name={`${group.short}, ${pack.title}`}
                       />
                     </li>
                   );
