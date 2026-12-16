@@ -268,6 +268,126 @@
   min-height: 44px;
 }
 
+/* ---------- Interpretar un personaje (D-042) ---------- */
+.linesFirst {
+  margin-top: 0;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-2);
+  border: 2px solid var(--color-field-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.choice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-lime);
+}
+
+.choice:has(input:checked) {
+  background: var(--color-lime-bg);
+  border-color: var(--color-lime);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.choice small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.turn {
+  border-color: var(--color-lime);
+}
+
+.turn p {
+  margin: 0.4rem 0;
+}
+
+.turn h2 {
+  margin-bottom: 0.5rem;
+}
+
+.turnCount {
+  color: var(--color-orange);
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.links button {
+  min-height: 44px;
+}
+
+/* Las palabras que faltan: con línea ondulada, además del color. */
+.check mark {
+  color: var(--color-orange);
+  background: none;
+  text-decoration: underline wavy 2px;
+  text-underline-offset: 0.25em;
+}
+
+.check[data-perfect] .english {
+  color: var(--color-success);
+}
+
+.review {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--color-surface-2);
+  border-radius: 8px;
+}
+
+.review strong {
+  color: var(--color-text-muted);
+}
+
+.review [data-state="bien"] strong {
+  color: var(--color-success);
+}
+
+.review [data-state="repasar"] strong {
+  color: var(--color-orange);
+}
+
 @media (max-width: 34rem) {
   .card {
     padding: 1.1rem 0.9rem;

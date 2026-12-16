@@ -23,10 +23,13 @@ function format(seconds: number) {
 
 export function MicButton({
   disabled,
+  onStart,
   onText,
   onError,
 }: {
   disabled: boolean;
+  /** Al pulsar «Hablar», antes de grabar. */
+  onStart?: () => void;
   onText: (text: string) => void;
   onError: (message: string | null) => void;
 }) {
@@ -49,9 +52,10 @@ export function MicButton({
 
   async function start() {
     onError(null);
+    onStart?.();
     const mimeType = typeof MediaRecorder === "undefined" ? undefined : FORMATS.find((f) => MediaRecorder.isTypeSupported(f));
     if (!navigator.mediaDevices?.getUserMedia || !mimeType) {
-      onError("Este navegador no puede grabar audio. Puedes escribir tu mensaje.");
+      onError("Este navegador no puede grabar audio. Puedes escribir.");
       return;
     }
 
@@ -63,7 +67,7 @@ export function MicButton({
       onError(
         name === "NotAllowedError" || name === "SecurityError"
           ? "El navegador no deja usar el micrófono. Dale permiso en el candado de la barra de direcciones y vuelve a pulsar «Hablar»."
-          : "No se encuentra ningún micrófono. Conecta uno o escribe tu mensaje.",
+          : "No se encuentra ningún micrófono. Conecta uno o escribe.",
       );
       return;
     }

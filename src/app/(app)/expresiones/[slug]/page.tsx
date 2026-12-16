@@ -120,6 +120,17 @@ async function SceneView({ params }: Pick<PageProps<"/expresiones/[slug]">, "par
             <p className="field-hint">Tu tutor puede ver tus resultados en los retos y tus conversaciones.</p>
           )}
         </section>
+
+        <section className={styles.card} aria-labelledby="interpreta">
+          <h2 id="interpreta">4. Interpreta un personaje</h2>
+          <p>Elige quién quieres ser y di sus frases, leyendo o de memoria. El otro personaje te da la réplica.</p>
+          <div className={styles.actions}>
+            <Link href={`/expresiones/${scene.slug}/interpretar`} className="button button-primary">
+              <Icon name="mic" size={18} />
+              Interpretar un personaje
+            </Link>
+          </div>
+        </section>
       </div>
     </>
   );

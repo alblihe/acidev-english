@@ -115,6 +115,7 @@ Comprobado en la documentación oficial de OpenAI el 2026-12-11.
 - **Quién:** adultos, el administrador y los menores con el permiso 4. Sin él, el botón «Hablar» no aparece y el servidor rechaza la grabación.
 - **Qué recibe:** solo la grabación, de un minuto como máximo, y una pista fija («un alumno hispanohablante que practica inglés»). Ni el nombre de usuario ni la conversación.
 - **Qué guarda la app:** nada del audio. Llega en la petición, se envía a OpenAI y se descarta. El texto vuelve al cuadro de mensaje y solo se guarda si el alumno lo envía, como cualquier mensaje.
+- **Al interpretar un personaje** (D-042): el mismo micrófono, con el mismo permiso y límite. El texto se compara con el guion en el navegador y no se guarda nunca.
 - **Qué guarda OpenAI:** según su tabla de controles de datos, el servicio de transcripción no conserva nada, ni siquiera en los registros de vigilancia de abusos, y no entrena con ello.
 - **Dónde y contrato:** los mismos que las respuestas de Lemon: fuera de la UE, con el acuerdo de tratamiento de datos y las cláusulas contractuales tipo.
 - **Permiso del navegador:** además, el propio navegador pide permiso para usar el micrófono la primera vez.

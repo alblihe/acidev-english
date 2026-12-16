@@ -496,7 +496,7 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 
 ## D-040 · Expresiones
 
-**Fecha:** 2026-12-16 · **Estado:** aceptada; publicada el 2026-12-16. Falta interpretar a un personaje
+**Fecha:** 2026-12-16 · **Estado:** aceptada; publicada el 2026-12-16. Interpretar a un personaje, en D-042
 
 - **Qué es:** 20 escenas de 4 a 6 frases entre dos avatares, en cuatro niveles. Ocho son situaciones prácticas (`practical.ts`): aeropuerto, hotel, teléfono, oficina, currículum, entrevista, presentación y correo. Cada persona ve primero las de su nivel y puede abrir cualquiera. Sin nivel indicado: las muy sencillas de 6 a 9 años y las de A1–A2 el resto.
 - **Textos propios,** escritos para la app y revisados antes de incluirlos: ni diálogos de cine o series ni IA. Las escenas están en `src/lib/scenes/content.ts` y los retos, en `exercises.ts`, que solo lee el servidor porque lleva las respuestas. `node scripts/escenas/leer.mjs <archivo.md>` comprueba las escenas y las junta en un documento.
@@ -518,3 +518,13 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Tipo nuevo, «¿Qué frase significa lo mismo?»,** para avisos y transformaciones. La IA no lo usa.
 - **Puntos:** como en las escenas, una vez al día por grupo. En «Mi progreso» cuentan junto a los temas, y los grupos con menos del 70 % salen en «Temas para repasar».
 - **Dónde están:** `src/lib/levels`. El slug de un grupo se guarda en las rondas, así que no se cambia.
+
+## D-042 · Interpretar un personaje
+
+**Fecha:** 2026-12-16 · **Estado:** publicado
+
+- **Qué es:** en cada escena de «Expresiones», el alumno elige uno de los dos personajes y dice o escribe sus frases. El otro le da la réplica con su voz. Dos modos: leyendo, o de memoria, con la traducción y pistas.
+- **No es una nota de pronunciación.** La transcripción puede corregir lo mal dicho o equivocarse, así que la pantalla dice «He entendido» y siempre se puede seguir. Solo se comparan las palabras (`src/lib/scenes/compare.ts`), en el navegador: no cuentan mayúsculas, puntuación, formas cortas ni cifras, y un nombre propio mal transcrito no es un fallo.
+- **Micrófono:** el de D-031, con el permiso 4 y los 10 minutos al día. Sin él se escribe, o se dice en voz alta y se pulsa «Ya la he dicho», que sigue sin comprobar.
+- **No se guarda nada ni da puntos,** porque se puede hacer leyendo o sin comprobar. El tiempo del reloj sí cuenta.
+- **Descartado por ahora:** que Lemon improvise el otro papel. Gastaría respuestas y podría salirse del nivel de la escena; ya existe «Hablar de esto con Lemon».

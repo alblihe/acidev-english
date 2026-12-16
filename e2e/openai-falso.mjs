@@ -1,6 +1,6 @@
 // Imita la API Responses de OpenAI en las pruebas: nunca se llama al servicio real.
 // GET devuelve las peticiones recibidas; DELETE las olvida.
-// PUT /transcripcion/<modo> cambia la respuesta del micrófono: ok, averia o vacia.
+// PUT /transcripcion/<modo> cambia la respuesta del micrófono: ok, averia, vacia o escena.
 import { createServer } from "node:http";
 
 const requests = [];
@@ -87,7 +87,7 @@ createServer((request, response) => {
         return response.end('{"error":{"message":"fallo simulado"}}');
       }
       response.setHeader("Content-Type", "application/json");
-      const text = transcriptionMode === "vacia" ? "" : "I like trains";
+      const text = transcriptionMode === "vacia" ? "" : transcriptionMode === "escena" ? "Where's Tobi" : "I like trains";
       return response.end(JSON.stringify({ text, languages: [{ code: "en" }], usage: { type: "duration", seconds: 2 } }));
     }
 

@@ -260,7 +260,7 @@ export async function openaiRequests(): Promise<{ body: Record<string, unknown> 
 }
 
 /** Respuesta del micrófono en el OpenAI falso. clearOpenaiRequests la devuelve a «ok». */
-export async function setTranscription(mode: "ok" | "averia" | "vacia") {
+export async function setTranscription(mode: "ok" | "averia" | "vacia" | "escena") {
   await fetch(`${process.env.OPENAI_TEST_URL}/transcripcion/${mode}`, { method: "PUT" });
 }
 
