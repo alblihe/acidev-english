@@ -197,8 +197,8 @@ test("«Escuchar» usa una voz inglesa del dispositivo, también más despacio",
 
   const spoken = await page.evaluate(() => (window as unknown as { __spoken: object[] }).__spoken);
   expect(spoken).toEqual([
-    { text: expect.stringContaining("Hi! I'm Lemon"), voice: "Local", rate: 1 },
-    { text: expect.stringContaining("Hi! I'm Lemon"), voice: "Local", rate: 0.65 },
+    { text: expect.stringContaining("Hi! I'm Lemon"), voice: "Local", rate: 1, pitch: 1 },
+    { text: expect.stringContaining("Hi! I'm Lemon"), voice: "Local", rate: 0.65, pitch: 1 },
   ]);
 });
 

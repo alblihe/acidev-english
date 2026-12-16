@@ -41,12 +41,12 @@ function saveVoice(value: string) {
 }
 
 // Algunos móviles escriben el idioma como en_US.
-function langOf(voice: SpeechSynthesisVoice) {
+export function langOf(voice: SpeechSynthesisVoice) {
   return voice.lang.replace("_", "-");
 }
 
 /** Voces inglesas instaladas, con la británica y la estadounidense primero. */
-function deviceVoices() {
+export function deviceVoices() {
   if (!("speechSynthesis" in window)) return [];
   const rank = (voice: SpeechSynthesisVoice) => {
     const index = PREFERRED_LANGS.indexOf(langOf(voice));
@@ -59,14 +59,14 @@ function deviceVoices() {
 }
 
 /** La del dispositivo elegida o, si no hay o ya no está instalada, la primera. */
-function pickDeviceVoice(): SpeechSynthesisVoice | null {
+export function pickDeviceVoice(): SpeechSynthesisVoice | null {
   const voices = deviceVoices();
   const saved = savedVoice();
   return voices.find((voice) => voice.voiceURI === saved) ?? voices[0] ?? null;
 }
 
 /** Id de la voz natural que toca, o null si la persona ha elegido una del dispositivo. */
-function pickNaturalVoice() {
+export function pickNaturalVoice() {
   const saved = savedVoice();
   if (isNaturalVoice(saved)) return saved;
   return deviceVoices().some((voice) => voice.voiceURI === saved) ? null : DEFAULT_NATURAL_VOICE;
@@ -86,7 +86,7 @@ function subscribeToVoices(onChange: () => void) {
 }
 
 /** null mientras no se sabe (servidor); después, si el dispositivo tiene una voz inglesa. */
-function useDeviceVoice(): boolean | null {
+export function useDeviceVoice(): boolean | null {
   return useSyncExternalStore<boolean | null>(
     subscribeToVoices,
     () => pickDeviceVoice() !== null,
@@ -97,7 +97,7 @@ function useDeviceVoice(): boolean | null {
 type Speed = { label: string; device: number; natural: number };
 
 // El audio natural se ralentiza al reproducirlo, sin pedirlo otra vez.
-const SPEEDS: Speed[] = [
+export const SPEEDS: Speed[] = [
   { label: "Escuchar", device: 1, natural: 1 },
   { label: "Más despacio", device: 0.65, natural: 0.75 },
 ];
@@ -105,7 +105,7 @@ const SPEEDS: Speed[] = [
 // Solo suena un mensaje a la vez en toda la página.
 let stopActive: (() => void) | null = null;
 
-function claimPlayer(stop: () => void) {
+export function claimPlayer(stop: () => void) {
   stopActive?.();
   stopActive = stop;
 }
@@ -253,10 +253,10 @@ function voicesSnapshot() {
   });
 }
 
-function MissingVoiceHint() {
+export function MissingVoiceHint() {
   return (
     <p className="field-hint">
-      Para escuchar a Lemon, instala una voz en inglés en los ajustes de idioma de tu dispositivo.
+      Para escuchar el inglés, instala una voz en inglés en los ajustes de idioma de tu dispositivo.
     </p>
   );
 }

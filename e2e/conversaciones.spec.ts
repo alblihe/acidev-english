@@ -218,8 +218,8 @@ test("desde el inicio se escribe un tema y se encuentra después en el historial
   await page.setViewportSize({ width: 1280, height: 900 });
   await loggedInStudent(page);
   // Las misiones que aún no existen se anuncian, pero no son enlaces ni botones.
-  await expect(page.getByText("Próximamente")).toHaveCount(3);
-  await expect(page.getByRole("link", { name: /Canciones|Juegos|Expresiones/ })).toHaveCount(0);
+  await expect(page.getByText("Próximamente")).toHaveCount(2);
+  await expect(page.getByRole("link", { name: /Canciones|Juegos/ })).toHaveCount(0);
 
   await page.getByLabel("Tema o situación").fill("A trip to the moon");
   await page.getByRole("button", { name: "Empezar" }).click();

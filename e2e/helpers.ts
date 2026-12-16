@@ -341,23 +341,28 @@ export async function setPracticeDay(userId: string, day: string, values: { seco
   if (error) throw error;
 }
 
-/** Sustituye la síntesis de voz del navegador por una que apunta lo que le piden. */
-export async function fakeVoices(page: Page, voices: { name: string; lang: string; localService: boolean }[]) {
-  await page.addInitScript((list) => {
+/** Sustituye la síntesis de voz del navegador por una que apunta lo que le piden. Con `ends`, cada lectura termina sola. */
+export async function fakeVoices(page: Page, voices: { name: string; lang: string; localService: boolean }[], ends = false) {
+  await page.addInitScript(({ list, ends }) => {
     const spoken: unknown[] = [];
     class FakeUtterance {
       voice: { name: string } | null = null;
       lang = "";
       rate = 1;
+      pitch = 1;
+      onend: (() => void) | null = null;
       constructor(public text: string) {}
     }
     const synth = Object.assign(new EventTarget(), {
       getVoices: () => list.map((voice) => ({ ...voice, voiceURI: voice.name })),
       cancel: () => {},
-      speak: (u: FakeUtterance) => spoken.push({ text: u.text, voice: u.voice?.name, rate: u.rate }),
+      speak: (u: FakeUtterance) => {
+        spoken.push({ text: u.text, voice: u.voice?.name, rate: u.rate, pitch: u.pitch });
+        if (ends) setTimeout(() => u.onend?.(), 20);
+      },
     });
     Object.defineProperty(window, "speechSynthesis", { value: synth });
     Object.defineProperty(window, "SpeechSynthesisUtterance", { value: FakeUtterance });
     Object.defineProperty(window, "__spoken", { value: spoken });
-  }, voices);
+  }, { list: voices, ends });
 }

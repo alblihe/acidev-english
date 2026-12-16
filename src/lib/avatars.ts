@@ -43,6 +43,12 @@ const LIST: [name: string, look: string][] = [
   ["Super Mint", "superhéroe con capa morada"],
   ["Bao", "un oso panda"],
   ["Louie", "un mono"],
+  ["Dark Father", "villano del espacio con casco oscuro"],
+  ["Luke Star", "piloto espacial rubio"],
+  ["Princesa Star", "princesa del espacio con una estrella en la frente"],
+  ["Monstruo Peludo", "un monstruo con mucho pelo y dos colmillos"],
+  ["Arturito", "un robot pequeño con ruedas"],
+  ["Robot Dorado", "un robot dorado con pajarita"],
 ];
 
 export const AVATARS = LIST.map(([name, look], index) => ({ id: index + 1, name, look }));

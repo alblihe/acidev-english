@@ -302,6 +302,19 @@ try {
     "los mensajes y los retos suman al progreso",
     ownDays?.length === 1 && ownDays[0].messages === 1 && ownDays[0].topic_correct === 1 && ownDays[0].points === 12,
   );
+  // Retos de una escena (D-040): repetirlos el mismo día no vuelve a sumar.
+  for (let i = 0; i < 2; i += 1) {
+    const sceneRow = { ...roundRow, source: "escena", scene: "prueba", provider: "app" };
+    const { data: sceneRound } = await admin.from("exercise_sets").insert(sceneRow).select("id").single();
+    await admin.from("exercise_items").insert({ ...itemRow, set_id: sceneRound?.id });
+    await admin.from("exercise_items").update({ chosen_index: 0, answered_at: new Date().toISOString() }).eq("set_id", sceneRound?.id);
+  }
+  const { data: sceneDay } = await admin.from("practice_days").select("scene_answers, scene_correct, points").eq("user_id", kid.id).single();
+  check("los retos de una escena suman una vez al día", sceneDay?.scene_answers === 1 && sceneDay.scene_correct === 1 && sceneDay.points === 22);
+  const { error: sceneMismatch } = await admin.from("exercise_sets").insert({ ...roundRow, scene: "prueba" });
+  check("una ronda de tema no puede llevar escena", Boolean(sceneMismatch));
+  const { error: repeatByUser } = await kidClient.rpc("is_repeated_scene", { p_set_id: round?.id, p_position: 1 });
+  check("un alumno no puede usar la función de las escenas", Boolean(repeatByUser));
   const { data: otherDays } = await teenClient.from("practice_days").select("day");
   const { data: adminDays } = await adminClient.from("practice_days").select("day").eq("user_id", kid.id);
   check("el progreso lo ven su dueño y el administrador", otherDays?.length === 0 && adminDays?.length === 1);

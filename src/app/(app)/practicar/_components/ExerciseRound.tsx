@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState, type RefObject } from "react";
 
 import { Icon } from "@/components/Icon";
@@ -9,6 +10,7 @@ import { ListenButtons } from "@/components/ListenButtons";
 import { GAP, KIND_TITLES, speakable } from "@/lib/exercises/content";
 import type { RoundItemView, RoundView } from "@/lib/exercises/service";
 import { startClockOnPractice } from "@/lib/practice-clock";
+import { SceneRoundForm } from "../../expresiones/_components/SceneRoundForm";
 import { answerAction, startTopicPracticeAction, type PracticeState } from "../actions";
 import styles from "../practicar.module.css";
 
@@ -37,6 +39,7 @@ export function ExerciseRound({ round }: { round: RoundView }) {
   const [showHint, setShowHint] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const router = useRouter();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
@@ -93,6 +96,8 @@ export function ExerciseRound({ round }: { round: RoundView }) {
     setChoice(null);
     setShowHint(false);
     setIndex(index + 1);
+    // Sin esto, al volver atrás desde otra ronda se vería esta sin contestar.
+    if (index + 1 === items.length) router.refresh();
   }
 
   const correct = result && result.chosenIndex === result.correctIndex;
@@ -106,7 +111,7 @@ export function ExerciseRound({ round }: { round: RoundView }) {
       <section className={styles.card} aria-labelledby={`reto-${round.id}`}>
         <p className={styles.eyebrow}>
           Reto {index + 1} de {items.length}
-          {round.source === "tema" && ` · ${round.topic}`}
+          {round.source !== "conversacion" && ` · ${round.topic}`}
         </p>
         <h1 id={`reto-${round.id}`} ref={headingRef} tabIndex={-1} className={styles.title}>
           {KIND_TITLES[item.kind]}
@@ -266,7 +271,7 @@ function Summary({
   return (
     <div className={styles.summary}>
       <section className={styles.card} aria-labelledby={`resultado-${round.id}`}>
-        <p className={styles.eyebrow}>{round.source === "tema" ? `Tema: ${round.topic}` : round.topic}</p>
+        <p className={styles.eyebrow}>{round.source === "conversacion" ? round.topic : `${round.source === "tema" ? "Tema" : "Escena"}: ${round.topic}`}</p>
         <h1 id={`resultado-${round.id}`} ref={headingRef} tabIndex={-1} className={styles.title}>
           Retos completados
         </h1>
@@ -312,7 +317,19 @@ function Summary({
         </ol>
 
         <div className={styles.actions}>
-          {round.source === "tema" ? (
+          {round.source === "escena" ? (
+            <>
+              <Link href={`/expresiones/${round.scene}`} className="button button-primary">
+                <Icon name="play" size={18} />
+                Volver a la escena
+              </Link>
+              <SceneRoundForm slug={round.scene!} label="Repetir los retos" secondary />
+              <Link href="/expresiones" className="button button-secondary">
+                <Icon name="spark" size={18} />
+                Elegir otra escena
+              </Link>
+            </>
+          ) : round.source === "tema" ? (
             <>
               <AnotherRound topic={round.topic} size={items.length} />
               <Link href="/practicar" className="button button-secondary">

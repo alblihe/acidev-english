@@ -291,7 +291,7 @@ Las primeras pantallas se habían apartado del prototipo (`design/figma/project`
 - **Tema de partida:** el azul marino del prototipo.
 
 **Diferencias que se mantienen:**
-- Canciones, Juegos y Expresiones se anuncian como «Próximamente», sin enlace, y no están en el menú. «Mi progreso», el nivel y la racha llegarán con la fase 3.
+- Canciones, Juegos y Expresiones se anuncian como «Próximamente», sin enlace, y no están en el menú. *Expresiones ya existe: D-040.* «Mi progreso», el nivel y la racha llegarán con la fase 3.
 - El botón «Hablar» sigue el del prototipo: con icono de micrófono, se vuelve rojo mientras escucha y debajo se ve el estado (D-031).
 - Los textos pequeños son más grandes que en el prototipo, que usa 9–11 px.
 - El panel de administración conserva sus pantallas separadas, dentro de la navegación nueva.
@@ -487,9 +487,22 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 **Fecha:** 2026-12-15 · **Estado:** aceptada; publicada el 2026-12-15
 
 - **Favicon:** la cara de Lemon sobre un cuadrado azul de esquinas redondeadas, porque sin fondo se perdía en las pestañas claras. A 16 píxeles es un dibujo más sencillo. Lo genera `scripts/dibujos/favicon.mjs`. Hay iconos para la pantalla de inicio de iOS y, con `manifest.webmanifest`, de Android. La app se sigue abriendo en el navegador.
-- **36 avatares con nombre:** 28 personas (dos, superhéroes) y 8 que no lo son. Dibujos propios en estilo píxel, sin imágenes de terceros.
+- **42 avatares con nombre.** Dibujos propios en estilo píxel, sin imágenes de terceros. Los seis últimos (2026-12-16) son de una aventura en el espacio: nombres en broma pedidos por la familia y diseños propios, que no copian a personajes de ninguna película.
 - **Cómo se hacen:** `scripts/dibujos/avatares.mjs` los dibuja y `lamina.mjs` los guarda en `public/avatares`. Los nombres están en `src/lib/avatars.ts`. El número no se cambia ni se reutiliza; los nuevos van al final.
 - **Nombres:** en inglés y otros idiomas, algunos como guiño a libros, leyendas y dibujos animados. Es solo el nombre de pila: los dibujos no imitan a ningún personaje existente.
 - **Dónde:** se eligen o se quitan en Ajustes. Se ven en el menú, en Inicio y, para el tutor, en la lista y la ficha. Sin avatar se ve el icono de siempre.
 - **Privacidad:** algunos dibujos llevan audífono, silla de ruedas o pañuelo, y elegirlos podría sugerir algo de la persona. Por eso la pantalla dice «el dibujo que más te guste», no los agrupa por edad, sexo ni condición, y solo se guarda el número. No se envía a la IA ni se usa para adaptar nada. No se pueden subir fotos.
 - **Accesibilidad:** cada opción tiene una descripción del dibujo para lectores de pantalla.
+
+## D-040 · Expresiones
+
+**Fecha:** 2026-12-16 · **Estado:** aceptada; publicada el 2026-12-16. Falta interpretar a un personaje
+
+- **Qué es:** 20 escenas de 4 a 6 frases entre dos avatares, en cuatro niveles. Ocho son situaciones prácticas (`practical.ts`): aeropuerto, hotel, teléfono, oficina, currículum, entrevista, presentación y correo. Cada persona ve primero las de su nivel y puede abrir cualquiera. Sin nivel indicado: las muy sencillas de 6 a 9 años y las de A1–A2 el resto.
+- **Textos propios,** escritos para la app y revisados antes de incluirlos: ni diálogos de cine o series ni IA. Las escenas están en `src/lib/scenes/content.ts` y los retos, en `exercises.ts`, que solo lee el servidor porque lleva las respuestas. `node scripts/escenas/leer.mjs <archivo.md>` comprueba las escenas y las junta en un documento.
+- **Tres pasos:** escuchar la escena, entera o frase a frase, con la traducción oculta hasta pedirla; las expresiones, con significado, uso y ejemplos; y cuatro retos con explicaciones.
+- **Retos:** usan la pantalla de D-035. Si hay una ronda a medias, se sigue. No usan IA, no gastan respuestas de Lemon y no necesitan el permiso 3. Suman en «Mi progreso» una vez al día por escena, porque son siempre los mismos. En la lista se ve el mejor resultado.
+- **Voz:** con voz natural, cada personaje tiene la suya. Se respeta a quien ha elegido una voz de su dispositivo, que también es la reserva; los personajes se distinguen por otra voz o por el tono.
+- **Los audios no se guardan en el servidor:** las páginas de Microsoft consultadas no dejan claro si el plan gratuito lo permite. Se piden al pulsar y cuentan para los límites de D-025.
+- **«Hablar de esto con Lemon»** abre una conversación normal con la escena como tema, con sus límites y permisos de siempre.
+- **Menú:** en el lateral. En la barra del móvil no cabe: se entra desde Inicio.

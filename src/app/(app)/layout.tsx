@@ -8,7 +8,7 @@ import { ageBandLabel } from "@/lib/accounts";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { CurrentNavItems, NavItems } from "./_components/AppNav";
 import { LogoutForm } from "./_components/LogoutForm";
-import { ADMIN_ITEM, MAIN_ITEMS, SETTINGS_ITEM } from "./_components/nav-items";
+import { ADMIN_ITEM, MAIN_ITEMS, SETTINGS_ITEM, SIDE_ITEMS } from "./_components/nav-items";
 import { SideMenu } from "./_components/SideMenu";
 import styles from "./layout.module.css";
 
@@ -23,8 +23,8 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <Logo />
         </Link>
         <nav aria-label="Secciones" className={styles.nav}>
-          <Suspense fallback={<NavItems items={MAIN_ITEMS} />}>
-            <CurrentNavItems items={MAIN_ITEMS} />
+          <Suspense fallback={<NavItems items={SIDE_ITEMS} />}>
+            <CurrentNavItems items={SIDE_ITEMS} />
           </Suspense>
         </nav>
         <div className={styles.foot}>

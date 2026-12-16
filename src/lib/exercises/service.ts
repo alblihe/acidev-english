@@ -9,6 +9,8 @@ import { createStructuredResponse } from "@/lib/ai/openai";
 import { TutorDeclinedError, type TutorUsage } from "@/lib/ai/types";
 import { AI_EXERCISE_VERSIONS, permissionsFor } from "@/lib/consent";
 import { countStudentMessages, getOwnedConversation, loadHistory } from "@/lib/conversations/service";
+import type { Scene } from "@/lib/scenes/content";
+import { SCENE_EXERCISES } from "@/lib/scenes/exercises";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   demoItems,
@@ -17,6 +19,7 @@ import {
   exerciseSchema,
   MIN_STUDENT_MESSAGES,
   parseGeneratedItems,
+  shuffle,
   TOPIC_MAX_LENGTH,
   type ExerciseItem,
   type ExerciseKind,
@@ -82,29 +85,33 @@ function generationError(error: unknown) {
 
 async function saveRound(options: {
   profile: Profile;
-  source: ExerciseSource["type"];
+  source: RoundView["source"];
   topic: string;
   conversationId: string | null;
+  scene?: string;
   items: ExerciseItem[];
   provider: string;
-  usage: TutorUsage;
-  replies: number;
+  /** Sin uso si los retos ya venían escritos en la app: no cuentan para el límite diario. */
+  usage?: TutorUsage;
+  replies?: number;
 }): Promise<string> {
-  const { profile, source, topic, conversationId, items, provider, usage, replies } = options;
+  const { profile, source, topic, conversationId, scene, items, provider, usage, replies } = options;
   const admin = createAdminClient();
 
   // Primero el uso: si algo falla después, el gasto ya está contado.
-  const { error: usageError } = await admin.from("ai_usage").insert({
-    user_id: profile.id,
-    conversation_id: conversationId,
-    provider,
-    model: usage.model,
-    input_tokens: usage.inputTokens,
-    output_tokens: usage.outputTokens,
-    cost_usd: usage.costUsd,
-    replies,
-  });
-  if (usageError) throw new Error(`No se ha podido registrar el uso: ${usageError.message}`);
+  if (usage) {
+    const { error: usageError } = await admin.from("ai_usage").insert({
+      user_id: profile.id,
+      conversation_id: conversationId,
+      provider,
+      model: usage.model,
+      input_tokens: usage.inputTokens,
+      output_tokens: usage.outputTokens,
+      cost_usd: usage.costUsd,
+      replies,
+    });
+    if (usageError) throw new Error(`No se ha podido registrar el uso: ${usageError.message}`);
+  }
 
   const { data: round, error } = await admin
     .from("exercise_sets")
@@ -112,6 +119,7 @@ async function saveRound(options: {
       user_id: profile.id,
       source,
       conversation_id: conversationId,
+      scene,
       topic,
       provider,
       total: items.length,
@@ -251,6 +259,55 @@ export async function createTopicRound(profile: Profile, rawTopic: string, size:
   return { ok: true, id };
 }
 
+/** Los retos de una escena (D-040): ya escritos, sin IA ni límite diario. Si hay una ronda a medias, se sigue. */
+export async function startSceneRound(profile: Profile, scene: Scene): Promise<string> {
+  const { data: open, error } = await createAdminClient()
+    .from("exercise_sets")
+    .select("id")
+    .eq("user_id", profile.id)
+    .eq("scene", scene.slug)
+    .is("completed_at", null)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw new Error(`No se han podido leer las rondas: ${error.message}`);
+  if (open) return open.id;
+
+  return saveRound({
+    profile,
+    source: "escena",
+    topic: scene.title,
+    conversationId: null,
+    scene: scene.slug,
+    items: SCENE_EXERCISES[scene.slug].map((item) => shuffle(item)),
+    provider: "app",
+  });
+}
+
+export type SceneResult = { best: number | null; total: number; open: boolean };
+
+/** Por escena: el mejor resultado y si hay una ronda sin terminar. */
+export async function getSceneResults(userId: string, slug?: string): Promise<Map<string, SceneResult>> {
+  let query = createAdminClient()
+    .from("exercise_sets")
+    .select("scene, total, correct, completed_at")
+    .eq("user_id", userId)
+    .not("scene", "is", null)
+    .order("created_at", { ascending: false });
+  if (slug) query = query.eq("scene", slug);
+  const { data, error } = await query;
+  if (error) throw new Error(`No se han podido leer las rondas: ${error.message}`);
+
+  const results = new Map<string, SceneResult>();
+  for (const round of data) {
+    const result = results.get(round.scene!) ?? { best: null, total: round.total, open: false };
+    if (round.completed_at) result.best = Math.max(result.best ?? 0, round.correct);
+    else result.open = true;
+    results.set(round.scene!, result);
+  }
+  return results;
+}
+
 // ---------------------------------------------------------------------------
 // Lectura y respuestas
 // ---------------------------------------------------------------------------
@@ -268,9 +325,10 @@ export type RoundItemView = {
 
 export type RoundView = {
   id: string;
-  source: "conversacion" | "tema";
+  source: "conversacion" | "tema" | "escena";
   topic: string;
   conversationId: string | null;
+  scene: string | null;
   isDemo: boolean;
   total: number;
   items: RoundItemView[];
@@ -280,7 +338,7 @@ export async function getRound(roundId: string, userId: string): Promise<RoundVi
   const admin = createAdminClient();
   const { data: round, error } = await admin
     .from("exercise_sets")
-    .select("id, source, topic, conversation_id, provider, total")
+    .select("id, source, topic, conversation_id, scene, provider, total")
     .eq("id", roundId)
     .eq("user_id", userId)
     .maybeSingle();
@@ -299,6 +357,7 @@ export async function getRound(roundId: string, userId: string): Promise<RoundVi
     source: round.source as RoundView["source"],
     topic: round.topic,
     conversationId: round.conversation_id,
+    scene: round.scene,
     isDemo: round.provider === "demo",
     total: round.total,
     items: items.map((item) => ({

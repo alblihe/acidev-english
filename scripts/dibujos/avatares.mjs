@@ -361,6 +361,93 @@ function robot() {
   return c;
 }
 
+/* ---------- Aventuras en el espacio: diseños propios, sin copiar a ningún personaje ---------- */
+
+/** Cielo con estrellas detrás del personaje. */
+const space = (c) => {
+  c.rect(0, 0, 31, 31, "#2b2a66");
+  for (const [x, y] of [[2, 3], [7, 1], [28, 5], [3, 12], [29, 15], [25, 1], [1, 21], [30, 24]]) c.set(x, y, "#ffffff");
+  for (const [x, y] of [[4, 7], [27, 10], [2, 17]]) c.set(x, y, "#ffd96b");
+};
+
+function spaceVillain() {
+  const c = new Canvas();
+  space(c);
+  const rim = "#8fa0c4"; // Contorno claro: lo oscuro no se pierde en el cielo.
+  c.layer((l) => l.rows([[21, 7, 24], [22, 5, 26], [23, 4, 27], ...[24, 25, 26, 27, 28, 29, 30, 31].map((y) => [y, 3, 28])], "#5b1f4a"), rim);
+  c.layer((l) => l.rows([[25, 10, 21], ...[26, 27, 28, 29, 30, 31].map((y) => [y, 8, 23])], "#22243a").rect(13, 28, 14, 29, "#41e8e4").rect(17, 28, 18, 29, "#ff9e44"));
+  // Casco con dos puntas, visera de una pieza y un bigote de metal.
+  c.layer((l) => l.mirror([[1, 7, 7], [2, 7, 8], [3, 7, 9], [4, 8, 10]], "#3a3d5e").rows([[4, 12, 19], [5, 9, 22], [6, 8, 23], ...Array.from({ length: 13 }, (_, i) => [7 + i, 7, 24]), [20, 8, 23], [21, 9, 22], [22, 11, 20]], "#22243a"), rim);
+  c.rect(15, 4, 16, 9, "#3a3d5e").rect(10, 7, 12, 7, "#5a5f88").rect(9, 8, 10, 8, "#5a5f88");
+  c.rows([[11, 9, 22], [12, 9, 22], [13, 9, 22], [14, 10, 14], [14, 17, 21]], "#b06bff").rect(11, 12, 13, 12, "#f0dcff").rect(18, 12, 20, 12, "#f0dcff");
+  c.mirror([[17, 13, 15], [18, 10, 14], [19, 9, 11]], "#c9d0dc").rect(14, 20, 17, 20, "#5a5f88");
+  return c;
+}
+
+const pilot = (c) => {
+  c.layer((l) => l.rows([[10, 24, 25], [11, 24, 26], [12, 24, 26], [13, 24, 26], [14, 24, 25]], "#e5394b"));
+  c.line(24, 15, 20, 20, OUTLINE).rect(18, 20, 19, 21, OUTLINE);
+  c.rows([[26, 20, 21], [27, 19, 22], [28, 20, 21]], "#ffd96b");
+};
+const tiara = (c) => {
+  c.rows([[9, 8, 23]], "#ffd96b");
+  c.layer((l) => l.rows([[6, 15, 16], [7, 13, 18], [8, 14, 17], [9, 14, 14], [9, 17, 17]], "#ffd96b"));
+};
+
+function spacePerson(options) {
+  return person({ ...options, behind: (c) => { space(c); options.behind?.(c); } });
+}
+
+function shaggy() {
+  const c = new Canvas();
+  space(c);
+  const [fur, dark, light] = ["#a8642f", "#7d4620", "#d08a4c"];
+  // Mechones desiguales por los lados.
+  c.layer((l) => {
+    const left = [10, 8, 7, 6, 6, 5, 5, 6, 5, 4, 5, 4, 4, 5, 4, 3, 4, 3, 3, 4, 3, 2, 3, 2, 2, 3, 2, 2];
+    left.forEach((x, i) => l.rect(x, 4 + i, 31 - x, 4 + i, fur));
+    l.set(12, 2, fur).set(15, 1, fur).set(18, 2, fur).rect(11, 3, 20, 3, fur).rect(15, 2, 16, 2, fur);
+  });
+  for (const [x, y] of [[8, 9], [6, 14], [5, 20], [9, 24], [13, 27], [18, 26], [22, 24], [26, 20], [25, 14], [23, 9], [4, 27], [27, 27], [16, 30], [10, 29], [22, 29]]) c.rect(x, y, x, y + 2, dark);
+  for (const [x, y] of [[13, 5], [17, 4], [20, 6], [10, 7], [7, 17], [24, 17], [15, 28], [7, 24], [25, 24]]) c.rect(x, y, x, y + 2, light);
+  c.rows([[11, 10, 21], ...[12, 13, 14, 15, 16, 17, 18, 19].map((y) => [y, 9, 22]), [20, 10, 21], [21, 12, 19]], light);
+  for (const x of [9, 11, 14, 17, 20, 22]) c.rect(x, 9, x, 11, fur);
+  c.rect(11, 13, 13, 15, "#ffffff").rect(18, 13, 20, 15, "#ffffff").rect(12, 13, 13, 15, OUTLINE).rect(18, 13, 19, 15, OUTLINE).set(12, 13, "#ffffff").set(18, 13, "#ffffff");
+  c.rect(14, 16, 17, 17, dark).rect(12, 19, 19, 19, OUTLINE).rect(13, 20, 13, 20, "#ffffff").rect(18, 20, 18, 20, "#ffffff").rect(14, 20, 17, 20, "#d8435b");
+  c.layer((l) => l.rows([[24, 8, 23], [25, 9, 22]], "#7ed321").rect(19, 26, 21, 29, "#7ed321"));
+  return c;
+}
+
+function rollingRobot() {
+  const c = new Canvas();
+  space(c);
+  c.layer((l) => l.rect(20, 1, 20, 5, "#a9b8cf")).layer((l) => l.rect(19, 0, 21, 1, "#e5394b"));
+  for (const x of [5, 22]) c.layer((l) => l.rows([[24, x + 1, x + 3], [25, x, x + 4], [26, x, x + 4], [27, x, x + 4], [28, x, x + 4], [29, x + 1, x + 3]], "#4a5672").rect(x + 2, 26, x + 2, 27, "#dbe4f2"));
+  // Cuerpo de huevo, con una franja y un solo ojo grande.
+  c.layer((l) => l.rows([[5, 12, 19], [6, 10, 21], [7, 9, 22], [8, 8, 23], ...[9, 10, 11, 12].map((y) => [y, 7, 24]), ...Array.from({ length: 11 }, (_, i) => [13 + i, 6, 25]), [24, 7, 24], [25, 8, 23], [26, 9, 22], [27, 11, 20]], "#f5f8ff"));
+  c.rows([[17, 6, 25], [18, 6, 25]], "#ff9e44").rows([[25, 8, 23], [26, 9, 22], [27, 11, 20]], "#a9b8cf");
+  c.layer((l) => l.ellipse(15.5, 11.5, 4.6, 4.2, "#41e8e4")).ellipse(15.5, 11.5, 2.4, 2.4, OUTLINE).rect(14, 10, 15, 10, "#ffffff");
+  c.rect(10, 21, 11, 22, "#e5394b").rect(13, 21, 14, 22, "#ffd96b").rect(17, 21, 21, 21, "#4a5672").rect(17, 23, 21, 23, "#4a5672");
+  return c;
+}
+
+function goldenRobot() {
+  const c = new Canvas();
+  space(c);
+  const [gold, dark, light] = ["#f2b52c", "#c07f12", "#ffe48a"];
+  c.layer((l) => l.rows([[25, 9, 22], [26, 7, 24], ...[27, 28, 29, 30, 31].map((y) => [y, 5, 26])], gold).rect(5, 30, 26, 30, dark));
+  c.layer((l) => l.rect(13, 22, 18, 24, dark).rect(13, 23, 18, 23, light));
+  c.layer((l) => l.rect(5, 12, 6, 17, dark).rect(25, 12, 26, 17, dark));
+  c.layer((l) => l.rows([[2, 14, 17], [3, 13, 18]], dark));
+  c.layer((l) => l.rows([[4, 12, 19], [5, 10, 21], [6, 9, 22], ...Array.from({ length: 12 }, (_, i) => [7 + i, 8, 23]), [19, 9, 22], [20, 10, 21], [21, 12, 19]], gold));
+  c.rect(11, 6, 14, 6, light).rect(10, 7, 11, 7, light).rect(9, 18, 22, 18, dark);
+  for (const x of [11.5, 19.5]) c.layer((l) => l.ellipse(x, 12.5, 2.5, 2.5, "#fff9d6"));
+  c.rect(11, 12, 12, 13, OUTLINE).rect(19, 12, 20, 13, OUTLINE).rect(10, 8, 12, 8, dark).rect(19, 8, 21, 8, dark);
+  c.rect(13, 17, 18, 17, OUTLINE).set(12, 16, OUTLINE).set(19, 16, OUTLINE);
+  c.layer((l) => l.mirror([[26, 11, 12], [27, 11, 14], [28, 11, 12]], "#e5394b").rect(15, 27, 16, 27, "#ff8a95"));
+  return c;
+}
+
 const tee = (top, neck, top2) => ({ top, neck, top2 });
 const under = (draw) => ({ under: true, draw });
 
@@ -402,4 +489,10 @@ export const AVATARS = [
   ["Superhéroe", () => person({ bg: "crema", skin: "dorada", hair: "negro", style: "puntas", behind: cape("#6b3fb0", "#4a2a80"), clothes: tee("#4fa01c"), extras: [mask("#7ed321"), leaf] })],
   ["Oso panda", () => animal({ bg: "lima", fur: "#ffffff", shade: "#d3dbe8", muzzle: "#ffffff", ears: (c) => { for (const x of [7.5, 23.5]) c.layer((l) => l.ellipse(x, 6.5, 3.6, 3.6, PANDA_INK)); }, extra: pandaMarks })],
   ["Mono", () => animal({ bg: "naranja", fur: "#8a5a34", shade: "#6b3f22", muzzle: "#f3cf9f", ears: (c) => { for (const x of [4.5, 26.5]) c.layer((l) => l.ellipse(x, 14, 3.6, 4, "#8a5a34").ellipse(x, 14, 1.8, 2.2, "#f3cf9f")); }, extra: monkeyFace })],
+  ["Villano del espacio", spaceVillain],
+  ["Piloto espacial", () => spacePerson({ bg: "azul", skin: "clara", hair: "rubio", style: "raya", clothes: tee("#2f7de0", "camisa"), extras: [pilot] })],
+  ["Princesa del espacio", () => spacePerson({ bg: "azul", skin: "dorada", hair: "castano", style: "largo", behind: cape("#e0559b", "#a8326e"), clothes: tee("#f5f8ff", "pico"), look: { mouth: "abierta" }, extras: [tiara] })],
+  ["Monstruo peludo", shaggy],
+  ["Robot pequeño con ruedas", rollingRobot],
+  ["Robot dorado con pajarita", goldenRobot],
 ];

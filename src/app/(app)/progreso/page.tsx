@@ -40,6 +40,7 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
   const results = [
     { label: "Sobre tus conversaciones", score: current.conversation },
     { label: "Sobre un tema", score: current.topic },
+    { label: "Sobre escenas", score: current.scene },
   ];
 
   return (
@@ -140,6 +141,7 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
               <li>2 puntos por cada mensaje que escribes a Lemon.</li>
               <li>5 puntos por contestar un reto, aunque falles.</li>
               <li>5 puntos más si lo aciertas.</li>
+              <li>Los retos de una escena suman una vez al día: repetirlos es para repasar.</li>
             </ul>
             <p>Los puntos nunca bajan, aunque estés días sin practicar o borres una conversación.</p>
           </details>

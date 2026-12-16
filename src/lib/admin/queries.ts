@@ -86,7 +86,7 @@ export async function getStudent(id: string) {
     // Las conversaciones anteriores al aviso de lectura son privadas: tampoco se enseña su tema (D-019).
     rounds: (rounds ?? []).map(({ conversations, ...round }) => ({
       ...round,
-      topic: round.source === "tema" || conversations?.tutor_can_read ? round.topic : null,
+      topic: round.source !== "conversacion" || conversations?.tutor_can_read ? round.topic : null,
     })),
   };
 }

@@ -91,14 +91,14 @@ isOneToOne: false
                   ]
                 },"exercise_sets": {
                   Row: {
-                    "answered": number,"completed_at": string | null,"conversation_id": string | null,"correct": number,"created_at": string,"id": string,"provider": string,"source": string,"topic": string,"total": number,"user_id": string
+                    "answered": number,"completed_at": string | null,"conversation_id": string | null,"correct": number,"created_at": string,"id": string,"provider": string,"scene": string | null,"source": string,"topic": string,"total": number,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "answered"?: number,"completed_at"?: string | null,"conversation_id"?: string | null,"correct"?: number,"created_at"?: string,"id"?: string,"provider": string,"source": string,"topic": string,"total": number,"user_id": string
+                    "answered"?: number,"completed_at"?: string | null,"conversation_id"?: string | null,"correct"?: number,"created_at"?: string,"id"?: string,"provider": string,"scene"?: string | null,"source": string,"topic": string,"total": number,"user_id": string
                   }
                   Update: {
-                    "answered"?: number,"completed_at"?: string | null,"conversation_id"?: string | null,"correct"?: number,"created_at"?: string,"id"?: string,"provider"?: string,"source"?: string,"topic"?: string,"total"?: number,"user_id"?: string
+                    "answered"?: number,"completed_at"?: string | null,"conversation_id"?: string | null,"correct"?: number,"created_at"?: string,"id"?: string,"provider"?: string,"scene"?: string | null,"source"?: string,"topic"?: string,"total"?: number,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -183,14 +183,14 @@ isOneToOne: false
                   ]
                 },"practice_days": {
                   Row: {
-                    "conversation_answers": number,"conversation_correct": number,"day": string,"messages": number,"perfect_rounds": number,"points": number,"rounds": number,"seconds": number,"timed_until": string | null,"topic_answers": number,"topic_correct": number,"user_id": string
+                    "conversation_answers": number,"conversation_correct": number,"day": string,"messages": number,"perfect_rounds": number,"points": number,"rounds": number,"scene_answers": number,"scene_correct": number,"seconds": number,"timed_until": string | null,"topic_answers": number,"topic_correct": number,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "conversation_answers"?: number,"conversation_correct"?: number,"day": string,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id": string
+                    "conversation_answers"?: number,"conversation_correct"?: number,"day": string,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id": string
                   }
                   Update: {
-                    "conversation_answers"?: number,"conversation_correct"?: number,"day"?: string,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id"?: string
+                    "conversation_answers"?: number,"conversation_correct"?: number,"day"?: string,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -299,6 +299,9 @@ isOneToOne: false
                            },
 "check_weekly_goal":
 { Args: { "p_day": string,"p_user_id": string }; Returns: undefined
+                           },
+"is_repeated_scene":
+{ Args: { "p_position": number,"p_set_id": string }; Returns: boolean
                            },
 "record_practice_time":
 { Args: { "p_seconds": number,"p_user_id": string }; Returns: undefined

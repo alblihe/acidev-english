@@ -84,7 +84,7 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 | Resultado del test de nivel: aciertos, preguntas contestadas y nivel sugerido, sin las respuestas | `level_tests` | Orientar el nivel inicial. Se borra con la cuenta |
 | Avatar: el número de un dibujo de la app, o nada | `profiles.avatar` | Personalizar la cuenta (D-039). No se guarda qué representa, no se usa para nada más y no se envía a la IA |
 | Segundos grabados con el micrófono: fecha, modelo, segundos y coste, sin el audio ni el texto | `transcription_usage` | Límite diario del micrófono y presupuesto |
-| Rondas de retos: de qué conversación o tema, los retos, la opción elegida y los aciertos | `exercise_sets`, `exercise_items` | Practicar y ver el progreso (D-035). Las de una conversación se borran con ella; las de un tema, con la cuenta |
+| Rondas de retos: de qué conversación, tema o escena, los retos, la opción elegida y los aciertos | `exercise_sets`, `exercise_items` | Practicar y ver el progreso (D-035). Las de una conversación se borran con ella; las de un tema o una escena, con la cuenta |
 | Progreso por día: tiempo practicado, mensajes, retos contestados y acertados, rondas y puntos, sin textos | `practice_days` | «Mi progreso» (D-037). No cambia al borrar una conversación; se borra con la cuenta |
 | Objetivo semanal (de 1 a 7 días) y semanas cumplidas | `profiles`, `practice_weeks` | Objetivo y logros (D-038). Los logros se calculan, no se guardan. Se borra con la cuenta |
 
@@ -123,6 +123,7 @@ Comprobado en la documentación oficial de OpenAI el 2026-12-11.
 
 - **Qué recibe:** el mensaje de Lemon que se quiere escuchar. Puede repetir algo que haya escrito el alumno, como el tema. Nunca el nombre de usuario.
 - **Cuándo:** solo al pulsar «Escuchar» o «Más despacio» con una voz natural elegida.
+- **Escenas de «Expresiones» (D-040):** se envían frases escritas para la app, iguales para todos, sin nada del alumno. Los menores de 14 necesitan igualmente el permiso 2. Los retos de las escenas no se envían a ningún servicio.
 - **Dónde y cuánto tiempo:** en la región de la UE del recurso. Microsoft dice que no guarda el texto ni el audio de la síntesis en tiempo real (comprobado el 2026-12-10). Su página no aclara si los usa para entrenar; al no guardarlos, se entiende que no.
 - **Quién:** cuentas de 14 años o más y el administrador. Los menores de 14, solo con el permiso 2 del tutor; sin él, usan la voz de su dispositivo.
 
