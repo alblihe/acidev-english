@@ -217,9 +217,8 @@ test("la conversación se ve sin desplazamiento horizontal a 320 px y en móvil"
 test("desde el inicio se escribe un tema y se encuentra después en el historial", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await loggedInStudent(page);
-  // La misión que aún no existe se anuncia, pero no es un enlace ni un botón.
-  await expect(page.getByText("Próximamente")).toHaveCount(1);
-  await expect(page.getByRole("link", { name: /Canciones/ })).toHaveCount(0);
+  await expect(page.getByText("Próximamente")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Canciones.*Aprende con ritmo/ })).toBeVisible();
 
   await page.getByLabel("Tema o situación").fill("A trip to the moon");
   await page.getByRole("button", { name: "Empezar" }).click();

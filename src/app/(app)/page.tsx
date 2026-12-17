@@ -39,14 +39,13 @@ async function Notice({ searchParams }: { searchParams: PageProps<"/">["searchPa
   );
 }
 
-// Las misiones sin enlace todavía no existen: se anuncian, pero no son botones.
-type Mission = { title: string; text: string; icon: IconName; tone: string; href?: string };
+type Mission = { title: string; text: string; icon: IconName; tone: string; href: string };
 
 const MISSIONS: Mission[] = [
   { title: "Conversación", text: "Habla con Lemon", icon: "chat", tone: "cyan", href: "/conversaciones" },
   { title: "Practicar un tema", text: "Para clase o un examen", icon: "doc", tone: "lime", href: "/practicar" },
   { title: "Expresiones", text: "Inglés de verdad", icon: "spark", tone: "violet", href: "/expresiones" },
-  { title: "Canciones", text: "Aprende con ritmo", icon: "headphones", tone: "orange" },
+  { title: "Canciones", text: "Aprende con ritmo", icon: "headphones", tone: "orange", href: "/canciones" },
   { title: "Juegos", text: "Retos de 5 minutos", icon: "game", tone: "lime", href: "/juegos" },
 ];
 
@@ -90,32 +89,20 @@ async function Welcome() {
           <h2 id="misiones">Prácticas rápidas</h2>
         </div>
         <ul className={styles.missions}>
-          {MISSIONS.map((mission) => {
-            const content = (
-              <>
+          {MISSIONS.map((mission) => (
+            <li key={mission.title}>
+              <Link href={mission.href} className={styles.mission}>
                 <span className={styles.missionIcon} data-tone={mission.tone}>
                   <Icon name={mission.icon} size={28} />
                 </span>
                 <span className={styles.missionText}>
                   <strong>{mission.title}</strong>
                   <span>{mission.text}</span>
-                  {!mission.href && <em>Próximamente</em>}
                 </span>
-                {mission.href && <Icon name="arrow" />}
-              </>
-            );
-            return (
-              <li key={mission.title}>
-                {mission.href ? (
-                  <Link href={mission.href} className={styles.mission}>
-                    {content}
-                  </Link>
-                ) : (
-                  <div className={styles.mission}>{content}</div>
-                )}
-              </li>
-            );
-          })}
+                <Icon name="arrow" />
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 

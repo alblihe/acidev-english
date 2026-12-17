@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { newPairRound, type PairRound } from "@/lib/games/arcade";
 import { startClockOnPractice } from "@/lib/practice-clock";
 import type { SceneLevel } from "@/lib/scenes/content";
+import { finishGameAction } from "../actions";
 import styles from "../juegos.module.css";
 import { GameResult } from "./GameResult";
 import { Gems } from "./Gems";
@@ -36,7 +37,11 @@ export function PairGame({ slug, level, first }: { slug: string; level: SceneLev
 
   if (finished) {
     return (
-      <GameResult slug={slug} lines={pairs.map((pair, i) => ({ ...pair, ok: !missed.includes(i) }))} onAgain={restart} />
+      <GameResult
+        lines={pairs.map((pair, i) => ({ ...pair, ok: !missed.includes(i) }))}
+        save={(correct) => finishGameAction(slug, correct)}
+        onAgain={restart}
+      />
     );
   }
 

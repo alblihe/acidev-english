@@ -1,0 +1,130 @@
+/* Canciones (D-044). Comparte estilos con Expresiones y Juegos. */
+.cover {
+  display: grid;
+  place-items: center;
+  min-height: 5rem;
+  color: var(--color-orange);
+  background: var(--color-orange-bg);
+  border-radius: 8px;
+}
+
+.lyrics {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lyrics li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: var(--color-surface-2);
+  border: 2px solid transparent;
+  border-left: 4px solid var(--color-orange);
+  border-radius: 8px;
+}
+
+.lyrics li[data-active] {
+  border-color: var(--color-lime);
+}
+
+.lyrics p {
+  margin: 0;
+}
+
+.lyrics button {
+  flex: none;
+}
+
+.verse {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* La palabra que toca: fondo y subrayado, sin mover el texto. */
+.word[data-now] {
+  color: var(--button-primary-text);
+  background: var(--button-primary-bg);
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--button-primary-bg);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.2em;
+}
+
+.gapLine {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.gapLine mark {
+  color: var(--color-success);
+  background: none;
+  text-decoration: underline 3px;
+  text-underline-offset: 0.2em;
+}
+
+.gap {
+  display: inline-block;
+  width: 5rem;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--color-cyan-bg);
+  border-bottom: 3px solid var(--color-cyan);
+}
+
+.options {
+  margin-top: 1.25rem;
+}
+
+.options [data-state="bien"] {
+  background: var(--color-lime-bg);
+  border-color: var(--color-success);
+}
+
+.options [data-state="mal"] {
+  background: var(--color-orange-bg);
+  border-color: var(--color-orange);
+  text-decoration: line-through;
+}
+
+.options [data-state="otra"] {
+  color: var(--color-text-muted);
+}
+
+.options [data-state] {
+  cursor: default;
+}
+
+.feedback {
+  margin-top: 1.25rem;
+}
+
+/* El número siempre a la izquierda, también en el móvil. */
+li > .verseCard {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ordered {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.ordered span {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.ordered small {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}

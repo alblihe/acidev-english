@@ -13,6 +13,7 @@ import { B1_EXERCISES } from "@/lib/levels/b1";
 import { B2_EXERCISES } from "@/lib/levels/b2";
 import { JOKES } from "@/lib/games/jokes";
 import { GAME_SIZE, gameTopic, type Game } from "@/lib/games/arcade";
+import { songTotal, type Song } from "@/lib/songs/content";
 import type { JokeRound } from "@/lib/games/rounds";
 import type { findPack } from "@/lib/levels/packs";
 import { PRIMARIA_EXERCISES } from "@/lib/levels/primaria";
@@ -294,13 +295,21 @@ export function startJokeRound(profile: Profile, round: JokeRound) {
  * el navegador: aquí solo se comprueba que sean posibles. Como suman una vez al
  * día, hacer trampa no lleva muy lejos.
  */
-export async function saveGame(profile: Profile, game: Game, correct: number) {
-  const total = GAME_SIZE[game.kind];
+export function saveGame(profile: Profile, game: Game, correct: number) {
+  return recordGame(profile, game.slug, gameTopic(game), GAME_SIZE[game.kind], correct);
+}
+
+/** La práctica de una canción (D-044). Cuenta como un juego. */
+export function saveSong(profile: Profile, song: Song, correct: number) {
+  return recordGame(profile, song.slug, song.title, songTotal(song), correct);
+}
+
+async function recordGame(profile: Profile, slug: string, topic: string, total: number, correct: number) {
   if (!Number.isInteger(correct) || correct < 0 || correct > total) return false;
   const { error } = await createAdminClient().rpc("record_game", {
     p_user_id: profile.id,
-    p_game: game.slug,
-    p_topic: gameTopic(game),
+    p_game: slug,
+    p_topic: topic,
     p_total: total,
     p_correct: correct,
   });

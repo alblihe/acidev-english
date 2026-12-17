@@ -7,6 +7,7 @@ import { ListenButtons } from "@/components/ListenButtons";
 import { isRightOrder, newOrderRound, rightFromStart, tilesOf, type OrderRound } from "@/lib/games/arcade";
 import { startClockOnPractice } from "@/lib/practice-clock";
 import type { SceneLevel } from "@/lib/scenes/content";
+import { finishGameAction } from "../actions";
 import styles from "../juegos.module.css";
 import { GameResult } from "./GameResult";
 import { Gems } from "./Gems";
@@ -52,7 +53,7 @@ export function OrderGame({ slug, level, first }: { slug: string; level: SceneLe
   if (index >= round.length) {
     return (
       <GameResult
-        slug={slug}
+        save={(correct) => finishGameAction(slug, correct)}
         lines={round.map(({ sentence }, i) => ({ en: sentence.en, es: sentence.es, ok: won[i] }))}
         onAgain={restart}
       />

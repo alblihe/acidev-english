@@ -4,15 +4,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import { Icon } from "@/components/Icon";
-import { finishGameAction } from "../actions";
+import { Icon, type IconName } from "@/components/Icon";
 import styles from "../juegos.module.css";
 import { Gems } from "./Gems";
 
 export type ReviewLine = { en: string; es: string; ok: boolean };
 
-/** El final de «Ordena la frase» y «Parejas». Al aparecer, guarda el resultado una sola vez. */
-export function GameResult({ slug, lines, onAgain }: { slug: string; lines: ReviewLine[]; onAgain: () => void }) {
+/** El final de «Ordena la frase», «Parejas» y la práctica de una canción. Al aparecer, guarda el resultado una sola vez. */
+export function GameResult({
+  lines,
+  save: saveResult,
+  onAgain,
+  back = { href: "/juegos", label: "Todos los juegos", icon: "game" },
+}: {
+  lines: ReviewLine[];
+  /** Guarda los aciertos y dice si ha podido. */
+  save: (correct: number) => Promise<boolean>;
+  onAgain: () => void;
+  back?: { href: string; label: string; icon: IconName };
+}) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const sent = useRef(false);
   const [state, setState] = useState<"guardando" | "guardado" | "error">("guardando");
@@ -21,7 +31,7 @@ export function GameResult({ slug, lines, onAgain }: { slug: string; lines: Revi
   async function save() {
     setState("guardando");
     try {
-      setState((await finishGameAction(slug, right)) ? "guardado" : "error");
+      setState((await saveResult(right)) ? "guardado" : "error");
     } catch {
       setState("error");
     }
@@ -84,9 +94,9 @@ export function GameResult({ slug, lines, onAgain }: { slug: string; lines: Revi
           <Icon name="refresh" size={18} />
           Jugar otra vez
         </button>
-        <Link href="/juegos" className="button button-secondary">
-          <Icon name="game" size={18} />
-          Todos los juegos
+        <Link href={back.href} className="button button-secondary">
+          <Icon name={back.icon} size={18} />
+          {back.label}
         </Link>
       </div>
     </section>

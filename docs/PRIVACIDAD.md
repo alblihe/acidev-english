@@ -115,7 +115,7 @@ Comprobado en la documentación oficial de OpenAI el 2026-12-11.
 - **Quién:** adultos, el administrador y los menores con el permiso 4. Sin él, el botón «Hablar» no aparece y el servidor rechaza la grabación.
 - **Qué recibe:** solo la grabación, de un minuto como máximo, y una pista fija («un alumno hispanohablante que practica inglés»). Ni el nombre de usuario ni la conversación.
 - **Qué guarda la app:** nada del audio. Llega en la petición, se envía a OpenAI y se descarta. El texto vuelve al cuadro de mensaje y solo se guarda si el alumno lo envía, como cualquier mensaje.
-- **Al interpretar un personaje** (D-042): el mismo micrófono, con el mismo permiso y límite. El texto se compara con el guion en el navegador y no se guarda nunca.
+- **Al interpretar un personaje** (D-042) **o repetir un verso** (D-044): el mismo micrófono, con el mismo permiso y límite. El texto se compara con el guion en el navegador y no se guarda nunca.
 - **Qué guarda OpenAI:** según su tabla de controles de datos, el servicio de transcripción no conserva nada, ni siquiera en los registros de vigilancia de abusos, y no entrena con ello.
 - **Dónde y contrato:** los mismos que las respuestas de Lemon: fuera de la UE, con el acuerdo de tratamiento de datos y las cláusulas contractuales tipo.
 - **Permiso del navegador:** además, el propio navegador pide permiso para usar el micrófono la primera vez.
@@ -124,7 +124,7 @@ Comprobado en la documentación oficial de OpenAI el 2026-12-11.
 
 - **Qué recibe:** el mensaje de Lemon que se quiere escuchar. Puede repetir algo que haya escrito el alumno, como el tema. Nunca el nombre de usuario.
 - **Cuándo:** solo al pulsar «Escuchar» o «Más despacio» con una voz natural elegida.
-- **Escenas de «Expresiones» (D-040):** se envían frases escritas para la app, iguales para todos, sin nada del alumno. Los menores de 14 necesitan igualmente el permiso 2. Los retos de las escenas no se envían a ningún servicio.
+- **Escenas de «Expresiones» (D-040):** se envían frases escritas para la app, iguales para todos, sin nada del alumno. Los menores de 14 necesitan igualmente el permiso 2. Los retos de las escenas no se envían a ningún servicio. **Los versos de «Canciones» (D-044)** siguen las mismas reglas; la melodía se crea en el navegador y no sale de él.
 - **Dónde y cuánto tiempo:** en la región de la UE del recurso. Microsoft dice que no guarda el texto ni el audio de la síntesis en tiempo real (comprobado el 2026-12-10). Su página no aclara si los usa para entrenar; al no guardarlos, se entiende que no.
 - **Quién:** cuentas de 14 años o más y el administrador. Los menores de 14, solo con el permiso 2 del tutor; sin él, usan la voz de su dispositivo.
 

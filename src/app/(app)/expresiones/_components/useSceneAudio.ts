@@ -28,7 +28,12 @@ type Playing = { index: number; whole: boolean };
  * Lee las frases de una escena, seguidas o de una en una. Con voz natural, cada
  * personaje tiene la suya; si falla o no se puede usar, suena la del dispositivo.
  */
-export function useSceneAudio(scene: Pick<Scene, "slug" | "lines">, naturalVoice: boolean) {
+export function useSceneAudio(
+  scene: Pick<Scene, "slug" | "lines">,
+  naturalVoice: boolean,
+  /** De dónde sale la voz natural. También lee los versos de las canciones (D-044). */
+  voiceUrl = "/api/voz/escena",
+) {
   const hasDeviceVoice = useDeviceVoice();
   const [playing, setPlaying] = useState<Playing | null>(null);
   const [notice, setNotice] = useState("");
@@ -65,7 +70,7 @@ export function useSceneAudio(scene: Pick<Scene, "slug" | "lines">, naturalVoice
     const load = (index: number) => {
       const request =
         requests.get(index) ??
-        fetch(`/api/voz/escena/${scene.slug}/f${index}`, { signal: abort.signal }).then(async (response) => {
+        fetch(`${voiceUrl}/${scene.slug}/f${index}`, { signal: abort.signal }).then(async (response) => {
           if (!response.ok) throw new Error(String(response.status));
           const url = URL.createObjectURL(await response.blob());
           urls.push(url);

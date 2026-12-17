@@ -541,3 +541,24 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **«Parejas»:** seis expresiones de las escenas (D-040) y su significado, al azar dentro del nivel. Da rombo cada pareja sin fallos.
 - **Cómo se guardan estos dos:** `record_game`, que solo ejecuta el servidor, guarda el resultado sin cada respuesta y suma una vez al día por juego y nivel. Los aciertos los cuenta el navegador y el servidor solo comprueba que sean posibles: alguien con conocimientos podría inventarse un resultado, pero solo ganaría los puntos de ese día y no hay clasificación.
 - **Menú:** en el lateral; en el móvil, desde Inicio.
+
+## D-044 · Canciones
+
+**Fecha:** 2026-12-17 · **Estado:** publicado. Ocho canciones, dos por nivel
+
+- **Solo canciones tradicionales sin derechos de autor o letras escritas para la app.** Cada una dice de dónde sale, y se comprueba antes de añadirla:
+  - «Twinkle, Twinkle, Little Star»: letra de Jane Taylor (1806) y melodía francesa del siglo XVIII;
+  - «Row, Row, Row Your Boat»: infantil estadounidense del siglo XIX;
+  - «My Bonnie Lies over the Ocean»: tradicional, publicada ya en 1881;
+  - «Jingle Bells»: James Pierpont (1857), solo el estribillo, con la melodía que se canta hoy;
+  - «When Johnny Comes Marching Home»: Patrick Gilmore (1863);
+  - «My Grandfather's Clock»: Henry Clay Work (1876);
+  - «Home on the Range»: Brewster Higley y Daniel Kelley (década de 1870);
+  - «Auld Lang Syne»: Robert Burns (1788), con melodía tradicional escocesa.
+- **Las notas** se han contrastado con partituras de Wikipedia o colecciones abiertas de música tradicional. Una prueba comprueba que cada palabra tenga sus notas y que los compases salgan enteros.
+- **Descartadas:** «Take Me Out to the Ball Game», porque sus autores murieron en 1956 y 1959 y en España puede seguir protegida; y «She'll Be Coming Round the Mountain», que casi no cambia de verso.
+- **Sin grabaciones:** una grabación tiene sus propios derechos aunque la canción no los tenga. La melodía se crea en el navegador con un sonido de 8 bits (Web Audio) y se ilumina la palabra que toca. Nadie canta: la voz de la app solo lee los versos.
+- **Cuatro pasos:** cantar, entender la letra, repetir un verso despacio (con micrófono, compara las palabras como en D-042) y practicar.
+- **Práctica:** cinco huecos con tres opciones y los versos para ordenar; seis rombos. Se guarda con `record_game` (D-043) y suma una vez al día por canción. En el progreso cuenta junto a los juegos, así que no hace falta cambiar la base de datos.
+- **Sin IA ni gasto de respuestas.** «Trae un fragmento», del prototipo, queda para una segunda parte: los menores necesitarán un texto de permiso nuevo.
+- **Menú:** en el lateral; en el móvil, desde Inicio, donde ya no queda nada como «Próximamente».

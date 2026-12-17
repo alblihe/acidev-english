@@ -104,7 +104,7 @@ test("un niño sin permisos juega una ronda, gana rombos y solo suma puntos una 
   await page.getByRole("link", { name: "Elegir otra ronda" }).click();
   await expect(page.getByText("Tu mejor resultado: 3 de 3")).toBeVisible();
   await page.goto("/progreso");
-  await expect(page.getByRole("listitem").filter({ hasText: "En los juegos" })).toContainText("67 %");
+  await expect(page.getByRole("listitem").filter({ hasText: "En juegos y canciones" })).toContainText("67 %");
 
   // El tutor ve la ronda y el resultado.
   await page.getByRole("button", { name: "Cerrar sesión" }).click();
@@ -112,7 +112,7 @@ test("un niño sin permisos juega una ronda, gana rombos y solo suma puntos una 
   await expect(page.getByRole("heading", { level: 1, name: /Hola/ })).toBeVisible();
   await page.goto(`/admin/cuentas/${kid.id}`);
   await expect(page.getByText("Juego: Animales")).toHaveCount(2);
-  await expect(page.getByText("Juegos: 67 %")).toBeVisible();
+  await expect(page.getByText("Juegos y canciones: 67 %")).toBeVisible();
 });
 
 test("las ocho rondas se abren con tres bromas", async ({ page }) => {

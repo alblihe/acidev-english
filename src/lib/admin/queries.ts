@@ -70,7 +70,7 @@ export async function getStudent(id: string) {
   // Las últimas rondas de retos (D-035). Con la sesión no se leen las respuestas correctas.
   const { data: rounds } = await supabase
     .from("exercise_sets")
-    .select("id, source, topic, provider, total, answered, correct, created_at, conversations(tutor_can_read)")
+    .select("id, source, scene, topic, provider, total, answered, correct, created_at, conversations(tutor_can_read)")
     .eq("user_id", id)
     .order("created_at", { ascending: false })
     .limit(5);

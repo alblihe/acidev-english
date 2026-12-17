@@ -22,6 +22,7 @@ import {
   type ConsentPurpose,
 } from "@/lib/consent";
 import { formatDuration, getProgress, getWeakTopics, percentage, plural } from "@/lib/progress";
+import { findSong } from "@/lib/songs/content";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
 import { ActionMenu } from "../../_components/ActionMenu";
 import { GiveConsentForm, WithdrawConsentsForm, type ConsentTextBlock } from "../../_components/ConsentForms";
@@ -280,7 +281,7 @@ async function Account({
           <dt>Aciertos este mes</dt>
           <dd>
             Conversaciones: {percentage(month.conversation)} · Temas: {percentage(month.topic)} · Escenas:{" "}
-            {percentage(month.scene)} · Juegos: {percentage(month.game)}
+            {percentage(month.scene)} · Juegos y canciones: {percentage(month.game)}
           </dd>
           <dt>Temas para repasar</dt>
           <dd>{weakTopics.map((item) => `${item.topic} (${item.correct} de ${item.total})`).join(" · ") || "Ninguno"}</dd>
@@ -322,7 +323,7 @@ async function Account({
                   <td data-label="Sobre">
                     {round.topic === null
                       ? "Conversación privada"
-                      : `${SOURCES[round.source]}: ${round.topic}`}
+                      : `${findSong(round.scene ?? "") ? "Canción" : SOURCES[round.source]}: ${round.topic}`}
                     {round.provider === "demo" && " (de ejemplo)"}
                   </td>
                   <td data-label="Resultado">

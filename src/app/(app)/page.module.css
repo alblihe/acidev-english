@@ -192,16 +192,9 @@ a.mission:hover {
   font-family: var(--font-display), sans-serif;
 }
 
-.missionText span,
-.missionText em {
+.missionText span {
   color: var(--color-text-muted);
   font-size: 0.875rem;
-}
-
-.missionText em {
-  margin-top: 0.25rem;
-  font-style: normal;
-  font-weight: 700;
 }
 
 /* ---------- Continuar ---------- */

@@ -3,8 +3,8 @@
  * frase del guion. No es una nota de pronunciación: solo mira las palabras.
  */
 
-/** Nombres propios de las escenas: quien transcribe los escribe de muchas formas, así que no cuentan como fallo. */
-const NAMES = new Set(["toby", "louie", "finn", "kenji", "luke", "ruby", "malik"]);
+/** Nombres propios (y palabras en escocés) de las escenas y canciones: quien transcribe los escribe de muchas formas, así que no cuentan como fallo. */
+const NAMES = new Set(["toby", "louie", "finn", "kenji", "luke", "ruby", "malik", "bonnie", "johnny", "auld", "lang", "syne"]);
 
 /** Formas cortas que no siguen una regla. */
 const SHORT: Record<string, string> = {
