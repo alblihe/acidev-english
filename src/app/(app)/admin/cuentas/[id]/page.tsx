@@ -60,7 +60,7 @@ export default function AccountPage({ params, searchParams }: PageProps<"/admin/
   );
 }
 
-const SOURCES: Record<string, string> = { tema: "Tema", conversacion: "Conversación", escena: "Escena", nivel: "Nivel" };
+const SOURCES: Record<string, string> = { tema: "Tema", conversacion: "Conversación", escena: "Escena", nivel: "Nivel", juego: "Juego" };
 
 const LEVEL_SOURCES: Record<string, string> = {
   alumno: "lo eligió el alumno",
@@ -280,7 +280,7 @@ async function Account({
           <dt>Aciertos este mes</dt>
           <dd>
             Conversaciones: {percentage(month.conversation)} · Temas: {percentage(month.topic)} · Escenas:{" "}
-            {percentage(month.scene)}
+            {percentage(month.scene)} · Juegos: {percentage(month.game)}
           </dd>
           <dt>Temas para repasar</dt>
           <dd>{weakTopics.map((item) => `${item.topic} (${item.correct} de ${item.total})`).join(" · ") || "Ninguno"}</dd>

@@ -528,3 +528,13 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Micrófono:** el de D-031, con el permiso 4 y los 10 minutos al día. Sin él se escribe, o se dice en voz alta y se pulsa «Ya la he dicho», que sigue sin comprobar.
 - **No se guarda nada ni da puntos,** porque se puede hacer leyendo o sin comprobar. El tiempo del reloj sí cuenta.
 - **Descartado por ahora:** que Lemon improvise el otro papel. Gastaría respuestas y podría salirse del nivel de la escena; ya existe «Hablar de esto con Lemon».
+
+## D-043 · Juegos
+
+**Fecha:** 2026-12-17 · **Estado:** «Entiende la broma», publicado. Faltan «Ordena la frase» y «Parejas»
+
+- **«Entiende la broma»,** el juego del prototipo: 8 rondas de 3 bromas, dos por nivel. Se lee o se escucha la broma y se elige por qué tiene gracia. Escritas para la app; los dobles sentidos (mouse, hands, keys…) son los habituales del idioma. `node scripts/juegos/leer.mjs <archivo.md>` las comprueba y las junta en un documento.
+- **Los rombos se ganan, no se pierden.** En el prototipo parecen vidas; así nadie se queda a medias.
+- **Sin cuenta atrás ni clasificación:** premiarían la prisa y compararían a niños con adultos.
+- **Usa las rondas de D-035,** con origen `juego`, tipo `broma` y tres retos. Sin IA, sin permisos y sin gastar respuestas. Los puntos, una vez al día por ronda, en columnas propias de `practice_days`. No entran en «Temas para repasar».
+- **Menú:** en el lateral; en el móvil, desde Inicio.

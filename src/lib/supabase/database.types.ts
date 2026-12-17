@@ -183,14 +183,14 @@ isOneToOne: false
                   ]
                 },"practice_days": {
                   Row: {
-                    "conversation_answers": number,"conversation_correct": number,"day": string,"messages": number,"perfect_rounds": number,"points": number,"rounds": number,"scene_answers": number,"scene_correct": number,"seconds": number,"timed_until": string | null,"topic_answers": number,"topic_correct": number,"user_id": string
+                    "conversation_answers": number,"conversation_correct": number,"day": string,"game_answers": number,"game_correct": number,"messages": number,"perfect_rounds": number,"points": number,"rounds": number,"scene_answers": number,"scene_correct": number,"seconds": number,"timed_until": string | null,"topic_answers": number,"topic_correct": number,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "conversation_answers"?: number,"conversation_correct"?: number,"day": string,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id": string
+                    "conversation_answers"?: number,"conversation_correct"?: number,"day": string,"game_answers"?: number,"game_correct"?: number,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id": string
                   }
                   Update: {
-                    "conversation_answers"?: number,"conversation_correct"?: number,"day"?: string,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id"?: string
+                    "conversation_answers"?: number,"conversation_correct"?: number,"day"?: string,"game_answers"?: number,"game_correct"?: number,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id"?: string
                   }
                   Relationships: [
                     {

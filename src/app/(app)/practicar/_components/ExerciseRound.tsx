@@ -10,6 +10,7 @@ import { ListenButtons } from "@/components/ListenButtons";
 import { GAP, KIND_TITLES, speakable } from "@/lib/exercises/content";
 import type { RoundItemView, RoundView } from "@/lib/exercises/service";
 import { startClockOnPractice } from "@/lib/practice-clock";
+import { startJokeRoundAction } from "../../juegos/actions";
 import { SceneRoundForm } from "../../expresiones/_components/SceneRoundForm";
 import { answerAction, startTopicPracticeAction, type PracticeState } from "../actions";
 import styles from "../practicar.module.css";
@@ -17,8 +18,24 @@ import { PackForm } from "./PackForm";
 
 const LETTERS = ["A", "B", "C"];
 
+/** Para poner una opción dentro de una frase, sin repetir el punto. */
+const withoutDot = (option: string) => option.replace(/\.$/, "");
+
+/** En estos retos las opciones están en español. */
+const hasSpanishOptions = (item: RoundItemView) => item.kind === "significado" || item.kind === "broma";
+
+/** La pregunta y el remate de una broma, con la clave resaltada. */
+function Joke({ prompt }: { prompt: string }) {
+  return prompt.split("\n").map((line) => (
+    <span key={line} className={styles.jokeLine}>
+      {line.split("*").map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part))}{" "}
+    </span>
+  ));
+}
+
 /** La frase con el hueco resaltado, vacío o con la opción elegida. */
 function Prompt({ item, filling }: { item: RoundItemView; filling?: string }) {
+  if (item.kind === "broma") return <Joke prompt={item.prompt} />;
   if (item.kind !== "completar") return <>{item.prompt}</>;
   const [before, after] = item.prompt.split(GAP);
   return (
@@ -59,7 +76,9 @@ export function ExerciseRound({ round }: { round: RoundView }) {
 
   const item = items[index];
   const result = item.result;
-  const optionsInSpanish = item.kind === "significado";
+  const optionsLang = hasSpanishOptions(item) ? undefined : "en";
+  const isGame = round.source === "juego";
+  const answered = items.filter((row) => row.result).length;
 
   async function check() {
     if (choice === null) return;
@@ -111,22 +130,26 @@ export function ExerciseRound({ round }: { round: RoundView }) {
     <div className={styles.layout}>
       <section className={styles.card} aria-labelledby={`reto-${round.id}`}>
         <p className={styles.eyebrow}>
-          Reto {index + 1} de {items.length}
+          {isGame ? "Broma" : "Reto"} {index + 1} de {items.length}
           {round.source !== "conversacion" && ` · ${round.topic}`}
         </p>
         <h1 id={`reto-${round.id}`} ref={headingRef} tabIndex={-1} className={styles.title}>
           {KIND_TITLES[item.kind]}
         </h1>
-        <div
-          className={styles.progress}
-          role="progressbar"
-          aria-label="Retos contestados"
-          aria-valuemin={0}
-          aria-valuemax={items.length}
-          aria-valuenow={items.filter((row) => row.result).length}
-        >
-          <span style={{ width: `${(items.filter((row) => row.result).length / items.length) * 100}%` }} />
-        </div>
+        {isGame ? (
+          <Gems items={items} />
+        ) : (
+          <div
+            className={styles.progress}
+            role="progressbar"
+            aria-label="Retos contestados"
+            aria-valuemin={0}
+            aria-valuemax={items.length}
+            aria-valuenow={answered}
+          >
+            <span style={{ width: `${(answered / items.length) * 100}%` }} />
+          </div>
+        )}
 
         {round.isDemo && index === 0 && (
           <p className={styles.demo}>
@@ -168,7 +191,7 @@ export function ExerciseRound({ round }: { round: RoundView }) {
                   <span className={styles.letter} aria-hidden="true">
                     {LETTERS[i]}
                   </span>
-                  <span lang={optionsInSpanish ? undefined : "en"}>{option}</span>
+                  <span lang={optionsLang}>{option}</span>
                   {isRight && (
                     <span className={styles.mark}>
                       <Icon name="check" size={18} /> Correcta
@@ -213,11 +236,11 @@ export function ExerciseRound({ round }: { round: RoundView }) {
               {!correct && (
                 <>
                   <p>
-                    Has elegido <strong lang={optionsInSpanish ? undefined : "en"}>{item.options[result.chosenIndex]}</strong>
+                    Has elegido <strong lang={optionsLang}>{withoutDot(item.options[result.chosenIndex])}</strong>
                     {result.feedback ? `: ${result.feedback}` : "."}
                   </p>
                   <p>
-                    La correcta es <strong lang={optionsInSpanish ? undefined : "en"}>{item.options[result.correctIndex]}</strong>.
+                    La correcta es <strong lang={optionsLang}>{withoutDot(item.options[result.correctIndex])}</strong>.
                   </p>
                 </>
               )}
@@ -229,7 +252,7 @@ export function ExerciseRound({ round }: { round: RoundView }) {
         <div className={styles.actions}>
           {result ? (
             <button type="button" className="button button-primary" onClick={next}>
-              {index + 1 === items.length ? "Ver el resultado" : "Siguiente reto"}
+              {index + 1 === items.length ? "Ver el resultado" : isGame ? "Siguiente broma" : "Siguiente reto"}
               <Icon name="arrow" size={18} />
             </button>
           ) : (
@@ -252,6 +275,20 @@ export function ExerciseRound({ round }: { round: RoundView }) {
   );
 }
 
+/** Un rombo por broma, como en el prototipo. Se ganan al acertar: no son vidas y no se pierden. */
+function Gems({ items }: { items: RoundItemView[] }) {
+  const won = items.filter((item) => item.result && item.result.chosenIndex === item.result.correctIndex).length;
+  return (
+    <p className={styles.gems} role="img" aria-label={`Rombos ganados: ${won} de ${items.length}`}>
+      {items.map((item, i) => (
+        <span key={item.position} data-won={i < won || undefined}>
+          {i < won ? "◆" : "◇"}
+        </span>
+      ))}
+    </p>
+  );
+}
+
 function Summary({
   round,
   items,
@@ -266,16 +303,17 @@ function Summary({
     right === items.length
       ? "¡Perfecto! Lo tienes dominado."
       : right >= items.length / 2
-        ? "¡Buen trabajo! Repasa los que has fallado."
+        ? `¡Buen trabajo! Repasa ${round.source === "juego" ? "las" : "los"} que has fallado.`
         : "Cada reto te ayuda a aprender. Repasa las explicaciones y vuelve a intentarlo.";
 
   return (
     <div className={styles.summary}>
       <section className={styles.card} aria-labelledby={`resultado-${round.id}`}>
-        <p className={styles.eyebrow}>{round.source === "conversacion" ? round.topic : `${{ tema: "Tema:", escena: "Escena:", nivel: "Nivel" }[round.source]} ${round.topic}`}</p>
+        <p className={styles.eyebrow}>{round.source === "conversacion" ? round.topic : `${{ tema: "Tema:", escena: "Escena:", nivel: "Nivel", juego: "Entiende la broma:" }[round.source]} ${round.topic}`}</p>
         <h1 id={`resultado-${round.id}`} ref={headingRef} tabIndex={-1} className={styles.title}>
-          Retos completados
+          {round.source === "juego" ? "Ronda terminada" : "Retos completados"}
         </h1>
+        {round.source === "juego" && <Gems items={items} />}
         <div className={styles.score}>
           <Image src="/mascota/lemon.png" alt="" width={80} height={79} />
           <p>
@@ -287,12 +325,12 @@ function Summary({
         </div>
         {round.isDemo && <p className={styles.demo}>Eran retos de ejemplo, no sobre tu conversación.</p>}
 
-        <h2 className={styles.subtitle}>Repasa los retos</h2>
+        <h2 className={styles.subtitle}>Repasa {round.source === "juego" ? "las bromas" : "los retos"}</h2>
         <ol className={styles.review}>
           {items.map((item) => {
             const result = item.result!;
             const ok = result.chosenIndex === result.correctIndex;
-            const lang = item.kind === "significado" ? undefined : "en";
+            const lang = hasSpanishOptions(item) ? undefined : "en";
             return (
               <li key={item.position} className={ok ? styles.reviewRight : styles.reviewWrong}>
                 <p className={styles.reviewHead}>
@@ -329,6 +367,14 @@ function Summary({
                 <Icon name="spark" size={18} />
                 Elegir otra escena
               </Link>
+            </>
+          ) : round.source === "juego" ? (
+            <>
+              <Link href="/juegos" className="button button-primary">
+                <Icon name="game" size={18} />
+                Elegir otra ronda
+              </Link>
+              <PackForm slug={round.scene!} label="Repetir la ronda" start={startJokeRoundAction} />
             </>
           ) : round.source === "nivel" ? (
             <>

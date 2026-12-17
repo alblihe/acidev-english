@@ -1,0 +1,23 @@
+import type { SceneLevel } from "@/lib/scenes/content";
+
+/**
+ * «Entiende la broma» (D-043): rondas de tres bromas escritas en la app. Aquí,
+ * solo lo que se enseña en la lista; las bromas, con su explicación, están en
+ * jokes.ts, en el servidor. El slug se guarda en las rondas: no se cambia.
+ */
+export type JokeRound = { slug: string; title: string; detail: string; level: SceneLevel };
+
+export const JOKE_ROUNDS: JokeRound[] = [
+  { slug: "broma-animales", title: "Animales", detail: "Un gato, un murciélago y un perro", level: "inicial" },
+  { slug: "broma-letras", title: "Letras y números", detail: "Con un reloj muy friolero", level: "inicial" },
+  { slug: "broma-comida", title: "A comer", detail: "Una pizza, un postre y una nevera", level: "a1_a2" },
+  { slug: "broma-cada-dia", title: "Cada día", detail: "Una clase, unas llaves y un mes agotador", level: "a1_a2" },
+  { slug: "broma-trabajo", title: "En el trabajo", detail: "Con un hombre bala que llega tarde", level: "b1" },
+  { slug: "broma-misterios", title: "Cosas raras", detail: "Escaleras que traman algo", level: "b1" },
+  { slug: "broma-literal", title: "Al pie de la letra", detail: "Frases hechas que alguien se toma en serio", level: "b2" },
+  { slug: "broma-dobles", title: "Doble sentido", detail: "Una panadera, una vaca y una pintora", level: "b2" },
+];
+
+export function findJokeRound(slug: string) {
+  return JOKE_ROUNDS.find((round) => round.slug === slug) ?? null;
+}

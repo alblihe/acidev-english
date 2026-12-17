@@ -9,14 +9,15 @@ import type { AgeBand } from "@/lib/accounts";
 
 /** Los que puede preparar la IA. */
 export const EXERCISE_KINDS = ["completar", "significado", "respuesta"] as const;
-/** «equivale» solo está en los retos escritos para la app. */
-export type ExerciseKind = (typeof EXERCISE_KINDS)[number] | "equivale";
+/** «equivale» y «broma» solo están en los retos escritos para la app. */
+export type ExerciseKind = (typeof EXERCISE_KINDS)[number] | "equivale" | "broma";
 
 export const KIND_TITLES: Record<ExerciseKind, string> = {
   completar: "Completa la frase",
   significado: "¿Qué significa?",
   respuesta: "¿Qué responderías?",
   equivale: "¿Qué frase significa lo mismo?",
+  broma: "¿Por qué tiene gracia?",
 };
 
 /** El hueco de «Completa la frase». */
@@ -149,6 +150,7 @@ export function shuffle(item: ExerciseItem, random = Math.random): ExerciseItem 
  */
 export function speakable(item: Pick<ExerciseItem, "kind" | "prompt">, option?: string) {
   if (item.kind === "completar") return item.prompt.replace(GAP, () => option ?? "…");
+  if (item.kind === "broma") return item.prompt.replaceAll("*", "");
   if (item.kind === "respuesta" && option) return `${item.prompt} … ${option}`;
   return item.prompt;
 }

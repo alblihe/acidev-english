@@ -1,0 +1,59 @@
+/* Juegos (D-043). */
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+}
+
+.intro {
+  max-width: 46rem;
+  margin: 0;
+}
+
+.groupTitle {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.rounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rounds li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: 10px;
+}
+
+.rounds li > div {
+  display: grid;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.rounds strong {
+  font-size: 1.1rem;
+}
+
+.rounds span,
+.rounds small {
+  color: var(--color-text-muted);
+}
+
+.rounds small {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.rounds b {
+  color: var(--color-success);
+}

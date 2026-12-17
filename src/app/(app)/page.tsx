@@ -47,7 +47,7 @@ const MISSIONS: Mission[] = [
   { title: "Practicar un tema", text: "Para clase o un examen", icon: "doc", tone: "lime", href: "/practicar" },
   { title: "Expresiones", text: "Inglés de verdad", icon: "spark", tone: "violet", href: "/expresiones" },
   { title: "Canciones", text: "Aprende con ritmo", icon: "headphones", tone: "orange" },
-  { title: "Juegos", text: "Retos de 5 minutos", icon: "game", tone: "lime" },
+  { title: "Juegos", text: "Retos de 5 minutos", icon: "game", tone: "lime", href: "/juegos" },
 ];
 
 const todayFormat = new Intl.DateTimeFormat("es-ES", {

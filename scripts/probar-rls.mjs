@@ -311,6 +311,13 @@ try {
   }
   const { data: sceneDay } = await admin.from("practice_days").select("scene_answers, scene_correct, points").eq("user_id", kid.id).single();
   check("los retos de una escena suman una vez al día", sceneDay?.scene_answers === 1 && sceneDay.scene_correct === 1 && sceneDay.points === 22);
+  // Juegos (D-043): rondas de tres, con sus propias columnas.
+  const gameRow = { ...roundRow, source: "juego", scene: "broma-prueba", provider: "app", total: 3 };
+  const { data: gameRound } = await admin.from("exercise_sets").insert(gameRow).select("id").single();
+  await admin.from("exercise_items").insert({ ...itemRow, set_id: gameRound?.id, kind: "broma" });
+  await admin.from("exercise_items").update({ chosen_index: 0, answered_at: new Date().toISOString() }).eq("set_id", gameRound?.id);
+  const { data: gameDay } = await admin.from("practice_days").select("game_answers, game_correct, scene_answers, points").eq("user_id", kid.id).single();
+  check("una broma suma en los juegos", gameDay?.game_answers === 1 && gameDay.game_correct === 1 && gameDay.scene_answers === 1 && gameDay.points === 32);
   const { error: sceneMismatch } = await admin.from("exercise_sets").insert({ ...roundRow, scene: "prueba" });
   check("una ronda de tema no puede llevar escena", Boolean(sceneMismatch));
   const { error: repeatByUser } = await kidClient.rpc("is_repeated_scene", { p_set_id: round?.id, p_position: 1 });

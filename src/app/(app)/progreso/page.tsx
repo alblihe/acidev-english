@@ -41,6 +41,7 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
     { label: "Sobre tus conversaciones", score: current.conversation },
     { label: "Sobre temas y niveles", score: current.topic },
     { label: "Sobre escenas", score: current.scene },
+    { label: "En los juegos", score: current.game },
   ];
 
   return (

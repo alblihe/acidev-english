@@ -11,6 +11,8 @@ import { AI_EXERCISE_VERSIONS, permissionsFor } from "@/lib/consent";
 import { countStudentMessages, getOwnedConversation, loadHistory } from "@/lib/conversations/service";
 import { B1_EXERCISES } from "@/lib/levels/b1";
 import { B2_EXERCISES } from "@/lib/levels/b2";
+import { JOKES } from "@/lib/games/jokes";
+import type { JokeRound } from "@/lib/games/rounds";
 import type { findPack } from "@/lib/levels/packs";
 import { PRIMARIA_EXERCISES } from "@/lib/levels/primaria";
 import { SECUNDARIA_EXERCISES } from "@/lib/levels/secundaria";
@@ -281,10 +283,15 @@ export function startPackRound(profile: Profile, pack: NonNullable<ReturnType<ty
   return startWrittenRound(profile, "nivel", pack.slug, pack.topic, LEVEL_EXERCISES[pack.slug]);
 }
 
+/** Una ronda de «Entiende la broma» (D-043). */
+export function startJokeRound(profile: Profile, round: JokeRound) {
+  return startWrittenRound(profile, "juego", round.slug, round.title, JOKES[round.slug]);
+}
+
 /** Retos ya escritos, sin IA ni límite diario. Si hay una ronda a medias, se sigue. */
 async function startWrittenRound(
   profile: Profile,
-  source: "escena" | "nivel",
+  source: "escena" | "nivel" | "juego",
   slug: string,
   topic: string,
   items: ExerciseItem[],
@@ -314,7 +321,7 @@ async function startWrittenRound(
 
 export type WrittenResult = { best: number | null; total: number; open: boolean };
 
-/** Por escena o grupo de retos de un nivel: el mejor resultado y si hay una ronda sin terminar. */
+/** Por escena, grupo de retos de un nivel o ronda de un juego: el mejor resultado y si hay una ronda sin terminar. */
 export async function getWrittenResults(userId: string, slug?: string): Promise<Map<string, WrittenResult>> {
   let query = createAdminClient()
     .from("exercise_sets")
@@ -353,10 +360,10 @@ export type RoundItemView = {
 
 export type RoundView = {
   id: string;
-  source: "conversacion" | "tema" | "escena" | "nivel";
+  source: "conversacion" | "tema" | "escena" | "nivel" | "juego";
   topic: string;
   conversationId: string | null;
-  /** El slug de la escena o del grupo de retos de un nivel. */
+  /** El slug de la escena, del grupo de retos de un nivel o de la ronda de un juego. */
   scene: string | null;
   isDemo: boolean;
   total: number;
