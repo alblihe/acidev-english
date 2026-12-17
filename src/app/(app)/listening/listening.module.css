@@ -1,0 +1,166 @@
+/* Listening (D-045). Comparte estilos con Expresiones y Juegos. */
+.saved {
+  margin: 0.75rem 0 0;
+}
+
+.cast > :only-child {
+  margin-inline: auto;
+  transform: none;
+}
+
+.page {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 52rem;
+}
+
+.card {
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: 15px;
+}
+
+.card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+
+.card h2:focus {
+  outline: none;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.mode {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.1rem;
+  background: var(--color-surface-2);
+  border-left: 4px solid var(--color-cyan);
+  border-radius: 8px;
+}
+
+.mode + .mode {
+  border-left-color: var(--color-orange);
+}
+
+.mode h3,
+.mode p {
+  margin: 0;
+}
+
+.mode button {
+  margin-top: auto;
+}
+
+.player {
+  padding: 0.9rem 1rem;
+  background: var(--color-cyan-bg);
+  border: 2px solid var(--color-cyan);
+  border-radius: 10px;
+}
+
+.player p {
+  margin: 0.5rem 0 0;
+}
+
+.questions {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.question {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.question legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.question legend small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.question > div {
+  margin: 0;
+}
+
+.review {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review > li {
+  padding: 1rem 1.1rem;
+  background: var(--color-surface-2);
+  border-left: 4px solid var(--color-orange);
+  border-radius: 8px;
+}
+
+.review > li[data-ok] {
+  border-left-color: var(--color-success);
+}
+
+.review p {
+  margin: 0.4rem 0;
+}
+
+.review h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.review blockquote {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.9rem;
+  background: var(--color-cyan-bg);
+  border-radius: 8px;
+}
+
+.review blockquote strong,
+.review blockquote span {
+  display: block;
+}
+
+.review blockquote span {
+  color: var(--color-text-muted);
+}
+
+.state {
+  color: var(--color-orange);
+  font-weight: 700;
+}
+
+[data-ok] > .state {
+  color: var(--color-success);
+}
+
+@media (max-width: 34rem) {
+  .card {
+    padding: 1.1rem 0.9rem;
+  }
+}

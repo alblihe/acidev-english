@@ -25,6 +25,7 @@ type Totals = {
   topic: Score;
   scene: Score;
   game: Score;
+  listening: Score;
 };
 
 const DAY_MS = 86_400_000;
@@ -63,7 +64,9 @@ type Counter =
   | "scene_answers"
   | "scene_correct"
   | "game_answers"
-  | "game_correct";
+  | "game_correct"
+  | "listening_answers"
+  | "listening_correct";
 
 function sum(rows: Row[]): Totals {
   const total = (key: Counter) => rows.reduce((value, row) => value + row[key], 0);
@@ -76,6 +79,7 @@ function sum(rows: Row[]): Totals {
     topic: { answers: total("topic_answers"), correct: total("topic_correct") },
     scene: { answers: total("scene_answers"), correct: total("scene_correct") },
     game: { answers: total("game_answers"), correct: total("game_correct") },
+    listening: { answers: total("listening_answers"), correct: total("listening_correct") },
   };
 }
 
@@ -127,7 +131,8 @@ const ACHIEVEMENTS: { name: string; detail: string; target: number; amount: (row
     name: "Cien retos",
     detail: "Contesta 100 retos, aciertes o no",
     target: 100,
-    amount: (row) => row.conversation_answers + row.topic_answers + row.scene_answers + row.game_answers,
+    amount: (row) =>
+      row.conversation_answers + row.topic_answers + row.scene_answers + row.game_answers + row.listening_answers,
   },
   { name: "Cinco horas", detail: "Practica 5 horas en total", target: 5, amount: (row) => row.seconds / 3600 },
 ];

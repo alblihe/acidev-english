@@ -562,3 +562,16 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Práctica:** cinco huecos con tres opciones y los versos para ordenar; seis rombos. Se guarda con `record_game` (D-043) y suma una vez al día por canción. En el progreso cuenta junto a los juegos, así que no hace falta cambiar la base de datos.
 - **Sin IA ni gasto de respuestas.** «Trae un fragmento», del prototipo, queda para una segunda parte: los menores necesitarán un texto de permiso nuevo.
 - **Menú:** en el lateral; en el móvil, desde Inicio, donde ya no queda nada como «Próximamente».
+
+## D-045 · Listening: escucha y responde
+
+**Fecha:** 2026-12-17 · **Estado:** publicado. Doce audios, tres por nivel
+
+- **Actividad:** leer las preguntas, escuchar un audio y contestar cuatro preguntas de tres opciones. El texto no se enseña hasta corregir; entonces sale con la traducción, la frase donde estaba cada respuesta y por qué.
+- **Dos modos:** práctica (repetir, parar e ir más despacio) y examen (suena dos veces, a velocidad normal y sin parar). Una escucha solo cuenta si suena entera.
+- **Formato:** en A2 Key, B1 Preliminary y B2 First cada audio suena dos veces, según Cambridge ([A2](https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/), [B1](https://www.cambridgeenglish.org/exams-and-tests/qualifications/preliminary/format/), [B2](https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/)). Es una práctica inspirada en ese formato, no un examen oficial. Los textos y las preguntas son propios.
+- **Por niveles:** en el primero, frases cortas y las preguntas también en español; en A1–A2, avisos, mensajes de voz y diálogos; en B1, entrevista, planes y una anécdota; en B2 o más, una charla, una noticia inventada (y presentada así) y un debate. Se abre cualquiera y el del nivel propio sale primero.
+- **Soluciones en el servidor:** al navegador no llegan ni las correctas ni las explicaciones hasta contestar las cuatro. Las frases del audio sí van en la página, sin enseñarse, porque la voz del dispositivo las necesita.
+- **Voz:** la natural, con una distinta por personaje, o la del dispositivo. Mismas reglas y límites que en D-040. Sin IA ni gasto de respuestas.
+- **Progreso:** columnas propias en `practice_days` y función `record_listening`, que solo ejecuta el servidor. Cada audio suma una vez al día.
+- **Menú:** en el lateral; en el móvil, desde Inicio.

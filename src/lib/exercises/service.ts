@@ -13,6 +13,7 @@ import { B1_EXERCISES } from "@/lib/levels/b1";
 import { B2_EXERCISES } from "@/lib/levels/b2";
 import { JOKES } from "@/lib/games/jokes";
 import { GAME_SIZE, gameTopic, type Game } from "@/lib/games/arcade";
+import type { Listening } from "@/lib/listening/content";
 import { songTotal, type Song } from "@/lib/songs/content";
 import type { JokeRound } from "@/lib/games/rounds";
 import type { findPack } from "@/lib/levels/packs";
@@ -315,6 +316,18 @@ async function recordGame(profile: Profile, slug: string, topic: string, total: 
   });
   if (error) throw new Error(`No se ha podido guardar la partida: ${error.message}`);
   return true;
+}
+
+/** Un audio de Listening ya corregido en el servidor (D-045). */
+export async function saveListening(profile: Profile, listening: Listening, correct: number, exam: boolean) {
+  const { error } = await createAdminClient().rpc("record_listening", {
+    p_user_id: profile.id,
+    p_listening: listening.slug,
+    p_topic: exam ? `${listening.title} (modo examen)` : listening.title,
+    p_total: listening.questions.length,
+    p_correct: correct,
+  });
+  if (error) throw new Error(`No se ha podido guardar el audio: ${error.message}`);
 }
 
 /** Retos ya escritos, sin IA ni límite diario. Si hay una ronda a medias, se sigue. */

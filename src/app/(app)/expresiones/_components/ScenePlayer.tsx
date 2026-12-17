@@ -23,17 +23,21 @@ export function Highlighted({ text, expressions }: { text: string; expressions: 
   );
 }
 
-/** El diálogo de una escena, frase a frase o entero. */
+/** El diálogo de una escena, frase a frase o entero. También el texto de un audio de Listening (D-045). */
 export function ScenePlayer({
   scene,
   names,
   naturalVoice,
+  voiceUrl,
+  listenLabel = "Escuchar la escena",
 }: {
   scene: Pick<Scene, "slug" | "cast" | "lines" | "expressions">;
   names: [string, string];
   naturalVoice: boolean;
+  voiceUrl?: string;
+  listenLabel?: string;
 }) {
-  const { playing, notice, play, stop, canListen, missingVoice } = useSceneAudio(scene, naturalVoice);
+  const { playing, notice, play, stop, canListen, missingVoice } = useSceneAudio(scene, naturalVoice, voiceUrl);
   const [slow, setSlow] = useState(false);
   const [translated, setTranslated] = useState(false);
 
@@ -49,7 +53,7 @@ export function ScenePlayer({
               onClick={() => (playing?.whole ? stop() : play(0, scene.lines.length - 1, slow))}
             >
               <Icon name={playing?.whole ? "stop" : "play"} size={18} />
-              {playing?.whole ? "Parar" : "Escuchar la escena"}
+              {playing?.whole ? "Parar" : listenLabel}
             </button>
             <button
               type="button"

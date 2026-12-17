@@ -326,6 +326,14 @@ try {
   check("una partida suma una vez al día", gameDay2?.game_answers === 7 && gameDay2.game_correct === 5 && gameDay2.points === 82);
   const { error: gameByUser } = await kidClient.rpc("record_game", game);
   check("un alumno no puede guardar partidas por su cuenta", Boolean(gameByUser));
+  // Listening (D-045): también suma una vez al día, en sus columnas.
+  const listening = { p_user_id: kid.id, p_listening: "listening-prueba", p_topic: "Prueba", p_total: 4, p_correct: 3 };
+  await admin.rpc("record_listening", listening);
+  await admin.rpc("record_listening", { ...listening, p_correct: 4 });
+  const { data: heardDay } = await admin.from("practice_days").select("listening_answers, listening_correct, points").eq("user_id", kid.id).single();
+  check("un audio suma una vez al día", heardDay?.listening_answers === 4 && heardDay.listening_correct === 3 && heardDay.points === 117);
+  const { error: listeningByUser } = await kidClient.rpc("record_listening", listening);
+  check("un alumno no puede guardar audios por su cuenta", Boolean(listeningByUser));
   const { error: sceneMismatch } = await admin.from("exercise_sets").insert({ ...roundRow, scene: "prueba" });
   check("una ronda de tema no puede llevar escena", Boolean(sceneMismatch));
   const { error: repeatByUser } = await kidClient.rpc("is_repeated_scene", { p_set_id: round?.id, p_position: 1 });

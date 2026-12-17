@@ -31,7 +31,7 @@ type Playing = { index: number; whole: boolean };
 export function useSceneAudio(
   scene: Pick<Scene, "slug" | "lines">,
   naturalVoice: boolean,
-  /** De dónde sale la voz natural. También lee los versos de las canciones (D-044). */
+  /** De dónde sale la voz natural. También lee canciones (D-044) y audios de Listening (D-045). */
   voiceUrl = "/api/voz/escena",
 ) {
   const hasDeviceVoice = useDeviceVoice();
@@ -42,7 +42,8 @@ export function useSceneAudio(
   // Al salir de la página se calla, si era esta escena la que sonaba.
   useEffect(() => () => stopRef.current?.(), []);
 
-  async function play(first: number, last: number, slow = false) {
+  /** Dice si ha sonado hasta el final. */
+  async function play(first: number, last: number, slow = false): Promise<boolean> {
     const speed = SPEEDS[slow ? 1 : 0];
     const whole = first !== last;
     const abort = new AbortController();
@@ -119,24 +120,26 @@ export function useSceneAudio(
           await playNatural(index);
           continue;
         } catch (error) {
-          if (!live) return;
+          if (!live) return false;
           if (error instanceof DOMException && error.name === "NotAllowedError") {
             finish();
             setNotice("El audio ya está listo: pulsa otra vez.");
-            return;
+            return false;
           }
           natural = false;
           if (!pickDeviceVoice()) {
             finish();
             setNotice("La voz natural no está disponible ahora. Inténtalo más tarde.");
-            return;
+            return false;
           }
           setNotice("La voz natural no está disponible ahora. Suena la de tu dispositivo.");
         }
       }
       await playDevice(index);
     }
+    const completed = live;
     finish();
+    return completed;
   }
 
   return {
