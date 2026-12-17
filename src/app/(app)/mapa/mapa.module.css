@@ -348,12 +348,12 @@ li[data-next] .label > span {
   font-weight: 700;
 }
 
-/* El avatar espera en la siguiente parada. */
+/* El avatar espera en la siguiente parada. Salta menos de cinco segundos (WCAG 2.2.2). */
 .here {
   position: absolute;
   top: -42px;
   z-index: 1;
-  animation: hop 1.1s steps(4, end) infinite alternate;
+  animation: hop 1.1s steps(4, end) 4 alternate;
 }
 
 @keyframes hop {

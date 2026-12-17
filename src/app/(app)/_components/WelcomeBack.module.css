@@ -100,7 +100,147 @@
   font-size: 0.875rem;
 }
 
+/* ---------- El avatar que anima ---------- */
+.says {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.bubble {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  background: var(--color-surface-2);
+  border-radius: 8px;
+}
+
+/* El pico del bocadillo, en escalones. */
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 6px);
+  left: -8px;
+  width: 8px;
+  height: 12px;
+  background: var(--color-surface-2);
+  clip-path: polygon(100% 0, 100% 100%, 50% 100%, 50% 75%, 0 75%, 0 25%, 50% 25%, 50% 0);
+}
+
+.bubble p {
+  margin: 0;
+}
+
+.bubble summary {
+  width: fit-content;
+  padding: 0.25rem 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.says strong {
+  display: block;
+  color: var(--color-cyan);
+  font-size: 0.8125rem;
+}
+
+.another {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text-muted);
+  background: none;
+  border: 1px solid var(--color-field-border);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* ---------- El cofre de hoy ---------- */
+.chest {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--color-orange-bg);
+  border-radius: 8px;
+}
+
+.chest img {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.chest > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.chest h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.chest p {
+  margin: 0.1rem 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.pips {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.pips i {
+  width: 34px;
+  height: 12px;
+  border: 2px solid var(--color-orange);
+}
+
+.pips i[data-done] {
+  background: var(--color-orange);
+}
+
 @media (max-width: 45rem) {
+  .says {
+    position: relative;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  /* El botón cabe en la línea del nombre. */
+  .says strong {
+    min-height: 2rem;
+  }
+
+  .another {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.2rem;
+    border: 0;
+  }
+
+  .bubble::before {
+    top: 24px;
+  }
+
+  .chest {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .chest > div {
+    flex-basis: calc(100% - 5rem);
+  }
+
+  .chest > a {
+    width: 100%;
+  }
+
   .card {
     padding: 1.1rem;
   }

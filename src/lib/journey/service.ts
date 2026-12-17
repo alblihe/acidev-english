@@ -23,12 +23,21 @@ export type Stop = Activity & {
 
 export type JourneyZone = Zone & { stops: Stop[]; done: boolean };
 
-export function journeyLevel(profile: Profile): SceneLevel {
+export function journeyLevel(profile: Pick<Profile, "age_band" | "english_level">): SceneLevel {
   return sceneLevelFor(profile.age_band, profile.english_level);
 }
 
-export async function getJourney(userId: string, level: SceneLevel) {
+/** Lo que ha hecho en todas las paradas, de cualquier nivel. */
+export async function loadStopResults(userId: string) {
   const [results, tasks] = await Promise.all([getWrittenResults(userId), getDoneTasks(userId)]);
+  return { results, tasks };
+}
+
+export async function getJourney(userId: string, level: SceneLevel) {
+  return buildJourney(level, await loadStopResults(userId));
+}
+
+export function buildJourney(level: SceneLevel, { results, tasks }: Awaited<ReturnType<typeof loadStopResults>>) {
   const zones: JourneyZone[] = ZONES.map((zone, i) => {
     const stops = PATHS[level][i].map((slug): Stop => {
       const result = results.get(slug);
@@ -55,8 +64,6 @@ export async function getJourney(userId: string, level: SceneLevel) {
   const goal = castleGoal(stops.length);
   return { level, zones, steps, passed, total: stops.length, goal, conquered: passed >= goal };
 }
-
-export type Journey = Awaited<ReturnType<typeof getJourney>>;
 
 const SOURCES: Record<string, string> = {
   conversacion: "Retos de una conversación",

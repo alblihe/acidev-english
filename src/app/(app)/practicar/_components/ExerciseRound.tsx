@@ -12,6 +12,7 @@ import type { RoundItemView, RoundView } from "@/lib/exercises/service";
 import { startClockOnPractice } from "@/lib/practice-clock";
 import { Gems } from "../../juegos/_components/Gems";
 import { startJokeRoundAction } from "../../juegos/actions";
+import { Celebration } from "../../_components/Celebration";
 import { MapLink } from "../../mapa/_components/MapLink";
 import { SceneRoundForm } from "../../expresiones/_components/SceneRoundForm";
 import { answerAction, startTopicPracticeAction, type PracticeState } from "../actions";
@@ -396,6 +397,7 @@ function Summary({
             </>
           )}
           {round.scene && <MapLink />}
+          <Celebration />
         </div>
       </section>
     </div>

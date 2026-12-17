@@ -32,6 +32,13 @@ export const getCurrentProfile = cache(async (): Promise<Profile | null> => {
   return profile;
 });
 
+/** Distingue un inicio de sesión de otro, para saludar una vez. Es solo un trozo del identificador: no da acceso a nada. */
+export async function getSignInId() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  return String(data?.claims?.session_id ?? "").slice(0, 8);
+}
+
 /**
  * Exige una sesión con una cuenta activa.
  * - Si la cuenta debe cambiar la contraseña, solo deja ver /cambiar-contrasena.

@@ -626,3 +626,18 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Datos:** no guarda nada nuevo ni necesita migración; se calcula con los resultados que ya había, así que lo hecho antes cuenta.
 - **En el móvil:** se abre desde Inicio, porque en la barra inferior no cabe otro botón.
 - **Contenido nuevo:** al añadir una actividad hay que ponerla en `src/lib/journey/content.ts`; si falta, falla una prueba.
+
+## D-050 · Premios y frases de los avatares
+
+**Fecha:** 2026-12-17 · **Estado:** aceptada. Segunda de las tres partes de D-049
+
+- **Cofre del día:** con tres actividades en un día. Cuentan las rondas, los juegos, las canciones, los audios y los textos que suman ese día y, con cinco mensajes, hablar con Lemon.
+- **Doce tesoros con expresiones en inglés,** siempre en el mismo orden. Sin azar, sin compras y sin nada que caduque: no imitan a una tragaperras.
+- **Medalla por zona y copa por nivel** (bronce, plata, oro y diamante). La copa llega al conquistar el castillo.
+- **Se guardan en `rewards`** al ganarlos, así que no se pierden si el mapa crece. Lo decide el servidor, con los resultados que ya hay; lo hecho antes también cuenta.
+- **Celebración de lectura obligatoria:** un premio por pantalla, escrito en inglés, con la traducción escondida tras «Ver la traducción», fuegos artificiales y la frase de un avatar. El botón para seguir se activa a los tres segundos; hasta entonces no se cierra, y después también sirve Escape. Como mucho salen tres premios seguidos; los demás se cuentan en una última pantalla y están en la vitrina. Con el movimiento reducido no se mueve nada. Sin sonido.
+- **Saludo al entrar:** la frase de un avatar, en la misma ventana obligatoria: en inglés y con la traducción escondida. Sale una vez al día y con cada inicio de sesión, antes de los premios. Lo recuerda el navegador. La frase queda también en Inicio, donde se puede pedir otra.
+- **Frases:** 22 avatares, escritas para la app, en inglés y en español. No copian diálogos de películas ni de libros, y no suponen el género de quien las lee.
+- **Vitrina (`/vitrina`):** copas, medallas y tesoros, con los que faltan en gris. El tutor ve cuántos tiene en la ficha, junto a las paradas del mapa.
+- **Límite conocido:** en los juegos y las canciones los aciertos los cuenta el navegador, así que sería posible ganar esos premios con trampas.
+- **Accesibilidad (WCAG 2.2 AA):** con una ventana abierta el fondo no se desplaza, el foco empieza en el título y el botón en espera se alcanza con el tabulador y avisa al activarse. Nada se mueve solo más de cinco segundos. Las pantallas nuevas se pasaron por axe en los dos temas, sin fallos; no sustituye a una prueba con un lector de pantalla.

@@ -5,14 +5,17 @@ import { JOKE_ROUNDS } from "../src/lib/games/rounds";
 import { activityOf, castleGoal, isPassed, PATHS, ZONES } from "../src/lib/journey/content";
 import { PACK_GROUPS } from "../src/lib/levels/packs";
 import { LISTENINGS } from "../src/lib/listening/content";
+import { SPEAKERS, TREASURES, treasureOf } from "../src/lib/rewards/content";
 import { SCENES, type SceneLevel } from "../src/lib/scenes/content";
 import { SONGS } from "../src/lib/songs/content";
 import { WRITING_TASKS } from "../src/lib/writing/content";
 import {
+  createTestAdmin,
   createTestStudent,
   deleteTestAccounts,
   expectNoHorizontalScroll,
   login,
+  setPracticeDay,
   setPracticeWeek,
   setStopResults,
 } from "./helpers";
@@ -92,6 +95,17 @@ test("el mapa marca lo superado, la racha se pausa y el castillo se conquista co
   ]);
   await login(page, student.username, student.password);
   await expect(page).toHaveURL(/\/$/);
+  // La medalla de la primera zona se entrega al entrar, una sola vez.
+  await expect(page.getByRole("dialog", { name: "The Hello Town medal" })).toContainText("You finished every stop");
+  // Hay que leerlo: ni Escape ni el botón lo cierran al principio.
+  await expect(page.getByRole("button", { name: "Read it first…" })).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(page.getByText("Medalla del Pueblo Hola.")).toBeHidden();
+  await page.getByRole("dialog").getByText("Ver la traducción").click();
+  await expect(page.getByText("Medalla del Pueblo Hola.")).toBeVisible();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(card(page)).toContainText("2 semanas");
   await expect(card(page)).toContainText("En pausa: no la pierdes");
   await expect(card(page)).toContainText("6 de 27");
@@ -103,6 +117,7 @@ test("el mapa marca lo superado, la racha se pausa y el castillo se conquista co
 
   await page.goto("/mapa");
   await expect(page.getByText("¡Zona superada!")).toHaveCount(1);
+  await expect(stop(page, /Presente/)).toContainText("superada");
   await expect(stop(page, /Presente/)).toContainText("★ 8 de 8");
   await expect(stop(page, /Futuro/)).toContainText("Siguiente parada · 4 de 8");
   await expect(page.getByRole("progressbar", { name: "Paradas superadas" })).toHaveAttribute("aria-valuenow", "6");
@@ -125,8 +140,159 @@ test("el mapa marca lo superado, la racha se pausa y el castillo se conquista co
   );
   await setPracticeWeek(student.id, 0);
   await page.goto("/mapa");
+  const prizes = page.getByRole("dialog");
+  await expect(prizes).toContainText("The Silver Cup");
+  await expect(prizes).toContainText("1 of 3");
+  await page.waitForTimeout(500);
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await capture(page, `103-copa-${width}`);
+  }
+  await page.getByRole("button", { name: "Next prize" }).click();
+  await expect(prizes).toContainText("The Echo Beach medal");
+  await page.getByRole("button", { name: "Next prize" }).click();
+  await expect(prizes).toContainText("The Aha Mountain medal");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(prizes).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "¡Has conquistado el castillo!" })).toBeVisible();
   await page.goto("/");
   await expect(card(page)).toContainText("3 semanas");
   await expect(card(page)).not.toContainText("En pausa");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("las frases y los tesoros están completos", () => {
+  for (const { avatar, hello, prize } of SPEAKERS) {
+    expect(avatar).toBeGreaterThan(0);
+    expect(avatar).toBeLessThanOrEqual(42);
+    expect(hello.length).toBeGreaterThan(1);
+    for (const [en, es] of [...hello, prize]) expect(en && es && en !== es).toBeTruthy();
+  }
+  expect(new Set(SPEAKERS.map(({ avatar }) => avatar)).size).toBe(SPEAKERS.length);
+  // «Otra frase» avanza de 7 en 7: tiene que pasar por todas.
+  expect(SPEAKERS.flatMap(({ hello }) => hello).length % 7).not.toBe(0);
+  expect(treasureOf(1).id).toBe("llave");
+  expect(treasureOf(TREASURES.length + 1).id).toBe("llave");
+});
+
+test("la tercera actividad del día abre el cofre, y el tesoro queda en la vitrina", async ({ page }) => {
+  const admin = await createTestAdmin();
+  const student = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+  await setPracticeDay(student.id, today, { rounds: 1, messages: 5 });
+  await login(page, student.username, student.password);
+  await expect(page).toHaveURL(/\/$/);
+  await expect(card(page)).toContainText("Te falta 1 actividad");
+  await expect(page.getByRole("img", { name: "2 de 3 actividades de hoy" })).toBeVisible();
+  const said = card(page).locator("[aria-live]");
+  const before = await said.innerText();
+  await page.getByRole("button", { name: "Otra frase" }).click();
+  await expect(said).not.toHaveText(before);
+
+  // La tercera: una ronda de bromas.
+  await page.goto("/juegos");
+  await page.getByRole("button", { name: "Jugar: A comer" }).click();
+  await expect(page).toHaveURL(/\/practicar\/.+/);
+  for (let i = 1; i <= 3; i += 1) {
+    await page.getByRole("radio").first().check();
+    await page.getByRole("button", { name: "Comprobar respuesta" }).click();
+    await page.getByRole("button", { name: i === 3 ? "Ver el resultado" : /Siguiente/ }).click();
+  }
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("You found a treasure chest!");
+  await capture(page, "104-cofre");
+  await page.getByRole("button", { name: "Open the chest" }).click();
+  await expect(dialog).toContainText("the key to success");
+  await page.waitForTimeout(500);
+  await capture(page, "105-tesoro");
+  await page.getByRole("dialog").getByText("Ver la traducción").click();
+  await expect(dialog).toContainText("«the key to success» significa «la clave del éxito».");
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.waitForTimeout(3000);
+  await capture(page, "108-traduccion");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(dialog).toHaveCount(0);
+
+  await page.goto("/");
+  await expect(card(page)).toContainText("¡Cofre de hoy abierto!");
+  await expect(dialog).toHaveCount(0);
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expectNoHorizontalScroll(page);
+    await capture(page, `106-inicio-${width}`);
+  }
+  await page.getByRole("link", { name: "Mi vitrina" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Mi vitrina" })).toBeVisible();
+  await expect(page.getByText("Tienes 0 copas, 0 medallas y 1 cofre abierto.")).toBeVisible();
+  await expect(page.getByText("Por descubrir")).toHaveCount(TREASURES.length - 1);
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expectNoHorizontalScroll(page);
+    await capture(page, `107-vitrina-${width}`);
+  }
+
+  await page.context().clearCookies();
+  await login(page, admin.username, admin.password);
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto(`/admin/cuentas/${student.id}`);
+  await expect(page.getByText("0 copas · 0 medallas · 1 cofre")).toBeVisible();
+});
+
+test("si hay muchos premios, se leen tres y el resto queda en la vitrina", async ({ page }) => {
+  const student = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
+  for (const day of ["01", "02", "03", "04", "05"]) await setPracticeDay(student.id, `2026-11-${day}`, { rounds: 3 });
+  await login(page, student.username, student.password);
+  const dialog = page.getByRole("dialog");
+  for (let i = 0; i < 3; i += 1) {
+    await page.getByRole("button", { name: "Open the chest" }).click();
+    await page.getByRole("button", { name: "Next prize" }).click();
+  }
+  await expect(dialog).toContainText("And 2 more prizes!");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(dialog).toHaveCount(0);
+  await page.goto("/vitrina");
+  await expect(page.getByText("5 cofres abiertos")).toBeVisible();
+});
+
+test("al entrar saluda un avatar en inglés, antes de los premios y una sola vez", async ({ page }) => {
+  const student = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
+  await setPracticeDay(student.id, "2026-11-02", { rounds: 3 });
+  await login(page, student.username, student.password, { greeting: true });
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("button", { name: "Read it first…" })).toBeDisabled();
+  const text = await dialog.locator("p[lang=en]").innerText();
+  const [, es] = SPEAKERS.flatMap(({ hello }) => hello).find(([en]) => en === text)!;
+  await expect(dialog.getByText(es)).toBeHidden();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeVisible();
+  // El foco empieza en el título y el fondo no se desplaza.
+  await expect(dialog.getByRole("heading")).toBeFocused();
+  await page.mouse.move(20, 400);
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 700 });
+    await capture(page, `109-saludo-${width}`);
+  }
+  await dialog.getByText("Ver la traducción").click();
+  await expect(dialog.getByText(es)).toBeVisible();
+  // Se llega al botón con el tabulador y, una vez leído, Escape sirve para seguir.
+  await page.keyboard.press("Tab");
+  await expect(dialog.locator("button")).toBeFocused();
+  await expect(dialog.getByRole("button", { name: "Let's go!" })).toBeEnabled();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toContainText("You found a treasure chest!");
+  await page.getByRole("button", { name: "Open the chest" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(dialog).toHaveCount(0);
+
+  // La frase sigue en Inicio y el saludo no se repite hasta otro día u otra sesión.
+  await page.reload();
+  await expect(card(page).locator("[aria-live]")).toContainText(text);
+  await page.waitForTimeout(1000);
+  await expect(dialog).toHaveCount(0);
+  await page.context().clearCookies();
+  await login(page, student.username, student.password, { greeting: true });
+  await expect(dialog.getByText(text)).toBeVisible();
 });

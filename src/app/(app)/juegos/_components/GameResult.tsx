@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Icon, type IconName } from "@/components/Icon";
+import { Celebration } from "../../_components/Celebration";
 import { MapLink } from "../../mapa/_components/MapLink";
 import styles from "../juegos.module.css";
 import { Gems } from "./Gems";
@@ -52,6 +53,7 @@ export function GameResult({
       <h2 id="final" ref={headingRef} tabIndex={-1}>
         Partida terminada
       </h2>
+      {state === "guardado" && <Celebration />}
       <Gems won={right} total={lines.length} />
       <div className={styles.score}>
         <Image src="/mascota/lemon.png" alt="" width={80} height={79} />

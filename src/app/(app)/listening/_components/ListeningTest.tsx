@@ -12,6 +12,7 @@ import { useSceneAudio } from "../../expresiones/_components/useSceneAudio";
 import scenes from "../../expresiones/expresiones.module.css";
 import { Gems } from "../../juegos/_components/Gems";
 import games from "../../juegos/juegos.module.css";
+import { Celebration } from "../../_components/Celebration";
 import { MapLink } from "../../mapa/_components/MapLink";
 import { correctListeningAction } from "../actions";
 import styles from "../listening.module.css";
@@ -199,6 +200,7 @@ export function ListeningTest({
               Todos los audios
             </Link>
             <MapLink />
+            <Celebration />
           </div>
         </section>
       </div>

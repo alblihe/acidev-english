@@ -10,6 +10,7 @@ import { requireUser } from "@/lib/auth/session";
 import { getJourney, journeyLevel, type JourneyZone, type Stop } from "@/lib/journey/service";
 import { plural } from "@/lib/progress";
 import { SCENE_LEVELS, type SceneLevel } from "@/lib/scenes/content";
+import { Celebration } from "../_components/Celebration";
 import { StopLink } from "./_components/StopLink";
 import styles from "./mapa.module.css";
 
@@ -35,7 +36,16 @@ async function JourneyMap({ searchParams }: Pick<PageProps<"/mapa">, "searchPara
 
   return (
     <>
-      <PageHeader eyebrow={level === mine ? "Tu aventura" : "Otro nivel"} title={`Mapa · ${SCENE_LEVELS[level]}`} />
+      <Celebration />
+      <PageHeader
+        eyebrow={level === mine ? "Tu aventura" : "Otro nivel"}
+        title={`Mapa · ${SCENE_LEVELS[level]}`}
+        action={
+          <Link href="/vitrina" className="button button-secondary button-small">
+            Mi vitrina
+          </Link>
+        }
+      />
 
       <nav aria-label="Nivel del mapa" className={styles.levels}>
         {LEVELS.map((item) => (
@@ -140,6 +150,7 @@ function StopNode({ stop, isNext, avatar }: { stop: Stop; isNext: boolean; avata
         <span className={styles.label}>
           <small>{kind}</small>
           <strong lang={english ? "en" : undefined}>{title}</strong>
+          {(passed || best || open_round) && <span className="visually-hidden">{state}</span>}
           <span className={isNext || open_round || best ? undefined : "visually-hidden"}>
             {isNext ? "Siguiente parada" : ""}
             {isNext && (open_round || best) ? " · " : ""}

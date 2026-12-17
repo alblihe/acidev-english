@@ -1,0 +1,204 @@
+.dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.6rem 1.25rem 1rem;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 3px solid var(--color-lime);
+  border-radius: 13px;
+  box-shadow: 7px 7px 0 var(--color-hard-shadow);
+  text-align: center;
+}
+
+.dialog::backdrop {
+  background: rgb(7 16 31 / 75%);
+}
+
+.dialog h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.6rem;
+}
+
+.dialog h2:focus-visible {
+  outline-offset: 4px;
+}
+
+.dialog > p {
+  margin: 0.25rem 0;
+}
+
+.dialog img {
+  image-rendering: pixelated;
+}
+
+.chest {
+  display: block;
+  margin: 0.75rem auto 1.25rem;
+  animation: shake 1.4s steps(2, end) 3;
+}
+
+.prize {
+  display: block;
+  margin: 0.5rem auto;
+  animation: pop 450ms steps(5, end) both;
+}
+
+.greeter {
+  display: grid;
+  place-items: center;
+  margin: 0.9rem 0;
+  animation: pop 450ms steps(5, end) both;
+}
+
+.counter {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.english p,
+p.english {
+  margin: 0.25rem 0;
+  font-size: 1.1rem;
+}
+
+.english strong {
+  color: var(--color-lime);
+  font-size: 1.25rem;
+}
+
+.translation {
+  margin: 0 0 1.1rem;
+  text-align: left;
+}
+
+.translation summary {
+  min-height: 44px;
+  padding: 0.6rem 0;
+  color: var(--color-cyan);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.translation p {
+  margin: 0 0 0.4rem;
+}
+
+/* La raya se llena mientras se lee. */
+.next[aria-disabled="true"] {
+  cursor: default;
+  background-image: linear-gradient(var(--color-cyan), var(--color-cyan));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 5px;
+  animation: reading 3s linear forwards;
+}
+
+@keyframes reading {
+  to {
+    background-size: 100% 5px;
+  }
+}
+
+.speech {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.9rem 0 0.4rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--color-surface-2);
+  border-radius: 9px;
+  text-align: left;
+}
+
+.speech p {
+  margin: 0;
+}
+
+/* ---------- Fuegos artificiales ---------- */
+.fireworks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.burst {
+  position: absolute;
+  top: 24%;
+  left: 18%;
+}
+
+.burst:nth-child(2) {
+  top: 16%;
+  left: 82%;
+}
+
+.burst:nth-child(3) {
+  top: 38%;
+  left: 50%;
+}
+
+.burst i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  animation: spark 1.1s steps(9, end) 2;
+}
+
+.burst:nth-child(2) i {
+  animation-delay: 350ms;
+}
+
+.burst:nth-child(3) i {
+  animation-delay: 700ms;
+}
+
+@keyframes spark {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.2);
+  }
+}
+
+@keyframes shake {
+  25% {
+    transform: rotate(-5deg);
+  }
+
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fireworks {
+    display: none;
+  }
+
+  .chest,
+  .prize,
+  .greeter,
+  .next[aria-disabled="true"] {
+    animation: none;
+  }
+}

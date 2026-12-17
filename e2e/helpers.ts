@@ -226,7 +226,18 @@ export async function fillDailyUsage(userId: string, replies: number) {
   if (error) throw error;
 }
 
-export async function login(page: Page, username: string, password: string) {
+/** Como si el avatar ya hubiera saludado: su ventana taparía Inicio en cada prueba. */
+export async function skipGreeting(page: Page) {
+  await page.addInitScript(() => {
+    const getItem = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      return key.startsWith("saludo:") ? "1" : getItem.call(this, key);
+    };
+  });
+}
+
+export async function login(page: Page, username: string, password: string, { greeting = false } = {}) {
+  if (!greeting) await skipGreeting(page);
   await page.goto("/acceso");
   await page.getByLabel("Usuario").fill(username);
   await page.getByLabel("Contraseña", { exact: true }).fill(password);
@@ -338,7 +349,7 @@ export async function getPracticeDays(userId: string) {
 }
 
 /** Práctica de un día concreto (AAAA-MM-DD), para ver el progreso con datos. */
-export async function setPracticeDay(userId: string, day: string, values: { seconds?: number; messages?: number; topic_answers?: number }) {
+export async function setPracticeDay(userId: string, day: string, values: { seconds?: number; messages?: number; topic_answers?: number; rounds?: number }) {
   const { error } = await admin.from("practice_days").upsert({ user_id: userId, day, ...values });
   if (error) throw error;
 }

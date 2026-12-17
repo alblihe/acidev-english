@@ -14,6 +14,7 @@ import scenes from "../../../expresiones/expresiones.module.css";
 import { DeleteWriting } from "../../_components/DeleteWriting";
 import { ModelText } from "../../_components/ModelText";
 import { WritingReview } from "../../_components/WritingReview";
+import { Celebration } from "../../../_components/Celebration";
 import { MapLink } from "../../../mapa/_components/MapLink";
 import styles from "../../writing.module.css";
 
@@ -81,6 +82,7 @@ async function WritingText({ params }: Pick<PageProps<"/writing/texto/[id]">, "p
                 Mejorar mi texto
               </Link>
               <MapLink />
+              <Celebration />
             </div>
             {task.model && <ModelText model={task.model} modelNotes={task.modelNotes} />}
           </section>

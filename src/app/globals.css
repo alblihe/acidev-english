@@ -321,6 +321,12 @@ textarea {
   background: var(--color-violet-bg);
 }
 
+/* Con una ventana abierta, el fondo no se desplaza. Se guarda el hueco de la barra para que nada salte. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 /* ---------- Formularios ---------- */
 .field {
   display: grid;

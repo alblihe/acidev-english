@@ -220,7 +220,8 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
       <section className={`${styles.card} ${styles.achievements}`} aria-labelledby="logros">
         <h2 id="logros">Tus logros</h2>
         <p className={styles.muted}>
-          {earned} de {achievements.length} conseguidos. Los que consigues no se pierden.
+          {earned} de {achievements.length} conseguidos. Los que consigues no se pierden. Las medallas, las copas y los
+          tesoros están en <Link href="/vitrina">tu vitrina</Link>.
         </p>
         <ul>
           {achievements.map((item) => (

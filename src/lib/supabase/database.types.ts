@@ -235,6 +235,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"rewards": {
+                  Row: {
+                    "earned_on": string,"reward": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "earned_on"?: string,"reward": string,"user_id": string
+                  }
+                  Update: {
+                    "earned_on"?: string,"reward"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "rewards_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"transcription_usage": {
                   Row: {
                     "cost_usd": number,"created_at": string,"id": number,"model": string,"provider": string,"seconds": number,"user_id": string | null

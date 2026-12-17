@@ -8,7 +8,7 @@ export function Logo({ onDark = false }: { onDark?: boolean }) {
     <span className={`${styles.logo} ${onDark ? styles.onDark : ""}`}>
       <Image src="/mascota/lemon.png" alt="" width={40} height={39} />
       <span className={styles.text}>
-        <strong>ACIDEV</strong>
+        <strong>ACIDEV</strong>{" "}
         <span className={styles.accent}>ENGLISH</span>
       </span>
     </span>

@@ -56,6 +56,12 @@ function periodDays(period: Period, today: string): string[] {
 /** Abrir la app sin hacer nada no es practicar: hace falta un mensaje, un reto o un minuto. */
 const practised = (row: Row) => row.points > 0 || row.seconds >= 60;
 
+/** Actividades de un día para abrir el cofre (D-050). */
+export const CHEST_STEPS = 3;
+
+/** Rondas, textos y, con cinco mensajes, hablar con Lemon. */
+const stepsOf = (row: Row) => row.rounds + row.writing_texts + Number(row.messages >= 5);
+
 type Counter =
   | "seconds"
   | "points"
@@ -103,6 +109,11 @@ async function loadDays(userId: string): Promise<Row[]> {
     rows.push(...data);
     if (data.length < size) return rows;
   }
+}
+
+/** Los días con cofre, del primero al último. */
+export async function getChestDays(userId: string) {
+  return (await loadDays(userId)).filter((row) => stepsOf(row) >= CHEST_STEPS).map((row) => row.day);
 }
 
 async function loadWeeks(userId: string) {
@@ -192,6 +203,7 @@ export async function getProgress(userId: string, period: Period) {
     isFuture: day > today,
   }));
   const week = periodDays("semana", today);
+  const now = byDay.get(today);
   return {
     chart,
     current: sum(days.flatMap((day) => byDay.get(day) ?? [])),
@@ -200,6 +212,8 @@ export async function getProgress(userId: string, period: Period) {
       days: sum(week.flatMap((day) => byDay.get(day) ?? [])).days,
       met: weeks.some((item) => item.week === week[0]),
     },
+    /** Actividades de hoy, para el cofre. */
+    stepsToday: now ? stepsOf(now) : 0,
     weeksMet: weeks.length,
     streak: streakOf(weeks, week[0]),
     achievements: achievements(rows, weeks),

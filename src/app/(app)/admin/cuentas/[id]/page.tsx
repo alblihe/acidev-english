@@ -22,6 +22,9 @@ import {
   permissionsFor,
   type ConsentPurpose,
 } from "@/lib/consent";
+import { getJourney, journeyLevel } from "@/lib/journey/service";
+import { getShowcase } from "@/lib/rewards/service";
+import { SCENE_LEVELS } from "@/lib/scenes/content";
 import { formatDuration, getProgress, getWeakTopics, percentage, plural } from "@/lib/progress";
 import { findSong } from "@/lib/songs/content";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
@@ -104,9 +107,11 @@ async function Account({
   const [{ id }, { aviso, abrir }] = await Promise.all([params, searchParams]);
   const student = await getStudent(id);
   if (!student) notFound();
-  const [{ current: month, all, week, weeksMet, achievements }, weakTopics] = await Promise.all([
+  const [{ current: month, all, week, weeksMet, achievements }, weakTopics, journey, prizes] = await Promise.all([
     getProgress(id, "mes"),
     getWeakTopics(id),
+    getJourney(id, journeyLevel(student)),
+    getShowcase(id),
   ]);
   const earned = achievements.filter((item) => item.earnedOn);
 
@@ -301,6 +306,16 @@ async function Account({
           <dd>
             {week.days} de {plural(student.weekly_goal, "día", "días")} esta semana ·{" "}
             {plural(weeksMet, "semana cumplida", "semanas cumplidas")} en total
+          </dd>
+          <dt>Mapa</dt>
+          <dd>
+            {SCENE_LEVELS[journey.level]}: {journey.passed} de {journey.total} paradas superadas
+            {journey.conquered && " · castillo conquistado"}
+          </dd>
+          <dt>Premios</dt>
+          <dd>
+            {plural(prizes.cups, "copa", "copas")} · {plural(prizes.medals, "medalla", "medallas")} ·{" "}
+            {plural(prizes.chests, "cofre", "cofres")}
           </dd>
           <dt>Logros</dt>
           <dd>

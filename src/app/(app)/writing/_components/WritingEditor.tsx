@@ -7,6 +7,7 @@ import { Icon } from "@/components/Icon";
 import { startClockOnPractice } from "@/lib/practice-clock";
 import type { WritingModel } from "@/lib/writing/content";
 import { countWords, MAX_WRITING_LENGTH, MAX_WRITING_TOPIC, wordsError } from "@/lib/writing/words";
+import { Celebration } from "../../_components/Celebration";
 import { MapLink } from "../../mapa/_components/MapLink";
 import { MicButton } from "../../conversaciones/_components/MicButton";
 import scenes from "../../expresiones/expresiones.module.css";
@@ -199,6 +200,7 @@ export function WritingEditor({
           {model.model && <ModelText {...model} />}
           <div className={scenes.actions}>
             <MapLink />
+            <Celebration />
           </div>
         </section>
       )}

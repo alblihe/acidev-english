@@ -386,6 +386,20 @@ try {
     .insert({ user_id: kid.id, week: "2026-01-05", goal: 1, met_on: "2026-01-05" });
   check("un alumno no puede apuntarse semanas", Boolean(weekByUser));
 
+  const prize = { user_id: kid.id, reward: "copa:b2" };
+  const { error: prizeByUser } = await kidClient.from("rewards").insert(prize);
+  check("un alumno no puede darse premios", Boolean(prizeByUser));
+  const { error: prizeByServer } = await admin.from("rewards").insert(prize);
+  const { error: badPrize } = await admin.from("rewards").insert({ user_id: kid.id, reward: "otra cosa" });
+  check("el servidor entrega premios, y solo de los que existen", !prizeByServer && Boolean(badPrize));
+  const { data: ownPrizes } = await kidClient.from("rewards").select("reward");
+  const { data: otherPrizes } = await teenClient.from("rewards").select("reward");
+  const { data: adminPrizes } = await adminClient.from("rewards").select("reward").eq("user_id", kid.id);
+  check(
+    "los premios los ven su dueño y el administrador",
+    ownPrizes?.length === 1 && otherPrizes?.length === 0 && adminPrizes?.length === 1,
+  );
+
   const micRow = { user_id: kid.id, provider: "prueba", model: "prueba", seconds: 5 };
   const { error: micByServer } = await admin.from("transcription_usage").insert(micRow);
   check("el servidor registra el uso del micrófono", !micByServer);
