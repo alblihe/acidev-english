@@ -1,6 +1,6 @@
 /* Juegos (D-043). */
 .title {
-  margin: 0 0 0.5rem;
+  margin: 2rem 0 0.5rem;
   font-size: 1.4rem;
 }
 
@@ -56,4 +56,324 @@
 
 .rounds b {
   color: var(--color-success);
+}
+
+.games {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.games a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.levels {
+  margin-top: 1rem;
+}
+
+.gems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  color: var(--color-text-muted);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.gems [data-won] {
+  color: var(--color-success);
+}
+
+/* ---------- Ordena la frase y Parejas ---------- */
+.board {
+  max-width: 52rem;
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: 15px;
+}
+
+.board h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+
+.board h2:focus {
+  outline: none;
+}
+
+.board h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+}
+
+.board > h3 {
+  margin-top: 1.5rem;
+}
+
+.count {
+  margin: 0 0 0.5rem;
+  color: var(--color-orange);
+  font-weight: 700;
+}
+
+.answer,
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.answer {
+  min-height: 5rem;
+  margin-bottom: 1.25rem;
+  padding: 0.85rem;
+  background: var(--color-cyan-bg);
+  border: 2px dashed var(--color-cyan);
+  border-radius: 8px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.empty {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.tile,
+.card {
+  min-height: 48px;
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 2px solid var(--color-field-border);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tile {
+  min-width: 48px;
+  padding: 0.4rem 0.9rem;
+  font-size: 1.15rem;
+}
+
+.tile:hover,
+.card:hover:not([aria-disabled]) {
+  border-color: var(--color-lime);
+}
+
+/* La ficha ya colocada deja su hueco, para que las demás no se muevan. */
+.tiles .tile[aria-pressed="true"] {
+  color: var(--color-text-muted);
+  background: none;
+  border-style: dashed;
+  text-decoration: line-through;
+}
+
+.almost {
+  margin: 1rem 0 0;
+  padding: 0.6rem 0.85rem;
+  background: var(--color-orange-bg);
+  border-left: 4px solid var(--color-orange);
+  border-radius: 4px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.solved {
+  padding: 1rem;
+  background: var(--color-orange-bg);
+  border: 2px solid var(--color-orange);
+  border-radius: 8px;
+}
+
+.solved[data-ok] {
+  background: var(--color-lime-bg);
+  border-color: var(--color-success);
+}
+
+.solved p {
+  margin: 0 0 0.35rem;
+}
+
+.solved p:first-child {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.listen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.listen button {
+  min-height: 44px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.column {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+  /* Sitio para el aviso, que se queda abajo a la vista. */
+  scroll-margin-bottom: 6rem;
+}
+
+.card[aria-pressed="true"] {
+  background: var(--color-lime-bg);
+  border-color: var(--color-lime);
+}
+
+.card[data-done] {
+  color: var(--color-text-muted);
+  background: none;
+  border-color: var(--color-success);
+  cursor: default;
+}
+
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--color-success);
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.pairMessage {
+  position: sticky;
+  bottom: 0.75rem;
+  min-height: 3.2rem;
+  margin: 1rem 0 0;
+  pointer-events: none;
+}
+
+.pairMessage:not(:empty) {
+  padding: 0.75rem 0.85rem;
+  background: var(--color-surface-2);
+  border: 2px solid currentColor;
+  border-radius: 8px;
+}
+
+.pairMessage[data-ok="false"] {
+  color: var(--color-orange);
+  font-weight: 700;
+}
+
+.pairMessage[data-ok="true"] {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--color-lime-bg);
+  border: 2px solid var(--color-lime);
+  border-radius: 10px;
+}
+
+.score p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.score strong {
+  font-size: 1.6rem;
+}
+
+.review {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--color-surface-2);
+  border-left: 4px solid var(--color-orange);
+  border-radius: 8px;
+}
+
+.review li[data-ok] {
+  border-left-color: var(--color-success);
+}
+
+.review li > span > * {
+  display: block;
+}
+
+.review small {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Por encima de la barra inferior. */
+@media (max-width: 45rem) {
+  .pairMessage {
+    bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 34rem) {
+  .board {
+    padding: 1.1rem 0.9rem;
+  }
+
+  .columns {
+    gap: 0.6rem;
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.5rem 0.6rem;
+  }
 }

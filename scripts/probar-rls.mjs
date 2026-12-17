@@ -318,6 +318,14 @@ try {
   await admin.from("exercise_items").update({ chosen_index: 0, answered_at: new Date().toISOString() }).eq("set_id", gameRound?.id);
   const { data: gameDay } = await admin.from("practice_days").select("game_answers, game_correct, scene_answers, points").eq("user_id", kid.id).single();
   check("una broma suma en los juegos", gameDay?.game_answers === 1 && gameDay.game_correct === 1 && gameDay.scene_answers === 1 && gameDay.points === 32);
+  // Ordena la frase y Parejas: la partida entera, y la segunda del día no suma.
+  const game = { p_user_id: kid.id, p_game: "parejas-prueba", p_topic: "Prueba", p_total: 6, p_correct: 4 };
+  await admin.rpc("record_game", game);
+  await admin.rpc("record_game", { ...game, p_correct: 6 });
+  const { data: gameDay2 } = await admin.from("practice_days").select("game_answers, game_correct, points").eq("user_id", kid.id).single();
+  check("una partida suma una vez al día", gameDay2?.game_answers === 7 && gameDay2.game_correct === 5 && gameDay2.points === 82);
+  const { error: gameByUser } = await kidClient.rpc("record_game", game);
+  check("un alumno no puede guardar partidas por su cuenta", Boolean(gameByUser));
   const { error: sceneMismatch } = await admin.from("exercise_sets").insert({ ...roundRow, scene: "prueba" });
   check("una ronda de tema no puede llevar escena", Boolean(sceneMismatch));
   const { error: repeatByUser } = await kidClient.rpc("is_repeated_scene", { p_set_id: round?.id, p_position: 1 });

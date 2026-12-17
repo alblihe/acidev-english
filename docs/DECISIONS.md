@@ -531,10 +531,13 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 
 ## D-043 · Juegos
 
-**Fecha:** 2026-12-17 · **Estado:** «Entiende la broma», publicado. Faltan «Ordena la frase» y «Parejas»
+**Fecha:** 2026-12-17 · **Estado:** publicado: «Entiende la broma», «Ordena la frase» y «Parejas»
 
 - **«Entiende la broma»,** el juego del prototipo: 8 rondas de 3 bromas, dos por nivel. Se lee o se escucha la broma y se elige por qué tiene gracia. Escritas para la app; los dobles sentidos (mouse, hands, keys…) son los habituales del idioma. `node scripts/juegos/leer.mjs <archivo.md>` las comprueba y las junta en un documento.
 - **Los rombos se ganan, no se pierden.** En el prototipo parecen vidas; así nadie se queda a medias.
 - **Sin cuenta atrás ni clasificación:** premiarían la prisa y compararían a niños con adultos.
 - **Usa las rondas de D-035,** con origen `juego`, tipo `broma` y tres retos. Sin IA, sin permisos y sin gastar respuestas. Los puntos, una vez al día por ronda, en columnas propias de `practice_days`. No entran en «Temas para repasar».
+- **«Ordena la frase»:** cinco frases por partida, elegidas al azar entre las 12 a 14 de cada nivel. Se tocan las palabras, sin arrastrar. Si una frase admite otro orden, también vale. Da rombo acertar a la primera; si se falla, se repite o se ve la solución.
+- **«Parejas»:** seis expresiones de las escenas (D-040) y su significado, al azar dentro del nivel. Da rombo cada pareja sin fallos.
+- **Cómo se guardan estos dos:** `record_game`, que solo ejecuta el servidor, guarda el resultado sin cada respuesta y suma una vez al día por juego y nivel. Los aciertos los cuenta el navegador y el servidor solo comprueba que sean posibles: alguien con conocimientos podría inventarse un resultado, pero solo ganaría los puntos de ese día y no hay clasificación.
 - **Menú:** en el lateral; en el móvil, desde Inicio.

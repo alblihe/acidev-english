@@ -10,6 +10,7 @@ import { ListenButtons } from "@/components/ListenButtons";
 import { GAP, KIND_TITLES, speakable } from "@/lib/exercises/content";
 import type { RoundItemView, RoundView } from "@/lib/exercises/service";
 import { startClockOnPractice } from "@/lib/practice-clock";
+import { Gems } from "../../juegos/_components/Gems";
 import { startJokeRoundAction } from "../../juegos/actions";
 import { SceneRoundForm } from "../../expresiones/_components/SceneRoundForm";
 import { answerAction, startTopicPracticeAction, type PracticeState } from "../actions";
@@ -17,6 +18,9 @@ import styles from "../practicar.module.css";
 import { PackForm } from "./PackForm";
 
 const LETTERS = ["A", "B", "C"];
+
+const countRight = (items: RoundItemView[]) =>
+  items.filter(({ result }) => result && result.chosenIndex === result.correctIndex).length;
 
 /** Para poner una opción dentro de una frase, sin repetir el punto. */
 const withoutDot = (option: string) => option.replace(/\.$/, "");
@@ -137,7 +141,7 @@ export function ExerciseRound({ round }: { round: RoundView }) {
           {KIND_TITLES[item.kind]}
         </h1>
         {isGame ? (
-          <Gems items={items} />
+          <Gems won={countRight(items)} total={items.length} />
         ) : (
           <div
             className={styles.progress}
@@ -275,20 +279,6 @@ export function ExerciseRound({ round }: { round: RoundView }) {
   );
 }
 
-/** Un rombo por broma, como en el prototipo. Se ganan al acertar: no son vidas y no se pierden. */
-function Gems({ items }: { items: RoundItemView[] }) {
-  const won = items.filter((item) => item.result && item.result.chosenIndex === item.result.correctIndex).length;
-  return (
-    <p className={styles.gems} role="img" aria-label={`Rombos ganados: ${won} de ${items.length}`}>
-      {items.map((item, i) => (
-        <span key={item.position} data-won={i < won || undefined}>
-          {i < won ? "◆" : "◇"}
-        </span>
-      ))}
-    </p>
-  );
-}
-
 function Summary({
   round,
   items,
@@ -298,7 +288,7 @@ function Summary({
   items: RoundItemView[];
   headingRef: RefObject<HTMLHeadingElement | null>;
 }) {
-  const right = items.filter((item) => item.result && item.result.chosenIndex === item.result.correctIndex).length;
+  const right = countRight(items);
   const message =
     right === items.length
       ? "¡Perfecto! Lo tienes dominado."
@@ -313,7 +303,7 @@ function Summary({
         <h1 id={`resultado-${round.id}`} ref={headingRef} tabIndex={-1} className={styles.title}>
           {round.source === "juego" ? "Ronda terminada" : "Retos completados"}
         </h1>
-        {round.source === "juego" && <Gems items={items} />}
+        {round.source === "juego" && <Gems won={right} total={items.length} />}
         <div className={styles.score}>
           <Image src="/mascota/lemon.png" alt="" width={80} height={79} />
           <p>

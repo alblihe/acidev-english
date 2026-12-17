@@ -426,19 +426,6 @@
   background: none;
 }
 
-.gems {
-  display: flex;
-  gap: 0.6rem;
-  margin: 0 0 1rem;
-  color: var(--color-text-muted);
-  font-size: 1.6rem;
-  line-height: 1;
-}
-
-.gems [data-won] {
-  color: var(--color-success);
-}
-
 /* ---------- Retos por nivel ---------- */
 .packNav {
   display: flex;

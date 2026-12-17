@@ -12,6 +12,7 @@ import { countStudentMessages, getOwnedConversation, loadHistory } from "@/lib/c
 import { B1_EXERCISES } from "@/lib/levels/b1";
 import { B2_EXERCISES } from "@/lib/levels/b2";
 import { JOKES } from "@/lib/games/jokes";
+import { GAME_SIZE, gameTopic, type Game } from "@/lib/games/arcade";
 import type { JokeRound } from "@/lib/games/rounds";
 import type { findPack } from "@/lib/levels/packs";
 import { PRIMARIA_EXERCISES } from "@/lib/levels/primaria";
@@ -288,6 +289,25 @@ export function startJokeRound(profile: Profile, round: JokeRound) {
   return startWrittenRound(profile, "juego", round.slug, round.title, JOKES[round.slug]);
 }
 
+/**
+ * Guarda una partida de «Ordena la frase» o «Parejas». Los aciertos los cuenta
+ * el navegador: aquí solo se comprueba que sean posibles. Como suman una vez al
+ * día, hacer trampa no lleva muy lejos.
+ */
+export async function saveGame(profile: Profile, game: Game, correct: number) {
+  const total = GAME_SIZE[game.kind];
+  if (!Number.isInteger(correct) || correct < 0 || correct > total) return false;
+  const { error } = await createAdminClient().rpc("record_game", {
+    p_user_id: profile.id,
+    p_game: game.slug,
+    p_topic: gameTopic(game),
+    p_total: total,
+    p_correct: correct,
+  });
+  if (error) throw new Error(`No se ha podido guardar la partida: ${error.message}`);
+  return true;
+}
+
 /** Retos ya escritos, sin IA ni límite diario. Si hay una ronda a medias, se sigue. */
 async function startWrittenRound(
   profile: Profile,
@@ -387,6 +407,8 @@ export async function getRound(roundId: string, userId: string): Promise<RoundVi
     .eq("set_id", round.id)
     .order("position");
   if (itemsError) throw new Error(`No se han podido leer los retos: ${itemsError.message}`);
+  // «Ordena la frase» y «Parejas» solo guardan el resultado.
+  if (items.length === 0) return null;
 
   return {
     id: round.id,

@@ -303,6 +303,9 @@ isOneToOne: false
 "is_repeated_scene":
 { Args: { "p_position": number,"p_set_id": string }; Returns: boolean
                            },
+"record_game":
+{ Args: { "p_correct": number,"p_game": string,"p_topic": string,"p_total": number,"p_user_id": string }; Returns: undefined
+                           },
 "record_practice_time":
 { Args: { "p_seconds": number,"p_user_id": string }; Returns: undefined
                            },
