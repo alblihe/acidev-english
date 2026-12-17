@@ -1,21 +1,23 @@
-// Lienzo de píxeles para los avatares y el favicon: dibuja por capas y le pone
+// Lienzo de píxeles para los avatares, el favicon y el mapa: dibuja por capas y le pone
 // a cada una el contorno azul de Lemon.
 
 export const OUTLINE = "#14285a";
 
 export class Canvas {
-  constructor(size = 32) {
+  /** `size` es el ancho; sin alto, es cuadrado. */
+  constructor(size = 32, height = size) {
     this.size = size;
+    this.height = height;
     this.px = new Map();
   }
   set(x, y, color) {
-    if (x < 0 || y < 0 || x >= this.size || y >= this.size) return this;
+    if (x < 0 || y < 0 || x >= this.size || y >= this.height) return this;
     if (color) this.px.set(y * this.size + x, color);
     else this.px.delete(y * this.size + x);
     return this;
   }
   get(x, y) {
-    return x < 0 || y < 0 || x >= this.size || y >= this.size ? undefined : this.px.get(y * this.size + x);
+    return x < 0 || y < 0 || x >= this.size || y >= this.height ? undefined : this.px.get(y * this.size + x);
   }
   rect(x0, y0, x1, y1, color) {
     for (let y = y0; y <= y1; y += 1) for (let x = x0; x <= x1; x += 1) this.set(x, y, color);
@@ -32,7 +34,7 @@ export class Canvas {
     return this.rows(list.map(([y, x0, x1]) => [y, this.size - 1 - x1, this.size - 1 - x0]), color);
   }
   ellipse(cx, cy, rx, ry, color) {
-    for (let y = 0; y < this.size; y += 1)
+    for (let y = 0; y < this.height; y += 1)
       for (let x = 0; x < this.size; x += 1)
         if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) this.set(x, y, color);
     return this;
@@ -48,7 +50,7 @@ export class Canvas {
   }
   /** Dibuja una capa encima, con contorno por fuera (arriba, abajo y a los lados). */
   layer(draw, outline = OUTLINE) {
-    const layer = new Canvas(this.size);
+    const layer = new Canvas(this.size, this.height);
     draw(layer);
     if (outline) {
       for (const key of layer.px.keys()) {
@@ -64,7 +66,7 @@ export class Canvas {
   /** SVG compacto: un trazo por color, con los píxeles seguidos unidos. */
   svg() {
     const paths = new Map();
-    for (let y = 0; y < this.size; y += 1)
+    for (let y = 0; y < this.height; y += 1)
       for (let x = 0; x < this.size; x += 1) {
         const color = this.get(x, y);
         if (!color) continue;
@@ -74,6 +76,6 @@ export class Canvas {
         x = end;
       }
     const body = [...paths].map(([color, d]) => `<path fill="${color}" d="${d}"/>`).join("");
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.size} ${this.size}" shape-rendering="crispEdges">${body}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.size} ${this.height}" shape-rendering="crispEdges">${body}</svg>`;
   }
 }

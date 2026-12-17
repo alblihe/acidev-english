@@ -14,6 +14,7 @@ import scenes from "../../../expresiones/expresiones.module.css";
 import { DeleteWriting } from "../../_components/DeleteWriting";
 import { ModelText } from "../../_components/ModelText";
 import { WritingReview } from "../../_components/WritingReview";
+import { MapLink } from "../../../mapa/_components/MapLink";
 import styles from "../../writing.module.css";
 
 export const metadata: Metadata = { title: "Tu texto corregido" };
@@ -79,6 +80,7 @@ async function WritingText({ params }: Pick<PageProps<"/writing/texto/[id]">, "p
                 <Icon name="refresh" size={18} />
                 Mejorar mi texto
               </Link>
+              <MapLink />
             </div>
             {task.model && <ModelText model={task.model} modelNotes={task.modelNotes} />}
           </section>

@@ -1,0 +1,373 @@
+/* ---------- Niveles ---------- */
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.levels a {
+  display: grid;
+  place-content: center;
+  min-height: 46px;
+  padding: 0.3rem 0.9rem;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-field-border);
+  border-radius: 7px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.levels a[aria-current] {
+  color: var(--color-lime);
+  background: var(--color-lime-bg);
+  border-color: var(--color-lime);
+}
+
+.levels small {
+  font-size: 0.75rem;
+}
+
+/* ---------- Cuánto falta ---------- */
+.goal {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 11px;
+}
+
+.goal > img {
+  flex: none;
+}
+
+.goal > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.goal h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.goal p {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.bar {
+  position: relative;
+  height: 14px;
+  background: var(--color-surface-2);
+  border: 2px solid var(--color-field-border);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--color-lime);
+}
+
+/* La marca del castillo. */
+.bar b {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 20px;
+  background: var(--color-orange);
+}
+
+/* ---------- Zonas ---------- */
+.zone {
+  overflow: hidden;
+  margin-top: 1.25rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--color-hard-shadow);
+}
+
+.scenery {
+  position: relative;
+  height: clamp(116px, 18vw, 190px);
+  background-position: center bottom;
+  background-size: cover;
+  image-rendering: pixelated;
+}
+
+.sign {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.35rem 0.75rem;
+  color: #f5f8ff;
+  background: rgb(7 16 31 / 88%);
+  border: 2px solid #f5f8ff;
+  border-radius: 4px;
+}
+
+.sign h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.sign h2 span {
+  color: #b9f43a;
+}
+
+.sign p {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.flag {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.5rem;
+}
+
+/* ---------- El camino: tres columnas en zigzag, o dos en el móvil ---------- */
+.path {
+  --columns: 3;
+  --node: 60px;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  padding: 3.1rem 0.75rem 0.75rem;
+  margin: 0;
+  list-style: none;
+}
+
+.path > li {
+  position: relative;
+  padding: 0 0.35rem 2.4rem;
+}
+
+.path > li:last-child {
+  padding-bottom: 0.5rem;
+}
+
+/* Tramo hasta la parada siguiente: punteado si falta y lleno si está superada. */
+.path > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  background: repeating-linear-gradient(var(--turn, 90deg), var(--color-field-border) 0 10px, transparent 10px 18px);
+}
+
+.path > li[data-passed]:not(:last-child)::before {
+  background: var(--color-lime);
+}
+
+@media (min-width: 40.01rem) {
+  .path > li:nth-child(1) {
+    grid-area: 1 / 1;
+  }
+  .path > li:nth-child(2) {
+    grid-area: 1 / 2;
+  }
+  .path > li:nth-child(3) {
+    grid-area: 1 / 3;
+  }
+  .path > li:nth-child(4) {
+    grid-area: 2 / 3;
+  }
+  .path > li:nth-child(5) {
+    grid-area: 2 / 2;
+  }
+  .path > li:nth-child(6) {
+    grid-area: 2 / 1;
+  }
+
+  .path > li:nth-child(1)::before,
+  .path > li:nth-child(2)::before {
+    top: calc(var(--node) / 2 - 4px);
+    left: 50%;
+    width: 100%;
+    height: 8px;
+  }
+
+  .path > li:nth-child(3)::before {
+    --turn: 180deg;
+    top: calc(var(--node) / 2);
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 100%;
+  }
+
+  .path > li:nth-child(4)::before,
+  .path > li:nth-child(5)::before {
+    top: calc(var(--node) / 2 - 4px);
+    right: 50%;
+    width: 100%;
+    height: 8px;
+  }
+}
+
+@media (max-width: 40rem) {
+  .path {
+    --columns: 2;
+    --node: 54px;
+  }
+
+  .path > li:nth-child(1) {
+    grid-area: 1 / 1;
+  }
+  .path > li:nth-child(2) {
+    grid-area: 1 / 2;
+  }
+  .path > li:nth-child(3) {
+    grid-area: 2 / 2;
+  }
+  .path > li:nth-child(4) {
+    grid-area: 2 / 1;
+  }
+  .path > li:nth-child(5) {
+    grid-area: 3 / 1;
+  }
+  .path > li:nth-child(6) {
+    grid-area: 3 / 2;
+  }
+
+  .path > li:nth-child(odd)::before {
+    top: calc(var(--node) / 2 - 4px);
+    left: 50%;
+    width: 100%;
+    height: 8px;
+  }
+
+  .path > li:nth-child(3)::before {
+    right: 50%;
+    left: auto;
+  }
+
+  .path > li:nth-child(even)::before {
+    --turn: 180deg;
+    top: calc(var(--node) / 2);
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 100%;
+  }
+
+  .goal {
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Una parada ---------- */
+.path form {
+  position: relative;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.stop:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.node {
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  color: var(--color-cyan);
+  background: var(--color-surface);
+  border: 3px solid var(--color-field-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 var(--color-field-border);
+  transition: transform 120ms ease;
+}
+
+.node[data-started] {
+  color: var(--color-orange);
+  border-color: var(--color-orange);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--color-orange) 55%, var(--color-surface));
+}
+
+li[data-next] .node {
+  border-color: var(--color-cyan);
+  box-shadow:
+    0 4px 0 var(--color-cyan),
+    0 0 0 5px color-mix(in srgb, var(--color-cyan) 30%, transparent);
+}
+
+li[data-passed] .node {
+  color: var(--button-primary-text);
+  background: var(--button-primary-bg);
+  border-color: var(--button-primary-shadow);
+  box-shadow: 0 4px 0 var(--button-primary-shadow);
+}
+
+.stop:hover .node {
+  transform: translateY(-3px);
+}
+
+.label {
+  display: grid;
+  max-width: 100%;
+  padding: 0.25rem 0.4rem;
+  background: var(--color-surface);
+  border-radius: 6px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.label strong {
+  font-size: 0.95rem;
+}
+
+.label small,
+.label > span {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+li[data-next] .label > span {
+  color: var(--color-cyan);
+  font-weight: 700;
+}
+
+/* El avatar espera en la siguiente parada. */
+.here {
+  position: absolute;
+  top: -42px;
+  z-index: 1;
+  animation: hop 1.1s steps(4, end) infinite alternate;
+}
+
+@keyframes hop {
+  to {
+    transform: translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .here {
+    animation: none;
+  }
+
+  .stop:hover .node {
+    transform: none;
+  }
+}

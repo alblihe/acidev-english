@@ -475,7 +475,7 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 **Fecha:** 2026-12-15 · **Estado:** aceptada; publicada el 2026-12-15
 
 - **Objetivo semanal:** días practicados de lunes a domingo, 3 por defecto y de 1 a 7 a elección de cada persona, en «Mi progreso».
-- **Sin presión:** no hay racha que se rompa ni avisos por no llegar. Solo se cuentan las semanas cumplidas.
+- **Sin presión:** no hay racha que se rompa ni avisos por no llegar. Solo se cuentan las semanas cumplidas. *Desde D-049 se enseñan como racha, que se pausa y nunca vuelve a cero.*
 - **Semanas cumplidas:** se guardan en `practice_weeks` al conseguirlas, con el objetivo de ese momento. Cambiar el objetivo no quita semanas ni da por cumplidas las anteriores; al bajarlo, la semana actual sí puede quedar cumplida.
 - **Ocho logros:** primera conversación, primera ronda, ronda perfecta, primera semana cumplida, 10 días, 100 mensajes, 100 retos contestados y 5 horas. Los pendientes muestran cuánto se lleva.
 - **No se guardan aparte:** se calculan con cifras que nunca bajan, así que no se pierden al borrar conversaciones. Por eso `practice_days` cuenta también las rondas perfectas.
@@ -611,3 +611,18 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Corrección de lo dictado:** Lemon sabe que se ha dictado y no señala ortografía, mayúsculas ni puntuación, que las pone la transcripción.
 - **Límites conocidos:** la transcripción puede arreglar por su cuenta algún error al hablar, no se valora la pronunciación y, de vez en cuando, Lemon señala como error una palabra mal transcrita (una de cinco en la prueba con la IA real). Por eso se pide revisar el texto antes.
 - **Texto libre:** de lo que quiera, con un tema opcional, ideas para empezar y una longitud amplia según el nivel del perfil. Sin puntos obligatorios ni ejemplo resuelto. Suma una vez al día, como las tareas.
+
+## D-049 · El mapa y la bienvenida
+
+**Fecha:** 2026-12-17 · **Estado:** aceptada. Primera de tres partes; faltan los premios y la prueba de nivel
+
+- **Pantalla `/mapa`:** un mapa por nivel con todas las actividades escritas en la app (entre 22 y 27 paradas), en cinco zonas con paisajes propios en píxeles (`scripts/dibujos/mapa.mjs`). El avatar espera en la siguiente parada.
+- **Sin candados:** el camino propone un orden, pero todas las paradas y los cuatro niveles están abiertos.
+- **Parada superada:** con el 70 % de aciertos, redondeado (2 de 3, 3 de 4, 6 de 8), o con el texto terminado en Writing. Cuenta el mejor resultado y no se pierde.
+- **Castillo:** se conquista con el 80 % de las paradas. Es donde se ofrecerá la prueba de nivel.
+- **Siguiente parada:** primero las rondas a medias y luego el orden del camino.
+- **Al volver a entrar:** Inicio recuerda lo último que hizo, la racha, los días de la semana y los pasos siguientes.
+- **Racha:** son las semanas cumplidas de D-038. Si pasa una semana entera sin cumplir el objetivo, se ve «en pausa» y sigue desde donde estaba.
+- **Datos:** no guarda nada nuevo ni necesita migración; se calcula con los resultados que ya había, así que lo hecho antes cuenta.
+- **En el móvil:** se abre desde Inicio, porque en la barra inferior no cabe otro botón.
+- **Contenido nuevo:** al añadir una actividad hay que ponerla en `src/lib/journey/content.ts`; si falta, falla una prueba.

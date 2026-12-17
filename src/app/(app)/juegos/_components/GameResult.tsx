@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Icon, type IconName } from "@/components/Icon";
+import { MapLink } from "../../mapa/_components/MapLink";
 import styles from "../juegos.module.css";
 import { Gems } from "./Gems";
 
@@ -98,6 +99,7 @@ export function GameResult({
           <Icon name={back.icon} size={18} />
           {back.label}
         </Link>
+        <MapLink />
       </div>
     </section>
   );

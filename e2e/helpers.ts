@@ -368,3 +368,26 @@ export async function fakeVoices(page: Page, voices: { name: string; lang: strin
     Object.defineProperty(window, "__spoken", { value: spoken });
   }, { list: voices, ends });
 }
+
+/** Semana con el objetivo cumplido; `weeksAgo` 0 es la actual. */
+export async function setPracticeWeek(userId: string, weeksAgo: number) {
+  const now = new Date();
+  const monday = new Date(now.getTime() - (((now.getUTCDay() + 6) % 7) + weeksAgo * 7) * 86_400_000).toISOString().slice(0, 10);
+  const { error } = await admin.from("practice_weeks").insert({ user_id: userId, week: monday, goal: 3, met_on: monday });
+  if (error) throw error;
+}
+
+/** Resultados de actividades escritas en la app, ya terminadas. */
+export async function setStopResults(userId: string, results: { source: string; scene: string; total: number; correct: number }[]) {
+  const { error } = await admin.from("exercise_sets").insert(
+    results.map((result) => ({
+      ...result,
+      user_id: userId,
+      topic: result.scene,
+      provider: "app",
+      answered: result.total,
+      completed_at: new Date().toISOString(),
+    })),
+  );
+  if (error) throw error;
+}

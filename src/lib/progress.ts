@@ -32,9 +32,10 @@ type Totals = {
 
 const DAY_MS = 86_400_000;
 
-function todayInMadrid() {
+/** El día en España, como AAAA-MM-DD. */
+export function madridDay(date = new Date()) {
   // en-CA da el formato AAAA-MM-DD, el mismo que devuelve la base de datos.
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(date);
 }
 
 const toDate = (day: string) => new Date(`${day}T00:00:00Z`);
@@ -169,9 +170,19 @@ function achievements(rows: Row[], weeks: { met_on: string }[]): Achievement[] {
   return list;
 }
 
+/**
+ * Racha (D-049): semanas con el objetivo cumplido. No vuelve a cero: si se pasa
+ * una semana entera sin cumplirlo, queda en pausa hasta la siguiente cumplida.
+ */
+export function streakOf(weeks: { week: string }[], monday: string) {
+  const last = weeks.at(-1)?.week;
+  const previous = toDay(new Date(toDate(monday).getTime() - 7 * DAY_MS));
+  return { weeks: weeks.length, paused: last !== undefined && last < previous };
+}
+
 export async function getProgress(userId: string, period: Period) {
   const [rows, weeks] = await Promise.all([loadDays(userId), loadWeeks(userId)]);
-  const today = todayInMadrid();
+  const today = madridDay();
   const days = periodDays(period, today);
   const byDay = new Map(rows.map((row) => [row.day, row]));
   const chart: ChartDay[] = days.map((day) => ({
@@ -190,6 +201,7 @@ export async function getProgress(userId: string, period: Period) {
       met: weeks.some((item) => item.week === week[0]),
     },
     weeksMet: weeks.length,
+    streak: streakOf(weeks, week[0]),
     achievements: achievements(rows, weeks),
   };
 }

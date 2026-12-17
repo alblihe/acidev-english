@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
 import { formatDateTime, listConversations } from "@/lib/conversations/queries";
 import { QuickTopicForm } from "./_components/QuickTopicForm";
+import { WelcomeBack } from "./_components/WelcomeBack";
 import { WorryAlert } from "./admin/_components/WorryAlert";
 import styles from "./page.module.css";
 
@@ -73,6 +74,8 @@ async function Welcome() {
       />
 
       {profile.role === "admin" && <WorryAlert />}
+
+      <WelcomeBack profile={profile} />
 
       <section className={styles.hero} aria-labelledby="aprender">
         <div className={styles.heroCopy}>

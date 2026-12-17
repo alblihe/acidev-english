@@ -1,0 +1,134 @@
+import "server-only";
+
+import type { Profile } from "@/lib/auth/session";
+import { getWrittenResults } from "@/lib/exercises/service";
+import { madridDay } from "@/lib/progress";
+import { sceneLevelFor, type SceneLevel } from "@/lib/scenes/content";
+import { createClient } from "@/lib/supabase/server";
+import { findWritingTask } from "@/lib/writing/content";
+import { getDoneTasks } from "@/lib/writing/service";
+import { activityOf, castleGoal, isPassed, PATHS, ZONES, type Activity, type Zone } from "./content";
+
+/** El mapa (D-049). No guarda nada: sale de los resultados que ya hay. */
+
+export type Stop = Activity & {
+  passed: boolean;
+  /** Todo acertado. */
+  perfect: boolean;
+  /** Ronda a medias. */
+  open_round: boolean;
+  /** «6 de 8», o null si no hay resultado. */
+  best: string | null;
+};
+
+export type JourneyZone = Zone & { stops: Stop[]; done: boolean };
+
+export function journeyLevel(profile: Profile): SceneLevel {
+  return sceneLevelFor(profile.age_band, profile.english_level);
+}
+
+export async function getJourney(userId: string, level: SceneLevel) {
+  const [results, tasks] = await Promise.all([getWrittenResults(userId), getDoneTasks(userId)]);
+  const zones: JourneyZone[] = ZONES.map((zone, i) => {
+    const stops = PATHS[level][i].map((slug): Stop => {
+      const result = results.get(slug);
+      const best = result?.best ?? null;
+      const written = tasks.has(slug);
+      return {
+        ...activityOf(slug),
+        passed: written || (best !== null && isPassed(best, result!.total)),
+        perfect: best !== null && best === result!.total,
+        open_round: result?.open ?? false,
+        best: best === null ? null : `${best} de ${result!.total}`,
+      };
+    });
+    return { ...zone, stops, done: stops.every((stop) => stop.passed) };
+  });
+  const stops = zones.flatMap((zone) => zone.stops);
+  const pending = stops.filter((stop) => !stop.passed);
+  // Primero, lo que dejó a medias; después, el orden del camino.
+  const steps = [...pending.filter((stop) => stop.open_round), ...pending.filter((stop) => !stop.open_round)].slice(
+    0,
+    3,
+  );
+  const passed = stops.length - pending.length;
+  const goal = castleGoal(stops.length);
+  return { level, zones, steps, passed, total: stops.length, goal, conquered: passed >= goal };
+}
+
+export type Journey = Awaited<ReturnType<typeof getJourney>>;
+
+const SOURCES: Record<string, string> = {
+  conversacion: "Retos de una conversación",
+  tema: "Retos sobre un tema",
+  escena: "Escena",
+  nivel: "Retos",
+  juego: "Juego",
+  listening: "Listening",
+};
+
+/** «hoy», «ayer», «hace 5 días». */
+function ago(date: string) {
+  const days = Math.round((Date.parse(madridDay()) - Date.parse(madridDay(new Date(date)))) / 86_400_000);
+  return days <= 0 ? "hoy" : days === 1 ? "ayer" : `hace ${days} días`;
+}
+
+/** Lo último que hizo, para recordárselo al volver. Null si aún no ha hecho nada. */
+export async function getLastActivity(userId: string) {
+  const supabase = await createClient();
+  const [round, writing, conversation] = await Promise.all([
+    supabase
+      .from("exercise_sets")
+      .select("source, scene, topic, total, correct, created_at, completed_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    supabase
+      .from("writings")
+      .select("task, topic, created_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    supabase
+      .from("conversations")
+      .select("topic, last_message_at")
+      .eq("user_id", userId)
+      .order("last_message_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ]);
+  for (const { error } of [round, writing, conversation])
+    if (error) throw new Error(`No se ha podido leer la última actividad: ${error.message}`);
+
+  const list: { at: string; kind: string; title: string; result: string }[] = [];
+  if (round.data) {
+    const { source, scene, topic, total, correct, created_at, completed_at } = round.data;
+    const song = scene?.startsWith("cancion-");
+    list.push({
+      at: completed_at ?? created_at,
+      kind: song ? "Canción" : (SOURCES[source] ?? "Retos"),
+      title: topic,
+      result: completed_at ? `${correct} de ${total}` : "sin terminar",
+    });
+  }
+  if (writing.data) {
+    const { task, topic, created_at } = writing.data;
+    list.push({
+      at: created_at,
+      kind: "Writing",
+      title: topic ?? findWritingTask(task)?.title ?? "Texto",
+      result: "texto terminado",
+    });
+  }
+  if (conversation.data)
+    list.push({
+      at: conversation.data.last_message_at,
+      kind: "Conversación",
+      title: conversation.data.topic,
+      result: "con Lemon",
+    });
+  const last = list.sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+  return last ? { ...last, when: ago(last.at) } : null;
+}

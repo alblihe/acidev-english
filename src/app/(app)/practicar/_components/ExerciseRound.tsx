@@ -12,6 +12,7 @@ import type { RoundItemView, RoundView } from "@/lib/exercises/service";
 import { startClockOnPractice } from "@/lib/practice-clock";
 import { Gems } from "../../juegos/_components/Gems";
 import { startJokeRoundAction } from "../../juegos/actions";
+import { MapLink } from "../../mapa/_components/MapLink";
 import { SceneRoundForm } from "../../expresiones/_components/SceneRoundForm";
 import { answerAction, startTopicPracticeAction, type PracticeState } from "../actions";
 import styles from "../practicar.module.css";
@@ -394,6 +395,7 @@ function Summary({
               </Link>
             </>
           )}
+          {round.scene && <MapLink />}
         </div>
       </section>
     </div>

@@ -8,10 +8,12 @@ export const MAIN_ITEMS: Item[] = [
   { href: "/historial", label: "Historial", icon: "history" },
   { href: "/progreso", label: "Mi progreso", shortLabel: "Progreso", icon: "chart" },
 ];
-/** Menú lateral: en la barra del móvil no caben «Expresiones», «Listening», «Writing», «Canciones» ni «Juegos», que se abren desde Inicio. */
+/** Menú lateral: en la barra del móvil no caben «Mapa», «Expresiones», «Listening», «Writing», «Canciones» ni «Juegos», que se abren desde Inicio. */
 export const SIDE_ITEMS: Item[] = MAIN_ITEMS.toSpliced(
-  2,
-  0,
+  1,
+  1,
+  { href: "/mapa", label: "Mapa", icon: "map" },
+  MAIN_ITEMS[1],
   { href: "/expresiones", label: "Expresiones", icon: "spark" },
   { href: "/listening", label: "Listening", icon: "play" },
   { href: "/writing", label: "Writing", icon: "edit" },

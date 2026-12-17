@@ -1,0 +1,120 @@
+.card {
+  overflow: hidden;
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.4rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-cyan);
+  border-radius: 13px;
+  box-shadow: 5px 5px 0 var(--color-hard-shadow);
+}
+
+.main h2 {
+  margin: 0.8rem 0 0.25rem;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  overflow-wrap: anywhere;
+}
+
+.main h2 span {
+  color: var(--color-lime);
+}
+
+.main p {
+  margin: 0;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.stats > div {
+  padding: 0.75rem 0.9rem;
+  background: var(--color-surface-2);
+  border-radius: 8px;
+}
+
+.stats dt {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.stats dd {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.25rem 0 0;
+}
+
+.stats dd span {
+  font-size: 0.875rem;
+}
+
+.stats strong {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.2rem;
+}
+
+/* En pausa, la llama descansa: se ve en gris. */
+.stats img[data-paused] {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.steps h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.steps ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.steps span {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 45rem) {
+  .card {
+    padding: 1.1rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .stats > div {
+    padding: 0.6rem 0.7rem;
+  }
+
+  .stats > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
