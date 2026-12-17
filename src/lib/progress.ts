@@ -26,6 +26,8 @@ type Totals = {
   scene: Score;
   game: Score;
   listening: Score;
+  /** Textos de Writing, uno al día por tarea como mucho. */
+  writings: number;
 };
 
 const DAY_MS = 86_400_000;
@@ -66,7 +68,8 @@ type Counter =
   | "game_answers"
   | "game_correct"
   | "listening_answers"
-  | "listening_correct";
+  | "listening_correct"
+  | "writing_texts";
 
 function sum(rows: Row[]): Totals {
   const total = (key: Counter) => rows.reduce((value, row) => value + row[key], 0);
@@ -80,6 +83,7 @@ function sum(rows: Row[]): Totals {
     scene: { answers: total("scene_answers"), correct: total("scene_correct") },
     game: { answers: total("game_answers"), correct: total("game_correct") },
     listening: { answers: total("listening_answers"), correct: total("listening_correct") },
+    writings: total("writing_texts"),
   };
 }
 
@@ -134,6 +138,7 @@ const ACHIEVEMENTS: { name: string; detail: string; target: number; amount: (row
     amount: (row) =>
       row.conversation_answers + row.topic_answers + row.scene_answers + row.game_answers + row.listening_answers,
   },
+  { name: "Primer texto", detail: "Termina una tarea de Writing", target: 1, amount: (row) => row.writing_texts },
   { name: "Cinco horas", detail: "Practica 5 horas en total", target: 5, amount: (row) => row.seconds / 3600 },
 ];
 

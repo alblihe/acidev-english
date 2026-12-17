@@ -1,0 +1,381 @@
+import type { SceneLevel } from "@/lib/scenes/content";
+
+/**
+ * Writing (D-046): tareas para escribir, con un ejemplo resuelto. El slug se
+ * guarda: no se cambia. El ejemplo no se envía al navegador hasta terminar.
+ */
+
+export type WritingTask = {
+  slug: string;
+  level: SceneLevel;
+  kind: string;
+  title: string;
+  titleEs: string;
+  prompt: string;
+  promptEs: string;
+  /** Lo que tiene que aparecer en el texto: en inglés y en español. */
+  include: [en: string, es: string][];
+  /** Palabras recomendadas. */
+  words: [min: number, max: number];
+  outline: string[];
+  expressions: [en: string, es: string][];
+  model: string;
+  modelNotes: string[];
+};
+
+export const WRITING_TASKS: WritingTask[] = [
+  // ---------- Muy sencilla ----------
+  {
+    slug: "writing-favourite-animal",
+    level: "inicial",
+    kind: "Descripción",
+    title: "My Favourite Animal",
+    titleEs: "Mi animal favorito",
+    prompt: "Write about your favourite animal.",
+    promptEs: "Escribe sobre tu animal favorito.",
+    include: [
+      ["What animal is it?", "Qué animal es"],
+      ["What is it like?", "Cómo es: grande, pequeño, de qué color…"],
+      ["What does it eat or do?", "Qué come o qué hace"],
+    ],
+    words: [10, 30],
+    outline: ["Di qué animal es.", "Di cómo es.", "Di qué come o qué sabe hacer."],
+    expressions: [
+      ["My favourite animal is…", "Mi animal favorito es…"],
+      ["It is big and brown.", "Es grande y marrón."],
+      ["It has got long ears.", "Tiene las orejas largas."],
+      ["It likes… / It can…", "Le gusta… / Sabe…"],
+    ],
+    model:
+      "My favourite animal is the rabbit. It is small and white. It has got long ears. It eats carrots and it can jump very high!",
+    modelNotes: [
+      "Todas las frases empiezan por mayúscula y acaban en punto.",
+      "Con «it» el verbo lleva «s»: it eats, it likes.",
+      "Después de «can», el verbo va sin «s»: it can jump.",
+    ],
+  },
+  {
+    slug: "writing-my-monster",
+    level: "inicial",
+    kind: "Descripción",
+    title: "My Monster",
+    titleEs: "Mi monstruo",
+    prompt: "Imagine a monster. What is it like?",
+    promptEs: "Imagina un monstruo. ¿Cómo es?",
+    include: [
+      ["What colour is it?", "De qué color es"],
+      ["How many eyes and legs has it got?", "Cuántos ojos y patas tiene"],
+      ["What does it like?", "Qué le gusta"],
+    ],
+    words: [10, 30],
+    outline: ["Di cómo es y de qué color.", "Di cuántos ojos y patas tiene.", "Di qué le gusta."],
+    expressions: [
+      ["My monster is…", "Mi monstruo es…"],
+      ["It has got three eyes.", "Tiene tres ojos."],
+      ["It likes pizza.", "Le gusta la pizza."],
+      ["It is funny.", "Es gracioso."],
+    ],
+    model:
+      "My monster is big and green. It has got three eyes and six legs. It likes pizza and music. It is not bad. It is funny!",
+    modelNotes: [
+      "Los colores van sin «s», aunque haya muchos: green eyes.",
+      "Con más de uno se añade «s»: three eyes, six legs.",
+      "«And» une dos cosas: pizza and music.",
+    ],
+  },
+
+  // ---------- A1–A2 ----------
+  {
+    slug: "writing-invitation",
+    level: "a1_a2",
+    kind: "Mensaje",
+    title: "An Invitation",
+    titleEs: "Una invitación",
+    prompt: "You are planning something fun for Saturday. Write a message to invite a friend.",
+    promptEs: "Estás preparando algo divertido para el sábado. Escribe un mensaje para invitar a un amigo o una amiga.",
+    include: [
+      ["Say what you are going to do.", "Qué vais a hacer"],
+      ["Say where and when to meet.", "Dónde y a qué hora quedáis"],
+      ["Ask your friend to bring something.", "Qué tiene que traer"],
+    ],
+    words: [30, 60],
+    outline: [
+      "Saluda y pregunta si está libre.",
+      "Cuenta el plan, el sitio y la hora.",
+      "Pide lo que tiene que traer y despídete.",
+    ],
+    expressions: [
+      ["Are you free on Saturday?", "¿Estás libre el sábado?"],
+      ["I'm going to…", "Voy a…"],
+      ["Let's meet at…", "Quedamos a las… / en…"],
+      ["Can you bring…?", "¿Puedes traer…?"],
+      ["I hope you can come!", "¡Espero que puedas venir!"],
+    ],
+    model:
+      "Hi Tom!\n\nAre you free on Saturday? I'm going to have a picnic in the park with some friends. Let's meet at one o'clock near the lake. Can you bring some fruit or juice? After lunch, we can play football.\n\nI hope you can come!\n\nLucy",
+    modelNotes: [
+      "Para un plan ya decidido se usa «I'm going to…».",
+      "Días con «on» (on Saturday) y horas con «at» (at one o'clock).",
+      "Empieza saludando y acaba despidiéndose, como un mensaje de verdad.",
+    ],
+  },
+  {
+    slug: "writing-great-day",
+    level: "a1_a2",
+    kind: "Relato",
+    title: "A Great Day Out",
+    titleEs: "Un gran día fuera de casa",
+    prompt: "Write about a day out that you enjoyed. It can be real or invented.",
+    promptEs: "Escribe sobre un día fuera de casa que te gustó. Puede ser real o inventado.",
+    include: [
+      ["Where did you go?", "Adónde fuiste"],
+      ["What did you do?", "Qué hiciste"],
+      ["How did you feel?", "Cómo te sentiste"],
+    ],
+    words: [30, 60],
+    outline: [
+      "Di cuándo y adónde fuiste.",
+      "Cuenta dos o tres cosas que hiciste, en orden.",
+      "Acaba diciendo cómo te sentiste.",
+    ],
+    expressions: [
+      ["Last month I went to…", "El mes pasado fui a…"],
+      ["It was sunny.", "Hacía sol."],
+      ["In the afternoon, …", "Por la tarde, …"],
+      ["I was tired but happy.", "Estaba cansado o cansada, pero contento o contenta."],
+    ],
+    model:
+      "Last month I went to the beach with my family. It was sunny, but the water was cold! We played volleyball and had lunch near the sea. In the afternoon, I found a small crab and took a photo of it. I was tired at the end of the day, but I was very happy.",
+    modelNotes: [
+      "Todo va en pasado. Unos verbos llevan «-ed» (played) y otros cambian (went, had, found, took).",
+      "«In the afternoon» ayuda a seguir el orden.",
+      "«But» une dos ideas que contrastan.",
+    ],
+  },
+
+  // ---------- B1 ----------
+  {
+    slug: "writing-email-to-sam",
+    level: "b1",
+    kind: "Correo",
+    title: "An Email to Sam",
+    titleEs: "Un correo para Sam",
+    prompt:
+      "Your English friend Sam writes: “My family is moving to Spain in September! What can I do to make friends? And what will I like most?” Write an email to answer.",
+    promptEs:
+      "Sam, de Inglaterra, te escribe: «¡Mi familia se muda a España en septiembre! ¿Qué puedo hacer para tener amigos? ¿Y qué me gustará más?». Contéstale con un correo.",
+    include: [
+      ["React to Sam's news.", "Tu reacción a la noticia"],
+      ["Give advice about making friends.", "Un consejo para hacer amigos"],
+      ["Say what Sam will like about Spain, and why.", "Qué le gustará de España y por qué"],
+      ["Ask Sam a question.", "Una pregunta para Sam"],
+    ],
+    words: [80, 120],
+    outline: [
+      "Saluda y reacciona a la noticia.",
+      "Un párrafo con tus consejos y sus razones.",
+      "Otro sobre lo que le gustará.",
+      "Haz una pregunta y despídete.",
+    ],
+    expressions: [
+      ["What fantastic news!", "¡Qué noticia tan buena!"],
+      ["If I were you, I'd…", "Yo que tú, …"],
+      ["You should…", "Deberías…"],
+      ["I'm sure you'll love…", "Seguro que te encantará…"],
+      ["Write soon,", "Escríbeme pronto: (para despedirse)"],
+    ],
+    model:
+      "Hi Sam,\n\nWhat fantastic news! I'm really happy that you're coming to live in Spain.\n\nIf I were you, I'd join a sports team or a music group as soon as you arrive, because it's the easiest way to meet people. You should also practise a little Spanish before you come. Don't worry about making mistakes: everybody will help you.\n\nI'm sure you'll love the food and the weather. In summer, people stay out until very late, so the streets are always full of life!\n\nWhich city are you going to live in?\n\nWrite soon,\n\nAlex",
+    modelNotes: [
+      "Contesta a todo lo que pregunta Sam. En un examen cuenta tanto como la gramática.",
+      "Da consejos de dos formas: «If I were you, I'd…» y «You should…».",
+      "Explica los porqués con «because» y «so».",
+      "El tono es cercano, con contracciones (I'm, you'll), porque escribe a un amigo.",
+    ],
+  },
+  {
+    slug: "writing-message-in-a-bottle",
+    level: "b1",
+    kind: "Historia",
+    title: "The Message in the Bottle",
+    titleEs: "El mensaje de la botella",
+    prompt: "Write a story. It must begin with this sentence: “When I opened the bottle, I couldn't believe my eyes.”",
+    promptEs: "Escribe una historia que empiece con esta frase: «Cuando abrí la botella, no me lo podía creer».",
+    include: [
+      ["Begin with the sentence.", "La frase del principio, en inglés"],
+      ["Explain where you found the bottle.", "Dónde encontraste la botella"],
+      ["Say what was inside.", "Qué había dentro"],
+      ["Give the story an ending.", "Un final"],
+    ],
+    words: [80, 120],
+    outline: [
+      "Copia la frase inicial y di qué había dentro.",
+      "Vuelve atrás: dónde estabas y cómo la encontraste.",
+      "Cuenta qué hiciste después.",
+      "Cierra con un final.",
+    ],
+    expressions: [
+      ["I had found it while I was…", "La había encontrado mientras…"],
+      ["so I decided to…", "así que decidí…"],
+      ["Three weeks later, …", "Tres semanas después, …"],
+      ["In the end, …", "Al final, …"],
+    ],
+    model:
+      "When I opened the bottle, I couldn't believe my eyes. There was a letter inside, and it was almost fifty years old!\n\nI had found it while I was walking on the beach with my dog. A boy called Peter had written it when he was on holiday with his parents. He wanted to know who would find it. There was an address at the bottom, so I decided to write to him.\n\nThree weeks later, I received an answer. Peter was now a grandfather, and he still remembered that summer. He was so excited that he invited my family to visit him.",
+    modelNotes: [
+      "Combina tres pasados: «I opened» (lo que pasa), «I was walking» (lo que estaba pasando) y «I had found» (lo que pasó antes).",
+      "«Three weeks later» hace avanzar la historia.",
+      "«So excited that…» une la emoción con su consecuencia.",
+    ],
+  },
+
+  // ---------- B2 o más ----------
+  {
+    slug: "writing-sunday-shops",
+    level: "b2",
+    kind: "Redacción",
+    title: "Should Shops Close on Sundays?",
+    titleEs: "¿Deberían cerrar las tiendas los domingos?",
+    prompt: "Write an essay: “All shops should close on Sundays.” Do you agree?",
+    promptEs: "Escribe una redacción de opinión: «Todas las tiendas deberían cerrar los domingos». ¿Estás de acuerdo?",
+    include: [
+      ["Write about shop workers.", "Las personas que trabajan en tiendas"],
+      ["Write about customers.", "Los clientes"],
+      ["Add an idea of your own.", "Otra idea tuya"],
+      ["Give your opinion, with reasons.", "Tu opinión, con razones"],
+    ],
+    words: [140, 190],
+    outline: [
+      "Introducción: presenta el tema con tus palabras.",
+      "Un párrafo a favor y otro en contra.",
+      "Un párrafo con tu propia idea.",
+      "Conclusión: tu opinión, sin ideas nuevas.",
+    ],
+    expressions: [
+      ["On the one hand, … On the other hand, …", "Por un lado, … Por otro, …"],
+      ["Moreover, …", "Además, …"],
+      ["whereas", "mientras que"],
+      ["A further point to consider is…", "Otro punto a tener en cuenta es…"],
+      ["In conclusion, although…, I believe that…", "En conclusión, aunque…, creo que…"],
+    ],
+    model:
+      "In many countries, shops are open seven days a week, while in others they close on Sundays. Is a weekly day of rest still a good idea?\n\nOn the one hand, closing on Sundays would clearly benefit shop workers. Weekends are when most families and friends can meet, and people who always work on those days often miss out on important moments.\n\nOn the other hand, many customers are too busy to go shopping during the week. For them, Sunday may be the only convenient day. Moreover, some jobs, especially those done by students, depend on weekend opening hours.\n\nA further point to consider is the effect on small businesses. Large chains can easily afford to open every day, whereas a family-run shop cannot. If everyone closed on Sundays, the competition would be fairer.\n\nIn conclusion, although Sunday opening is convenient, I believe that most shops should close. We would soon get used to planning our shopping, and we would all gain a day for something more valuable.",
+    modelNotes: [
+      "Cada párrafo desarrolla una sola idea y la explica con una razón o un ejemplo.",
+      "El tono es formal: sin contracciones y con conectores como «moreover» y «whereas».",
+      "«Would» sirve para hablar de lo que pasaría si la idea se aplicara.",
+      "La conclusión da la opinión sin sacar temas nuevos.",
+    ],
+  },
+  {
+    slug: "writing-review",
+    level: "b2",
+    kind: "Reseña",
+    title: "Worth Your Time",
+    titleEs: "Merece la pena",
+    prompt: "Write a review of a film, book, series or game for an English-language website. Would you recommend it?",
+    promptEs:
+      "Escribe una reseña de una película, un libro, una serie o un juego para una web en inglés. ¿Lo recomendarías?",
+    include: [
+      ["Say what it is about, without giving away the ending.", "De qué trata, sin contar el final"],
+      ["Describe what works well.", "Lo que funciona bien"],
+      ["Mention something that could be better.", "Algo que se podría mejorar"],
+      ["Say who you would recommend it to.", "A quién se lo recomendarías"],
+    ],
+    words: [140, 190],
+    outline: [
+      "Una primera frase que enganche, con el título.",
+      "De qué trata, en dos o tres frases.",
+      "Lo mejor y lo que falla.",
+      "A quién se lo recomiendas.",
+    ],
+    expressions: [
+      ["What I liked most was…", "Lo que más me gustó fue…"],
+      ["It is set in…", "Está ambientado en…"],
+      ["It is not perfect, however.", "Sin embargo, no es perfecto."],
+      ["Despite these flaws, …", "A pesar de estos fallos, …"],
+      ["I would highly recommend it to…", "Se lo recomendaría sin dudar a…"],
+    ],
+    model:
+      "If you are looking for a game that does not make your heart race, “The Clockmaker's Island” could be exactly what you need.\n\nYou play as Nora, a young engineer who arrives on a mysterious island where time has stopped. To bring it back to life, you have to repair dozens of old machines, each of which hides part of the islanders' story.\n\nWhat I liked most was the atmosphere. The hand-drawn landscapes are stunning, and the music changes gently depending on the time of day. The puzzles are also cleverly designed: they make you think without ever becoming frustrating.\n\nIt is not perfect, however. The final part feels rather rushed, as if the designers had run out of time.\n\nDespite this small flaw, I would highly recommend it to anyone who enjoys a good mystery, particularly players who prefer exploring to fighting. It takes about ten hours to finish, and you will probably wish it lasted longer.",
+    modelNotes: [
+      "El juego es inventado, pero la reseña sigue el orden habitual: qué es, lo mejor, lo que falla y a quién se recomienda.",
+      "Usa adjetivos precisos (stunning, rushed) en vez de repetir «good» y «bad».",
+      "«Each of which» une dos frases en una.",
+      "«As if the designers had run out of time» compara con algo que no es real.",
+    ],
+  },
+];
+
+export const FREE_WRITING = "writing-libre";
+
+const FREE_WORDS: Record<SceneLevel, WritingTask["words"]> = {
+  inicial: [10, 40],
+  a1_a2: [30, 80],
+  b1: [60, 150],
+  b2: [100, 250],
+};
+
+/** Texto libre (D-048): el alumno elige de qué escribe. Sin puntos obligatorios ni ejemplo. */
+export function freeWriting(level: SceneLevel): WritingTask {
+  return {
+    slug: FREE_WRITING,
+    level,
+    kind: "Texto libre",
+    title: "Texto libre",
+    titleEs: "Escribe sobre lo que quieras",
+    prompt: "Write about anything you like.",
+    promptEs: "Escribe sobre lo que quieras: algo real o inventado.",
+    include: [],
+    words: FREE_WORDS[level],
+    outline: [
+      "Lo mejor que te ha pasado esta semana.",
+      "Un sitio al que volverías mañana mismo.",
+      "Algo que se te da bien y cómo lo aprendiste.",
+      "Un personaje inventado y un lío en el que se mete.",
+      "Una cosa que cambiarías del mundo, y por qué.",
+    ],
+    expressions: [
+      ["I want to write about…", "Quiero escribir sobre…"],
+      ["First, … Then, …", "Primero, … Después, …"],
+      ["I like it because…", "Me gusta porque…"],
+      ["For me, the best part is…", "Para mí, lo mejor es…"],
+    ],
+    model: "",
+    modelNotes: [],
+  };
+}
+
+/** Una tarea por su slug. El texto libre se adapta al nivel de quien escribe. */
+export function findWritingTask(slug: string, level: SceneLevel = "b1") {
+  if (slug === FREE_WRITING) return freeWriting(level);
+  return WRITING_TASKS.find((task) => task.slug === slug) ?? null;
+}
+
+export type WritingModel = Pick<WritingTask, "model" | "modelNotes">;
+
+/** Para las tareas que piden contar algo concreto. */
+export const POINTS_CHECK = "He contado todo lo que pedía la tarea.";
+
+/** Para repasar antes de enviar. Sirve también a quien no tiene la corrección de Lemon. */
+export const CHECKLIST: Record<SceneLevel, string[]> = {
+  inicial: ["Cada frase empieza por mayúscula y acaba en punto.", "Cada frase tiene su verbo: is, has got, likes…"],
+  a1_a2: [
+    "Los verbos están en su tiempo: si hablo de ayer, en pasado.",
+    "Con he, she o it, el verbo en presente lleva «s».",
+    "«I» va siempre en mayúscula, y los días de la semana también.",
+  ],
+  b1: [
+    "Está dividido en párrafos.",
+    "He unido las ideas con palabras como because, so, but o when.",
+    "Los tiempos de los verbos no saltan sin motivo del pasado al presente.",
+    "He releído las palabras que siempre me hacen dudar.",
+  ],
+  b2: [
+    "Doy razones o ejemplos, no solo opiniones.",
+    "Cada párrafo desarrolla una sola idea.",
+    "El tono es el mismo de principio a fin, formal o cercano.",
+    "He usado conectores variados, sin repetir siempre «but» y «and».",
+    "He cambiado algún «good», «bad» o «very» por una palabra más precisa.",
+  ],
+};

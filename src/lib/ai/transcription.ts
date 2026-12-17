@@ -3,8 +3,9 @@ import "server-only";
 import { hasActiveConsent } from "@/lib/admin/consents";
 import type { Profile } from "@/lib/auth/session";
 import { permissionsFor } from "@/lib/consent";
-import { MAX_MESSAGE_LENGTH, MAX_RECORDING_SECONDS } from "@/lib/conversations/constants";
+import { MAX_RECORDING_SECONDS } from "@/lib/conversations/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { MAX_WRITING_LENGTH } from "@/lib/writing/words";
 import { getUsageSummary, monthlyBudgetUsd } from "./limits";
 import { openaiConnection } from "./openai";
 
@@ -77,7 +78,11 @@ export async function transcribe(profile: Profile, audio: File, reportedSeconds:
     return { ok: false, status: 429, error: "Hoy ya has usado mucho el micrófono. Puedes seguir escribiendo." };
   }
   if (costThisMonth >= monthlyBudgetUsd()) {
-    return { ok: false, status: 429, error: "Lemon ha llegado al límite de uso de este mes. Avisa a quien administra la app." };
+    return {
+      ok: false,
+      status: 429,
+      error: "Lemon ha llegado al límite de uso de este mes. Avisa a quien administra la app.",
+    };
   }
 
   const { apiKey, baseUrl } = openaiConnection();
@@ -119,6 +124,8 @@ export async function transcribe(profile: Profile, audio: File, reportedSeconds:
     });
   if (error) throw new Error(`No se ha podido registrar el uso del micrófono: ${error.message}`);
 
-  if (!text) return { ok: false, status: 422, error: "No te he oído bien. Habla un poco más cerca e inténtalo otra vez." };
-  return { ok: true, text: text.slice(0, MAX_MESSAGE_LENGTH) };
+  if (!text)
+    return { ok: false, status: 422, error: "No te he oído bien. Habla un poco más cerca e inténtalo otra vez." };
+  // Cada pantalla recorta luego a lo suyo; un minuto hablando puede pasar de un mensaje de chat.
+  return { ok: true, text: text.slice(0, MAX_WRITING_LENGTH) };
 }

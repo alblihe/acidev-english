@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
 import { formatDateTime, listConversations } from "@/lib/conversations/queries";
 import { QuickTopicForm } from "./_components/QuickTopicForm";
+import { WorryAlert } from "./admin/_components/WorryAlert";
 import styles from "./page.module.css";
 
 export default function Home({ searchParams }: PageProps<"/">) {
@@ -46,6 +47,7 @@ const MISSIONS: Mission[] = [
   { title: "Practicar un tema", text: "Para clase o un examen", icon: "doc", tone: "lime", href: "/practicar" },
   { title: "Expresiones", text: "Inglés de verdad", icon: "spark", tone: "violet", href: "/expresiones" },
   { title: "Listening", text: "Escucha y responde", icon: "play", tone: "cyan", href: "/listening" },
+  { title: "Writing", text: "Escribe y mejora", icon: "edit", tone: "violet", href: "/writing" },
   { title: "Canciones", text: "Aprende con ritmo", icon: "headphones", tone: "orange", href: "/canciones" },
   { title: "Juegos", text: "Retos de 5 minutos", icon: "game", tone: "lime", href: "/juegos" },
 ];
@@ -69,6 +71,8 @@ async function Welcome() {
         title={`¡Hola, ${profile.username}!`}
         image={profile.avatar ? <Avatar id={profile.avatar} size={64} /> : undefined}
       />
+
+      {profile.role === "admin" && <WorryAlert />}
 
       <section className={styles.hero} aria-labelledby="aprender">
         <div className={styles.heroCopy}>

@@ -36,6 +36,24 @@ function exercises(size) {
   };
 }
 
+/** Corrección de un texto: cita la primera palabra del alumno y otra que no está, que la app debe descartar. */
+function correction(body) {
+  const text = body.input.at(-1).content.split("\n\n").slice(1).join("\n\n");
+  const first = text.split(/\s+/)[0];
+  const points = body.text.format.schema.properties.covered?.minItems ?? 0;
+  return {
+    worry: text.includes("hit me"),
+    good: ["Has usado bien «it has got»."],
+    covered: Array.from({ length: text.includes("formato") ? 0 : points }, (_, i) => i > 0),
+    improvements: [
+      { original: first, better: `${first} (better)`, why: "Regla de prueba." },
+      { original: "palabras que no están", better: "invented", why: "Esto no debe verse." },
+    ],
+    rewrite: `Corrected: ${text}`,
+    note: text.includes("Calle") ? "Mejor quita la dirección." : "",
+  };
+}
+
 function structured(response, body) {
   const input = body.input.at(-1)?.content ?? "";
   if (input.includes("averia")) {
@@ -45,7 +63,7 @@ function structured(response, body) {
   response.setHeader("Content-Type", "application/json");
   const content = input.includes("negativa")
     ? [{ type: "refusal", refusal: "Sorry, I can't help with that." }]
-    : [{ type: "output_text", text: JSON.stringify(exercises(body.text.format.schema.properties.items.minItems)) }];
+    : [{ type: "output_text", text: JSON.stringify(body.text.format.name === "writing_correction" ? correction(body) : exercises(body.text.format.schema.properties.items.minItems)) }];
   response.end(
     JSON.stringify({
       status: "completed",

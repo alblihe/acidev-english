@@ -243,7 +243,7 @@ test("la ficha enseña el texto aceptado de cada permiso y el actual si ha cambi
   await expect(ai).toHaveAccessibleName(/^Ocultar texto/);
   await expect(permissions).toContainText("Texto aceptado (2026-12-v4)");
   await expect(permissions).toContainText("Autorizo que el tema, el tramo de edad y los últimos mensajes");
-  await expect(permissions).toContainText("Texto actual (2026-12-v6)");
+  await expect(permissions).toContainText("Texto actual (2026-12-v7)");
 
   // Una versión desconocida lo dice y enseña el actual.
   await permissions.getByRole("button", { name: "Ver texto del permiso 4. Micrófono" }).click();

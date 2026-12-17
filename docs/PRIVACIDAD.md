@@ -21,7 +21,7 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 - La base de datos no deja crear la cuenta de un menor de 14 años sin ese registro.
 - **Si algún día la usan otras familias:** cada familia necesitará su propio tutor que dé el consentimiento. Además, habrá que revisar este documento, el texto del consentimiento y la base legal antes de abrir el acceso.
 
-### Texto del consentimiento, versión `2026-12-v6` (actual)
+### Texto del consentimiento, versión `2026-12-v7` (actual)
 
 Cada permiso tiene su casilla, sin marcar de partida (D-026). Está en `src/lib/consent.ts`.
 
@@ -34,7 +34,7 @@ Cada permiso tiene su casilla, sin marcar de partida (D-026). Está en `src/lib/
 >
 > **2. Voz natural de Lemon.** Autorizo que los mensajes de Lemon que el alumno quiera escuchar se envíen a Microsoft para convertirlos en voz, en la Unión Europea. Pueden repetir algo que haya escrito el alumno. Microsoft indica que no guarda el texto ni el audio. Sin este permiso se usa la voz del dispositivo.
 >
-> **3. Respuestas con inteligencia artificial.** Autorizo que el tema, el tramo de edad, el nivel de inglés y los objetivos de aprendizaje que haya elegido y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda y prepare ejercicios, también sobre los temas que el alumno pida practicar. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas y ejercicios de ejemplo.
+> **3. Respuestas con inteligencia artificial.** Autorizo que el tema, el tramo de edad, el nivel de inglés y los objetivos de aprendizaje que haya elegido y los últimos mensajes de la conversación se envíen a OpenAI para que Lemon responda y prepare ejercicios, también sobre los temas que el alumno pida practicar. También los textos que el alumno escriba en Writing, para corregirlos, y los fragmentos en inglés que traiga, para explicárselos. Esos textos y sus correcciones se guardan en su cuenta: el alumno puede borrarlos y quien administra la app puede leerlos, como tutor. No se envía el nombre de usuario. OpenAI puede tratarlos fuera de la Unión Europea, también en Estados Unidos, y conservarlos hasta 30 días para detectar abusos. Indica que no los usa para entrenar sus modelos, salvo que se le autorice. La inteligencia artificial puede equivocarse. Sin este permiso, Lemon solo da respuestas y ejercicios de ejemplo, y los textos de Writing ni se corrigen ni se guardan.
 >
 > **4. Micrófono.** Autorizo que la voz del alumno se grabe cuando pulse el micrófono y se envíe a OpenAI para pasarla a texto, también fuera de la Unión Europea. Acidev English no guarda la grabación, solo el texto que el alumno envíe. OpenAI indica que tampoco la guarda. Sin este permiso, el alumno puede escribir.
 >
@@ -43,13 +43,14 @@ Cada permiso tiene su casilla, sin marcar de partida (D-026). Está en `src/lib/
 > Declaro que soy madre, padre o tutor legal de este alumno.
 
 - **Introducción para 14 a 17 años:** «Con 14 años o más, el alumno puede usar su cuenta sin tu permiso. Para que Lemon responda con inteligencia artificial y para usar el micrófono, OpenAI exige además el de su madre, padre o tutor. Los dos son opcionales.»
-- **Retirar el permiso 2, el 3 o el 4:** se aplica en la siguiente petición. Sin el 3, Lemon vuelve a las respuestas y los retos de ejemplo; sin el 4, desaparece el botón «Hablar».
+- **Retirar el permiso 2, el 3 o el 4:** se aplica en la siguiente petición. Sin el 3, Lemon vuelve a las respuestas y los retos de ejemplo, y Writing deja de corregir y guardar textos (los ya guardados siguen hasta que se borren); sin el 4, desaparece el botón «Hablar».
 - **Retirar el permiso 1:** retira también los demás y desactiva la cuenta. No se puede reactivar sin volver a darlo.
 
-### Versiones `2026-12-v5`, `2026-12-v4`, `2026-12-v3` y `2026-12-v2` (anteriores)
+### Versiones `2026-12-v6`, `2026-12-v5`, `2026-12-v4`, `2026-12-v3` y `2026-12-v2` (anteriores)
 
 La ficha de cada alumno enseña el texto exacto que se aceptó (D-034).
 
+- **v6:** igual que la v7, pero el permiso 3 no mencionaba los textos de Writing ni los fragmentos. Con un permiso 3 de la v6 todo lo demás funciona igual, pero **Writing no envía, no corrige y no guarda el texto** hasta que el tutor lo vuelva a dar (D-046).
 - **v5:** igual que la v6, pero el permiso 3 no mencionaba los ejercicios. Con un permiso 3 de la v5, Lemon responde con el nivel y los objetivos, pero **los retos son de ejemplo y no se puede practicar un tema** hasta que el tutor lo vuelva a dar (D-035).
 - **v4:** igual que la v5, pero el permiso 3 no mencionaba el nivel ni los objetivos. Con un permiso 3 de la v4 o anterior, Lemon sigue respondiendo, pero **no se envían a OpenAI el nivel, los objetivos ni la ayuda en español** hasta que el tutor lo vuelva a dar (D-032). La ficha del alumno lo avisa.
 - **v3:** sin el permiso 4. **v2:** sin el 3 ni el 4.
@@ -85,6 +86,7 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 | Avatar: el número de un dibujo de la app, o nada | `profiles.avatar` | Personalizar la cuenta (D-039). No se guarda qué representa, no se usa para nada más y no se envía a la IA |
 | Segundos grabados con el micrófono: fecha, modelo, segundos y coste, sin el audio ni el texto | `transcription_usage` | Límite diario del micrófono y presupuesto |
 | Rondas de retos: de qué conversación, tema, escena, nivel, juego, canción o audio, los retos, la opción elegida y los aciertos | `exercise_sets`, `exercise_items` | Practicar y ver el progreso (D-035). Las de una conversación se borran con ella; las demás, con la cuenta |
+| Tareas de Writing: cuál, fecha y número de palabras. Si la corrige Lemon, también el texto, la corrección y el tema de un texto libre | `writings` | Ver y mejorar los textos (D-046). El alumno puede borrar el texto y la corrección; se borra entero con la cuenta |
 | Progreso por día: tiempo practicado, mensajes, retos contestados y acertados, rondas y puntos, sin textos | `practice_days` | «Mi progreso» (D-037). No cambia al borrar una conversación; se borra con la cuenta |
 | Objetivo semanal (de 1 a 7 días) y semanas cumplidas | `profiles`, `practice_weeks` | Objetivo y logros (D-038). Los logros se calculan, no se guardan. Se borra con la cuenta |
 
@@ -99,6 +101,7 @@ Comprobado en la documentación y los contratos oficiales de OpenAI el 2026-12-1
 - **Quién:** adultos, el administrador y los menores con el permiso 3. El resto recibe respuestas de ejemplo, y no se envía nada.
 - **Qué recibe:** el tema, el tramo de edad, el nivel de inglés, los objetivos y la ayuda en español elegidos (D-032; en menores, solo con el permiso 3 de la v5 o posterior), las instrucciones de Lemon y los últimos 40 mensajes de la conversación. Nunca el nombre de usuario.
 - **Retos (D-035):** para preparar los retos de una conversación recibe el tema, el tramo de edad, el nivel de inglés y los últimos 40 mensajes. Para practicar un tema, el tema que escribe el alumno (150 caracteres como mucho), su tramo de edad, su nivel y, si ya había practicado ese tema, las frases de los retos de las 2 últimas rondas, para no repetirlas. En menores, solo con el permiso 3 de la v6; si no, los retos son de ejemplo y no se envía nada.
+- **Writing (D-046):** para corregir un texto recibe el texto, la tarea (que lleva su nivel), el tramo de edad, si ha dictado algo y, en un texto libre, el tema que haya puesto. Antes de enviarlo, la pantalla recuerda no escribir datos personales. En menores, solo con el permiso 3 de la v7.
 - **Identificador de seguridad:** un resumen SHA-256 del identificador interno de la cuenta, que no permite saber quién es. OpenAI lo pide para detectar abusos sin bloquear la app entera.
 - **Papel de OpenAI:** encargado del tratamiento. Su acuerdo de tratamiento de datos se acepta al usar la API y forma parte del contrato. Para el Espacio Económico Europeo, la otra parte es OpenAI Ireland Ltd.
 - **Dónde:** fuera de la UE, también en Estados Unidos. La transferencia se ampara en las cláusulas contractuales tipo de la Comisión Europea (2021), incluidas en ese acuerdo. El procesamiento en Europa solo está disponible para organizaciones que apruebe su equipo de ventas.
@@ -115,6 +118,7 @@ Comprobado en la documentación oficial de OpenAI el 2026-12-11.
 - **Quién:** adultos, el administrador y los menores con el permiso 4. Sin él, el botón «Hablar» no aparece y el servidor rechaza la grabación.
 - **Qué recibe:** solo la grabación, de un minuto como máximo, y una pista fija («un alumno hispanohablante que practica inglés»). Ni el nombre de usuario ni la conversación.
 - **Qué guarda la app:** nada del audio. Llega en la petición, se envía a OpenAI y se descarta. El texto vuelve al cuadro de mensaje y solo se guarda si el alumno lo envía, como cualquier mensaje.
+- **En Writing** (D-048): el mismo micrófono, con el mismo permiso y límite. El texto vuelve al cuadro para revisarlo y sigue las reglas de los textos de Writing. Con el permiso 4 pero sin el 3 de la v7, se puede dictar, pero el texto no se corrige ni se guarda.
 - **Al interpretar un personaje** (D-042) **o repetir un verso** (D-044): el mismo micrófono, con el mismo permiso y límite. El texto se compara con el guion en el navegador y no se guarda nunca.
 - **Qué guarda OpenAI:** según su tabla de controles de datos, el servicio de transcripción no conserva nada, ni siquiera en los registros de vigilancia de abusos, y no entrena con ello.
 - **Dónde y contrato:** los mismos que las respuestas de Lemon: fuera de la UE, con el acuerdo de tratamiento de datos y las cláusulas contractuales tipo.
@@ -137,7 +141,7 @@ Comprobado en la documentación oficial de OpenAI el 2026-12-11.
 ## Quién ve qué
 
 - **Cada alumno:** su propio perfil, sus conversaciones, sus retos y sus cifras de uso. Con su sesión no puede leer la respuesta correcta de un reto antes de contestarlo: la comprueba el servidor.
-- **El administrador:** todos los perfiles, los consentimientos, los resultados de los retos, el progreso y las cifras de uso. Como tutor, **también lee las conversaciones de todos los alumnos**, sin poder cambiarlas (D-019). Cada alumno ve un aviso, y las conversaciones anteriores a ese aviso siguen siendo privadas.
+- **El administrador:** todos los perfiles, los consentimientos, los resultados de los retos, el progreso y las cifras de uso. Como tutor, **también lee las conversaciones de todos los alumnos**, sin poder cambiarlas (D-019), **y los textos de Writing que corrige Lemon** (D-046). La pantalla lo avisa antes de escribir. Si Lemon cree que un texto cuenta algo que preocupa, el administrador ve un aviso; el alumno lo sabe y puede borrar el texto, y con él el aviso (D-047). Cada alumno ve un aviso, y las conversaciones anteriores a ese aviso siguen siendo privadas.
 - **Sin sesión:** nada.
 - Las reglas están en la base de datos (RLS) y se comprueban con `npm run test:rls`.
 

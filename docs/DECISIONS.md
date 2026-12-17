@@ -575,3 +575,39 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Voz:** la natural, con una distinta por personaje, o la del dispositivo. Mismas reglas y límites que en D-040. Sin IA ni gasto de respuestas.
 - **Progreso:** columnas propias en `practice_days` y función `record_listening`, que solo ejecuta el servidor. Cada audio suma una vez al día.
 - **Menú:** en el lateral; en el móvil, desde Inicio.
+
+## D-046 · Writing: escribe y mejora
+
+**Fecha:** 2026-12-17 · **Estado:** aceptada. Ocho tareas, dos por nivel
+
+- **Tarea:** qué escribir, qué incluir, palabras recomendadas, un esquema y expresiones útiles. De 10 a 30 palabras en el primer nivel, de 30 a 60 en A1–A2, de 80 a 120 en B1 y de 140 a 190 en B2 o más. Se acepta desde la mitad del mínimo hasta vez y media el máximo.
+- **Lemon corrige:** lo que está bien, si están los puntos que pedía la tarea, unas pocas mejoras con su regla (2, 3, 4 o 5 según el nivel) y el texto corregido, sin cambiar las ideas ni el nivel. **Sin nota:** la IA no es fiable como examinadora y una nota desanima. Gasta una respuesta; si la corrección llega mal, no cuenta.
+- **Si el alumno cuenta algo que preocupa** (le pegan, está en peligro…), Lemon no corrige nada: le responde con cariño, le pide que hable hoy con una persona adulta de confianza y le recuerda el 112.
+- **Probado con la IA real** el 2026-12-17, con 13 textos inventados: de 2 a 6 segundos y unos 0,0002 $ por corrección.
+- **Comprobación:** una mejora solo se enseña si cita palabras que están de verdad en el texto, y un elogio, si no cita algo que después se corrige. Se avisa de que Lemon puede equivocarse.
+- **Sin el permiso o sin IA:** lista de repaso y ejemplo resuelto. El texto no sale del navegador; solo se anota la tarea y el número de palabras.
+- **El ejemplo resuelto** no se enseña hasta terminar, para no copiarlo.
+- **Permiso 3, versión `2026-12-v7`** (texto aprobado el 2026-12-17): añade corregir los textos y guardarlos, y explicar los fragmentos que traiga el alumno («Trae un fragmento», todavía sin hacer), para que el tutor acepte una sola vez. Con la v6 todo lo anterior sigue igual.
+- **Quién lo lee:** el alumno y su tutor, desde la ficha. Se avisa antes de escribir.
+- **Borrar:** se eliminan el texto y la corrección. Queda que se hizo la tarea, sin contenido, para no volver a sumar puntos.
+- **Puntos:** 20 por texto, una vez al día por tarea, en una columna propia de `practice_days`. Logro nuevo: «Primer texto».
+- **Menú:** en el lateral; en el móvil, desde Inicio.
+
+## D-047 · Aviso al tutor de un texto que preocupa
+
+**Fecha:** 2026-12-17 · **Estado:** aceptada
+
+- **Qué es:** si Lemon detecta en un texto de Writing algo real que preocupa (D-046), el administrador ve un aviso en Inicio y en el panel hasta que lo marca como leído. En la lista no se enseña el texto, solo de quién es.
+- **El alumno lo sabe:** al momento se le dice que habrá un aviso y que puede borrar el texto, con lo que el aviso desaparece. Es a propósito: el problema podría estar en casa, y quien lo cuenta tiene que poder decidir. Por eso a los menores se les enseña también el 116 111 (Teléfono ANAR), gratuito y confidencial.
+- **No es un sistema de vigilancia ni de emergencias:** Lemon puede no darse cuenta o equivocarse, y la pantalla lo dice. No se envían correos ni mensajes.
+- **Solo Writing.** En las conversaciones, Lemon responde a estas situaciones como hasta ahora, sin aviso.
+- **Datos:** la marca sale de la corrección guardada; se añade solo la fecha en que se leyó.
+
+## D-048 · Writing: dictar y texto libre
+
+**Fecha:** 2026-12-17 · **Estado:** aceptada
+
+- **Dictar:** el mismo botón «Hablar» de las conversaciones (D-031), con el permiso 4 y los 10 minutos diarios. Va de minuto en minuto y cada grabación se añade al final. El alumno revisa el texto antes de terminar: no se envía solo. En el móvil evita teclear y en todos sirve para practicar hablando.
+- **Corrección de lo dictado:** Lemon sabe que se ha dictado y no señala ortografía, mayúsculas ni puntuación, que las pone la transcripción.
+- **Límites conocidos:** la transcripción puede arreglar por su cuenta algún error al hablar, no se valora la pronunciación y, de vez en cuando, Lemon señala como error una palabra mal transcrita (una de cinco en la prueba con la IA real). Por eso se pide revisar el texto antes.
+- **Texto libre:** de lo que quiera, con un tema opcional, ideas para empezar y una longitud amplia según el nivel del perfil. Sin puntos obligatorios ni ejemplo resuelto. Suma una vez al día, como las tareas.

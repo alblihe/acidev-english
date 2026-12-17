@@ -334,6 +334,24 @@ try {
   check("un audio suma una vez al día", heardDay?.listening_answers === 4 && heardDay.listening_correct === 3 && heardDay.points === 117);
   const { error: listeningByUser } = await kidClient.rpc("record_listening", listening);
   check("un alumno no puede guardar audios por su cuenta", Boolean(listeningByUser));
+  // Writing (D-046): el texto lo leen su dueño y el administrador, y solo escribe el servidor.
+  const text = { p_user_id: kid.id, p_task: "writing-prueba", p_words: 12, p_body: "My dog", p_correction: {} };
+  const { data: textId } = await admin.rpc("record_writing", text);
+  await admin.rpc("record_writing", text);
+  const { data: textDay } = await admin.from("practice_days").select("writing_texts, points").eq("user_id", kid.id).single();
+  check("un texto suma una vez al día", textDay?.writing_texts === 1 && textDay.points === 137);
+  const { data: ownTexts } = await kidClient.from("writings").select("body");
+  const { data: otherTexts } = await teenClient.from("writings").select("body");
+  const { data: adminTexts } = await adminClient.from("writings").select("body").eq("user_id", kid.id);
+  const { data: anonTexts } = await anon.from("writings").select("body");
+  check(
+    "un texto lo leen su dueño y el administrador, y nadie más",
+    ownTexts?.length === 2 && adminTexts?.length === 2 && otherTexts?.length === 0 && (anonTexts ?? []).length === 0,
+  );
+  const { error: textByUser } = await kidClient.rpc("record_writing", text);
+  const { error: editByUser } = await kidClient.from("writings").update({ body: "x" }).eq("id", textId);
+  const { error: deleteByUser } = await kidClient.from("writings").delete().eq("id", textId);
+  check("un alumno no puede guardar ni cambiar textos sin pasar por el servidor", Boolean(textByUser && editByUser && deleteByUser));
   const { error: sceneMismatch } = await admin.from("exercise_sets").insert({ ...roundRow, scene: "prueba" });
   check("una ronda de tema no puede llevar escena", Boolean(sceneMismatch));
   const { error: repeatByUser } = await kidClient.rpc("is_repeated_scene", { p_set_id: round?.id, p_position: 1 });

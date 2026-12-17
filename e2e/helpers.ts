@@ -29,6 +29,8 @@ export async function createTestStudent(
     ageBand?: "6_9" | "10_13" | "14_17" | "18_mas";
     /** Por defecto ya ha completado el perfil inicial, para no pasar por él en cada prueba. */
     onboarded?: boolean;
+    /** Versión del permiso 1. */
+    consentVersion?: string;
   } = {},
 ): Promise<TestAccount> {
   const username = `prueba_e2e_${randomBytes(3).toString("hex")}`;
@@ -48,7 +50,7 @@ export async function createTestStudent(
     p_role: "alumno",
     p_age_band: options.ageBand === "6_9" ? "6_9" : options.guardianId ? "10_13" : (options.ageBand ?? "14_17"),
     p_granted_by: options.guardianId,
-    p_consent_text_version: options.guardianId && "prueba",
+    p_consent_text_version: options.guardianId && (options.consentVersion ?? "prueba"),
   });
   if (rpcError) throw rpcError;
 

@@ -101,7 +101,7 @@ test("el progreso suma mensajes, retos y tiempo, y no baja al borrar la conversa
   await expect(panel).toContainText("Temas: 75 %");
   await expect(panel).toContainText("1 de 3 días esta semana · 0 semanas cumplidas en total");
   // Borrar la conversación tampoco ha quitado su logro.
-  await expect(panel).toContainText("3 de 8: Primera conversación · Primera ronda · Ronda perfecta");
+  await expect(panel).toContainText("3 de 9: Primera conversación · Primera ronda · Ronda perfecta");
 });
 
 test("el objetivo semanal se cambia y las semanas cumplidas y los logros no se pierden", async ({ page }) => {
@@ -123,7 +123,7 @@ test("el objetivo semanal se cambia y las semanas cumplidas y los logros no se p
   const badges = page.getByRole("region", { name: "Tus logros" });
   await expect(goal).toContainText("Esta semana: 1 de 3 días");
   await expect(goal).toContainText("0 semanas cumplidas en total");
-  await expect(badges).toContainText("2 de 8 conseguidos");
+  await expect(badges).toContainText("2 de 9 conseguidos");
   await expect(badges.getByRole("listitem").filter({ hasText: "Cien mensajes" })).toContainText("Conseguido el");
   await expect(badges.getByRole("listitem").filter({ hasText: "Cien retos" })).toContainText("Llevas 12 de 100");
 
@@ -144,7 +144,7 @@ test("el objetivo semanal se cambia y las semanas cumplidas y los logros no se p
   await change("5");
   await expect(goal).toContainText("Esta semana: 1 de 5 días");
   await expect(goal).toContainText("1 semana cumplida en total");
-  await expect(badges).toContainText("3 de 8 conseguidos");
+  await expect(badges).toContainText("3 de 9 conseguidos");
   if (process.env.CAPTURAS) {
     await goal.getByText("Cambiar mi objetivo").click();
     await page.screenshot({ path: `${process.env.CAPTURAS}/43-objetivo-logros.png`, fullPage: true });

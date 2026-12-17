@@ -7,7 +7,8 @@ import { Icon } from "@/components/Icon";
 import { ageBandLabel, needsGuardianConsent } from "@/lib/accounts";
 import { listStudents } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth/session";
-import { AI_EXERCISE_VERSIONS, CURRENT_ACCOUNT_VERSIONS } from "@/lib/consent";
+import { AI_WRITING_VERSIONS, CURRENT_ACCOUNT_VERSIONS } from "@/lib/consent";
+import { WorryAlert } from "./_components/WorryAlert";
 import styles from "./admin.module.css";
 
 export const metadata: Metadata = { title: "Administración" };
@@ -49,8 +50,8 @@ async function AdminContent({ searchParams }: Pick<PageProps<"/admin">, "searchP
           </Link>
         </div>
       </div>
+      <WorryAlert />
       <AccountList />
-
     </>
   );
 }
@@ -63,7 +64,7 @@ function pendingTasks(student: Student) {
   if (needsGuardianConsent(student.age_band) && !CURRENT_ACCOUNT_VERSIONS.includes(student.consentVersion ?? "")) {
     tasks.push(student.consentVersion ? "Falta aceptar el texto nuevo" : "Falta el consentimiento");
   }
-  if (student.aiConsentVersion && !AI_EXERCISE_VERSIONS.includes(student.aiConsentVersion)) {
+  if (student.aiConsentVersion && !AI_WRITING_VERSIONS.includes(student.aiConsentVersion)) {
     tasks.push("Permiso 3 con texto anterior");
   }
   if (!student.onboarded_at) tasks.push("Perfil inicial sin hacer");

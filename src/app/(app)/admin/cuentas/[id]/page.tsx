@@ -12,6 +12,7 @@ import {
   acceptedConsentText,
   AI_EXERCISE_VERSIONS,
   AI_PROFILE_VERSIONS,
+  AI_WRITING_VERSIONS,
   CONSENT_PERMISSIONS,
   CONSENT_RIGHTS,
   CONSENT_VERSION,
@@ -116,7 +117,8 @@ async function Account({
   const purposes = permissionsFor(student.age_band);
   // Un permiso 1 antiguo se vuelve a pedir con el texto nuevo.
   const aiVersion = aiConsent?.consent_text_version ?? "";
-  const aiIsCurrent = AI_EXERCISE_VERSIONS.includes(aiVersion);
+  const aiIsCurrent = AI_WRITING_VERSIONS.includes(aiVersion);
+  const aiHasExercises = AI_EXERCISE_VERSIONS.includes(aiVersion);
   const aiHasProfile = AI_PROFILE_VERSIONS.includes(aiVersion);
   const missing = purposes.filter((purpose) =>
     purpose === "cuenta" ? !accountIsCurrent : purpose === "ia" ? !aiIsCurrent : !consents[purpose],
@@ -166,6 +168,10 @@ async function Account({
             <Icon name="chat" size={18} />
             Ver conversaciones
           </Link>
+          <Link href={`/admin/cuentas/${student.id}/textos`} className="button button-secondary button-small">
+            <Icon name="edit" size={18} />
+            Ver textos
+          </Link>
         </div>
       </div>
 
@@ -198,7 +204,9 @@ async function Account({
           )}
           {aiConsent && !aiIsCurrent && (
             <p className={styles.spaced}>
-              {aiHasProfile
+              {aiHasExercises
+                ? "El permiso 3 es de un texto anterior. Todo sigue funcionando igual, pero Lemon no puede corregir sus textos de Writing. Para que los corrija, vuelve a darlo con el texto nuevo."
+                : aiHasProfile
                 ? "El permiso 3 es de un texto anterior. Lemon sigue respondiendo según su nivel y sus objetivos, pero los ejercicios son de ejemplo y no puede practicar un tema. Para que los prepare Lemon, vuelve a darlo con el texto nuevo."
                 : "El permiso 3 es de un texto anterior. Lemon sigue respondiendo, pero sin tener en cuenta su nivel ni sus objetivos, y los ejercicios son de ejemplo. Para que los use, vuelve a darlo con el texto nuevo."}
             </p>
@@ -278,6 +286,8 @@ async function Account({
           </dd>
           <dt>Retos este mes</dt>
           <dd>{plural(month.rounds, "ronda completada", "rondas completadas")}</dd>
+          <dt>Writing este mes</dt>
+          <dd>{plural(month.writings, "texto escrito", "textos escritos")}</dd>
           <dt>Aciertos este mes</dt>
           <dd>
             Conversaciones: {percentage(month.conversation)} · Temas: {percentage(month.topic)} · Escenas:{" "}

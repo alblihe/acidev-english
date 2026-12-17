@@ -143,7 +143,11 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
               <li>2 puntos por cada mensaje que escribes a Lemon.</li>
               <li>5 puntos por contestar un reto, aunque falles.</li>
               <li>5 puntos más si lo aciertas.</li>
-              <li>Los retos de una escena o de un nivel suman una vez al día: repetirlos es para repasar.</li>
+              <li>20 puntos por un texto de Writing.</li>
+              <li>
+                Las actividades escritas en la app (escenas, niveles, juegos, canciones, Listening y Writing) suman una vez al
+                día cada una: repetirlas es para repasar.
+              </li>
             </ul>
             <p>Los puntos nunca bajan, aunque estés días sin practicar o borres una conversación.</p>
           </details>
@@ -152,7 +156,10 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
         <div className={styles.side}>
           <section className={styles.card} aria-labelledby="retos">
             <h2 id="retos">Tus retos de {period.text}</h2>
-            <p className={styles.muted}>{plural(current.rounds, "ronda completada", "rondas completadas")}</p>
+            <p className={styles.muted}>
+              {plural(current.rounds, "ronda completada", "rondas completadas")}
+              {current.writings > 0 && ` · ${plural(current.writings, "texto escrito", "textos escritos")}`}
+            </p>
             <ul className={styles.results}>
               {results.map(({ label, score }) => (
                 <li key={label}>

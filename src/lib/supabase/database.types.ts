@@ -183,14 +183,14 @@ isOneToOne: false
                   ]
                 },"practice_days": {
                   Row: {
-                    "conversation_answers": number,"conversation_correct": number,"day": string,"game_answers": number,"game_correct": number,"listening_answers": number,"listening_correct": number,"messages": number,"perfect_rounds": number,"points": number,"rounds": number,"scene_answers": number,"scene_correct": number,"seconds": number,"timed_until": string | null,"topic_answers": number,"topic_correct": number,"user_id": string
+                    "conversation_answers": number,"conversation_correct": number,"day": string,"game_answers": number,"game_correct": number,"listening_answers": number,"listening_correct": number,"messages": number,"perfect_rounds": number,"points": number,"rounds": number,"scene_answers": number,"scene_correct": number,"seconds": number,"timed_until": string | null,"topic_answers": number,"topic_correct": number,"user_id": string,"writing_texts": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "conversation_answers"?: number,"conversation_correct"?: number,"day": string,"game_answers"?: number,"game_correct"?: number,"listening_answers"?: number,"listening_correct"?: number,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id": string
+                    "conversation_answers"?: number,"conversation_correct"?: number,"day": string,"game_answers"?: number,"game_correct"?: number,"listening_answers"?: number,"listening_correct"?: number,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id": string,"writing_texts"?: number
                   }
                   Update: {
-                    "conversation_answers"?: number,"conversation_correct"?: number,"day"?: string,"game_answers"?: number,"game_correct"?: number,"listening_answers"?: number,"listening_correct"?: number,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id"?: string
+                    "conversation_answers"?: number,"conversation_correct"?: number,"day"?: string,"game_answers"?: number,"game_correct"?: number,"listening_answers"?: number,"listening_correct"?: number,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id"?: string,"writing_texts"?: number
                   }
                   Relationships: [
                     {
@@ -275,6 +275,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"writings": {
+                  Row: {
+                    "body": string | null,"correction": Json | null,"created_at": string,"id": string,"task": string,"topic": string | null,"user_id": string,"words": number,"worry": boolean,"worry_seen_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"correction"?: Json | null,"created_at"?: string,"id"?: string,"task": string,"topic"?: string | null,"user_id": string,"words": number,"worry"?: never,"worry_seen_at"?: string | null
+                  }
+                  Update: {
+                    "body"?: string | null,"correction"?: Json | null,"created_at"?: string,"id"?: string,"task"?: string,"topic"?: string | null,"user_id"?: string,"words"?: number,"worry"?: never,"worry_seen_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "writings_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -311,6 +331,9 @@ isOneToOne: false
                            },
 "record_practice_time":
 { Args: { "p_seconds": number,"p_user_id": string }; Returns: undefined
+                           },
+"record_writing":
+{ Args: { "p_body"?: string,"p_correction"?: Json,"p_task": string,"p_topic"?: string,"p_user_id": string,"p_words": number }; Returns: string
                            },
 "set_weekly_goal":
 { Args: { "p_goal": number,"p_user_id": string }; Returns: undefined

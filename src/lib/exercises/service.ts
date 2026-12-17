@@ -51,16 +51,21 @@ const MAX_OUTPUT_TOKENS: Record<RoundSize, number> = { 4: 2400, 8: 4400 };
  * «ia»: Lemon prepara los retos. «demo»: retos fijos de ejemplo.
  * Un menor necesita el permiso 3 con el texto que menciona los ejercicios.
  */
-export async function exerciseMode(profile: Profile): Promise<"ia" | "demo"> {
+export function exerciseMode(profile: Profile) {
+  return aiMode(profile, AI_EXERCISE_VERSIONS);
+}
+
+/** «ia» si hay una IA conectada y, en un menor, su permiso 3 es de una de estas versiones. */
+export async function aiMode(profile: Profile, versions: string[]): Promise<"ia" | "demo"> {
   if ((process.env.AI_PROVIDER?.trim() || "demo") !== "openai") return "demo";
   if (!permissionsFor(profile.age_band).includes("ia")) return "ia";
   const consents = await getActiveConsents(profile.id);
-  return consents.some((consent) => consent.purpose === "ia" && AI_EXERCISE_VERSIONS.includes(consent.consent_text_version))
+  return consents.some((consent) => consent.purpose === "ia" && versions.includes(consent.consent_text_version))
     ? "ia"
     : "demo";
 }
 
-async function checkRoundLimits(profile: Profile, replies: number, usesAi: boolean): Promise<string | null> {
+export async function checkRoundLimits(profile: Profile, replies: number, usesAi: boolean): Promise<string | null> {
   const { repliesToday, costThisMonth } = await getUsageSummary(profile.id);
   const limit = dailyReplyLimit(profile);
   if (repliesToday + replies > limit) {
