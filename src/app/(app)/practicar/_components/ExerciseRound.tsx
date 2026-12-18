@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState, type RefObject } from "react";
 
 import { Icon } from "@/components/Icon";
@@ -61,7 +60,6 @@ export function ExerciseRound({ round }: { round: RoundView }) {
   const [showHint, setShowHint] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const router = useRouter();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
@@ -120,8 +118,6 @@ export function ExerciseRound({ round }: { round: RoundView }) {
     setChoice(null);
     setShowHint(false);
     setIndex(index + 1);
-    // Sin esto, al volver atrás desde otra ronda se vería esta sin contestar.
-    if (index + 1 === items.length) router.refresh();
   }
 
   const correct = result && result.chosenIndex === result.correctIndex;

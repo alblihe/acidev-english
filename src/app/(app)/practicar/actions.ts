@@ -1,5 +1,6 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -52,5 +53,9 @@ export async function startPackAction(slug: string, _prev: PracticeState, _formD
 export async function answerAction(roundId: string, position: number, choice: number): Promise<AnswerResult> {
   const profile = await requireUser();
   if (!z.uuid().safeParse(roundId).success) return { ok: false, error: "No encontramos estos retos." };
-  return answerItem(profile.id, roundId, position, choice);
+  const result = await answerItem(profile.id, roundId, position, choice);
+  // Renueva la página guardada para volver atrás: si no, al volver desde otra
+  // ronda se vería esta como estaba al abrirla, a medias.
+  if (result.ok) refresh();
+  return result;
 }
