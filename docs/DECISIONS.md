@@ -707,3 +707,15 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Capturas de cuentas inventadas** (alex, sara y leo) en la base de datos local, nunca de producción, porque el repositorio es público. En la del panel solo salen esas tres, aunque en local haya más cuentas de prueba. Las hace `e2e/ayuda-capturas.spec.ts`, que solo se ejecuta con `AYUDA_CAPTURAS=1` y guarda JPG en `public/ayuda` (unos 1,5 MB en total). Así se pueden rehacer cuando cambie una pantalla.
 - **Lemon en modo de ejemplo en las capturas:** la cuenta de alex (10 a 13 años) no tiene el permiso 3, así que Lemon sale con sus respuestas de ejemplo, marcadas como tales. La página lo explica. No se enseñan respuestas inventadas como si fueran de la IA.
 - **Accesibilidad:** encabezados en orden, índice con enlaces, imágenes con texto alternativo que describe lo que enseñan y una columna en el móvil. axe sin fallos en los dos temas.
+
+## D-055 · Avisos de que Lemon es una inteligencia artificial
+
+**Fecha:** 2026-12-18 · **Estado:** aceptada
+
+- **Por qué:** el artículo 50 del Reglamento europeo de IA, aplicable desde el 2 de agosto de 2026, pide que quien habla con una IA lo sepa, de forma clara y como tarde en la primera interacción, salvo que sea obvio. Con niños no se puede dar por obvio. Aunque la app fuera de uso solo familiar, el aviso cuesta poco.
+- **Conversación:** bajo «Lemon, tu tutor», desde el primer mensaje: «Lemon es una inteligencia artificial, no una persona. Puede equivocarse.» En modo demostración no se dice, porque no es así: ahí sigue el aviso de las respuestas de ejemplo.
+- **Retos que prepara Lemon** («Practicar lo de hoy» y los de un tema, con la IA): en el primero, «Preparados por Lemon, una inteligencia artificial». Los retos escritos para la app no lo llevan.
+- **Writing y Descifra:** «Lemon es una inteligencia artificial y puede equivocarse». La voz natural ya decía que está generada por ordenador.
+- **Ayuda:** una sección, «La inteligencia artificial en la app», con qué partes usan la IA mientras se practica y cuáles no, que puede equivocarse, que no pone notas ni sustituye al profesor, que los menores la usan solo con permiso y que el tutor puede leer las conversaciones.
+- **Contenido fijo** (escenas, retos por nivel, audios, canciones, bromas, prueba de nivel, respuestas de ejemplo): se preparó con una IA durante el desarrollo. La ayuda dice «preparado y revisado por una IA» y que la app no lo genera ni lo cambia mientras se usa, para no dar a entender que lo escribió una persona. Si el tutor lo revisa, se dirá.
+- **Fuera por ahora:** la marca legible por máquina del artículo 50(2), que es sobre todo de quien hace el modelo, y el aviso de textos publicados para informar al público (50(4)), porque la app no publica nada.

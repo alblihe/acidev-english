@@ -10,8 +10,9 @@ export type HelpSection = {
   intro: string;
   steps: string[];
   example?: string;
-  image: string;
-  alt: string;
+  /** Captura y su texto alternativo. Alguna sección no la necesita. */
+  image?: string;
+  alt?: string;
   /** Tamaño de la captura. Casi todas son de la zona de contenido, sin el menú. */
   size?: [number, number];
 };
@@ -30,6 +31,20 @@ export const STUDENT_HELP: HelpSection[] = [
     image: "acceso",
     alt: "Pantalla de acceso con los campos Usuario y Contraseña y el botón Entrar.",
     size: [1280, 760],
+  },
+  {
+    id: "ia",
+    title: "La inteligencia artificial en la app",
+    intro:
+      "Lemon es una inteligencia artificial, no una persona. Algunas partes de la app la usan mientras practicas y otras no.",
+    steps: [
+      "Usan IA mientras practicas: hablar con Lemon, los retos que prepara Lemon («Practicar lo de hoy» y los de un tema), la corrección de Writing, Descifra y el micrófono, que pasa tu voz a texto. La voz natural de Lemon también está generada por ordenador.",
+      "No la usan mientras practicas: las escenas, los retos por nivel, Listening, las canciones, los juegos, la prueba de nivel y el Arcade. Su contenido está preparado y revisado por una IA, y la app no lo genera ni lo cambia mientras la usas.",
+      "La IA puede equivocarse. Lemon no pone notas ni sustituye a tu profesor: si algo no te cuadra, pregúntalo.",
+      "Los menores de edad solo usan la IA con el permiso de su madre, padre o tutor. Sin él, Lemon da respuestas de ejemplo, marcadas como tales.",
+      "Tu tutor puede leer tus conversaciones con Lemon: cada conversación lo dice.",
+    ],
+    example: "Si Lemon cambia «I goed» por «I went», te lo dice una IA: casi siempre acierta, pero no siempre.",
   },
   {
     id: "inicio",
@@ -68,7 +83,8 @@ export const STUDENT_HELP: HelpSection[] = [
       "Con tres mensajes tuyos, «Practicar lo de hoy» te prepara retos sobre lo que habéis hablado.",
       "Lemon tiene un número de respuestas al día. Tu tutor puede cambiarlo.",
     ],
-    example: "Tú: «I like playing football with my friends.» Lemon te contesta y te pregunta algo para seguir hablando.",
+    example:
+      "Tú: «I like playing football with my friends.» Lemon te contesta y te pregunta algo para seguir hablando.",
     image: "conversacion",
     alt: "Conversación «Mis aficiones»: el mensaje de alex sobre el fútbol y la respuesta de Lemon, marcada como ejemplo.",
   },
@@ -77,7 +93,7 @@ export const STUDENT_HELP: HelpSection[] = [
     title: "Practicar un tema",
     intro: "Retos cortos para lo que estás viendo en clase o para preparar un examen.",
     steps: [
-      "Elige un grupo de retos de tu nivel: Primaria, Secundaria, B1 o B2. Están escritos para la app.",
+      "Elige un grupo de retos de tu nivel: Primaria, Secundaria, B1 o B2. Están preparados y revisados por una IA, y no gastan respuestas de Lemon.",
       "O escribe el tema y elige 4 u 8 retos: los prepara Lemon (necesita la IA).",
       "Al terminar ves los aciertos y por qué era cada respuesta.",
     ],
@@ -156,10 +172,7 @@ export const STUDENT_HELP: HelpSection[] = [
     id: "juegos",
     title: "Juegos",
     intro: "Retos de cinco minutos: «Entiende la broma», «Ordena la frase» y «Parejas».",
-    steps: [
-      "Sin cuenta atrás: piensa con calma.",
-      "Los rombos se ganan, nunca se pierden.",
-    ],
+    steps: ["Sin cuenta atrás: piensa con calma.", "Los rombos se ganan, nunca se pierden."],
     image: "juegos",
     alt: "Lista de juegos: Entiende la broma, Ordena la frase y Parejas.",
   },

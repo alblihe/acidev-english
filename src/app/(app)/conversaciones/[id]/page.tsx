@@ -51,6 +51,7 @@ async function Conversation({ params }: Pick<PageProps<"/conversaciones/[id]">, 
           naturalVoice={await canUseNaturalVoice(profile)}
           microphone={await canUseMicrophone(profile)}
           notice={profile.role === "alumno" && <ReaderNotice tutorCanRead={conversation.tutor_can_read} />}
+          ai={!isDemo}
         />
         <aside className={styles.side} aria-label="Sobre esta conversación">
           <PracticeButton conversationId={conversation.id} isDemo={(await exerciseMode(profile)) === "demo"} />

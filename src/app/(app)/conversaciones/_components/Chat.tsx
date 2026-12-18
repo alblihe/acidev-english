@@ -25,7 +25,10 @@ export function Chat({
   naturalVoice,
   microphone,
   notice,
+  ai,
 }: {
+  /** Responde la IA (no el modo demostración): se dice desde el principio (D-055). */
+  ai: boolean;
   conversationId: string;
   initialMessages: ChatMessage[];
   initialNextReviewAt: number | null;
@@ -52,8 +55,7 @@ export function Chat({
   const lastMessage = messages.at(-1);
   const studentCount = messages.filter((message) => message.role === "alumno").length;
   const awaitingReply = lastMessage?.role === "alumno";
-  const reviewDue =
-    !pending && !awaitingReply && nextReviewAt !== null && studentCount >= nextReviewAt;
+  const reviewDue = !pending && !awaitingReply && nextReviewAt !== null && studentCount >= nextReviewAt;
 
   const isStreaming = streaming !== null;
 
@@ -183,7 +185,11 @@ export function Chat({
         <Image src="/mascota/lemon.png" alt="" width={48} height={47} />
         <p>
           <strong>Lemon, tu tutor</strong>
-          <span>Escribe con calma: equivocarse también es aprender.</span>
+          <span>
+            {ai
+              ? "Lemon es una inteligencia artificial, no una persona. Puede equivocarse."
+              : "Escribe con calma: equivocarse también es aprender."}
+          </span>
         </p>
         <VoiceHint naturalVoice={naturalVoice} />
       </div>

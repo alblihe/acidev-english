@@ -99,6 +99,8 @@ test("un adulto practica lo de hoy: retos sobre su conversación, corregidos y g
   await login(page, adult.username, adult.password);
   await expect(page).toHaveURL(/\/$/);
   await startTopic(page, "Trains");
+  // Desde el principio dice que Lemon es una IA (D-055).
+  await expect(page.getByText("Lemon es una inteligencia artificial, no una persona. Puede equivocarse.")).toBeVisible();
   const practice = page.getByRole("button", { name: "Practicar lo de hoy" });
 
   // Hacen falta 3 mensajes del alumno.
@@ -118,6 +120,7 @@ test("un adulto practica lo de hoy: retos sobre su conversación, corregidos y g
   await practice.click();
   await expect(page).toHaveURL(/\/practicar\/[0-9a-f-]{36}$/);
   await expect(page.getByText("Reto 1 de 4")).toBeVisible();
+  await expect(page.getByText("Preparados por Lemon, una inteligencia artificial.")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1, name: "Completa la frase" })).toBeVisible();
 
   // Una sola petición, con formato fijo, sin guardar en OpenAI y sin datos de la cuenta.

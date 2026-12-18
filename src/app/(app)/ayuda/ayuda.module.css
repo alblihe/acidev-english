@@ -122,3 +122,7 @@
     padding: 1.25rem;
   }
 }
+
+.section[data-text-only] {
+  grid-template-columns: minmax(0, 48rem);
+}

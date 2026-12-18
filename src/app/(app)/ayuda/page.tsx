@@ -72,9 +72,9 @@ function Sections({ title, id, sections }: { title: string; id: string; sections
   );
 }
 
-function Section({ id, title, intro, steps, example, image, alt, size = [1032, 720] }: HelpSection) {
+function Section({ id, title, intro, steps, example, image, alt = "", size = [1032, 720] }: HelpSection) {
   return (
-    <article id={id} aria-labelledby={`${id}-titulo`} className={styles.section}>
+    <article id={id} aria-labelledby={`${id}-titulo`} className={styles.section} data-text-only={!image || undefined}>
       <div className={styles.text}>
         <h3 id={`${id}-titulo`}>{title}</h3>
         <p>{intro}</p>
@@ -92,16 +92,18 @@ function Section({ id, title, intro, steps, example, image, alt, size = [1032, 7
           <a href="#indice">Volver al índice</a>
         </p>
       </div>
-      <figure className={styles.figure}>
-        <Image
-          src={`/ayuda/${image}.jpg`}
-          alt={alt}
-          width={size[0]}
-          height={size[1]}
-          sizes="(max-width: 60rem) 100vw, 36rem"
-          className={styles.image}
-        />
-      </figure>
+      {image && (
+        <figure className={styles.figure}>
+          <Image
+            src={`/ayuda/${image}.jpg`}
+            alt={alt}
+            width={size[0]}
+            height={size[1]}
+            sizes="(max-width: 60rem) 100vw, 36rem"
+            className={styles.image}
+          />
+        </figure>
+      )}
     </article>
   );
 }

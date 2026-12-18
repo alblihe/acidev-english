@@ -105,7 +105,10 @@ export function DecodedView({
           </>
         )}
         {!worry && !demo && (
-          <p className="field-hint">Lemon puede equivocarse. Si algo no te cuadra, pregúntalo en clase o a Lemon.</p>
+          <p className="field-hint">
+            Lemon es una inteligencia artificial y puede equivocarse. Si algo no te cuadra, pregúntalo en clase o a
+            Lemon.
+          </p>
         )}
       </section>
 

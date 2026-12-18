@@ -34,7 +34,8 @@ test("el alumno ve su parte, con ejemplos y capturas; la del tutor, no", async (
   await expect(page.getByRole("heading", { level: 1, name: "Ayuda" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Para alumnos y familias" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Para el tutor" })).toHaveCount(0);
-  await expect(page.locator("main article figure img")).toHaveCount(STUDENT_HELP.length);
+  await expect(page.getByRole("heading", { level: 3, name: "La inteligencia artificial en la app" })).toBeVisible();
+  await expect(page.locator("main article figure img")).toHaveCount(STUDENT_HELP.filter(({ image }) => image).length);
   // El índice lleva a cada sección.
   await page.getByRole("navigation", { name: "Índice" }).getByRole("link", { name: "Descifra un texto" }).click();
   await expect(page).toHaveURL(/#descifra$/);
@@ -53,6 +54,8 @@ test("el tutor ve también su parte, y el menú lleva a la ayuda", async ({ page
   await expect(page.getByRole("heading", { level: 1, name: /Hola/ })).toBeVisible();
   await page.getByRole("navigation", { name: "Tu cuenta" }).getByRole("link", { name: "Ayuda" }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Para el tutor" })).toBeVisible();
-  await expect(page.locator("main article figure img")).toHaveCount(STUDENT_HELP.length + TUTOR_HELP.length);
+  await expect(page.locator("main article figure img")).toHaveCount(
+    [...STUDENT_HELP, ...TUTOR_HELP].filter(({ image }) => image).length,
+  );
   await imagesLoaded(page);
 });

@@ -413,6 +413,8 @@ export type RoundView = {
   /** El slug de la escena, del grupo de retos de un nivel o de la ronda de un juego. */
   scene: string | null;
   isDemo: boolean;
+  /** Los ha preparado la IA, no son retos escritos para la app (D-055). */
+  isAi: boolean;
   total: number;
   items: RoundItemView[];
 };
@@ -444,6 +446,7 @@ export async function getRound(roundId: string, userId: string): Promise<RoundVi
     conversationId: round.conversation_id,
     scene: round.scene,
     isDemo: round.provider === "demo",
+    isAi: round.provider !== "demo" && round.provider !== "app",
     total: round.total,
     items: items.map((item) => ({
       position: item.position,

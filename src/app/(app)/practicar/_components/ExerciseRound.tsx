@@ -47,9 +47,7 @@ function Prompt({ item, filling }: { item: RoundItemView; filling?: string }) {
   return (
     <>
       {before}
-      <span className={styles.gap}>
-        {filling ?? <span className="visually-hidden">hueco</span>}
-      </span>
+      <span className={styles.gap}>{filling ?? <span className="visually-hidden">hueco</span>}</span>
       {after}
     </>
   );
@@ -157,6 +155,12 @@ export function ExerciseRound({ round }: { round: RoundView }) {
           </div>
         )}
 
+        {round.isAi && index === 0 && (
+          <p className={styles.demo}>
+            <strong>Preparados por Lemon, una inteligencia artificial.</strong> Puede equivocarse: si un reto no te
+            cuadra, pregúntalo.
+          </p>
+        )}
         {round.isDemo && index === 0 && (
           <p className={styles.demo}>
             <strong>Retos de ejemplo.</strong> No son sobre tu conversación: Lemon todavía no puede prepararlos.
@@ -262,7 +266,12 @@ export function ExerciseRound({ round }: { round: RoundView }) {
               <Icon name="arrow" size={18} />
             </button>
           ) : (
-            <button type="button" className="button button-primary" disabled={choice === null || pending} onClick={check}>
+            <button
+              type="button"
+              className="button button-primary"
+              disabled={choice === null || pending}
+              onClick={check}
+            >
               <Icon name="check" size={18} />
               {pending ? "Comprobando…" : "Comprobar respuesta"}
             </button>
@@ -301,7 +310,11 @@ function Summary({
   return (
     <div className={styles.summary}>
       <section className={styles.card} aria-labelledby={`resultado-${round.id}`}>
-        <p className={styles.eyebrow}>{round.source === "conversacion" ? round.topic : `${{ tema: "Tema:", escena: "Escena:", nivel: "Nivel", juego: "Entiende la broma:" }[round.source]} ${round.topic}`}</p>
+        <p className={styles.eyebrow}>
+          {round.source === "conversacion"
+            ? round.topic
+            : `${{ tema: "Tema:", escena: "Escena:", nivel: "Nivel", juego: "Entiende la broma:" }[round.source]} ${round.topic}`}
+        </p>
         <h1 id={`resultado-${round.id}`} ref={headingRef} tabIndex={-1} className={styles.title}>
           {round.source === "juego" ? "Ronda terminada" : "Retos completados"}
         </h1>

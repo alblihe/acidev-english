@@ -51,6 +51,8 @@ test("se empieza una conversación con una idea y Lemon saluda en modo demostrac
   await startWithIdea(page, "Mis aficiones");
 
   await expect(page.getByRole("note")).toContainText("Modo demostración");
+  // En modo demostración no se dice que responde una IA: no es así.
+  await expect(page.getByText("Lemon es una inteligencia artificial, no una persona.", { exact: false })).toHaveCount(0);
   await expect(messages(page)).toHaveCount(1);
   await expect(messages(page).first()).toContainText("Mis aficiones");
   await expect(messages(page).first()).toContainText("Ejemplo");
