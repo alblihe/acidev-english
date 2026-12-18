@@ -203,14 +203,14 @@ isOneToOne: false
                   ]
                 },"practice_days": {
                   Row: {
-                    "conversation_answers": number,"conversation_correct": number,"day": string,"game_answers": number,"game_correct": number,"listening_answers": number,"listening_correct": number,"messages": number,"perfect_rounds": number,"points": number,"rounds": number,"scene_answers": number,"scene_correct": number,"seconds": number,"timed_until": string | null,"topic_answers": number,"topic_correct": number,"user_id": string,"writing_texts": number
+                    "conversation_answers": number,"conversation_correct": number,"day": string,"decoded_texts": number,"game_answers": number,"game_correct": number,"listening_answers": number,"listening_correct": number,"messages": number,"perfect_rounds": number,"points": number,"rounds": number,"scene_answers": number,"scene_correct": number,"seconds": number,"timed_until": string | null,"topic_answers": number,"topic_correct": number,"user_id": string,"writing_texts": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "conversation_answers"?: number,"conversation_correct"?: number,"day": string,"game_answers"?: number,"game_correct"?: number,"listening_answers"?: number,"listening_correct"?: number,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id": string,"writing_texts"?: number
+                    "conversation_answers"?: number,"conversation_correct"?: number,"day": string,"decoded_texts"?: number,"game_answers"?: number,"game_correct"?: number,"listening_answers"?: number,"listening_correct"?: number,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id": string,"writing_texts"?: number
                   }
                   Update: {
-                    "conversation_answers"?: number,"conversation_correct"?: number,"day"?: string,"game_answers"?: number,"game_correct"?: number,"listening_answers"?: number,"listening_correct"?: number,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id"?: string,"writing_texts"?: number
+                    "conversation_answers"?: number,"conversation_correct"?: number,"day"?: string,"decoded_texts"?: number,"game_answers"?: number,"game_correct"?: number,"listening_answers"?: number,"listening_correct"?: number,"messages"?: number,"perfect_rounds"?: number,"points"?: never,"rounds"?: number,"scene_answers"?: number,"scene_correct"?: number,"seconds"?: number,"timed_until"?: string | null,"topic_answers"?: number,"topic_correct"?: number,"user_id"?: string,"writing_texts"?: number
                   }
                   Relationships: [
                     {
@@ -269,6 +269,26 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "rewards_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"saved_expressions": {
+                  Row: {
+                    "created_at": string,"examples": NonNullable<Json>,"id": string,"kind": string,"meaning": string,"source": string,"text": string,"usage": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"examples": NonNullable<Json>,"id"?: string,"kind": string,"meaning": string,"source": string,"text": string,"usage": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"examples"?: NonNullable<Json>,"id"?: string,"kind"?: string,"meaning"?: string,"source"?: string,"text"?: string,"usage"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "saved_expressions_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
@@ -362,6 +382,9 @@ isOneToOne: false
                            },
 "is_repeated_scene":
 { Args: { "p_position": number,"p_set_id": string }; Returns: boolean
+                           },
+"record_decoded":
+{ Args: { "p_user_id": string }; Returns: undefined
                            },
 "record_game":
 { Args: { "p_correct": number,"p_game": string,"p_topic": string,"p_total": number,"p_user_id": string }; Returns: undefined

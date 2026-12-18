@@ -28,6 +28,7 @@ type Totals = {
   listening: Score;
   /** Textos de Writing, uno al día por tarea como mucho. */
   writings: number;
+  decoded: number;
 };
 
 const DAY_MS = 86_400_000;
@@ -59,8 +60,9 @@ const practised = (row: Row) => row.points > 0 || row.seconds >= 60;
 /** Actividades de un día para abrir el cofre (D-050). */
 export const CHEST_STEPS = 3;
 
-/** Rondas, textos y, con cinco mensajes, hablar con Lemon. */
-const stepsOf = (row: Row) => row.rounds + row.writing_texts + Number(row.messages >= 5);
+/** Rondas, textos, descifrar un texto (una vez) y, con cinco mensajes, hablar con Lemon. */
+const stepsOf = (row: Row) =>
+  row.rounds + row.writing_texts + Math.min(row.decoded_texts, 1) + Number(row.messages >= 5);
 
 type Counter =
   | "seconds"
@@ -76,7 +78,8 @@ type Counter =
   | "game_correct"
   | "listening_answers"
   | "listening_correct"
-  | "writing_texts";
+  | "writing_texts"
+  | "decoded_texts";
 
 function sum(rows: Row[]): Totals {
   const total = (key: Counter) => rows.reduce((value, row) => value + row[key], 0);
@@ -91,6 +94,7 @@ function sum(rows: Row[]): Totals {
     game: { answers: total("game_answers"), correct: total("game_correct") },
     listening: { answers: total("listening_answers"), correct: total("listening_correct") },
     writings: total("writing_texts"),
+    decoded: total("decoded_texts"),
   };
 }
 

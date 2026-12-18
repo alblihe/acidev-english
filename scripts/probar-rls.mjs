@@ -414,6 +414,32 @@ try {
     ownExams?.length === 1 && otherExams?.length === 0 && adminExams?.length === 1,
   );
 
+  // Descifra un texto (D-052): el cajón y los puntos.
+  const expressionRow = {
+    user_id: kid.id,
+    kind: "modismo",
+    text: "find your feet",
+    meaning: "adaptarse",
+    usage: "",
+    examples: [{ en: "a", es: "b" }],
+    source: "cancion",
+  };
+  const { error: drawerByUser } = await kidClient.from("saved_expressions").insert(expressionRow);
+  check("un alumno no puede escribir en su cajón sin el servidor", Boolean(drawerByUser));
+  const { error: drawerByServer } = await admin.from("saved_expressions").insert(expressionRow);
+  const { error: drawerTwice } = await admin.from("saved_expressions").insert({ ...expressionRow, text: "Find Your Feet" });
+  check("el servidor guarda en el cajón, sin repetir", !drawerByServer && Boolean(drawerTwice));
+  const { data: ownDrawer } = await kidClient.from("saved_expressions").select("id");
+  const { data: otherDrawer } = await teenClient.from("saved_expressions").select("id");
+  const { data: adminDrawer } = await adminClient.from("saved_expressions").select("id").eq("user_id", kid.id);
+  const { data: anonDrawer } = await anon.from("saved_expressions").select("id");
+  check(
+    "el cajón lo ven su dueño y el administrador",
+    ownDrawer?.length === 1 && otherDrawer?.length === 0 && adminDrawer?.length === 1 && !anonDrawer?.length,
+  );
+  const { error: decodedByUser } = await kidClient.rpc("record_decoded", { p_user_id: kid.id });
+  check("un alumno no puede sumarse puntos de Descifra", Boolean(decodedByUser));
+
   const micRow = { user_id: kid.id, provider: "prueba", model: "prueba", seconds: 5 };
   const { error: micByServer } = await admin.from("transcription_usage").insert(micRow);
   check("el servidor registra el uso del micrófono", !micByServer);

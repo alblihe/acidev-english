@@ -49,6 +49,7 @@ const MISSIONS: Mission[] = [
   { title: "Expresiones", text: "Inglés de verdad", icon: "spark", tone: "violet", href: "/expresiones" },
   { title: "Listening", text: "Escucha y responde", icon: "play", tone: "cyan", href: "/listening" },
   { title: "Writing", text: "Escribe y mejora", icon: "edit", tone: "violet", href: "/writing" },
+  { title: "Descifra un texto", text: "Canciones, series, libros…", icon: "search", tone: "lime", href: "/descifra" },
   { title: "Canciones", text: "Aprende con ritmo", icon: "headphones", tone: "orange", href: "/canciones" },
   { title: "Juegos", text: "Retos de 5 minutos", icon: "game", tone: "lime", href: "/juegos" },
 ];

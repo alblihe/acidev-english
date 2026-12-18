@@ -21,6 +21,9 @@ export default function SongsPage() {
         Canciones tradicionales para cantar, entender y practicar. Puedes abrir la que quieras, y no gastan tus respuestas
         de Lemon.
       </p>
+      <p className={scenes.intro}>
+        ¿Tienes unas líneas de otra canción que no entiendes? <Link href="/descifra">Descífralas con Lemon</Link>.
+      </p>
       <Suspense fallback={<p role="status">Cargando las canciones…</p>}>
         <SongList />
       </Suspense>

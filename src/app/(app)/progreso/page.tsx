@@ -144,6 +144,7 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
               <li>5 puntos por contestar un reto, aunque falles.</li>
               <li>5 puntos más si lo aciertas.</li>
               <li>20 puntos por un texto de Writing.</li>
+              <li>10 puntos por descifrar un texto, una vez al día.</li>
               <li>
                 Las actividades escritas en la app (escenas, niveles, juegos, canciones, Listening y Writing) suman una vez al
                 día cada una: repetirlas es para repasar.
@@ -159,6 +160,7 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
             <p className={styles.muted}>
               {plural(current.rounds, "ronda completada", "rondas completadas")}
               {current.writings > 0 && ` · ${plural(current.writings, "texto escrito", "textos escritos")}`}
+              {current.decoded > 0 && ` · ${plural(current.decoded, "texto descifrado", "textos descifrados")}`}
             </p>
             <ul className={styles.results}>
               {results.map(({ label, score }) => (

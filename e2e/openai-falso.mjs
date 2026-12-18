@@ -54,6 +54,34 @@ function correction(body) {
   };
 }
 
+/** Explicación de un fragmento: explica sus dos primeras palabras y otra que no está, que la app debe descartar. */
+function decoded(body) {
+  const text = body.input.at(-1).content.split("\n\n").slice(1).join("\n\n");
+  const words = text.split(/\s+/);
+  const worry = text.includes("hit me");
+  const expression = (phrase, i) => ({
+    kind: i ? "modismo" : "phrasal",
+    text: phrase,
+    meaning: `Significado de prueba ${i + 1}`,
+    usage: `Uso de prueba ${i + 1}.`,
+    examples: [
+      { en: `Example one ${i + 1}.`, es: `Ejemplo uno ${i + 1}.` },
+      { en: `Example two ${i + 1}.`, es: `Ejemplo dos ${i + 1}.` },
+    ],
+  });
+  return {
+    worry,
+    meaning: "Sentido de prueba.",
+    tone: "Tono de prueba.",
+    translation: `Traducción: ${text}`,
+    expressions: [words[0], words[1], "palabras que no están"].map(expression),
+    false_friends: text.toLowerCase().includes("actually")
+      ? [{ word: "actually", looks_like: "actualmente", means: "En realidad." }, { word: "carpet", looks_like: "carpeta", means: "Alfombra." }]
+      : [],
+    note: worry ? "" : text.includes("Calle") ? "Mejor quita la dirección." : "",
+  };
+}
+
 function structured(response, body) {
   const input = body.input.at(-1)?.content ?? "";
   if (input.includes("averia")) {
@@ -63,7 +91,7 @@ function structured(response, body) {
   response.setHeader("Content-Type", "application/json");
   const content = input.includes("negativa")
     ? [{ type: "refusal", refusal: "Sorry, I can't help with that." }]
-    : [{ type: "output_text", text: JSON.stringify(body.text.format.name === "writing_correction" ? correction(body) : exercises(body.text.format.schema.properties.items.minItems)) }];
+    : [{ type: "output_text", text: JSON.stringify(body.text.format.name === "writing_correction" ? correction(body) : body.text.format.name === "decoded_text" ? decoded(body) : exercises(body.text.format.schema.properties.items.minItems)) }];
   response.end(
     JSON.stringify({
       status: "completed",

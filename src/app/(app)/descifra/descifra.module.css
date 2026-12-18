@@ -1,0 +1,166 @@
+/* Descifra un texto (D-052). Comparte estilos con Expresiones. */
+.legend,
+.label {
+  display: block;
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+}
+
+.legend {
+  margin-top: 1rem;
+}
+
+.label {
+  margin-top: 0.25rem;
+}
+
+.editor {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.count {
+  margin: 0.4rem 0 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.mic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Conserva las líneas tal como se trajeron. */
+.fragment {
+  margin: 0.5rem 0 1rem;
+  padding: 1rem;
+  background: var(--color-surface-2);
+  border-left: 4px solid var(--color-orange);
+  border-radius: 8px;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.fragment mark {
+  color: inherit;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline 3px var(--color-orange);
+  text-underline-offset: 0.2em;
+}
+
+.translation {
+  white-space: pre-line;
+}
+
+.details summary {
+  min-height: 44px;
+  padding: 0.6rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kind {
+  margin: 0.2rem 0 0.4rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.saved {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin: 0;
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.saved:focus {
+  outline: none;
+}
+
+.status:empty {
+  margin: 0;
+}
+
+.friends {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friends li {
+  padding: 1rem 1.1rem;
+  background: var(--color-surface-2);
+  border-left: 4px solid var(--color-violet);
+  border-radius: 8px;
+}
+
+.friends p {
+  margin: 0.3rem 0;
+}
+
+.friends strong {
+  font-size: 1.15rem;
+}
+
+.question {
+  min-width: 0;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.question legend {
+  margin-bottom: 0.6rem;
+  font-size: 1.1rem;
+}
+
+.question .answer {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.75rem 0 0;
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.answer[data-right] {
+  color: var(--color-success);
+}
+
+.score {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.score:focus {
+  outline: none;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-lime);
+}
+
+.found {
+  font-weight: 400;
+}

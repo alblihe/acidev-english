@@ -180,6 +180,10 @@ async function Account({
             <Icon name="edit" size={18} />
             Ver textos
           </Link>
+          <Link href={`/admin/cuentas/${student.id}/cajon`} className="button button-secondary button-small">
+            <Icon name="box" size={18} />
+            Ver su cajón
+          </Link>
         </div>
       </div>
 
@@ -213,7 +217,7 @@ async function Account({
           {aiConsent && !aiIsCurrent && (
             <p className={styles.spaced}>
               {aiHasExercises
-                ? "El permiso 3 es de un texto anterior. Todo sigue funcionando igual, pero Lemon no puede corregir sus textos de Writing. Para que los corrija, vuelve a darlo con el texto nuevo."
+                ? "El permiso 3 es de un texto anterior. Todo sigue funcionando igual, pero Lemon no puede corregir sus textos de Writing ni explicarle textos en Descifra. Para eso, vuelve a darlo con el texto nuevo."
                 : aiHasProfile
                 ? "El permiso 3 es de un texto anterior. Lemon sigue respondiendo según su nivel y sus objetivos, pero los ejercicios son de ejemplo y no puede practicar un tema. Para que los prepare Lemon, vuelve a darlo con el texto nuevo."
                 : "El permiso 3 es de un texto anterior. Lemon sigue respondiendo, pero sin tener en cuenta su nivel ni sus objetivos, y los ejercicios son de ejemplo. Para que los use, vuelve a darlo con el texto nuevo."}
@@ -305,6 +309,8 @@ async function Account({
           <dd>{plural(month.rounds, "ronda completada", "rondas completadas")}</dd>
           <dt>Writing este mes</dt>
           <dd>{plural(month.writings, "texto escrito", "textos escritos")}</dd>
+          <dt>Descifra este mes</dt>
+          <dd>{plural(month.decoded, "texto descifrado", "textos descifrados")}</dd>
           <dt>Aciertos este mes</dt>
           <dd>
             Conversaciones: {percentage(month.conversation)} · Temas: {percentage(month.topic)} · Escenas:{" "}

@@ -656,3 +656,20 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Writing** cuenta en el camino, pero no en la prueba: corregirlo necesita la IA y su permiso.
 - **Datos:** tabla `level_exams`, con cifras y las actividades para repasar, sin las respuestas. Si se deja a medias, no se guarda nada.
 - **Límites conocidos:** como en Listening, el texto en inglés del audio llega al navegador para poder leerlo con la voz del dispositivo. B2 y C1–C2 comparten mapa y prueba: aprobarla propone C1–C2, pero no mide ese nivel.
+
+## D-052 · Descifra un texto y el cajón
+
+**Fecha:** 2026-12-18 · **Estado:** aceptada. Sustituye a «Trae un fragmento» del prototipo (D-044)
+
+- **Qué es:** un «traductor que explica». El alumno trae unas líneas en inglés de una canción, una película o serie, un libro, una noticia u otra cosa, y Lemon explica qué quieren decir de verdad, el tono y el registro, las expresiones (modismos, *phrasal verbs*, jerga, expresiones hechas, palabras con otro sentido y referencias culturales) con cuándo se usan y dos ejemplos propios, los falsos amigos y una traducción natural. Apartado propio (`/descifra`), con enlace desde Canciones.
+- **Por nivel y edad:** de 3 expresiones en el primer nivel a 6 en B2 o más. Lo que se puede explicar depende de la edad: con menores de 14 no se explica contenido sexual, drogas, violencia explícita, odio ni palabrotas; de 14 a 17 una palabrota leve se nombra como tal, sin más.
+- **Derechos de autor:** como mucho 800 caracteres y el aviso de traer solo un trozo. Lemon no dice de qué obra es, no la continúa ni cita más de ella, y sus ejemplos son propios. Una expresión o un falso amigo solo se enseñan si están de verdad en el texto.
+- **Sin guardar el texto ni la explicación:** se pierden al salir de la página, y así no se acumulan letras ni textos ajenos. Gasta una respuesta de Lemon, con los mismos límites que Writing.
+- **El cajón:** el alumno guarda las expresiones que quiera, con su significado, uso y ejemplos, pero sin el fragmento. Puede repasarlas con el significado tapado y borrarlas. Lo ve también el tutor, desde la ficha. Como mucho 300 y sin repetir.
+- **Práctica:** al terminar, elegir el significado de cada expresión. No gasta respuestas ni se guarda.
+- **Puntos:** 10 el primer texto descifrado del día, que cuenta también como una actividad para el cofre (D-050). Si Lemon no explica nada (un texto que preocupa o no apropiado), no suma.
+- **Permiso:** el 3 de la v7, que ya menciona los fragmentos (D-046). Sin él o sin IA, un ejemplo fijo con un fragmento propio, marcado como demostración. No se envía nada.
+- **Probado con la IA real** el 2026-12-18, con 11 fragmentos escritos para la prueba (canción, serie, libro, noticia, falsos amigos, dictado, un niño de 6 a 9, un texto que preocupa, insultos con 10 a 13 años, un texto en español y uno que pide saltarse las reglas): de 1 a 10 segundos y menos de 0,0005 $ por texto. No inventó expresiones, no dijo de qué obra era nada ni la continuó, y rechazó con amabilidad los insultos y el texto en español. Repetía los falsos amigos como expresiones: ahora se le pide que no y la app los quita.
+- **Si el alumno cuenta algo que preocupa:** Lemon responde como en Writing (pide hablar con un adulto y recuerda el 112). No hay aviso al tutor, porque el texto no se guarda.
+- **YouTube, descartado por ahora:** descargar el audio o los subtítulos de un vídeo ajeno va contra sus condiciones, y la API oficial solo da los subtítulos de vídeos propios. Incrustar el reproductor sí está permitido, pero envía datos del menor a Google y necesitaría un permiso nuevo. El alumno ve el vídeo donde quiera y escribe o dicta las frases.
+- **Datos:** tabla `saved_expressions` y columna `practice_days.decoded_texts`.
