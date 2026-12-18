@@ -31,6 +31,8 @@ export async function createTestStudent(
     onboarded?: boolean;
     /** Versión del permiso 1. */
     consentVersion?: string;
+    /** Arcade activado por el tutor (D-053). */
+    arcade?: boolean;
   } = {},
 ): Promise<TestAccount> {
   const username = `prueba_e2e_${randomBytes(3).toString("hex")}`;
@@ -60,6 +62,7 @@ export async function createTestStudent(
       active: options.active ?? true,
       must_change_password: options.mustChangePassword ?? true,
       onboarded_at: options.onboarded === false ? null : new Date().toISOString(),
+      arcade_enabled: options.arcade ?? false,
     })
     .eq("id", data.user.id);
 
@@ -421,5 +424,35 @@ export async function getExams(userId: string) {
 /** Como si las pruebas de nivel se hubieran hecho ayer o antes. */
 export async function moveExamsBack(userId: string) {
   const { error } = await admin.from("level_exams").update({ day: "2026-01-10" }).eq("user_id", userId);
+  if (error) throw error;
+}
+
+/** Fichas del Arcade (D-053). */
+export async function getArcadeTokens(userId: string) {
+  const { data } = await admin.from("arcade_tokens").select("tokens").eq("user_id", userId).maybeSingle();
+  return data?.tokens ?? 0;
+}
+
+export async function setArcadeTokens(userId: string, tokens: number) {
+  const { error } = await admin.from("arcade_tokens").upsert({ user_id: userId, tokens });
+  if (error) throw error;
+}
+
+export async function getArcadePlays(userId: string) {
+  const { data, error } = await admin.from("arcade_plays").select("*").eq("user_id", userId).order("started_at");
+  if (error) throw error;
+  return data;
+}
+
+/** Suma a los contadores del día como lo haría una actividad. */
+export async function addPracticeToday(userId: string, values: { rounds?: number; messages?: number }) {
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+  const { data } = await admin.from("practice_days").select("rounds, messages").eq("user_id", userId).eq("day", day).maybeSingle();
+  const { error } = await admin.from("practice_days").upsert({
+    user_id: userId,
+    day,
+    rounds: (data?.rounds ?? 0) + (values.rounds ?? 0),
+    messages: (data?.messages ?? 0) + (values.messages ?? 0),
+  });
   if (error) throw error;
 }

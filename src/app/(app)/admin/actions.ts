@@ -11,6 +11,7 @@ import {
   resetStudentPassword,
   setStudentDailyLimit,
   setStudentActive,
+  setStudentArcade,
   setStudentLevel,
   updateStudent,
   withdrawStudentConsents,
@@ -187,6 +188,19 @@ export async function setActiveAction(
   if (!result.ok) return { error: result.error };
 
   redirect(`/admin/cuentas/${id}?aviso=${active ? "reactivada" : "desactivada"}`);
+}
+
+export async function setArcadeAction(
+  id: string,
+  enabled: boolean,
+  _prev: AdminFormState,
+  _formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  const result = await setStudentArcade(id, enabled);
+  if (!result.ok) return { error: result.error };
+
+  redirect(`/admin/cuentas/${id}?aviso=${enabled ? "arcade" : "sin-arcade"}`);
 }
 
 export async function giveConsentsAction(

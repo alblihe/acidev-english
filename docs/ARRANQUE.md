@@ -86,7 +86,7 @@ App adaptable a ordenador y móvil para niños, adolescentes y adultos. La inter
 
 ## Fases
 
-Cada fase debe dejar la app ejecutable y utilizable.
+Cada fase debe dejar la app ejecutable y utilizable. **Estado el 2026-12-18:** las fases 1 a 5 están hechas y publicadas. De la 6 está el panel de uso (D-022) y el resumen de cada alumno en su ficha; faltan las estadísticas por periodo con gráficos. Lo que se ha añadido por el camino (mapa, Listening, Writing, Descifra, premios y prueba de nivel) está en `docs/DECISIONS.md`.
 
 1. **Cuentas y administración, sin IA.**
    - Proyecto Next.js con TypeScript y Supabase.

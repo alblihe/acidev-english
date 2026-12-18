@@ -219,6 +219,16 @@ export async function setStudentActive(id: string, active: boolean): Promise<Adm
 }
 
 /** null: se aplica el límite de su tramo de edad (D-021). */
+/** Activa o apaga el Arcade de la cuenta (D-053). Las fichas se siguen ganando. */
+export async function setStudentArcade(id: string, enabled: boolean): Promise<AdminResult> {
+  const { error } = await createAdminClient()
+    .from("profiles")
+    .update({ arcade_enabled: enabled })
+    .eq("id", id)
+    .eq("role", "alumno");
+  return error ? { ok: false, error: "No se ha podido cambiar el Arcade." } : { ok: true, id };
+}
+
 export async function setStudentDailyLimit(id: string, limit: number | null): Promise<AdminResult> {
   const student = await getStudent(id);
   if (!student) return { ok: false, error: NOT_FOUND };

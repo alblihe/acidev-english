@@ -5,6 +5,7 @@ import { Avatar } from "@/components/Avatar";
 import { Logo } from "@/components/Logo";
 import { ThemeSync } from "@/components/theme/ThemeSwitcher";
 import { ageBandLabel } from "@/lib/accounts";
+import { arcadeOpen } from "@/lib/arcade/content";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { CurrentNavItems, NavItems } from "./_components/AppNav";
 import { LogoutForm } from "./_components/LogoutForm";
@@ -23,8 +24,8 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <Logo />
         </Link>
         <nav aria-label="Secciones" className={styles.nav}>
-          <Suspense fallback={<NavItems items={SIDE_ITEMS} />}>
-            <CurrentNavItems items={SIDE_ITEMS} />
+          <Suspense fallback={<NavItems items={WITHOUT_ARCADE} />}>
+            <SideItems />
           </Suspense>
         </nav>
         <div className={styles.foot}>
@@ -57,6 +58,14 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       </nav>
     </div>
   );
+}
+
+const WITHOUT_ARCADE = SIDE_ITEMS.filter(({ href }) => href !== "/arcade");
+
+// El Arcade solo sale a quien el tutor se lo ha activado; /arcade lo vuelve a comprobar.
+async function SideItems() {
+  const profile = await getCurrentProfile();
+  return <CurrentNavItems items={profile && arcadeOpen(profile) ? SIDE_ITEMS : WITHOUT_ARCADE} />;
 }
 
 // Solo oculta el enlace: el permiso lo comprueba cada página con requireAdmin.

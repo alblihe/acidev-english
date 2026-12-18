@@ -440,6 +440,38 @@ try {
   const { error: decodedByUser } = await kidClient.rpc("record_decoded", { p_user_id: kid.id });
   check("un alumno no puede sumarse puntos de Descifra", Boolean(decodedByUser));
 
+  // Arcade (D-053): fichas y partidas.
+  const { error: tokensByUser } = await kidClient.from("arcade_tokens").insert({ user_id: kid.id, tokens: 3 });
+  check("un alumno no puede darse fichas", Boolean(tokensByUser));
+  const { error: playByUser } = await kidClient.rpc("start_arcade_play", { p_user_id: kid.id, p_game: "space" });
+  const { error: scoreByUser } = await kidClient.from("arcade_plays").insert({ user_id: kid.id, game: "space" });
+  check("un alumno no puede empezar partidas ni apuntarse puntos sin el servidor", Boolean(playByUser) && Boolean(scoreByUser));
+  await kidClient.from("profiles").update({ arcade_enabled: true }).eq("id", kid.id);
+  const { data: stillOff } = await admin.from("profiles").select("arcade_enabled").eq("id", kid.id).single();
+  check("un alumno no puede activarse el Arcade", stillOff?.arcade_enabled === false);
+  // Con el Arcade apagado no hay partida, aunque tenga fichas.
+  await admin.from("arcade_tokens").upsert({ user_id: kid.id, tokens: 1 });
+  const { data: closed } = await admin.rpc("start_arcade_play", { p_user_id: kid.id, p_game: "space" });
+  const { data: kept } = await admin.from("arcade_tokens").select("tokens").eq("user_id", kid.id).single();
+  check("con el Arcade apagado no se juega ni se gasta la ficha", closed === null && kept?.tokens === 1);
+  await admin.from("profiles").update({ arcade_enabled: true }).eq("id", kid.id);
+  // Las rondas de antes ya le han dado fichas: se empieza sin ninguna.
+  await admin.from("arcade_tokens").upsert({ user_id: kid.id, tokens: 0 });
+  const { data: noToken } = await admin.rpc("start_arcade_play", { p_user_id: kid.id, p_game: "space" });
+  await admin.from("arcade_tokens").upsert({ user_id: kid.id, tokens: 1 });
+  const { data: playId } = await admin.rpc("start_arcade_play", { p_user_id: kid.id, p_game: "space" });
+  const { data: finished } = await admin.rpc("finish_arcade_play", { p_user_id: kid.id, p_play_id: playId, p_score: 120 });
+  const { data: twice } = await admin.rpc("finish_arcade_play", { p_user_id: kid.id, p_play_id: playId, p_score: 900 });
+  check("sin ficha no hay partida, y la puntuación se apunta una sola vez", noToken === null && Boolean(playId) && finished === true && twice === false);
+  const { data: ownPlays } = await kidClient.from("arcade_plays").select("score");
+  const { data: otherPlays } = await teenClient.from("arcade_plays").select("id");
+  const { data: adminPlays } = await adminClient.from("arcade_plays").select("id").eq("user_id", kid.id);
+  const { data: anonPlays } = await anon.from("arcade_plays").select("id");
+  check(
+    "las partidas las ven su dueño y el administrador",
+    ownPlays?.length === 1 && ownPlays[0].score === 120 && otherPlays?.length === 0 && adminPlays?.length === 1 && !anonPlays?.length,
+  );
+
   const micRow = { user_id: kid.id, provider: "prueba", model: "prueba", seconds: 5 };
   const { error: micByServer } = await admin.from("transcription_usage").insert(micRow);
   check("el servidor registra el uso del micrófono", !micByServer);

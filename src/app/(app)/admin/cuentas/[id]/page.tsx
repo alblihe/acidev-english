@@ -22,6 +22,8 @@ import {
   permissionsFor,
   type ConsentPurpose,
 } from "@/lib/consent";
+import { ARCADE_GAMES } from "@/lib/arcade/content";
+import { getArcade } from "@/lib/arcade/service";
 import { getExams } from "@/lib/exam/service";
 import { getJourney, journeyLevel } from "@/lib/journey/service";
 import { getShowcase } from "@/lib/rewards/service";
@@ -29,6 +31,7 @@ import { SCENE_LEVELS } from "@/lib/scenes/content";
 import { formatDay, formatDuration, getProgress, getWeakTopics, percentage, plural } from "@/lib/progress";
 import { findSong } from "@/lib/songs/content";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
+import { ArcadeForm } from "../../_components/ArcadeForm";
 import { ActionMenu } from "../../_components/ActionMenu";
 import { GiveConsentForm, WithdrawConsentsForm, type ConsentTextBlock } from "../../_components/ConsentForms";
 import { DeleteAccountForm } from "../../_components/DeleteAccountForm";
@@ -53,6 +56,8 @@ const NOTICES: Record<string, string> = {
   "sin-permiso": "Permisos retirados y cuenta desactivada. Si quieres eliminar también sus datos, borra la cuenta.",
   "sin-varios": "Permisos retirados. La cuenta sigue funcionando con lo que queda autorizado.",
   limite: "Límite diario guardado.",
+  arcade: "Arcade activado. Ya le aparece en el menú y en Inicio.",
+  "sin-arcade": "Arcade apagado. Ya no puede jugar; sus fichas se guardan.",
   nivel: "Nivel guardado. Lemon lo usará desde su próxima respuesta.",
   "perfil-inicial": "Cuando vuelva a entrar, repetirá el perfil inicial con lo que eligió ya marcado.",
   reactivada: "Cuenta reactivada. Ya puede volver a entrar.",
@@ -66,7 +71,14 @@ export default function AccountPage({ params, searchParams }: PageProps<"/admin/
   );
 }
 
-const SOURCES: Record<string, string> = { tema: "Tema", conversacion: "Conversación", escena: "Escena", nivel: "Nivel", juego: "Juego", listening: "Listening" };
+const SOURCES: Record<string, string> = {
+  tema: "Tema",
+  conversacion: "Conversación",
+  escena: "Escena",
+  nivel: "Nivel",
+  juego: "Juego",
+  listening: "Listening",
+};
 
 const LEVEL_SOURCES: Record<string, string> = {
   alumno: "lo eligió el alumno",
@@ -100,21 +112,20 @@ function describeConsent(consent: { granted_at: string; consent_text_version: st
   return `Dado el ${formatDate(consent.granted_at)} (texto ${consent.consent_text_version})`;
 }
 
-async function Account({
-  params,
-  searchParams,
-}: Pick<PageProps<"/admin/cuentas/[id]">, "params" | "searchParams">) {
+async function Account({ params, searchParams }: Pick<PageProps<"/admin/cuentas/[id]">, "params" | "searchParams">) {
   await requireAdmin();
   const [{ id }, { aviso, abrir }] = await Promise.all([params, searchParams]);
   const student = await getStudent(id);
   if (!student) notFound();
-  const [{ current: month, all, week, weeksMet, achievements }, weakTopics, journey, prizes, exams] = await Promise.all([
-    getProgress(id, "mes"),
-    getWeakTopics(id),
-    getJourney(id, journeyLevel(student)),
-    getShowcase(id),
-    getExams(id, journeyLevel(student)),
-  ]);
+  const [{ current: month, all, week, weeksMet, achievements }, weakTopics, journey, prizes, exams, arcade] =
+    await Promise.all([
+      getProgress(id, "mes"),
+      getWeakTopics(id),
+      getJourney(id, journeyLevel(student)),
+      getShowcase(id),
+      getExams(id, journeyLevel(student)),
+      getArcade(id),
+    ]);
   const exam = exams.find(({ passed }) => passed) ?? exams[0];
   const earned = achievements.filter((item) => item.earnedOn);
 
@@ -133,13 +144,15 @@ async function Account({
   );
 
   const limit = student.daily_reply_limit ?? defaultDailyReplies(student.age_band);
-  const rows = CONSENT_PERMISSIONS.filter(({ purpose }) => purposes.includes(purpose)).map(({ purpose, title, text }) => ({
-    purpose,
-    title,
-    status: describeConsent(consents[purpose]),
-    given: Boolean(consents[purpose]),
-    ...consentTexts(purpose, text, consents[purpose]),
-  }));
+  const rows = CONSENT_PERMISSIONS.filter(({ purpose }) => purposes.includes(purpose)).map(
+    ({ purpose, title, text }) => ({
+      purpose,
+      title,
+      status: describeConsent(consents[purpose]),
+      given: Boolean(consents[purpose]),
+      ...consentTexts(purpose, text, consents[purpose]),
+    }),
+  );
   const commonTexts = [
     { label: "Tus derechos", body: CONSENT_RIGHTS },
     { label: "Declaración del tutor", body: GUARDIAN_STATEMENT },
@@ -210,8 +223,8 @@ async function Account({
           <WithdrawConsentsForm id={student.id} username={student.username} rows={rows} common={commonTexts} />
           {accountConsent && !accountIsCurrent && (
             <p className={styles.spaced}>
-              Aceptaste un texto anterior. La cuenta sigue funcionando, pero conviene que leas y aceptes el
-              nuevo: explica quién lee las conversaciones y permite activar la voz natural.
+              Aceptaste un texto anterior. La cuenta sigue funcionando, pero conviene que leas y aceptes el nuevo:
+              explica quién lee las conversaciones y permite activar la voz natural.
             </p>
           )}
           {aiConsent && !aiIsCurrent && (
@@ -219,14 +232,16 @@ async function Account({
               {aiHasExercises
                 ? "El permiso 3 es de un texto anterior. Todo sigue funcionando igual, pero Lemon no puede corregir sus textos de Writing ni explicarle textos en Descifra. Para eso, vuelve a darlo con el texto nuevo."
                 : aiHasProfile
-                ? "El permiso 3 es de un texto anterior. Lemon sigue respondiendo según su nivel y sus objetivos, pero los ejercicios son de ejemplo y no puede practicar un tema. Para que los prepare Lemon, vuelve a darlo con el texto nuevo."
-                : "El permiso 3 es de un texto anterior. Lemon sigue respondiendo, pero sin tener en cuenta su nivel ni sus objetivos, y los ejercicios son de ejemplo. Para que los use, vuelve a darlo con el texto nuevo."}
+                  ? "El permiso 3 es de un texto anterior. Lemon sigue respondiendo según su nivel y sus objetivos, pero los ejercicios son de ejemplo y no puede practicar un tema. Para que los prepare Lemon, vuelve a darlo con el texto nuevo."
+                  : "El permiso 3 es de un texto anterior. Lemon sigue respondiendo, pero sin tener en cuenta su nivel ni sus objetivos, y los ejercicios son de ejemplo. Para que los use, vuelve a darlo con el texto nuevo."}
             </p>
           )}
           {missing.length > 0 && (
             <ActionMenu
               label="Dar permisos"
-              defaultOpen={(purposes.includes("cuenta") && !accountConsent) || opened === "permisos" ? "permisos" : undefined}
+              defaultOpen={
+                (purposes.includes("cuenta") && !accountConsent) || opened === "permisos" ? "permisos" : undefined
+              }
               items={[
                 {
                   key: "permisos",
@@ -253,7 +268,11 @@ async function Account({
           <dt>Ayuda en español</dt>
           <dd>{spanishHelpLabel(student.spanish_help)}</dd>
           <dt>Perfil inicial</dt>
-          <dd>{student.onboarded_at ? `Completado el ${formatDate(student.onboarded_at)}` : "Pendiente: lo hará al entrar"}</dd>
+          <dd>
+            {student.onboarded_at
+              ? `Completado el ${formatDate(student.onboarded_at)}`
+              : "Pendiente: lo hará al entrar"}
+          </dd>
           <dt>Último test de nivel</dt>
           <dd>
             {student.lastTest
@@ -267,7 +286,18 @@ async function Account({
               : journey.conquered
                 ? "Ya puede hacerla"
                 : "Se abre al conquistar el castillo del mapa"}
-            {exam?.passed && student.english_level_source === "admin" && ". Como su nivel lo fijaste tú, súbelo con «Cambiar nivel» si te parece bien"}
+            {exam?.passed &&
+              student.english_level_source === "admin" &&
+              ". Como su nivel lo fijaste tú, súbelo con «Cambiar nivel» si te parece bien"}
+          </dd>
+          <dt>Arcade</dt>
+          <dd>
+            {student.arcade_enabled ? "Activado" : "Apagado"} · {plural(arcade.tokens, "ficha", "fichas")} ·{" "}
+            {plural(arcade.played, "partida", "partidas")}
+            {arcade.records.size > 0 &&
+              ` · Récords: ${ARCADE_GAMES.filter(({ slug }) => arcade.records.has(slug))
+                .map(({ slug, titleEs }) => `${titleEs.toLowerCase()} ${arcade.records.get(slug)}`)
+                .join(", ")}`}
           </dd>
         </dl>
         <ActionMenu
@@ -314,10 +344,13 @@ async function Account({
           <dt>Aciertos este mes</dt>
           <dd>
             Conversaciones: {percentage(month.conversation)} · Temas: {percentage(month.topic)} · Escenas:{" "}
-            {percentage(month.scene)} · Listening: {percentage(month.listening)} · Juegos y canciones: {percentage(month.game)}
+            {percentage(month.scene)} · Listening: {percentage(month.listening)} · Juegos y canciones:{" "}
+            {percentage(month.game)}
           </dd>
           <dt>Temas para repasar</dt>
-          <dd>{weakTopics.map((item) => `${item.topic} (${item.correct} de ${item.total})`).join(" · ") || "Ninguno"}</dd>
+          <dd>
+            {weakTopics.map((item) => `${item.topic} (${item.correct} de ${item.total})`).join(" · ") || "Ninguno"}
+          </dd>
           <dt>Puntos</dt>
           <dd>{all.points.toLocaleString("es-ES")} en total</dd>
           <dt>Objetivo semanal</dt>
@@ -411,6 +444,12 @@ async function Account({
                   ageDefault={defaultDailyReplies(student.age_band)}
                 />
               ),
+            },
+            {
+              key: "arcade",
+              label: student.arcade_enabled ? "Apagar el Arcade" : "Activar el Arcade",
+              icon: "arcade",
+              content: <ArcadeForm id={student.id} username={student.username} enabled={student.arcade_enabled} />,
             },
             {
               key: "contrasena",

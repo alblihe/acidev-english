@@ -49,6 +49,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"arcade_plays": {
+                  Row: {
+                    "finished_at": string | null,"game": string,"id": string,"score": number | null,"started_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "finished_at"?: string | null,"game": string,"id"?: string,"score"?: number | null,"started_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "finished_at"?: string | null,"game"?: string,"id"?: string,"score"?: number | null,"started_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "arcade_plays_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"arcade_tokens": {
+                  Row: {
+                    "tokens": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "tokens"?: number,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "tokens"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "arcade_tokens_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"conversations": {
                   Row: {
                     "created_at": string,"id": string,"last_message_at": string,"next_review_at": number | null,"topic": string,"tutor_can_read": boolean,"updated_at": string,"user_id": string
@@ -243,14 +283,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"avatar": number | null,"created_at": string,"daily_reply_limit": number | null,"english_level": string | null,"english_level_source": string | null,"id": string,"learning_goals": (string)[],"must_change_password": boolean,"onboarded_at": string | null,"role": Database["public"]['Enums']["app_role"],"spanish_help": string,"updated_at": string,"username": string,"weekly_goal": number
+                    "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"arcade_enabled": boolean,"avatar": number | null,"created_at": string,"daily_reply_limit": number | null,"english_level": string | null,"english_level_source": string | null,"id": string,"learning_goals": (string)[],"must_change_password": boolean,"onboarded_at": string | null,"role": Database["public"]['Enums']["app_role"],"spanish_help": string,"updated_at": string,"username": string,"weekly_goal": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"avatar"?: number | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id": string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username": string,"weekly_goal"?: number
+                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"arcade_enabled"?: boolean,"avatar"?: number | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id": string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username": string,"weekly_goal"?: number
                   }
                   Update: {
-                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"avatar"?: number | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id"?: string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username"?: string,"weekly_goal"?: number
+                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"arcade_enabled"?: boolean,"avatar"?: number | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id"?: string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username"?: string,"weekly_goal"?: number
                   }
                   Relationships: [
                     
@@ -380,6 +420,9 @@ isOneToOne: false
 "check_weekly_goal":
 { Args: { "p_day": string,"p_user_id": string }; Returns: undefined
                            },
+"finish_arcade_play":
+{ Args: { "p_play_id": string,"p_score": number,"p_user_id": string }; Returns: boolean
+                           },
 "is_repeated_scene":
 { Args: { "p_position": number,"p_set_id": string }; Returns: boolean
                            },
@@ -400,6 +443,9 @@ isOneToOne: false
                            },
 "set_weekly_goal":
 { Args: { "p_goal": number,"p_user_id": string }; Returns: undefined
+                           },
+"start_arcade_play":
+{ Args: { "p_game": string,"p_user_id": string }; Returns: string
                            },
 "transcription_seconds_today":
 { Args: { "p_user_id": string }; Returns: number

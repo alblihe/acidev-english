@@ -6,9 +6,9 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 - **Coste:** 0 € con los planes gratuitos de Supabase (Free) y Vercel (Hobby).
 - **Comprobado** contra la documentación oficial el 4 de diciembre de 2026. Los menús de los paneles cambian a menudo: si un nombre no coincide exactamente, busca el más parecido.
 
-## Estado actual (11 de diciembre de 2026)
+## Estado actual (18 de diciembre de 2026)
 
-- [x] Supabase de producción en Frankfurt, con las once migraciones aplicadas y los permisos verificados.
+- [x] Supabase de producción en Frankfurt, con las 29 migraciones aplicadas (la última, `20261229090000_arcade.sql`) y los permisos verificados.
 - [x] Vercel desplegado desde `main` en https://acidev-english.vercel.app, con las variables solo en Production.
 - [x] Cuenta de administrador de producción creada y probada.
 - [x] Recurso de Azure Speech creado en Germany West Central, plan F0, y probado en local.
@@ -19,7 +19,7 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 - [x] Micrófono probado en local con una clave real (D-031).
 - [x] Clave `vercel` en *Restricted*: *Responses* en *Write* y *Audio* en *Request*. Micrófono probado en la web.
 - [ ] **Permiso 4** en las fichas de los menores de producción que vayan a usar el micrófono.
-- [ ] **Permiso 3 con el texto v5** para los tres menores de producción, para que Lemon use su nivel y sus objetivos (D-032).
+- [ ] **Permiso 3 con el texto v7** para los menores de producción. Con la v7, Lemon usa su nivel y sus objetivos (D-032), prepara retos (D-035), corrige sus textos de Writing (D-046) y les explica textos en Descifra (D-052). Mientras tanto, esas partes funcionan en modo de ejemplo.
 - [x] Perfil inicial y test de nivel publicados: los alumnos lo completan la próxima vez que entren.
 - [x] CNAME `english` → `1303cde3259e8cdb.vercel-dns-017.com` en Cloudflare, en «Solo DNS». Vercel da el dominio por válido y `https://english.acidev.dev` responde con certificado.
 - [x] Site URL de Supabase en `https://english.acidev.dev`. No hacen falta *Redirect URLs*: la app no usa enlaces por correo ni inicio de sesión con otros servicios.
@@ -209,6 +209,8 @@ La cuenta de prueba no se puede borrar desde el panel (D-015). Déjala desactiva
   ```
 
 - **Volver atrás:** en Vercel, **Deployments → (versión anterior) → Promote to Production**. Las migraciones no se deshacen solas: si una falla, me avisas y preparamos una que corrija.
+- **Comprobar después de publicar:** que el despliegue de Vercel termina bien y que `/acceso` responde con 200 en los dos dominios. Con una tabla nueva, que tiene RLS activo y que `anon` no puede leerla.
+- **Renovar la clave `vercel` de OpenAI** antes del 9 de junio de 2027, cuando caduca.
 - **Enlace desde Acilabs** (`acidev.dev/labs/`): se añade en el otro repositorio cuando el dominio funcione.
 
 ## Problemas frecuentes

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { Avatar } from "@/components/Avatar";
 import { Icon, type IconName } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
+import { arcadeOpen } from "@/lib/arcade/content";
 import { requireUser } from "@/lib/auth/session";
 import { formatDateTime, listConversations } from "@/lib/conversations/queries";
 import { QuickTopicForm } from "./_components/QuickTopicForm";
@@ -52,6 +53,7 @@ const MISSIONS: Mission[] = [
   { title: "Descifra un texto", text: "Canciones, series, libros…", icon: "search", tone: "lime", href: "/descifra" },
   { title: "Canciones", text: "Aprende con ritmo", icon: "headphones", tone: "orange", href: "/canciones" },
   { title: "Juegos", text: "Retos de 5 minutos", icon: "game", tone: "lime", href: "/juegos" },
+  { title: "Arcade", text: "Tu premio: penaltis, canasta…", icon: "arcade", tone: "orange", href: "/arcade" },
 ];
 
 const todayFormat = new Intl.DateTimeFormat("es-ES", {
@@ -98,7 +100,7 @@ async function Welcome() {
           <h2 id="misiones">Prácticas rápidas</h2>
         </div>
         <ul className={styles.missions}>
-          {MISSIONS.map((mission) => (
+          {MISSIONS.filter(({ href }) => href !== "/arcade" || arcadeOpen(profile)).map((mission) => (
             <li key={mission.title}>
               <Link href={mission.href} className={styles.mission}>
                 <span className={styles.missionIcon} data-tone={mission.tone}>
