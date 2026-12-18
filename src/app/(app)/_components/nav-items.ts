@@ -22,5 +22,6 @@ export const SIDE_ITEMS: Item[] = MAIN_ITEMS.toSpliced(
   { href: "/juegos", label: "Juegos", icon: "game" },
   { href: "/arcade", label: "Arcade", icon: "arcade" },
 );
+export const HELP_ITEM: Item = { href: "/ayuda", label: "Ayuda", icon: "help" };
 export const SETTINGS_ITEM: Item = { href: "/ajustes", label: "Ajustes", icon: "settings" };
 export const ADMIN_ITEM: Item = { href: "/admin", label: "Administración", shortLabel: "Admin", icon: "lock" };

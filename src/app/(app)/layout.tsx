@@ -9,7 +9,7 @@ import { arcadeOpen } from "@/lib/arcade/content";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { CurrentNavItems, NavItems } from "./_components/AppNav";
 import { LogoutForm } from "./_components/LogoutForm";
-import { ADMIN_ITEM, MAIN_ITEMS, SETTINGS_ITEM, SIDE_ITEMS } from "./_components/nav-items";
+import { ADMIN_ITEM, HELP_ITEM, MAIN_ITEMS, SETTINGS_ITEM, SIDE_ITEMS } from "./_components/nav-items";
 import { SideMenu } from "./_components/SideMenu";
 import styles from "./layout.module.css";
 
@@ -33,8 +33,8 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
             <Suspense fallback={null}>
               <AdminLink />
             </Suspense>
-            <Suspense fallback={<NavItems items={[SETTINGS_ITEM]} />}>
-              <CurrentNavItems items={[SETTINGS_ITEM]} />
+            <Suspense fallback={<NavItems items={[HELP_ITEM, SETTINGS_ITEM]} />}>
+              <CurrentNavItems items={[HELP_ITEM, SETTINGS_ITEM]} />
             </Suspense>
           </nav>
           <LogoutForm />

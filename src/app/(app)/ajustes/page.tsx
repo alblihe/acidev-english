@@ -69,6 +69,14 @@ async function Settings() {
         </Link>
       </section>
 
+      <section className={styles.panel} aria-labelledby="ayuda-titulo">
+        <h2 id="ayuda-titulo">Ayuda</h2>
+        <p className={styles.after}>Cómo se usa cada parte de la app, con ejemplos y capturas.</p>
+        <Link href="/ayuda" className="button button-secondary">
+          Ver la ayuda
+        </Link>
+      </section>
+
       <LogoutForm onlyMobile />
     </>
   );
