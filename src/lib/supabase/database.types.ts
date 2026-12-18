@@ -141,6 +141,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"level_exams": {
+                  Row: {
+                    "correct": number,"created_at": string,"day": string,"id": number,"level": string,"passed": boolean,"review": (string)[],"total": number,"user_id": string,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "correct": number,"created_at"?: string,"day"?: string,"id"?: never,"level": string,"passed": boolean,"review"?: (string)[],"total": number,"user_id": string,"version": number
+                  }
+                  Update: {
+                    "correct"?: number,"created_at"?: string,"day"?: string,"id"?: never,"level"?: string,"passed"?: boolean,"review"?: (string)[],"total"?: number,"user_id"?: string,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "level_exams_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"level_tests": {
                   Row: {
                     "answered": number,"correct": number,"created_at": string,"id": number,"kind": string,"suggested_level": string,"total": number,"user_id": string

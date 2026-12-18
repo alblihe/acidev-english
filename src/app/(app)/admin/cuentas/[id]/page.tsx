@@ -22,10 +22,11 @@ import {
   permissionsFor,
   type ConsentPurpose,
 } from "@/lib/consent";
+import { getExams } from "@/lib/exam/service";
 import { getJourney, journeyLevel } from "@/lib/journey/service";
 import { getShowcase } from "@/lib/rewards/service";
 import { SCENE_LEVELS } from "@/lib/scenes/content";
-import { formatDuration, getProgress, getWeakTopics, percentage, plural } from "@/lib/progress";
+import { formatDay, formatDuration, getProgress, getWeakTopics, percentage, plural } from "@/lib/progress";
 import { findSong } from "@/lib/songs/content";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
 import { ActionMenu } from "../../_components/ActionMenu";
@@ -69,7 +70,7 @@ const SOURCES: Record<string, string> = { tema: "Tema", conversacion: "Conversac
 
 const LEVEL_SOURCES: Record<string, string> = {
   alumno: "lo eligió el alumno",
-  test: "según el test",
+  test: "según el test o la prueba de nivel",
   admin: "lo fijaste tú",
 };
 
@@ -107,12 +108,14 @@ async function Account({
   const [{ id }, { aviso, abrir }] = await Promise.all([params, searchParams]);
   const student = await getStudent(id);
   if (!student) notFound();
-  const [{ current: month, all, week, weeksMet, achievements }, weakTopics, journey, prizes] = await Promise.all([
+  const [{ current: month, all, week, weeksMet, achievements }, weakTopics, journey, prizes, exams] = await Promise.all([
     getProgress(id, "mes"),
     getWeakTopics(id),
     getJourney(id, journeyLevel(student)),
     getShowcase(id),
+    getExams(id, journeyLevel(student)),
   ]);
+  const exam = exams.find(({ passed }) => passed) ?? exams[0];
   const earned = achievements.filter((item) => item.earnedOn);
 
   const notice = typeof aviso === "string" ? NOTICES[aviso] : undefined;
@@ -252,6 +255,15 @@ async function Account({
             {student.lastTest
               ? `${formatDate(student.lastTest.created_at)}: ${student.lastTest.correct} de ${student.lastTest.answered} aciertos (test ${student.lastTest.kind}), sugiere ${levelLabel(student.lastTest.suggested_level)}`
               : "No lo ha hecho"}
+          </dd>
+          <dt>Prueba de nivel</dt>
+          <dd>
+            {exam
+              ? `${SCENE_LEVELS[journey.level]}: ${exam.passed ? "superada" : "no superada"} el ${formatDay(exam.day)}, ${exam.correct} de ${exam.total}${exams.length > 1 ? ` (${exams.length} intentos)` : ""}`
+              : journey.conquered
+                ? "Ya puede hacerla"
+                : "Se abre al conquistar el castillo del mapa"}
+            {exam?.passed && student.english_level_source === "admin" && ". Como su nivel lo fijaste tú, súbelo con «Cambiar nivel» si te parece bien"}
           </dd>
         </dl>
         <ActionMenu

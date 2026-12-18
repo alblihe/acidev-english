@@ -7,6 +7,7 @@ import { Avatar } from "@/components/Avatar";
 import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
+import { getExamState } from "@/lib/exam/service";
 import { getJourney, journeyLevel, type JourneyZone, type Stop } from "@/lib/journey/service";
 import { plural } from "@/lib/progress";
 import { SCENE_LEVELS, type SceneLevel } from "@/lib/scenes/content";
@@ -33,6 +34,8 @@ async function JourneyMap({ searchParams }: Pick<PageProps<"/mapa">, "searchPara
   const level = LEVELS.find((item) => item === asked) ?? mine;
   const { zones, steps, passed, total, goal, conquered } = await getJourney(profile.id, level);
   const next = steps[0]?.slug;
+  // La prueba es siempre la del nivel propio (D-051).
+  const exam = conquered && level === mine ? await getExamState(profile.id, level) : null;
 
   return (
     <>
@@ -76,7 +79,21 @@ async function JourneyMap({ searchParams }: Pick<PageProps<"/mapa">, "searchPara
               : conquered
                 ? `Llevas ${passed} de ${total} paradas. ${total - passed === 1 ? "Queda una" : `Quedan ${total - passed}`} por si quieres completar el mapa.`
                 : `Para conquistar el castillo, supera ${goal}: te ${goal - passed === 1 ? "falta 1" : `faltan ${goal - passed}`}. Una parada se supera con un 70 % de aciertos, más o menos, o al terminar el texto.`}
+            {level === mine && !conquered && " Con el castillo se abre la prueba de nivel."}
           </p>
+          {exam && (
+            <Link
+              href="/prueba"
+              className={`button button-small ${exam === "lista" ? "button-primary" : "button-secondary"}`}
+            >
+              <Icon name="level" size={18} />
+              {exam === "lista"
+                ? "Hacer la prueba de nivel"
+                : exam === "superada"
+                  ? "Prueba de nivel superada"
+                  : "Prueba de nivel: mañana"}
+            </Link>
+          )}
           <div
             className={styles.bar}
             role="progressbar"

@@ -641,3 +641,18 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Vitrina (`/vitrina`):** copas, medallas y tesoros, con los que faltan en gris. El tutor ve cuántos tiene en la ficha, junto a las paradas del mapa.
 - **Límite conocido:** en los juegos y las canciones los aciertos los cuenta el navegador, así que sería posible ganar esos premios con trampas.
 - **Accesibilidad (WCAG 2.2 AA):** con una ventana abierta el fondo no se desplaza, el foco empieza en el título y el botón en espera se alcanza con el tabulador y avisa al activarse. Nada se mueve solo más de cinco segundos. Las pantallas nuevas se pasaron por axe en los dos temas, sin fallos; no sustituye a una prueba con un lector de pantalla.
+
+## D-051 · Prueba de nivel
+
+**Fecha:** 2026-12-17 · **Estado:** aceptada. Tercera y última parte de D-049
+
+- **Cuándo:** al conquistar el castillo del mapa del nivel propio. Es voluntaria, sin límite de tiempo y se abre desde Inicio y el mapa (`/prueba`).
+- **Qué:** 20 preguntas en cuatro partes (8 de gramática, 4 de vocabulario, 4 de lectura y 4 de un audio que suena dos veces). De 6 a 9 años, 10. Escritas para la app, sin IA, con dos versiones por nivel (`src/lib/exam/questions.ts`).
+- **No es un título oficial** ni sustituye a un examen: la pantalla lo dice antes de empezar.
+- **Aprobar:** con el 70 %. Sube de nivel el alumno, con un botón y si quiere. Si el nivel lo fijó el tutor, decide el tutor, que ve el resultado en la ficha. En el nivel más alto se propone conversar, elegir temas y repasar.
+- **Si no sale:** de 3 a 5 actividades según lo fallado y otro intento desde el día siguiente, con la otra versión. A partir del tercer intento las versiones se repiten.
+- **Corrección en el servidor:** las soluciones no llegan al navegador hasta entregar, y solo se enseñan si el intento se ha guardado. La posición de la respuesta correcta está repartida: marcar siempre la misma opción no aprueba.
+- **Sin puntos ni premios:** su recompensa es subir de nivel. El tiempo sí cuenta como práctica.
+- **Writing** cuenta en el camino, pero no en la prueba: corregirlo necesita la IA y su permiso.
+- **Datos:** tabla `level_exams`, con cifras y las actividades para repasar, sin las respuestas. Si se deja a medias, no se guarda nada.
+- **Límites conocidos:** como en Listening, el texto en inglés del audio llega al navegador para poder leerlo con la voz del dispositivo. B2 y C1–C2 comparten mapa y prueba: aprobarla propone C1–C2, pero no mide ese nivel.

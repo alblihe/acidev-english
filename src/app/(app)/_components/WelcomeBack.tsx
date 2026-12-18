@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Icon } from "@/components/Icon";
 import { getSignInId, type Profile } from "@/lib/auth/session";
+import { getExamState } from "@/lib/exam/service";
 import { getJourney, getLastActivity, journeyLevel } from "@/lib/journey/service";
 import { CHEST_STEPS, getProgress, madridDay, plural } from "@/lib/progress";
 import { SPEAKERS } from "@/lib/rewards/content";
@@ -31,6 +32,7 @@ export async function WelcomeBack({ profile }: { profile: Profile }) {
     getSignInId(),
   ]);
   const { steps, passed, total, level } = journey;
+  const examReady = journey.conquered && (await getExamState(profile.id, level)) === "lista";
   const [next] = steps;
   const start = phraseOfToday(profile.id) % PHRASES.length;
   const left = profile.weekly_goal - week.days;
@@ -71,6 +73,12 @@ export async function WelcomeBack({ profile }: { profile: Profile }) {
             <Icon name="map" size={18} />
             Ver el mapa
           </Link>
+          {examReady && (
+            <Link href="/prueba" className="button button-secondary">
+              <Icon name="level" size={18} />
+              Prueba de nivel
+            </Link>
+          )}
         </div>
       </div>
 

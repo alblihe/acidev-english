@@ -89,6 +89,7 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 | Tareas de Writing: cuál, fecha y número de palabras. Si la corrige Lemon, también el texto, la corrección y el tema de un texto libre | `writings` | Ver y mejorar los textos (D-046). El alumno puede borrar el texto y la corrección; se borra entero con la cuenta |
 | Progreso por día: tiempo practicado, mensajes, retos contestados y acertados, rondas y puntos, sin textos | `practice_days` | «Mi progreso» (D-037). No cambia al borrar una conversación; se borra con la cuenta |
 | Premios: qué medalla, copa o cofre y en qué fecha | `rewards` | Motivar (D-050). Los ven la persona y su tutor. Se borra con la cuenta |
+| Prueba de nivel: nivel, versión, aciertos, si está superada, fecha y hasta cinco actividades para repasar, sin las respuestas | `level_exams` | Saber si puede subir de nivel (D-051). La ven la persona y su tutor. Se borra con la cuenta |
 | Objetivo semanal (de 1 a 7 días) y semanas cumplidas | `profiles`, `practice_weeks` | Objetivo y logros (D-038). Los logros se calculan, no se guardan. Se borra con la cuenta |
 
 - **Solo en el navegador, sin llegar al servidor:** si ya se ha saludado hoy (D-050), el tema de color, el menú, la voz elegida y el reloj de práctica (D-036). Del reloj se guardan la cuenta atrás, hasta cerrar la pestaña, y los minutos elegidos, junto al identificador interno de la cuenta para no mezclar a quienes comparten dispositivo. Los segundos practicados sí se envían (ver la tabla).

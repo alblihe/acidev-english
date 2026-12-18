@@ -402,3 +402,24 @@ export async function setStopResults(userId: string, results: { source: string; 
   );
   if (error) throw error;
 }
+
+export async function setLevel(userId: string, level: string, source: "alumno" | "admin") {
+  const { error } = await admin
+    .from("profiles")
+    .update({ english_level: level, english_level_source: source })
+    .eq("id", userId);
+  if (error) throw error;
+}
+
+/** Las pruebas de nivel entregadas (D-051). */
+export async function getExams(userId: string) {
+  const { data, error } = await admin.from("level_exams").select("*").eq("user_id", userId).order("day");
+  if (error) throw error;
+  return data;
+}
+
+/** Como si las pruebas de nivel se hubieran hecho ayer o antes. */
+export async function moveExamsBack(userId: string) {
+  const { error } = await admin.from("level_exams").update({ day: "2026-01-10" }).eq("user_id", userId);
+  if (error) throw error;
+}

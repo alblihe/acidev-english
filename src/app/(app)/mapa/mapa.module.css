@@ -62,6 +62,10 @@
   color: var(--color-text-muted);
 }
 
+.goal a {
+  margin-bottom: 1rem;
+}
+
 .bar {
   position: relative;
   height: 14px;

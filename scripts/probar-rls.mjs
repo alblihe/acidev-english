@@ -400,6 +400,20 @@ try {
     ownPrizes?.length === 1 && otherPrizes?.length === 0 && adminPrizes?.length === 1,
   );
 
+  const examRow = { user_id: kid.id, level: "a1_a2", version: 1, correct: 8, total: 10, passed: true };
+  const { error: examByUser } = await kidClient.from("level_exams").insert(examRow);
+  check("un alumno no puede darse por aprobada la prueba de nivel", Boolean(examByUser));
+  const { error: examByServer } = await admin.from("level_exams").insert(examRow);
+  const { error: secondExam } = await admin.from("level_exams").insert({ ...examRow, version: 2 });
+  check("el servidor guarda la prueba de nivel, y solo una al día", !examByServer && Boolean(secondExam));
+  const { data: ownExams } = await kidClient.from("level_exams").select("id");
+  const { data: otherExams } = await teenClient.from("level_exams").select("id");
+  const { data: adminExams } = await adminClient.from("level_exams").select("id").eq("user_id", kid.id);
+  check(
+    "las pruebas de nivel las ven su dueño y el administrador",
+    ownExams?.length === 1 && otherExams?.length === 0 && adminExams?.length === 1,
+  );
+
   const micRow = { user_id: kid.id, provider: "prueba", model: "prueba", seconds: 5 };
   const { error: micByServer } = await admin.from("transcription_usage").insert(micRow);
   check("el servidor registra el uso del micrófono", !micByServer);
