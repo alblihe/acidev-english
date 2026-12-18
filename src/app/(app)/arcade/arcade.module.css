@@ -462,3 +462,35 @@
     transition: none;
   }
 }
+
+/* Béisbol */
+.stands {
+  fill: #2a3f6e;
+}
+
+.fence {
+  fill: #1d6b2a;
+}
+
+.dirt {
+  fill: #b5703a;
+}
+
+.plate {
+  fill: #ffffff;
+}
+
+.bat {
+  stroke: #e0b070;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* Carrera y parque: botones de la pantalla en dos columnas */
+.pad[data-two] {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pad[data-one] {
+  grid-template-columns: 1fr;
+}

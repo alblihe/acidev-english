@@ -217,3 +217,97 @@ test("el Arcade empieza apagado, lo activa el tutor y las actividades no invitan
   await expect(page.getByText("1 token", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /Penalty Shootout/ })).toBeVisible();
 });
+
+test("béisbol, coches, parque y esquí", async ({ page }) => {
+  const student = await createTestStudent({ mustChangePassword: false, ageBand: "14_17", arcade: true });
+  await setArcadeTokens(student.id, 3);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await login(page, student.username, student.password);
+  await expect(page.getByRole("heading", { level: 1, name: /Hola/ })).toBeVisible();
+
+  // Béisbol: unas veces se batea y otras se deja pasar la bola.
+  await page.goto("/arcade/baseball");
+  await expect(page.getByText("Hi! I'm Zuri, your pitcher.")).toBeVisible();
+  await page.getByRole("button", { name: "Start · uses 1 token" }).click();
+  for (let pitch = 1; pitch <= 10; pitch++) {
+    await expect(page.getByText(`Pitch ${pitch} of 10`)).toBeVisible();
+    await page.getByRole("button", { name: pitch % 2 ? "Contact swing" : "Power swing" }).click();
+    await expect(page.getByText(/Here comes a (fastball|curveball|changeup)!/)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Swing!" })).toBeFocused();
+    if (pitch === 1) {
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expectNoHorizontalScroll(page);
+        await capture(page, `133-beisbol-${width}`);
+      }
+    }
+    if (pitch % 3) {
+      await page.waitForTimeout(700 + pitch * 90);
+      await page.getByRole("button", { name: "Swing!" }).click();
+    }
+    await expect(page.getByText(/HOME RUN|Triple|Double|Single|Foul ball|Strike/)).toBeVisible();
+    await page.getByRole("button", { name: pitch === 10 ? "See your score" : "Next pitch" }).click();
+  }
+  await expect(page.getByRole("heading", { name: /New record!|Well played!/ })).toBeFocused();
+
+  // Coches: cambiar de carril y pausar.
+  await page.goto("/arcade/racing");
+  await page.getByRole("button", { name: "Start · uses 1 token" }).click();
+  await expect(page.getByRole("img", { name: /Rally Rush/ })).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await page.getByRole("button", { name: "Right lane" }).click();
+  await page.waitForTimeout(1500);
+  await page.keyboard.press("p");
+  await expect(page.getByRole("button", { name: "Resume" })).toBeVisible();
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expectNoHorizontalScroll(page);
+    await capture(page, `134-coches-${width}`);
+  }
+
+  // Parque: saltar y agacharse.
+  await page.goto("/arcade/runner");
+  await page.getByRole("button", { name: "Start · uses 1 token" }).click();
+  await expect(page.getByRole("img", { name: /Park Dash/ })).toBeVisible();
+  await page.keyboard.press("Space");
+  await page.waitForTimeout(500);
+  await page.keyboard.down("ArrowDown");
+  await page.waitForTimeout(400);
+  await page.keyboard.up("ArrowDown");
+  await page.getByRole("button", { name: "Jump" }).dispatchEvent("pointerdown");
+  await page.getByRole("button", { name: "Jump" }).dispatchEvent("pointerup");
+  await page.waitForTimeout(1200);
+  await page.getByRole("button", { name: "Pause" }).click();
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expectNoHorizontalScroll(page);
+    await capture(page, `135-parque-${width}`);
+  }
+
+  // Esquí: saltar y mantener pulsado en el aire. Se llega con el tope de fichas: se recarga una.
+  await setArcadeTokens(student.id, 1);
+  await page.goto("/arcade/ski");
+  await expect(page.getByText("Hi! I'm Finn, your ski coach.")).toBeVisible();
+  await page.getByRole("button", { name: "Start · uses 1 token" }).click();
+  await expect(page.getByRole("img", { name: /Snow Flip/ })).toBeVisible();
+  await page.waitForTimeout(2200);
+  await page.keyboard.down("Space");
+  await page.waitForTimeout(600);
+  await page.keyboard.up("Space");
+  await page.getByRole("button", { name: "Jump and flip" }).dispatchEvent("pointerdown");
+  await page.getByRole("button", { name: "Jump and flip" }).dispatchEvent("pointerup");
+  await page.keyboard.press("p");
+  await expect(page.getByRole("button", { name: "Resume" })).toBeVisible();
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expectNoHorizontalScroll(page);
+    await capture(page, `136-esqui-${width}`);
+  }
+  expect(errors).toEqual([]);
+
+  const plays = await getArcadePlays(student.id);
+  expect(plays.map(({ game }) => game)).toEqual(["baseball", "racing", "runner", "ski"]);
+  expect(plays[0].score).toBeLessThanOrEqual(1000);
+  expect(await getArcadeTokens(student.id)).toBe(0);
+});

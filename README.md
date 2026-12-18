@@ -19,7 +19,7 @@ Estado (18 de diciembre de 2026): **en uso**. Las seis fases del [documento de a
 | Descifra un texto | Lemon explica un fragmento de una canción, serie, libro o noticia; las expresiones se guardan en un cajón | D-052 |
 | Canciones | Canciones tradicionales para cantar, entender y practicar | D-044 |
 | Juegos | Chistes, juegos de palabras, ordenar y parejas | D-043 |
-| Arcade | Partidas cortas en inglés como premio: penaltis, canasta y marcianitos. Cada actividad da una ficha. Lo activa el tutor en cada cuenta | D-053 |
+| Arcade | Partidas cortas en inglés como premio: penaltis, canasta, marcianitos, béisbol, coches, un parque con obstáculos y saltos de esquí. Cada actividad da una ficha. Lo activa el tutor en cada cuenta | D-053 |
 | Progreso | Reloj de práctica, puntos, objetivo semanal, logros, premios y cofres | D-036 a D-038, D-050 |
 | Prueba de nivel | Al conquistar el castillo, para subir de nivel | D-051 |
 | Administración | Cuentas, permisos del tutor, uso de IA y voz, textos y cajón de cada alumno | D-015, D-022, D-033, D-047 |

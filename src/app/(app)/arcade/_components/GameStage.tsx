@@ -9,8 +9,12 @@ import { AVATARS } from "@/lib/avatars";
 import { cheerFor, type ArcadeGame } from "@/lib/arcade/content";
 import { finishPlayAction, startPlayAction } from "../actions";
 import styles from "../arcade.module.css";
+import { BaseballGame } from "./BaseballGame";
 import { HoopGame } from "./HoopGame";
 import { PenaltyGame } from "./PenaltyGame";
+import { RacingGame } from "./RacingGame";
+import { RunnerGame } from "./RunnerGame";
+import { SkiGame } from "./SkiGame";
 import { saveSoundPreference, SFX, soundPreference, type SoundName } from "./sfx";
 import { SpaceGame } from "./SpaceGame";
 import type { GameProps } from "./types";
@@ -19,6 +23,10 @@ const GAMES: Record<string, (props: GameProps) => React.ReactNode> = {
   penalties: PenaltyGame,
   basketball: HoopGame,
   space: SpaceGame,
+  baseball: BaseballGame,
+  racing: RacingGame,
+  runner: RunnerGame,
+  ski: SkiGame,
 };
 
 type Stage =
