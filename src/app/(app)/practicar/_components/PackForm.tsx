@@ -11,11 +11,13 @@ export function PackForm({
   label,
   name,
   start = startPackAction,
+  primary = false,
 }: {
   slug: string;
   label: string;
   name?: string;
   start?: typeof startPackAction;
+  primary?: boolean;
 }) {
   const [state, action, pending] = useActionState<PracticeState, FormData>(start.bind(null, slug), {});
   return (
@@ -23,7 +25,7 @@ export function PackForm({
       <FormError message={state.error} state={state} />
       <button
         type="submit"
-        className={`button button-secondary ${name ? "button-small" : ""}`}
+        className={`button ${primary ? "button-primary" : "button-secondary"} ${name ? "button-small" : ""}`}
         aria-label={name && `${label}: ${name}`}
         disabled={pending}
       >

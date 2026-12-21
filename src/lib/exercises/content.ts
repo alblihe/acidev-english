@@ -145,13 +145,14 @@ export function shuffle(item: ExerciseItem, random = Math.random): ExerciseItem 
 
 /**
  * El texto que se lee en voz alta, con la opción que se ve en pantalla. Sin
- * ella, el hueco es una pausa. En «significado» las opciones están en español:
- * solo se lee la frase.
+ * ella, el hueco es una pausa. En «respuesta» y «equivale» se lee la pregunta y
+ * después la opción. En «significado» las opciones están en español: solo se
+ * lee la frase.
  */
 export function speakable(item: Pick<ExerciseItem, "kind" | "prompt">, option?: string) {
   if (item.kind === "completar") return item.prompt.replace(GAP, () => option ?? "…");
   if (item.kind === "broma") return item.prompt.replaceAll("*", "");
-  if (item.kind === "respuesta" && option) return `${item.prompt} … ${option}`;
+  if ((item.kind === "respuesta" || item.kind === "equivale") && option) return `${item.prompt} … ${option}`;
   return item.prompt;
 }
 

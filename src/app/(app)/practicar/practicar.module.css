@@ -483,3 +483,152 @@
   font-size: 0.95rem;
   font-weight: 700;
 }
+
+/* La respuesta, debajo de la pregunta, en el recuadro que se escucha. */
+.englishText {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.english p.answerLine {
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-cyan);
+  font-size: 1.15rem;
+}
+
+/* ---------- Ficha del tema (D-056) ---------- */
+.packActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.fichaPage {
+  max-width: 52rem;
+}
+
+.ficha {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fichaIntro {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.fichaHeading {
+  margin: 0.75rem 0 0;
+  font-size: 1.2rem;
+}
+
+.fichaWords {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fichaWords li {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--color-cyan-bg);
+  border-left: 4px solid var(--color-cyan);
+  border-radius: 6px;
+}
+
+.fichaWords p {
+  margin: 0;
+}
+
+.fichaWords strong {
+  font-size: 1.1rem;
+}
+
+.fichaMeaning {
+  color: var(--color-text-muted);
+}
+
+.fichaExample {
+  font-style: italic;
+}
+
+.fichaPoints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 0.6rem;
+}
+
+.fichaPoints section {
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--color-line);
+  border-radius: 8px;
+}
+
+.fichaPoints p {
+  margin: 0 0 0.4rem;
+}
+
+.fichaPoints ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.fichaPointTitle {
+  font-weight: 800;
+}
+
+.fichaTip {
+  margin: 0.25rem 0 0;
+  padding: 0.6rem 0.85rem;
+  background: var(--color-orange-bg);
+  border-left: 4px solid var(--color-orange);
+  border-radius: 4px;
+}
+
+.fichaButton {
+  margin-bottom: 1rem;
+}
+
+.fichaDialog {
+  width: min(52rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 1.25rem;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 3px solid var(--color-cyan);
+  border-radius: 13px;
+  box-shadow: 7px 7px 0 var(--color-hard-shadow);
+}
+
+.fichaDialog::backdrop {
+  background: rgb(7 16 31 / 75%);
+}
+
+.fichaDialog > .button {
+  margin-top: 1.25rem;
+}
+
+.fichaDialogHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.fichaDialogHead h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.fichaDialogHead .link-button {
+  min-height: 44px;
+}

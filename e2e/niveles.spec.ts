@@ -128,3 +128,40 @@ test("de 6 a 9 años: Primaria y Secundaria, sin los de examen, y una ronda de P
   await expectNoHorizontalScroll(page);
   if (process.env.CAPTURAS) await page.screenshot({ path: capture("63-primaria-reto"), fullPage: true });
 });
+
+test("la ficha del tema: antes de los retos y durante la ronda (D-056)", async ({ page }) => {
+  const adult = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
+  await login(page, adult.username, adult.password);
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto("/practicar");
+  // Por ahora, solo Primaria y Secundaria tienen ficha.
+  await expect(page.getByRole("link", { name: /^Ver la ficha: / })).toHaveCount(18);
+  await expect(page.getByRole("link", { name: /^Ver la ficha: B1/ })).toHaveCount(0);
+
+  await page.getByRole("link", { name: "Ver la ficha: Primaria, La familia" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "La familia" })).toBeVisible();
+  const ficha = page.getByRole("article", { name: "Ficha: La familia" });
+  await expect(ficha.getByText("— tía", { exact: true })).toBeVisible();
+  await expect(ficha.getByRole("heading", { level: 2 })).toHaveText(["Palabras clave", "Cómo se usa"]);
+  await expectNoHorizontalScroll(page);
+  if (process.env.CAPTURAS) await page.screenshot({ path: capture("64-ficha"), fullPage: true });
+
+  // Desde la ficha se empiezan los retos, y dentro se puede volver a consultar.
+  await ficha.getByRole("button", { name: "Empezar los retos" }).click();
+  await expect(page.getByText("Reto 1 de 8 · Primaria: La familia")).toBeVisible();
+  await page.getByRole("button", { name: "Ficha del tema" }).click();
+  const dialog = page.getByRole("dialog", { name: "Ficha: La familia" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("cousin", { exact: true })).toBeVisible();
+  if (process.env.CAPTURAS) await page.screenshot({ path: capture("65-ficha-retos") });
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await page.getByRole("button", { name: "Ficha del tema" }).click();
+  await dialog.getByRole("button", { name: "Volver a los retos" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText("Reto 1 de 8 · Primaria: La familia")).toBeVisible();
+
+  // Los temas sin ficha no tienen página.
+  await page.goto("/practicar/ficha/b1-modales");
+  await expect(page.getByRole("heading", { name: /no existe|no encontr/i })).toBeVisible();
+});

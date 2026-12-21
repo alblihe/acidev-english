@@ -202,3 +202,8 @@ p.english {
     animation: none;
   }
 }
+
+/* «Ver tu premio»: en las páginas con correcciones, el premio espera a que se pida. */
+.prizeButton {
+  box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 5px var(--color-lime);
+}

@@ -200,7 +200,7 @@ export function ListeningTest({
               Todos los audios
             </Link>
             <MapLink />
-            <Celebration />
+            <Celebration onRequest />
           </div>
         </section>
       </div>

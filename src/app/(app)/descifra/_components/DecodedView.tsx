@@ -164,7 +164,6 @@ export function DecodedView({
       )}
 
       {expressions.length >= 2 && <MatchPractice expressions={expressions} />}
-      {!demo && meaning && <Celebration />}
 
       {!worry && (
         <section className={scenes.card} aria-label="Y ahora">
@@ -184,6 +183,7 @@ export function DecodedView({
               <Icon name="box" size={18} />
               Ver mi cajón
             </Link>
+            {!demo && meaning && <Celebration onRequest />}
           </div>
         </section>
       )}

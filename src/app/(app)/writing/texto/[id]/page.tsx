@@ -82,7 +82,7 @@ async function WritingText({ params }: Pick<PageProps<"/writing/texto/[id]">, "p
                 Mejorar mi texto
               </Link>
               <MapLink />
-              <Celebration />
+              <Celebration onRequest />
             </div>
             {task.model && <ModelText model={task.model} modelNotes={task.modelNotes} />}
           </section>

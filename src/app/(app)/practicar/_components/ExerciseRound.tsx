@@ -8,6 +8,7 @@ import { Icon } from "@/components/Icon";
 import { ListenButtons } from "@/components/ListenButtons";
 import { GAP, KIND_TITLES, speakable } from "@/lib/exercises/content";
 import type { RoundItemView, RoundView } from "@/lib/exercises/service";
+import type { Ficha } from "@/lib/levels/ficha";
 import { startClockOnPractice } from "@/lib/practice-clock";
 import { Gems } from "../../juegos/_components/Gems";
 import { startJokeRoundAction } from "../../juegos/actions";
@@ -16,6 +17,7 @@ import { MapLink } from "../../mapa/_components/MapLink";
 import { SceneRoundForm } from "../../expresiones/_components/SceneRoundForm";
 import { answerAction, startTopicPracticeAction, type PracticeState } from "../actions";
 import styles from "../practicar.module.css";
+import { FichaView } from "./FichaView";
 import { PackForm } from "./PackForm";
 
 const LETTERS = ["A", "B", "C"];
@@ -52,7 +54,7 @@ function Prompt({ item, filling }: { item: RoundItemView; filling?: string }) {
   );
 }
 
-export function ExerciseRound({ round }: { round: RoundView }) {
+export function ExerciseRound({ round, ficha = null }: { round: RoundView; ficha?: Ficha | null }) {
   const [items, setItems] = useState(round.items);
   const firstOpen = items.findIndex((item) => !item.result);
   const [index, setIndex] = useState(firstOpen === -1 ? items.length : firstOpen);
@@ -73,7 +75,7 @@ export function ExerciseRound({ round }: { round: RoundView }) {
   }, [index]);
 
   if (index >= items.length) {
-    return <Summary round={round} items={items} headingRef={headingRef} />;
+    return <Summary round={round} items={items} headingRef={headingRef} hasFicha={Boolean(ficha)} />;
   }
 
   const item = items[index];
@@ -151,6 +153,8 @@ export function ExerciseRound({ round }: { round: RoundView }) {
           </div>
         )}
 
+        {ficha && <FichaButton ficha={ficha} topic={round.topic} />}
+
         {round.isAi && index === 0 && (
           <p className={styles.demo}>
             <strong>Preparados por Lemon, una inteligencia artificial.</strong> Puede equivocarse: si un reto no te
@@ -165,11 +169,20 @@ export function ExerciseRound({ round }: { round: RoundView }) {
 
         {item.context && <p className={styles.context}>{item.context}</p>}
 
-        {/* Fuera del fieldset: se puede escuchar también después de contestar. */}
+        {/* Fuera del fieldset: se puede escuchar también después de contestar.
+            Se ve lo mismo que se oye: con la respuesta elegida y, al comprobar, la correcta. */}
         <div className={styles.english}>
-          <p lang="en">
-            <Prompt item={item} filling={shown} />
-          </p>
+          <div className={styles.englishText}>
+            <p lang="en">
+              <Prompt item={item} filling={shown} />
+            </p>
+            {shown && (item.kind === "respuesta" || item.kind === "equivale") && (
+              <p lang="en" className={styles.answerLine}>
+                <span className="visually-hidden">{result ? "Respuesta correcta: " : "Tu respuesta: "}</span>
+                {shown}
+              </p>
+            )}
+          </div>
           <ListenButtons key={spoken} text={spoken} className={styles.listen} />
         </div>
 
@@ -290,10 +303,12 @@ function Summary({
   round,
   items,
   headingRef,
+  hasFicha,
 }: {
   round: RoundView;
   items: RoundItemView[];
   headingRef: RefObject<HTMLHeadingElement | null>;
+  hasFicha: boolean;
 }) {
   const right = countRight(items);
   const message =
@@ -384,6 +399,12 @@ function Summary({
                 Elegir otros retos
               </Link>
               <PackForm slug={round.scene!} label="Repetir los retos" />
+              {hasFicha && (
+                <Link href={`/practicar/ficha/${round.scene}`} className="button button-secondary">
+                  <Icon name="doc" size={18} />
+                  Repasa la ficha
+                </Link>
+              )}
             </>
           ) : round.source === "tema" ? (
             <>
@@ -406,7 +427,7 @@ function Summary({
             </>
           )}
           {round.scene && <MapLink />}
-          <Celebration />
+          <Celebration onRequest />
         </div>
       </section>
     </div>
@@ -430,5 +451,36 @@ function AnotherRound({ topic, size }: { topic: string; size: number }) {
         </p>
       )}
     </form>
+  );
+}
+
+/** «Ficha del tema»: se consulta sin salir de la ronda ni perder lo que llevas (D-056). */
+function FichaButton({ ficha, topic }: { ficha: Ficha; topic: string }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const title = topic.split(": ").at(-1);
+  return (
+    <>
+      <button
+        type="button"
+        className={`button button-secondary button-small ${styles.fichaButton}`}
+        aria-haspopup="dialog"
+        onClick={() => dialogRef.current?.showModal()}
+      >
+        <Icon name="doc" size={18} />
+        Ficha del tema
+      </button>
+      <dialog ref={dialogRef} className={styles.fichaDialog} aria-labelledby="ficha-titulo">
+        <div className={styles.fichaDialogHead}>
+          <h2 id="ficha-titulo">Ficha: {title}</h2>
+          <button type="button" className="link-button" onClick={() => dialogRef.current?.close()}>
+            Cerrar
+          </button>
+        </div>
+        <FichaView ficha={ficha} level={3} />
+        <button type="button" className="button button-primary" onClick={() => dialogRef.current?.close()}>
+          Volver a los retos
+        </button>
+      </dialog>
+    </>
   );
 }

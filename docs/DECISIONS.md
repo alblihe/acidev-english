@@ -719,3 +719,25 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Ayuda:** una sección, «La inteligencia artificial en la app», con qué partes usan la IA mientras se practica y cuáles no, que puede equivocarse, que no pone notas ni sustituye al profesor, que los menores la usan solo con permiso y que el tutor puede leer las conversaciones.
 - **Contenido fijo** (escenas, retos por nivel, audios, canciones, bromas, prueba de nivel, respuestas de ejemplo): se preparó con una IA durante el desarrollo. La ayuda dice «preparado y revisado por una IA» y que la app no lo genera ni lo cambia mientras se usa, para no dar a entender que lo escribió una persona. Si el tutor lo revisa, se dirá.
 - **Fuera por ahora:** la marca legible por máquina del artículo 50(2), que es sobre todo de quien hace el modelo, y el aviso de textos publicados para informar al público (50(4)), porque la app no publica nada.
+
+## D-056 · Ficha del tema en «Retos por nivel»
+
+**Fecha:** 2026-12-21 · **Estado:** aceptada.
+
+**Contexto:** los retos por nivel proponen temas, pero no presentan antes el vocabulario ni la gramática. La explicación llega solo después de contestar.
+
+**Decisión:**
+- **Un botón, no una sección nueva.** Cada tema de Primaria y Secundaria tiene una ficha (`/practicar/ficha/[slug]`) con una frase de presentación, de 8 a 10 palabras clave con su significado y un ejemplo para escuchar, dos puntos de «Cómo se usa» con ejemplos y, a veces, un aviso («Ojo»).
+- **Dónde se abre:** «Ficha» junto a cada tema en Practicar; «Ficha del tema» dentro de la ronda, en un diálogo que no hace perder lo contestado; «Repasa la ficha» en el resumen.
+- **Los ejemplos no copian los retos:** si no, consultar la ficha durante la ronda daría la respuesta. Se comprueba con un guion que compara los ejemplos con las frases de los retos resueltas; solo coinciden las propias palabras clave.
+- **Contenido fijo**, preparado y revisado por una IA (D-055): sin gastar respuestas de Lemon, sin coste y sin base de datos.
+- **Fuera por ahora:** las fichas de B1 y B2 (siguiente etapa) y las de «Practicar un tema», que tendría que preparar la IA en el momento.
+- **Junto con esto:** en «¿Qué responderías?» y «¿Qué frase significa lo mismo?», debajo de la pregunta se ve la respuesta que se oye: la elegida antes de comprobar y la correcta después.
+
+## D-057 · El premio espera en las páginas con correcciones
+
+**Fecha:** 2026-12-21 · **Estado:** aceptada. Cambia D-050.
+
+**Contexto:** al terminar un texto de Writing, la ventana del premio salía nada más cargar y tapaba la corrección, que es lo que había que leer.
+
+**Decisión:** en las páginas donde lo importante es leer lo que viene después (el texto corregido y la tarea hecha de Writing, el resumen de los retos, el resultado de Listening y la explicación de Descifra), el premio se recoge igual, pero no se abre solo. Junto a los botones del final aparece «Ver tu premio», y un lector de pantalla oye «Tienes un premio nuevo». Al cerrarlo, en su sitio queda «Ver mi vitrina», que recibe el foco. En Inicio, el mapa y los juegos se sigue abriendo solo. Si no se pulsa, el premio no se pierde: está en la vitrina.

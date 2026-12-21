@@ -8,6 +8,7 @@ import { requireUser } from "@/lib/auth/session";
 import { formatDateTime } from "@/lib/conversations/queries";
 import { TOPIC_MAX_LENGTH, topicIdeas } from "@/lib/exercises/content";
 import { exerciseMode, getWrittenResults, listTopicRounds } from "@/lib/exercises/service";
+import { findFicha } from "@/lib/levels/fichas";
 import { packGroupsFor } from "@/lib/levels/packs";
 import { PrivacyReminder } from "../conversaciones/_components/DemoNotice";
 import { GoToPack } from "./_components/GoToPack";
@@ -103,11 +104,22 @@ async function Practice({ searchParams }: Pick<PageProps<"/practicar">, "searchP
                           </small>
                         )}
                       </div>
-                      <PackForm
-                        slug={pack.slug}
-                        label={result?.open ? "Seguir" : result ? "Repetir" : "Empezar"}
-                        name={`${group.short}, ${pack.title}`}
-                      />
+                      <div className={styles.packActions}>
+                        {findFicha(pack.slug) && (
+                          <Link
+                            href={`/practicar/ficha/${pack.slug}`}
+                            className="button button-secondary button-small"
+                            aria-label={`Ver la ficha: ${group.short}, ${pack.title}`}
+                          >
+                            Ficha
+                          </Link>
+                        )}
+                        <PackForm
+                          slug={pack.slug}
+                          label={result?.open ? "Seguir" : result ? "Repetir" : "Empezar"}
+                          name={`${group.short}, ${pack.title}`}
+                        />
+                      </div>
                     </li>
                   );
                 })}

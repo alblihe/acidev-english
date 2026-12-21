@@ -94,8 +94,9 @@ export const STUDENT_HELP: HelpSection[] = [
     intro: "Retos cortos para lo que estás viendo en clase o para preparar un examen.",
     steps: [
       "Elige un grupo de retos de tu nivel: Primaria, Secundaria, B1 o B2. Están preparados y revisados por una IA, y no gastan respuestas de Lemon.",
+      "En Primaria y Secundaria, «Ficha» enseña antes las palabras clave y cómo se usan, con ejemplos para escuchar. Durante los retos, el botón «Ficha del tema» la abre sin perder lo que llevas.",
       "O escribe el tema y elige 4 u 8 retos: los prepara Lemon (necesita la IA).",
-      "Al terminar ves los aciertos y por qué era cada respuesta.",
+      "Al terminar ves los aciertos y por qué era cada respuesta. En «¿Qué responderías?», «Escuchar» lee la pregunta y la respuesta.",
     ],
     example: "Tema: «past simple, irregular verbs».",
     image: "practicar",

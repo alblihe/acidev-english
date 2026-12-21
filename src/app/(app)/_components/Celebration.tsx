@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import { Avatar } from "@/components/Avatar";
+import { Icon } from "@/components/Icon";
 import { AVATARS } from "@/lib/avatars";
 import type { Celebration as Won } from "@/lib/rewards/service";
 import { claimRewardsAction } from "../vitrina/actions";
@@ -31,9 +33,14 @@ function firstTime(once: string) {
  * Pide los premios nuevos al aparecer y, si hay alguno, los entrega (D-050). Se
  * pone donde acaba una actividad y en Inicio. Si falla, no molesta: el premio
  * se entrega la próxima vez.
+ *
+ * Con `onRequest`, en las páginas con correcciones o explicaciones, no se abre
+ * solo: aparece un botón «Ver tu premio», para leer primero lo que importa.
  */
-export function Celebration({ greeting }: { greeting?: Greeting }) {
+export function Celebration({ greeting, onRequest = false }: { greeting?: Greeting; onRequest?: boolean }) {
   const [greets, setGreets] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [seen, setSeen] = useState(false);
   const once = greeting?.once;
   const [won, setWon] = useState<Won | null>(null);
 
@@ -57,7 +64,42 @@ export function Celebration({ greeting }: { greeting?: Greeting }) {
 
   // Primero el saludo y, al cerrarlo, los premios.
   if (greeting && greets) return <GreetingDialog greeting={greeting} onClose={() => setGreets(false)} />;
-  return won && <PrizeDialog won={won} onClose={() => setWon(null)} />;
+  if (!onRequest) return won && <PrizeDialog won={won} onClose={() => setWon(null)} />;
+  return (
+    <>
+      <span role="status" className="visually-hidden">
+        {won && !seen ? "Tienes un premio nuevo." : ""}
+      </span>
+      {won && !seen && (
+        <button type="button" className={`button button-primary ${styles.prizeButton}`} onClick={() => setOpen(true)}>
+          <Icon name="spark" size={18} />
+          Ver tu premio
+        </button>
+      )}
+      {seen && <VitrinaLink />}
+      {won && open && (
+        <PrizeDialog
+          won={won}
+          onClose={() => {
+            setOpen(false);
+            setSeen(true);
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+/** Ocupa el sitio del botón al cerrar el premio, y recibe el foco para no perderlo. */
+function VitrinaLink() {
+  const ref = useRef<HTMLAnchorElement>(null);
+  useEffect(() => ref.current?.focus(), []);
+  return (
+    <Link ref={ref} href="/vitrina" className="button button-secondary">
+      <Icon name="box" size={18} />
+      Ver mi vitrina
+    </Link>
+  );
 }
 
 const COLORS = ["#b9f43a", "#41e8e4", "#ff9e44", "#c99bff", "#ffc93d", "#ff8cc2"];

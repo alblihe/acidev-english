@@ -198,7 +198,12 @@ test("la tercera actividad del día abre el cofre, y el tesoro queda en la vitri
     await page.getByRole("button", { name: "Comprobar respuesta" }).click();
     await page.getByRole("button", { name: i === 3 ? "Ver el resultado" : /Siguiente/ }).click();
   }
+  // Tras unos retos el premio no tapa el repaso: espera a que se pida.
   const dialog = page.getByRole("dialog");
+  await expect(page.getByRole("heading", { name: "Repasa las bromas" })).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(dialog).toHaveCount(0);
+  await page.getByRole("button", { name: "Ver tu premio" }).click();
   await expect(dialog).toContainText("You found a treasure chest!");
   await capture(page, "104-cofre");
   await page.getByRole("button", { name: "Open the chest" }).click();
@@ -212,6 +217,8 @@ test("la tercera actividad del día abre el cofre, y el tesoro queda en la vitri
   await capture(page, "108-traduccion");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(dialog).toHaveCount(0);
+  // El foco no se pierde: pasa a la vitrina, donde estaba el botón.
+  await expect(page.getByRole("link", { name: "Ver mi vitrina" })).toBeFocused();
 
   await page.goto("/");
   await expect(card(page)).toContainText("¡Cofre de hoy abierto!");

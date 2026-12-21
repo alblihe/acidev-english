@@ -89,9 +89,18 @@ test("«Escuchar» lee la frase con la opción elegida y, al comprobar, con la c
   expect(await listen()).toBe("Fake expression 2");
   await page.getByRole("button", { name: "Siguiente reto" }).click();
 
-  // Respuesta: la frase y lo que se contesta.
-  await page.getByRole("radio", { name: /right 3/ }).check();
+  // Respuesta: la pregunta y lo que se contesta, visible y en voz alta.
+  const answerLine = page.locator("main p[lang=en]").filter({ hasText: /^(Tu respuesta|Respuesta correcta): / });
+  await expect(answerLine).toHaveCount(0);
+  await page.getByRole("radio", { name: /wrong A 3/ }).check();
+  expect(await listen()).toBe("Fake expression 3 … wrong A 3");
+  await expect(answerLine).toHaveText("Tu respuesta: wrong A 3");
+  // Al fallar, la correcta: se ve y se escucha con la pregunta.
+  await page.getByRole("button", { name: "Comprobar respuesta" }).click();
+  await expect(page.getByText("Casi. ¡Sigue así!")).toBeVisible();
+  await expect(answerLine).toHaveText("Respuesta correcta: right 3");
   expect(await listen()).toBe("Fake expression 3 … right 3");
+  if (process.env.CAPTURAS) await page.screenshot({ path: `${process.env.CAPTURAS}/52-respuesta.png`, fullPage: true });
 });
 
 test("un adulto practica lo de hoy: retos sobre su conversación, corregidos y guardados", async ({ page }) => {

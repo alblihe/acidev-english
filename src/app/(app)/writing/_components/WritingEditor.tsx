@@ -200,7 +200,7 @@ export function WritingEditor({
           {model.model && <ModelText {...model} />}
           <div className={scenes.actions}>
             <MapLink />
-            <Celebration />
+            <Celebration onRequest />
           </div>
         </section>
       )}
