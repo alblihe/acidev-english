@@ -229,6 +229,228 @@ export const SCENES: Scene[] = [
     ],
   },
 
+  // Ruta 2 del mapa (D-059)
+  {
+    slug: "ice-cream-please",
+    level: "inicial",
+    genre: "Comedia",
+    title: "Ice cream, please!",
+    titleEs: "¡Un helado, por favor!",
+    place: "En el puerto",
+    cast: [20, 10],
+    lines: [
+      [0, "Hello! Can I have an ice cream, please?", "¡Hola! ¿Me pone un helado, por favor?"],
+      [1, "Of course. Which flavour?", "Claro. ¿De qué sabor?"],
+      [0, "Chocolate, please. No, wait… strawberry!", "De chocolate, por favor. No, espere… ¡de fresa!"],
+      [1, "Strawberry. Anything else?", "De fresa. ¿Algo más?"],
+      [0, "No, thanks. That's all.", "No, gracias. Nada más."],
+      [1, "Two euros, please. Enjoy it!", "Dos euros, por favor. ¡Que lo disfrutes!"],
+    ],
+    expressions: [
+      {
+        text: "Which flavour?",
+        meaning: "¿De qué sabor?",
+        use: "Para preguntar el sabor de un helado, un zumo o una tarta.",
+        examples: [
+          ["Which flavour do you like? Lemon!", "¿Qué sabor te gusta? ¡Limón!"],
+          ["This yogurt is my favourite flavour.", "Este yogur es de mi sabor favorito."],
+        ],
+      },
+      {
+        text: "Anything else?",
+        meaning: "¿Algo más?",
+        use: "Lo dicen en las tiendas y en los bares cuando ya has pedido algo.",
+        examples: [
+          ["A bottle of water. Anything else?", "Una botella de agua. ¿Algo más?"],
+          ["Anything else for you, sir?", "¿Algo más para usted, señor?"],
+        ],
+      },
+      {
+        text: "That's all",
+        meaning: "Nada más / Eso es todo",
+        use: "Para decir que ya no quieres nada más.",
+        examples: [
+          ["Two oranges. That's all, thank you.", "Dos naranjas. Nada más, gracias."],
+          ["Is that all? Yes, that's all.", "¿Es todo? Sí, es todo."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "muddy-boots",
+    level: "inicial",
+    genre: "Comedia",
+    title: "Muddy boots",
+    titleEs: "Botas con barro",
+    place: "En la granja",
+    cast: [28, 3],
+    lines: [
+      [0, "Can I feed the goats?", "¿Puedo dar de comer a las cabras?"],
+      [1, "Yes, you can. Be careful!", "Sí, puedes. ¡Ten cuidado!"],
+      [0, "Oh no! My boots are full of mud!", "¡Oh, no! ¡Tengo las botas llenas de barro!"],
+      [1, "It happens. This is a farm!", "Son cosas que pasan. ¡Esto es una granja!"],
+      [0, "Look! The goat is eating my hat!", "¡Mira! ¡La cabra se está comiendo mi gorro!"],
+      [1, "Ha, ha! She's hungry too.", "¡Ja, ja! Ella también tiene hambre."],
+    ],
+    expressions: [
+      {
+        text: "Be careful!",
+        meaning: "¡Ten cuidado!",
+        use: "Para avisar a alguien de que algo puede salir mal.",
+        examples: [
+          ["Be careful! The floor is wet.", "¡Cuidado! El suelo está mojado."],
+          ["Be careful with the scissors.", "Ten cuidado con las tijeras."],
+        ],
+      },
+      {
+        text: "It happens",
+        meaning: "Son cosas que pasan",
+        use: "Para quitar importancia a un pequeño problema.",
+        examples: [
+          ["I broke a glass. Don't worry, it happens.", "He roto un vaso. Tranquilo, son cosas que pasan."],
+          ["It happens to everyone.", "Le pasa a todo el mundo."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "wheres-the-library",
+    level: "inicial",
+    genre: "Aventura",
+    title: "Where's the library?",
+    titleEs: "¿Dónde está la biblioteca?",
+    place: "En la ciudad",
+    cast: [31, 22],
+    lines: [
+      [0, "Excuse me! Where's the library, please?", "¡Perdone! ¿Dónde está la biblioteca, por favor?"],
+      [1, "Go straight on and turn left.", "Siga recto y gire a la izquierda."],
+      [0, "Is it far?", "¿Está lejos?"],
+      [1, "No, it isn't. It's next to the park.", "No. Está al lado del parque."],
+      [0, "Thank you very much!", "¡Muchas gracias!"],
+      [1, "You're welcome. Have a nice day!", "De nada. ¡Que tengas un buen día!"],
+    ],
+    expressions: [
+      {
+        text: "Excuse me",
+        meaning: "Perdone / Disculpe",
+        use: "Para llamar la atención de alguien antes de preguntarle algo.",
+        examples: [
+          ["Excuse me, what time is it?", "Perdone, ¿qué hora es?"],
+          ["Excuse me, is this your phone?", "Disculpe, ¿es suyo este móvil?"],
+        ],
+      },
+      {
+        text: "turn left",
+        meaning: "gira a la izquierda",
+        use: "Para dar direcciones. A la derecha es «turn right».",
+        examples: [
+          ["Turn right at the bakery.", "Gira a la derecha en la panadería."],
+          ["Turn left and you can see the school.", "Gira a la izquierda y verás el colegio."],
+        ],
+      },
+      {
+        text: "Have a nice day!",
+        meaning: "¡Que tengas un buen día!",
+        use: "Una despedida amable, muy normal en las tiendas.",
+        examples: [
+          ["Bye, Mrs Smith. Have a nice day!", "Adiós, señora Smith. ¡Que tenga un buen día!"],
+          ["Thanks! You too!", "¡Gracias! ¡Igualmente!"],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-little-boat",
+    level: "inicial",
+    genre: "Comedia",
+    title: "The little boat",
+    titleEs: "La barca",
+    place: "En el lago",
+    cast: [26, 6],
+    lines: [
+      [0, "Can you row?", "¿Sabes remar?"],
+      [1, "Yes, I can. Get in!", "Sí. ¡Sube!"],
+      [0, "Hey, we aren't moving.", "Oye, no nos movemos."],
+      [1, "Oops! The rope is still on the tree!", "¡Uy! ¡La cuerda sigue atada al árbol!"],
+      [0, "Ha, ha! OK, now we can go.", "¡Ja, ja! Vale, ahora sí podemos irnos."],
+      [1, "Hold on tight!", "¡Agárrate fuerte!"],
+    ],
+    expressions: [
+      {
+        text: "Get in!",
+        meaning: "¡Sube! / ¡Entra!",
+        use: "Para invitar a alguien a subir a un coche, un barco o un autobús.",
+        examples: [
+          ["Get in the car, we're late!", "Sube al coche, ¡que llegamos tarde!"],
+          ["Get in, the water is warm!", "¡Métete, el agua está buena!"],
+        ],
+      },
+      {
+        text: "Oops!",
+        meaning: "¡Uy! / ¡Ups!",
+        use: "Cuando te das cuenta de un pequeño error.",
+        examples: [
+          ["Oops! I dropped my pen.", "¡Uy! Se me ha caído el boli."],
+          ["Oops, wrong door!", "¡Ups, puerta equivocada!"],
+        ],
+      },
+      {
+        text: "Hold on tight!",
+        meaning: "¡Agárrate fuerte!",
+        use: "Para avisar de que algo se va a mover rápido.",
+        examples: [
+          ["Hold on tight, the bus is turning.", "Agárrate fuerte, el autobús va a girar."],
+          ["Hold on tight to my hand.", "Agárrate fuerte de mi mano."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "so-many-stairs",
+    level: "inicial",
+    genre: "Aventura",
+    title: "So many stairs!",
+    titleEs: "¡Cuántas escaleras!",
+    place: "En la torre",
+    cast: [8, 29],
+    lines: [
+      [0, "How many stairs are there?", "¿Cuántos escalones hay?"],
+      [1, "One hundred. Are you tired?", "Cien. ¿Estás cansado?"],
+      [0, "A little. Can we stop?", "Un poco. ¿Podemos parar?"],
+      [1, "OK. Let's have a rest.", "Vale. Vamos a descansar."],
+      [0, "Wow! I can see my house from here!", "¡Hala! ¡Veo mi casa desde aquí!"],
+      [1, "And I can see your mum. She's waving!", "Y yo veo a tu madre. ¡Te está saludando!"],
+    ],
+    expressions: [
+      {
+        text: "How many",
+        meaning: "Cuántos, cuántas",
+        use: "Para preguntar por un número de cosas que se pueden contar.",
+        examples: [
+          ["How many pencils have you got?", "¿Cuántos lápices tienes?"],
+          ["How many children are in the park?", "¿Cuántos niños hay en el parque?"],
+        ],
+      },
+      {
+        text: "a little",
+        meaning: "un poco",
+        use: "Para decir que algo pasa, pero no mucho.",
+        examples: [
+          ["I speak a little English.", "Hablo un poco de inglés."],
+          ["Are you cold? A little.", "¿Tienes frío? Un poco."],
+        ],
+      },
+      {
+        text: "Let's have a rest",
+        meaning: "Vamos a descansar",
+        use: "Para proponer una pausa cuando estáis cansados.",
+        examples: [
+          ["We're tired. Let's have a rest.", "Estamos cansados. Vamos a descansar."],
+          ["Let's have a rest under that tree.", "Descansemos debajo de ese árbol."],
+        ],
+      },
+    ],
+  },
   // ---------- A1-A2 ----------
   {
     slug: "hot-chocolate",

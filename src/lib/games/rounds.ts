@@ -10,6 +10,8 @@ export type JokeRound = { slug: string; title: string; detail: string; level: Sc
 export const JOKE_ROUNDS: JokeRound[] = [
   { slug: "broma-animales", title: "Animales", detail: "Un gato, un murciélago y un perro", level: "inicial" },
   { slug: "broma-letras", title: "Letras y números", detail: "Con un reloj muy friolero", level: "inicial" },
+  { slug: "broma-colegio", title: "En el cole", detail: "Un libro triste y una profe con gafas de sol", level: "inicial" },
+  { slug: "broma-tiempo", title: "Qué tiempo", detail: "Una nube, un muñeco de nieve y la lluvia", level: "inicial" },
   { slug: "broma-comida", title: "A comer", detail: "Una pizza, un postre y una nevera", level: "a1_a2" },
   { slug: "broma-cada-dia", title: "Cada día", detail: "Una clase, unas llaves y un mes agotador", level: "a1_a2" },
   { slug: "broma-trabajo", title: "En el trabajo", detail: "Con un hombre bala que llega tarde", level: "b1" },

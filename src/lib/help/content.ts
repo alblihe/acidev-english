@@ -61,12 +61,12 @@ export const STUDENT_HELP: HelpSection[] = [
   {
     id: "mapa",
     title: "El mapa",
-    intro: "Un camino por tu nivel con todas las actividades de la app, en cinco zonas hasta el castillo.",
+    intro: "Un camino por tu nivel con todas las actividades de la app, zona a zona hasta el castillo.",
     steps: [
       "Tu avatar espera en la siguiente parada. Pulsa una parada para hacerla.",
-      "Ninguna está cerrada: puedes hacerlas en el orden que quieras y abrir otros niveles.",
+      "Las zonas se abren en orden: supera casi todas las paradas de una (4 de 5, 3 de 4) y se abre la siguiente. Dentro de una zona, ve en el orden que quieras.",
       "Una parada se supera con el 70 % de aciertos, o terminando el texto en las de Writing.",
-      "Al terminar cada zona ganas una medalla, y al conquistar el castillo (el 80 % de las paradas), una copa y la prueba de nivel.",
+      "Al terminar todas las paradas de una zona ganas una medalla. El castillo, la última zona, se conquista igual que se abre una zona, y da una copa y la prueba de nivel.",
     ],
     example: "Con 3 aciertos de 4 en una ronda de retos, la parada queda superada.",
     image: "mapa",

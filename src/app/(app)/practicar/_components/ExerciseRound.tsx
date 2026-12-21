@@ -287,14 +287,6 @@ export function ExerciseRound({ round, ficha = null }: { round: RoundView; ficha
           )}
         </div>
       </section>
-
-      <aside className={styles.companion} aria-label="Lemon">
-        <Image src="/mascota/lemon.png" alt="" width={96} height={95} />
-        <span className="pixel-badge" data-tone="cyan">
-          Lemon dice
-        </span>
-        <p>¡No pasa nada si dudas! Prueba una opción: aprender también es explorar.</p>
-      </aside>
     </div>
   );
 }
@@ -319,7 +311,7 @@ function Summary({
         : "Cada reto te ayuda a aprender. Repasa las explicaciones y vuelve a intentarlo.";
 
   return (
-    <div className={styles.summary}>
+    <div>
       <section className={styles.card} aria-labelledby={`resultado-${round.id}`}>
         <p className={styles.eyebrow}>
           {round.source === "conversacion"

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { Icon } from "@/components/Icon";
-import { PageHeader } from "@/components/PageHeader";
+import { PageActions, PageHeader } from "@/components/PageHeader";
 import { canUseMicrophone } from "@/lib/ai/transcription";
 import { requireUser } from "@/lib/auth/session";
 import { getWrittenResults } from "@/lib/exercises/service";
@@ -46,10 +46,16 @@ async function SongView({ params }: Pick<PageProps<"/canciones/[slug]">, "params
         eyebrow={`Canciones · ${SCENE_LEVELS[song.level]}`}
         title={song.title}
         action={
-          <Link href="/canciones" className="button button-secondary button-small">
-            <Icon name="headphones" size={18} />
-            Todas las canciones
-          </Link>
+          <PageActions>
+            <Link href="/mapa" className="button button-secondary button-small">
+              <Icon name="map" size={18} />
+              Mapa
+            </Link>
+            <Link href="/canciones" className="button button-secondary button-small">
+              <Icon name="headphones" size={18} />
+              Todas las canciones
+            </Link>
+          </PageActions>
         }
       />
       <p className={scenes.intro}>

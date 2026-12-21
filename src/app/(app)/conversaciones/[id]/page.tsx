@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { z } from "zod";
 
+import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
 import { getTutorProvider, isRealProviderConfigured } from "@/lib/ai";
 import { requireUser } from "@/lib/auth/session";
@@ -41,7 +43,16 @@ async function Conversation({ params }: Pick<PageProps<"/conversaciones/[id]">, 
   return (
     <>
       <PracticeClock ownerId={profile.id} defaultMinutes={defaultPracticeMinutes(profile.age_band)} />
-      <PageHeader eyebrow="Conversación" title={conversation.topic} />
+      <PageHeader
+        eyebrow="Conversación"
+        title={conversation.topic}
+        action={
+          <Link href="/conversaciones" className="button button-secondary button-small">
+            <Icon name="chat" size={18} />
+            Todas las conversaciones
+          </Link>
+        }
+      />
       {isDemo && <DemoNotice waitingForConsent={isRealProviderConfigured()} />}
       <div className={styles.layout}>
         <Chat

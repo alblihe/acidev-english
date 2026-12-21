@@ -145,6 +145,126 @@ function castillo() {
   return c;
 }
 
+// ---------- Ruta 2 (D-059) ----------
+
+function puerto() {
+  const c = landscape(["#3f8fe0", "#5aa6ec", "#7cbdf3", "#a6d6f9"]);
+  cloud(c, 12, 5); cloud(c, 120, 8); cloud(c, 168, 3);
+  c.rect(0, 26, W - 1, 35, "#2a7fc4").rect(0, 26, W - 1, 26, "#8fd4f0");
+  for (let x = 3; x < W; x += 15) c.rect(x, 29 + (x % 3), x + 4, 29 + (x % 3), "#8fd4f0");
+  // El muelle de madera, un faro y dos barcas.
+  ground(c, 35, ["#c89a64", "#a87a48"], "#f2d7a8");
+  for (let x = 0; x < W; x += 6) c.rect(x, 35, x, 37, "#8a5a32");
+  c.layer((l) => {
+    for (let y = 6; y <= 34; y += 1) {
+      const half = 4 + Math.floor((y - 6) / 7);
+      l.rect(160 - half, y, 160 + half, y, Math.floor(y / 4) % 2 ? "#ffffff" : "#e0443f");
+    }
+    l.rect(156, 2, 164, 5, "#3a3f5c").rect(158, 3, 162, 4, "#ffe680");
+  });
+  const boat = (x, hull, sail) =>
+    c.layer((l) => {
+      l.rows([[30, x, x + 18], [31, x + 1, x + 17], [32, x + 3, x + 15]], hull);
+      l.rect(x + 9, 17, x + 9, 29, "#7a4a2b");
+      for (let i = 0; i < 11; i += 1) l.rect(x + 10, 18 + i, x + 10 + Math.floor(i * 0.7), 18 + i, sail);
+    });
+  boat(36, "#e08a2f", "#ffffff"); boat(98, "#2f7de0", "#ffe0c2");
+  // Un ancla junto al camino.
+  c.layer((l) => l.rect(70, 30, 71, 37, "#6c7390").rect(67, 31, 74, 31, "#6c7390").rect(66, 36, 75, 37, "#6c7390").rect(66, 34, 67, 35, "#6c7390").rect(74, 34, 75, 35, "#6c7390"));
+  return c;
+}
+
+function granja() {
+  const c = landscape(["#69b8f2", "#86c8f5", "#a6d8f8", "#c8e8fb"]);
+  c.ellipse(170, 9, 6, 6, "#fff0a8");
+  cloud(c, 20, 6); cloud(c, 104, 4);
+  hill(c, 50, 44, 60, 15, "#9cd35a"); hill(c, 150, 46, 60, 17, "#8cc84e");
+  ground(c, 33, ["#a5d65c", "#7fb43e"]);
+  // El granero rojo, un silo y una valla.
+  c.layer((l) => {
+    l.rect(80, 18, 108, 35, "#c9392f");
+    for (let i = 0; i < 8; i += 1) l.rect(78 + i * 2, 17 - i, 110 - i * 2, 17 - i, "#8a2a22");
+    l.rect(89, 25, 99, 35, "#ffffff").rect(90, 26, 98, 34, "#c9392f").line(90, 26, 98, 34, "#ffffff").line(98, 26, 90, 34, "#ffffff");
+    l.rect(92, 13, 96, 15, "#ffffff");
+  });
+  c.layer((l) => l.rect(114, 12, 122, 35, "#c4ccd8").ellipse(118, 12, 4, 3, "#9aa3b5").rect(114, 20, 122, 20, "#9aa3b5"));
+  for (let x = 6; x < 70; x += 6) c.rect(x, 30, x, 36, "#fff1d6");
+  c.rect(4, 32, 70, 32, "#fff1d6");
+  // Una vaca y una gallina.
+  c.layer((l) => {
+    l.rect(140, 27, 154, 33, "#ffffff").rect(144, 28, 147, 30, "#2b2b2b").rect(151, 29, 153, 31, "#2b2b2b");
+    l.rect(154, 25, 159, 30, "#ffffff").rect(157, 28, 159, 30, "#ffb3c1").set(156, 26, OUTLINE);
+    l.rect(141, 34, 142, 36, "#ffffff").rect(151, 34, 152, 36, "#ffffff");
+  });
+  c.layer((l) => l.rect(170, 31, 176, 35, "#ffffff").rect(175, 28, 178, 31, "#ffffff").set(179, 30, "#ffb020").set(176, 27, "#e0443f").set(177, 29, OUTLINE));
+  return c;
+}
+
+function ciudad() {
+  const c = landscape(["#2b3d7a", "#45558f", "#6a6fa6", "#f0a46a"]);
+  for (const [x, y] of [[12, 4], [40, 8], [150, 3], [176, 9]]) c.set(x, y, "#ffffff");
+  ground(c, 36, ["#7c8496", "#5f6678"], "#d9dde6");
+  // Edificios con ventanas encendidas.
+  const building = (x, w, top, wall) =>
+    c.layer((l) => {
+      l.rect(x, top, x + w, 37, wall);
+      for (let y = top + 3; y < 34; y += 4) for (let wx = x + 2; wx < x + w - 1; wx += 4) l.rect(wx, y, wx + 1, y + 1, (wx + y) % 3 ? "#ffe680" : "#3a3f5c");
+    });
+  building(4, 18, 14, "#5a6fb0"); building(26, 14, 20, "#b05a7a"); building(44, 20, 9, "#4f8a8a");
+  building(120, 16, 16, "#8a6ab0"); building(140, 22, 7, "#5a6fb0"); building(166, 18, 18, "#b07a4a");
+  // La biblioteca, con columnas.
+  c.layer((l) => {
+    l.rect(76, 22, 112, 37, "#efe4cc");
+    for (let i = 0; i < 7; i += 1) l.rect(74 + i * 2, 21 - i, 114 - i * 2, 21 - i, "#d8c8a6");
+    for (let x = 79; x < 110; x += 6) l.rect(x, 24, x + 2, 35, "#ffffff");
+    l.rect(91, 29, 97, 37, "#7a4a2b");
+  });
+  // Farolas.
+  for (const x of [68, 118]) c.layer((l) => l.rect(x, 22, x, 37, "#2b2f45").rect(x - 2, 19, x + 2, 21, "#ffe066"));
+  return c;
+}
+
+function lago() {
+  const c = landscape(["#7fc4e8", "#99d1ec", "#b5def0", "#d2ebf4"]);
+  cloud(c, 30, 4); cloud(c, 140, 6);
+  hill(c, 20, 34, 40, 14, "#5fa07a"); hill(c, 176, 34, 40, 15, "#5fa07a");
+  for (const x of [8, 22, 36, 160, 174, 188]) pine(c, x, 30, 12 + (x % 3), "#2f6d5a", "#4c8f76");
+  // El lago, con su reflejo.
+  c.ellipse(96, 32, 70, 8, "#3a9ad0");
+  c.rect(60, 30, 80, 30, "#a8e0f4").rect(104, 33, 126, 33, "#a8e0f4").rect(84, 35, 96, 35, "#a8e0f4");
+  ground(c, 38, ["#86c86a", "#5f9e48"]);
+  // La barca y un pato.
+  c.layer((l) => {
+    l.rows([[29, 86, 104], [30, 87, 103], [31, 89, 101]], "#b5703c");
+    l.line(92, 26, 99, 32, "#7a4a2b");
+  });
+  c.layer((l) => l.rect(130, 28, 136, 30, "#ffffff").rect(135, 25, 137, 28, "#ffffff").set(138, 26, "#ffb020").set(136, 25, OUTLINE));
+  // Una cuerda atada a un árbol de la orilla.
+  tree(c, 44, 39, 6, "#3f9a4a", "#69c468");
+  c.line(46, 33, 86, 29, "#e8d7a8");
+  return c;
+}
+
+function torre() {
+  const c = landscape(["#f08a5a", "#f4a36a", "#f7bd84", "#fad6a6"]);
+  cloud(c, 18, 6, "#ffe9d6"); cloud(c, 150, 4, "#ffe9d6");
+  hill(c, 36, 46, 52, 15, "#6a9a5a"); hill(c, 158, 46, 52, 16, "#6a9a5a");
+  ground(c, 36, ["#8ab86a", "#6a9a4e"]);
+  // Una torre alta y redonda, con escalera de caracol en las ventanas.
+  c.layer((l) => {
+    l.rect(88, 6, 104, 37, "#c8b8a0").rect(101, 6, 104, 37, "#a89880");
+    for (let x = 87; x <= 104; x += 3) l.rect(x, 3, x + 1, 5, "#c8b8a0");
+    for (let i = 0; i < 6; i += 1) l.rect(91 + (i % 2) * 7, 10 + i * 4, 93 + (i % 2) * 7, 12 + i * 4, "#5a331b");
+    l.ellipse(96, 34, 3, 4, "#5a331b").rect(93, 34, 99, 37, "#5a331b");
+  });
+  c.layer((l) => l.rect(96, 0, 96, 3, "#ffffff").rect(97, 0, 101, 2, "#2f7de0"));
+  // Un búho en la ventana y unas flores.
+  c.layer((l) => l.rect(98, 18, 101, 21, "#8a6a4a").set(99, 19, "#ffe680").set(100, 19, "#ffe680"));
+  for (const x of [20, 48, 70, 124, 146, 172]) c.rect(x, 38, x + 1, 39, x % 4 ? "#ff7ab8" : "#ffe066");
+  for (const x of [12, 60, 132, 184]) tree(c, x, 38, 6, "#3f8a45", "#64b45e");
+  return c;
+}
+
 function racha() {
   const c = new Canvas(16, 18);
   c.layer((l) => {
@@ -161,7 +281,7 @@ function bandera() {
   return c;
 }
 
-const DRAWINGS = { pueblo, bosque, playa, montana, castillo, racha, bandera };
+const DRAWINGS = { pueblo, bosque, playa, montana, castillo, puerto, granja, ciudad, lago, torre, racha, bandera };
 fs.mkdirSync("public/mapa", { recursive: true });
 for (const [name, draw] of Object.entries(DRAWINGS)) fs.writeFileSync(`public/mapa/${name}.svg`, draw().svg());
 

@@ -1,7 +1,4 @@
 /* Prueba de nivel (D-051). Comparte estilos con Listening y Expresiones. */
-.page {
-  max-width: 52rem;
-}
 
 div.page {
   display: grid;

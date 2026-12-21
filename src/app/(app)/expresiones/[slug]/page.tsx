@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 import { Icon } from "@/components/Icon";
 import { ListenButtons } from "@/components/ListenButtons";
-import { PageHeader } from "@/components/PageHeader";
+import { PageActions, PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
 import { AVATARS } from "@/lib/avatars";
 import { MAX_TOPIC_LENGTH } from "@/lib/conversations/constants";
@@ -48,10 +48,16 @@ async function SceneView({ params }: Pick<PageProps<"/expresiones/[slug]">, "par
         eyebrow={`${scene.genre} · ${SCENE_LEVELS[scene.level]}`}
         title={scene.title}
         action={
-          <Link href="/expresiones" className="button button-secondary button-small">
-            <Icon name="spark" size={18} />
-            Todas las escenas
-          </Link>
+          <PageActions>
+            <Link href="/mapa" className="button button-secondary button-small">
+              <Icon name="map" size={18} />
+              Mapa
+            </Link>
+            <Link href="/expresiones" className="button button-secondary button-small">
+              <Icon name="spark" size={18} />
+              Todas las escenas
+            </Link>
+          </PageActions>
         }
       />
       <p className={styles.intro}>

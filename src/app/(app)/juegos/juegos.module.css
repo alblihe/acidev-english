@@ -92,7 +92,6 @@
 
 /* ---------- Ordena la frase y Parejas ---------- */
 .board {
-  max-width: 52rem;
   padding: 1.5rem;
   background: var(--color-surface);
   border: 2px solid var(--color-line);

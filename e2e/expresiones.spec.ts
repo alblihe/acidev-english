@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { SCENES } from "../src/lib/scenes/content";
+
 import {
   clearOpenaiRequests,
   createTestAdmin,
@@ -73,8 +75,9 @@ test("un niño sin permisos escucha una escena, hace los retos y no gasta respue
   await page.getByRole("link", { name: /Expresiones.*Inglés de verdad/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Expresiones" })).toBeVisible();
   const mine = page.getByRole("region", { name: "Para tu nivel" });
-  await expect(mine.getByRole("link")).toHaveCount(3);
-  await expect(page.getByRole("region", { name: "Más escenas" }).getByRole("link")).toHaveCount(17);
+  const own = SCENES.filter((scene) => scene.level === "inicial").length;
+  await expect(mine.getByRole("link")).toHaveCount(own);
+  await expect(page.getByRole("region", { name: "Más escenas" }).getByRole("link")).toHaveCount(SCENES.length - own);
   await capture(page, "54-expresiones");
   await mine.getByRole("link", { name: /Where is Toby/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Where is Toby?" })).toBeVisible();

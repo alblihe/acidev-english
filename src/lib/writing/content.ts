@@ -84,6 +84,64 @@ export const WRITING_TASKS: WritingTask[] = [
     ],
   },
 
+  {
+    slug: "writing-best-friend",
+    level: "inicial",
+    kind: "Descripción",
+    title: "My Best Friend",
+    titleEs: "Mi mejor amigo o amiga",
+    prompt: "Write about your best friend.",
+    promptEs: "Escribe sobre tu mejor amigo o amiga.",
+    include: [
+      ["What is their name?", "Cómo se llama"],
+      ["What do they look like?", "Cómo es: el pelo, los ojos…"],
+      ["What do you do together?", "Qué hacéis juntos"],
+    ],
+    words: [10, 30],
+    outline: ["Di cómo se llama y cuántos años tiene.", "Di cómo es.", "Di qué os gusta hacer juntos."],
+    expressions: [
+      ["My best friend is…", "Mi mejor amigo o amiga es…"],
+      ["He's / She's got short hair.", "Tiene el pelo corto."],
+      ["We play together.", "Jugamos juntos."],
+      ["He / She is very funny.", "Es muy gracioso, muy graciosa."],
+    ],
+    model:
+      "My best friend is Leo. He is nine. He has got short black hair and brown eyes. We play football together at break. He is very funny!",
+    modelNotes: [
+      "«He» es él y «she», ella. Con ellos se dice «has got», no «have got».",
+      "«Together» es juntos: we play together.",
+      "Los nombres de personas empiezan siempre por mayúscula.",
+    ],
+  },
+  {
+    slug: "writing-birthday-card",
+    level: "inicial",
+    kind: "Tarjeta",
+    title: "A Birthday Card",
+    titleEs: "Una tarjeta de cumpleaños",
+    prompt: "Write a birthday card for someone in your family.",
+    promptEs: "Escribe una tarjeta de cumpleaños para alguien de tu familia.",
+    include: [
+      ["Who is it for?", "Para quién es"],
+      ["Say happy birthday.", "Felicítale"],
+      ["Say something nice.", "Dile algo bonito"],
+    ],
+    words: [10, 30],
+    outline: ["Empieza con «Dear» y su nombre.", "Felicítale.", "Dile algo bonito y firma con tu nombre."],
+    expressions: [
+      ["Dear Grandma,", "Querida abuela:"],
+      ["Happy birthday!", "¡Feliz cumpleaños!"],
+      ["You are the best.", "Eres el mejor, la mejor."],
+      ["Love, …", "Con cariño, …"],
+    ],
+    model:
+      "Dear Grandma, Happy birthday! You are seventy today. I love your cakes and your stories. You are the best grandma in the world. Love, Sara",
+    modelNotes: [
+      "Las tarjetas empiezan con «Dear» y el nombre, y acaban con «Love» y tu firma.",
+      "Para la edad se usa «are» o «is»: you are seventy, no «you have seventy».",
+      "«The best… in the world» es «el mejor… del mundo».",
+    ],
+  },
   // ---------- A1–A2 ----------
   {
     slug: "writing-invitation",

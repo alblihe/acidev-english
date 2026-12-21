@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { Icon } from "@/components/Icon";
-import { PageHeader } from "@/components/PageHeader";
+import { PageActions, PageHeader } from "@/components/PageHeader";
 import { isRealProviderConfigured } from "@/lib/ai";
 import { canUseMicrophone } from "@/lib/ai/transcription";
 import { requireUser } from "@/lib/auth/session";
@@ -51,10 +51,16 @@ async function WritingTaskView({ params, searchParams }: Pick<Props, "params" | 
         eyebrow={`Writing · ${SCENE_LEVELS[level]}`}
         title={title}
         action={
-          <Link href="/writing" className="button button-secondary button-small">
-            <Icon name="edit" size={18} />
-            Todas las tareas
-          </Link>
+          <PageActions>
+            <Link href="/mapa" className="button button-secondary button-small">
+              <Icon name="map" size={18} />
+              Mapa
+            </Link>
+            <Link href="/writing" className="button button-secondary button-small">
+              <Icon name="edit" size={18} />
+              Todas las tareas
+            </Link>
+          </PageActions>
         }
       />
       <div className={scenes.page}>

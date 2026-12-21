@@ -19,7 +19,13 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className={styles.shell}>
       <ThemeSync />
-      <SideMenu>
+      <SideMenu
+        brand={
+          <Link href="/" className={styles.topHome} aria-label="Acidev English, ir al inicio">
+            <Logo />
+          </Link>
+        }
+      >
         <Link href="/" className={styles.home} aria-label="Acidev English, ir al inicio">
           <Logo />
         </Link>

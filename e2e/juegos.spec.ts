@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { JOKE_ROUNDS } from "../src/lib/games/rounds";
+
 import {
   clearOpenaiRequests,
   createTestAdmin,
@@ -50,8 +52,9 @@ test("un niño sin permisos juega una ronda, gana rombos y solo suma puntos una 
   await expect(page).toHaveURL(/\/$/);
   await page.getByRole("link", { name: /Juegos.*Retos de 5 minutos/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Juegos" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Para tu nivel" }).getByRole("listitem")).toHaveCount(2);
-  await expect(page.getByRole("region", { name: "Más bromas" }).getByRole("listitem")).toHaveCount(6);
+  const own = JOKE_ROUNDS.filter((round) => round.level === "inicial").length;
+  await expect(page.getByRole("region", { name: "Para tu nivel" }).getByRole("listitem")).toHaveCount(own);
+  await expect(page.getByRole("region", { name: "Más bromas" }).getByRole("listitem")).toHaveCount(JOKE_ROUNDS.length - own);
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 720 });
     await expectNoHorizontalScroll(page);

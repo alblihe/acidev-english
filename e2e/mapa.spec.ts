@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { GAMES } from "../src/lib/games/arcade";
 import { JOKE_ROUNDS } from "../src/lib/games/rounds";
-import { activityOf, castleGoal, isPassed, PATHS, ZONES } from "../src/lib/journey/content";
+import { activityOf, isPassed, PATHS, ZONES, zoneGoal } from "../src/lib/journey/content";
 import { PACK_GROUPS } from "../src/lib/levels/packs";
 import { LISTENINGS } from "../src/lib/listening/content";
 import { SPEAKERS, TREASURES, treasureOf } from "../src/lib/rewards/content";
@@ -40,7 +40,8 @@ test("cada actividad está una sola vez en el mapa de su nivel", () => {
       .map((item) => item.slug)
       .concat(PACK_GROUPS.find((group) => group.id === packs[level])!.packs.map((pack) => pack.slug));
     expect(PATHS[level].flat().sort()).toEqual(all.sort());
-    expect(PATHS[level]).toHaveLength(ZONES.length);
+    expect(PATHS[level]).toHaveLength(ZONES[level].length);
+    expect(ZONES[level].at(-1)!.id).toBe("castillo");
     // El dibujo del camino admite seis paradas por zona.
     for (const zone of PATHS[level]) expect(zone.length).toBeLessThanOrEqual(6);
     for (const slug of PATHS[level].flat()) expect(activityOf(slug).title).not.toBe("");
@@ -52,7 +53,12 @@ test("se supera con un 70 % aproximado", () => {
     expect(isPassed(needed, total)).toBe(true);
     expect(isPassed(needed - 1, total)).toBe(false);
   }
-  expect(castleGoal(27)).toBe(22);
+  // Para abrir la zona siguiente: 3 de 4, 4 de 5, 4 de 6.
+  for (const [stops, needed] of [[4, 3], [5, 4], [6, 4]]) expect(zoneGoal(stops)).toBe(needed);
+  // Ninguna zona exige un Writing: un menor sin permiso de IA puede seguir.
+  for (const zones of Object.values(PATHS))
+    for (const zone of zones)
+      expect(zone.filter((slug) => !slug.startsWith("writing-")).length).toBeGreaterThanOrEqual(zoneGoal(zone.length));
 });
 
 test("el primer día invita a empezar, y una ronda a medias es lo primero al volver", async ({ page }) => {
@@ -66,21 +72,32 @@ test("el primer día invita a empezar, y una ronda a medias es lo primero al vol
   await page.getByRole("link", { name: "Ver el mapa" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Mapa · A1–A2" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Llevas 0 de 27 paradas" })).toBeVisible();
-  // Se puede saltar a cualquiera, también de otra zona.
-  await stop(page, /Salud/).getByRole("button").click();
+  // Las zonas siguientes están cerradas, y en la primera se puede ir en cualquier orden.
+  await expect(stop(page, /Salud/)).toContainText("cerrada");
+  await expect(stop(page, /Salud/).getByRole("button")).toHaveCount(0);
+  await stop(page, /Cantidades/).getByRole("button").click();
   await expect(page).toHaveURL(/\/practicar\/.+/);
   await page.getByRole("radio").first().check();
   await page.getByRole("button", { name: "Comprobar respuesta" }).click();
   await expect(page.getByRole("button", { name: "Siguiente reto" })).toBeVisible();
 
+  // Desde la ronda se puede volver al mapa, y en el móvil arriba queda el logo.
+  const exits = page.getByRole("navigation", { name: "Salir de los retos" });
+  await expect(exits.getByRole("link", { name: "Todos los temas" })).toBeVisible();
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect(page.getByRole("link", { name: "Acidev English, ir al inicio" }).filter({ visible: true })).toHaveCount(1);
+  await exits.getByRole("link", { name: "Mapa" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Mapa · A1–A2" })).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 800 });
+
   await page.goto("/");
-  await expect(card(page).getByRole("heading", { level: 2 })).toHaveText("Siguiente parada: Salud");
-  await expect(card(page)).toContainText("La última vez, hoy: retos «Secundaria: Salud», sin terminar.");
+  await expect(card(page).getByRole("heading", { level: 2 })).toHaveText("Siguiente parada: Cantidades");
+  await expect(card(page)).toContainText("La última vez, hoy: retos «Secundaria: Cantidades», sin terminar.");
   await card(page).getByRole("button", { name: "Seguir la aventura" }).click();
   await expect(page).toHaveURL(/\/practicar\/.+/);
 });
 
-test("el mapa marca lo superado, la racha se pausa y el castillo se conquista con el 80 %", async ({ page }) => {
+test("el mapa marca lo superado, la racha se pausa y el castillo se conquista zona a zona", async ({ page }) => {
   const student = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
   await setPracticeWeek(student.id, 3);
   await setPracticeWeek(student.id, 2);
@@ -132,8 +149,11 @@ test("el mapa marca lo superado, la racha se pausa y el castillo se conquista co
   await page.getByRole("link", { name: "B2 o más" }).click();
   await expect(page.getByRole("heading", { name: "Llevas 0 de 24 paradas" })).toBeVisible();
 
-  // Las que faltan para el 80 %, salvo los textos, que se guardan aparte.
-  const done = PATHS.a1_a2.flat().slice(6).filter((slug) => !slug.startsWith("writing-")).slice(0, 16);
+  // Las de las demás zonas, salvo los textos, que se guardan aparte.
+  const done = PATHS.a1_a2
+    .slice(1)
+    .flat()
+    .filter((slug) => !slug.startsWith("writing-"));
   await setStopResults(
     student.id,
     done.map((scene) => ({ source: scene.startsWith("sec-") ? "nivel" : "escena", scene, total: 8, correct: 8 })),

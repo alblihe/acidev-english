@@ -9,18 +9,35 @@ import type { IconName } from "@/components/Icon";
 
 /**
  * El mapa (D-049): todas las actividades escritas para un nivel, repartidas en
- * cinco zonas. Lleva contenidos con soluciones, así que solo lo usa el servidor.
+ * zonas que acaban en el castillo. Las zonas se abren en orden (D-059). Lleva
+ * contenidos con soluciones, así que solo lo usa el servidor.
  */
 
-export type Zone = { id: "pueblo" | "bosque" | "playa" | "montana" | "castillo"; name: string };
+const ZONE_NAMES = {
+  pueblo: "Pueblo Hola",
+  bosque: "Bosque Susurro",
+  playa: "Playa Eco",
+  montana: "Montaña Ajá",
+  puerto: "Puerto Ancla",
+  granja: "Granja Muu",
+  ciudad: "Ciudad Farol",
+  lago: "Lago Espejo",
+  torre: "Torre del Búho",
+  castillo: "El castillo",
+};
 
-export const ZONES: Zone[] = [
-  { id: "pueblo", name: "Pueblo Hola" },
-  { id: "bosque", name: "Bosque Susurro" },
-  { id: "playa", name: "Playa Eco" },
-  { id: "montana", name: "Montaña Ajá" },
-  { id: "castillo", name: "El castillo" },
-];
+export type ZoneId = keyof typeof ZONE_NAMES;
+export type Zone = { id: ZoneId; name: string };
+
+const zones = (...ids: ZoneId[]): Zone[] => ids.map((id) => ({ id, name: ZONE_NAMES[id] }));
+
+/** Las zonas de cada nivel, en orden. La última es siempre el castillo. */
+export const ZONES: Record<SceneLevel, Zone[]> = {
+  inicial: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
+  a1_a2: zones("pueblo", "bosque", "playa", "montana", "castillo"),
+  b1: zones("pueblo", "bosque", "playa", "montana", "castillo"),
+  b2: zones("pueblo", "bosque", "playa", "montana", "castillo"),
+};
 
 /** Las paradas de cada zona, en orden y mezclando tipos. Una actividad nueva se añade a su nivel. */
 export const PATHS: Record<SceneLevel, string[][]> = {
@@ -29,6 +46,12 @@ export const PATHS: Record<SceneLevel, string[][]> = {
     ["pri-casa", "cancion-twinkle", "pri-descripciones", "broma-animales", "writing-favourite-animal"],
     ["snack-time", "pri-rutinas", "listening-lunch-time", "ordena-inicial"],
     ["pri-la-hora", "broma-letras", "listening-at-the-farm", "cancion-row"],
+    // Desde D-059
+    ["pri-colegio", "ice-cream-please", "pri-comida", "listening-school-bag", "broma-colegio"],
+    ["pri-animales", "muddy-boots", "pri-cuerpo", "listening-rainy-day", "pri-tiempo"],
+    ["pri-compras", "wheres-the-library", "listening-toy-shop", "pri-ropa", "broma-tiempo"],
+    ["pri-transporte", "the-little-boat", "listening-school-trip", "writing-best-friend"],
+    ["pri-emociones", "so-many-stairs", "pri-fiestas", "writing-birthday-card"],
     ["pri-lugares", "lets-play", "pri-tiempo-libre", "writing-my-monster"],
   ],
   a1_a2: [
@@ -116,5 +139,10 @@ export function activityOf(slug: string): Activity {
  */
 export const isPassed = (correct: number, total: number) => correct >= Math.round(total * 0.7);
 
-/** Paradas que hay que superar para conquistar el castillo: el 80 %. */
-export const castleGoal = (stops: number) => Math.ceil(stops * 0.8);
+/**
+ * Paradas de una zona que hay que superar para abrir la siguiente (D-059): casi
+ * todas, con la misma regla: 3 de 4, 4 de 5, 4 de 6. Así una sola parada, como
+ * un Writing que un menor sin permiso no puede hacer, no cierra el camino. El
+ * castillo se conquista igual.
+ */
+export const zoneGoal = (stops: number) => Math.round(stops * 0.7);

@@ -32,8 +32,11 @@ async function JourneyMap({ searchParams }: Pick<PageProps<"/mapa">, "searchPara
   const mine = journeyLevel(profile);
   const asked = String((await searchParams).nivel);
   const level = LEVELS.find((item) => item === asked) ?? mine;
-  const { zones, steps, passed, total, goal, conquered } = await getJourney(profile.id, level);
+  const { zones, steps, passed, total, conquered } = await getJourney(profile.id, level);
   const next = steps[0]?.slug;
+  // La zona en la que está: la última abierta.
+  const here = zones.filter((zone) => zone.open).at(-1)!;
+  const isCastle = here === zones.at(-1);
   // La prueba es siempre la del nivel propio (D-051).
   const exam = conquered && level === mine ? await getExamState(profile.id, level) : null;
 
@@ -78,7 +81,7 @@ async function JourneyMap({ searchParams }: Pick<PageProps<"/mapa">, "searchPara
               ? "Has superado todas las paradas de este mapa. Puedes repetir las que más te gusten o pasear por otro nivel."
               : conquered
                 ? `Llevas ${passed} de ${total} paradas. ${total - passed === 1 ? "Queda una" : `Quedan ${total - passed}`} por si quieres completar el mapa.`
-                : `Para conquistar el castillo, supera ${goal}: te ${goal - passed === 1 ? "falta 1" : `faltan ${goal - passed}`}. Una parada se supera con un 70 % de aciertos, más o menos, o al terminar el texto.`}
+                : `Ahora vas por ${isCastle ? "el castillo" : here.name}: supera ${here.goal} de sus ${here.stops.length} paradas para ${isCastle ? "conquistarlo" : "abrir la zona siguiente"}. Una parada se supera con un 70 % de aciertos, más o menos, o al terminar el texto.`}
             {level === mine && !conquered && " Con el castillo se abre la prueba de nivel."}
           </p>
           {exam && (
@@ -103,14 +106,20 @@ async function JourneyMap({ searchParams }: Pick<PageProps<"/mapa">, "searchPara
             aria-valuenow={passed}
           >
             <i style={{ width: `${(passed / total) * 100}%` }} />
-            <b style={{ left: `${(goal / total) * 100}%` }} />
           </div>
         </div>
       </section>
-      <p className="field-hint">Sigue el camino o salta a la parada que quieras: todas están abiertas.</p>
+      <p className="field-hint">Las zonas se abren en orden. Dentro de una zona abierta, ve en el orden que quieras.</p>
 
       {zones.map((zone, index) => (
-        <ZoneCard key={zone.id} zone={zone} number={index + 1} next={next} avatar={profile.avatar} />
+        <ZoneCard
+          key={zone.id}
+          zone={zone}
+          previous={zones[index - 1]}
+          number={index + 1}
+          next={next}
+          avatar={profile.avatar}
+        />
       ))}
     </>
   );
@@ -118,24 +127,37 @@ async function JourneyMap({ searchParams }: Pick<PageProps<"/mapa">, "searchPara
 
 function ZoneCard({
   zone,
+  previous,
   number,
   next,
   avatar,
 }: {
   zone: JourneyZone;
+  previous?: JourneyZone;
   number: number;
   next?: string;
   avatar: number | null;
 }) {
-  const done = zone.stops.filter((stop) => stop.passed).length;
+  const done = zone.passed;
   return (
-    <section className={styles.zone} data-zone={zone.id} aria-labelledby={`zona-${zone.id}`}>
+    <section
+      className={styles.zone}
+      data-zone={zone.id}
+      data-locked={!zone.open || undefined}
+      aria-labelledby={`zona-${zone.id}`}
+    >
       <div className={styles.scenery} style={{ backgroundImage: `url(/mapa/${zone.id}.svg)` }}>
         <div className={styles.sign}>
           <h2 id={`zona-${zone.id}`}>
             <span>{number}</span> {zone.name}
           </h2>
-          <p>{zone.done ? "¡Zona superada!" : `${done} de ${plural(zone.stops.length, "parada", "paradas")}`}</p>
+          <p>
+            {!zone.open && previous
+              ? `Cerrada: se abre al superar ${previous.goal} paradas de ${previous.name}`
+              : zone.done
+                ? "¡Zona superada!"
+                : `${done} de ${plural(zone.stops.length, "parada", "paradas")}`}
+          </p>
         </div>
         {zone.done && (
           <Image src="/mapa/bandera.svg" alt="" width={48} height={54} unoptimized className={styles.flag} />
@@ -143,15 +165,41 @@ function ZoneCard({
       </div>
       <ol className={styles.path}>
         {zone.stops.map((stop) => (
-          <StopNode key={stop.slug} stop={stop} isNext={stop.slug === next} avatar={avatar} />
+          <StopNode key={stop.slug} stop={stop} isNext={stop.slug === next} avatar={avatar} locked={!zone.open} />
         ))}
       </ol>
     </section>
   );
 }
 
-function StopNode({ stop, isNext, avatar }: { stop: Stop; isNext: boolean; avatar: number | null }) {
+function StopNode({
+  stop,
+  isNext,
+  avatar,
+  locked,
+}: {
+  stop: Stop;
+  isNext: boolean;
+  avatar: number | null;
+  locked: boolean;
+}) {
   const { slug, kind, title, english, icon, open, passed, perfect, open_round, best } = stop;
+  // Cerrada: sin enlace, solo se ve lo que espera.
+  if (locked)
+    return (
+      <li>
+        <div className={styles.stop} data-locked>
+          <span className={styles.node}>
+            <Icon name="lock" size={24} />
+          </span>
+          <span className={styles.label}>
+            <small>{kind}</small>
+            <strong lang={english ? "en" : undefined}>{title}</strong>
+            <span className="visually-hidden">cerrada</span>
+          </span>
+        </div>
+      </li>
+    );
   const state = passed ? "superada" : open_round ? "a medias" : best ? "para repetir" : "por descubrir";
   return (
     <li data-passed={passed || undefined} data-next={isNext || undefined}>

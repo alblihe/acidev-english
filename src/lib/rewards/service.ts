@@ -119,7 +119,7 @@ export async function getShowcase(userId: string) {
     levels: LEVELS.map((level) => ({
       level,
       cup: { name: CUPS[level], earnedOn: earned.get(`copa:${level}`) ?? null },
-      medals: ZONES.map(({ id }) => ({
+      medals: ZONES[level].map(({ id }) => ({
         zone: id,
         name: MEDALS[id],
         earnedOn: earned.get(`medalla:${level}:${id}`) ?? null,

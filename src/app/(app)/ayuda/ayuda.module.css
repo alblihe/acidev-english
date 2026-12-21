@@ -5,7 +5,6 @@
 }
 
 .toc {
-  max-width: 64rem;
   margin-bottom: 2rem;
   padding: 1.25rem 1.5rem;
   background: var(--color-surface);
@@ -48,7 +47,6 @@
 }
 
 .part {
-  max-width: 64rem;
   margin-bottom: 2.5rem;
 }
 

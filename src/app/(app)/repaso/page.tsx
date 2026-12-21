@@ -28,7 +28,7 @@ async function Review() {
   const profile = await requireUser();
   const { questions, summary } = await getReviewSession(profile.id);
   return (
-    <div className={styles.summary}>
+    <div>
       <PracticeClock ownerId={profile.id} defaultMinutes={defaultPracticeMinutes(profile.age_band)} />
       <p>
         Lo que fallas en los retos, las palabras de las fichas de los temas que haces y las expresiones de tu cajón

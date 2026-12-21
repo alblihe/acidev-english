@@ -104,7 +104,6 @@
 .page {
   display: grid;
   gap: 1.25rem;
-  max-width: 52rem;
 }
 
 .card {

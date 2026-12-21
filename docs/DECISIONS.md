@@ -767,3 +767,47 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - **Ficha del alumno:** aprendidas, pendientes de hoy y total.
 - **Sin IA y sin copiar contenido:** `review_items` solo apunta al reto, a la palabra de la ficha o a la expresión. Lo escribe solo el servidor, y la corrección se hace allí con el mismo orden de opciones. Lo leen la persona y su tutor.
 - **Fuera por ahora:** puntos y fichas del Arcade por repasar, y elegir cuántos repasar al día.
+
+## D-059 · Un mapa más largo que se abre zona a zona
+
+**Fecha:** 2026-12-21 · **Estado:** aceptada. Fase B de `docs/PLAN.md`. Cambia D-049.
+
+**Contexto:** el mapa de Inicial tenía 22 paradas, unas pocas horas de práctica, y todas estaban abiertas desde el primer día. Sin un orden, el camino no guiaba, sobre todo a los peques.
+
+**Decisión:**
+- **Una sola ruta por nivel, más larga.** Inicial pasa de 5 a 10 zonas y de 22 a 45 paradas, con el castillo siempre al final. Las zonas nuevas son Puerto Ancla, Granja Muu, Ciudad Farol, Lago Espejo y Torre del Búho, cada una con su dibujo y su medalla.
+- **Contenido nuevo de Inicial:**
+  - 10 temas de Primaria con 8 retos y su ficha: en clase, comida, animales, ropa, tiempo, cuerpo, compras, transporte, emociones y fiestas;
+  - 5 escenas con 4 retos cada una;
+  - 4 audios de Listening;
+  - 2 rondas de bromas;
+  - 2 tareas de Writing.
+- **Las zonas se abren en orden:**
+  - la primera está abierta;
+  - cada zona se abre al superar casi todas las paradas de la anterior, con la regla del 70 %: 3 de 4, 4 de 5, 4 de 6. Así una sola parada, como un Writing que un menor sin permiso de IA no puede hacer, no cierra el camino;
+  - dentro de una zona abierta, las paradas se hacen en el orden que se quiera;
+  - las paradas cerradas se ven con un candado, pero no son botones;
+  - las actividades siguen abiertas desde su sección (Expresiones, Listening…): el mapa guía, no esconde contenido.
+- **El castillo se conquista igual que se abre una zona.** Antes bastaba con el 80 % de todas las paradas; ahora hay que llegar al castillo. Da la copa y abre la prueba de nivel.
+- **Los premios no cambian:** `medalla:<nivel>:<zona>` y `copa:<nivel>`. Lo ya ganado se queda.
+- **Comprobaciones:**
+  - todas las actividades del nivel están una sola vez en el mapa;
+  - ninguna zona necesita un Writing para abrir la siguiente;
+  - ningún reto repite una pregunta de otro;
+  - los ejemplos de las fichas no dan las respuestas.
+- **Sin datos nuevos:** no hay migración. El mapa sigue saliendo de los resultados que ya se guardan.
+
+## D-060 · Navegación, logo y ancho de las pantallas
+
+**Fecha:** 2026-12-21 · **Estado:** aceptada.
+
+**Contexto:** algunas pantallas no tenían salida: una ronda de retos solo se dejaba con el menú, y a las actividades del mapa no había forma de volver desde ellas. En el móvil y en la tableta no se veía la marca, y varias páginas dejaban una columna vacía a la derecha.
+
+**Decisión:**
+- **Salidas:**
+  - las escenas, los audios, las canciones, los juegos y las tareas de Writing llevan «Mapa» junto a la vuelta a su lista;
+  - una ronda de retos lleva arriba «Mapa» y la vuelta a su sitio (los temas, la escena, la canción, la conversación o los juegos). La ronda queda a medias y se puede seguir después;
+  - la conversación lleva «Todas las conversaciones».
+- **Logo:** cuando no se ve el menú lateral (tableta, móvil o menú escondido), arriba está el logo, que lleva a Inicio. En el móvil va solo, porque el menú es la barra inferior. No se queda fijo al bajar, para no tapar el reloj de práctica.
+- **Ancho:** las páginas de una actividad y la ronda de retos ocupan todo el ancho disponible. Solo los párrafos sueltos, los formularios y el Arcade mantienen un ancho cómodo.
+- **Lemon dice:** se quita la tarjeta lateral de los retos.

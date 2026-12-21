@@ -80,13 +80,6 @@
 }
 
 /* La marca del castillo. */
-.bar b {
-  position: absolute;
-  top: -5px;
-  width: 4px;
-  height: 20px;
-  background: var(--color-orange);
-}
 
 /* ---------- Zonas ---------- */
 .zone {
@@ -374,4 +367,23 @@ li[data-next] .label > span {
   .stop:hover .node {
     transform: none;
   }
+}
+
+/* ---------- Zonas cerradas (D-059) ---------- */
+.zone[data-locked] .scenery {
+  filter: grayscale(0.85) brightness(0.75);
+}
+
+.stop[data-locked] {
+  cursor: default;
+}
+
+.stop[data-locked] .node {
+  color: var(--color-text-muted);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.stop[data-locked]:hover .node {
+  transform: none;
 }

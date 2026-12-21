@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { Icon } from "@/components/Icon";
-import { PageHeader } from "@/components/PageHeader";
+import { PageActions, PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
 import { findGame, GAME_TITLES, newOrderRound, newPairRound } from "@/lib/games/arcade";
 import { defaultPracticeMinutes } from "@/lib/practice-clock";
@@ -37,10 +37,16 @@ async function GameView({ params }: Pick<PageProps<"/juegos/[slug]">, "params">)
         eyebrow={`Juegos · ${SCENE_LEVELS[level]}`}
         title={GAME_TITLES[kind]}
         action={
-          <Link href="/juegos" className="button button-secondary button-small">
-            <Icon name="game" size={18} />
-            Todos los juegos
-          </Link>
+          <PageActions>
+            <Link href="/mapa" className="button button-secondary button-small">
+              <Icon name="map" size={18} />
+              Mapa
+            </Link>
+            <Link href="/juegos" className="button button-secondary button-small">
+              <Icon name="game" size={18} />
+              Todos los juegos
+            </Link>
+          </PageActions>
         }
       />
       {kind === "ordena" ? (

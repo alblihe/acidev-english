@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { Icon } from "@/components/Icon";
-import { PageHeader } from "@/components/PageHeader";
+import { PageActions, PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
 import { AVATARS } from "@/lib/avatars";
 import { findListening, listeningView } from "@/lib/listening/content";
@@ -38,10 +38,16 @@ async function ListeningItem({ params }: Pick<PageProps<"/listening/[slug]">, "p
         eyebrow={`Listening · ${SCENE_LEVELS[listening.level]}`}
         title={listening.title}
         action={
-          <Link href="/listening" className="button button-secondary button-small">
-            <Icon name="headphones" size={18} />
-            Todos los audios
-          </Link>
+          <PageActions>
+            <Link href="/mapa" className="button button-secondary button-small">
+              <Icon name="map" size={18} />
+              Mapa
+            </Link>
+            <Link href="/listening" className="button button-secondary button-small">
+              <Icon name="headphones" size={18} />
+              Todos los audios
+            </Link>
+          </PageActions>
         }
       />
       <p className={scenes.intro}>

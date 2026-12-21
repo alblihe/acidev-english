@@ -42,7 +42,7 @@ async function Practice({ searchParams }: Pick<PageProps<"/practicar">, "searchP
   return (
     <>
       <PageHeader eyebrow="Para clase o un examen" title="Practicar un tema" />
-      <div className={styles.summary}>
+      <div>
         {mode === "ia" ? (
           <section className={styles.card} aria-label="Elegir el tema">
             <TopicForm

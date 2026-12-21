@@ -522,7 +522,7 @@ export const FICHAS: Record<string, Ficha> = {
         title: "I've got a…",
         text: "Las molestias se dicen con have got: I've got a cold, a stomachache, a sore throat.",
         examples: [
-          ["I've got a stomachache.", "Me duele la tripa."],
+          ["I've got a toothache.", "Me duelen las muelas."],
           ["He's got a cold.", "Está resfriado."],
         ],
       },
@@ -602,6 +602,326 @@ export const FICHAS: Record<string, Ficha> = {
       },
     ],
     tip: "Para las montañas se dice in the mountains, y para el campo, in the countryside.",
+  },
+  "pri-colegio": {
+    intro: "Las cosas de clase, las órdenes de la profe y cómo pedir ayuda.",
+    words: [
+      ["pencil case", "estuche", "My pencil case is full of pens.", "Mi estuche está lleno de bolis."],
+      ["rubber", "goma de borrar", "Can I use your rubber?", "¿Puedo usar tu goma?"],
+      ["ruler", "regla", "Draw a line with the ruler.", "Dibuja una línea con la regla."],
+      ["board", "pizarra", "Look at the board, everyone.", "Mirad todos a la pizarra."],
+      ["desk", "pupitre, mesa", "Put your bag next to your desk.", "Pon la mochila al lado de tu mesa."],
+      ["subject", "asignatura", "Science is a fun subject.", "Ciencias es una asignatura divertida."],
+      ["homework", "deberes", "I do my homework after lunch.", "Hago los deberes después de comer."],
+      ["break", "recreo", "We play football at break.", "Jugamos al fútbol en el recreo."],
+    ],
+    points: [
+      {
+        title: "Órdenes: el verbo tal cual",
+        text: "Para pedir que alguien haga algo se pone el verbo sin nada delante. Para que no lo haga, Don't.",
+        examples: [
+          ["Stand up and come here.", "Ponte de pie y ven aquí."],
+          ["Don't talk, please.", "No habléis, por favor."],
+        ],
+      },
+      {
+        title: "Pedir ayuda en clase",
+        text: "Si no entiendes o te falta algo, pregunta con educación: Can I…? o Can you…?",
+        examples: [
+          ["Can I go to the toilet, please?", "¿Puedo ir al baño, por favor?"],
+          ["How do you say «regla» in English?", "¿Cómo se dice «regla» en inglés?"],
+        ],
+      },
+    ],
+    tip: "En inglés británico la goma es «rubber»; en Estados Unidos dicen «eraser».",
+  },
+  "pri-comida": {
+    intro: "La comida, las tres comidas del día y cómo pedir con educación.",
+    words: [
+      ["breakfast", "desayuno", "I have cereal for breakfast.", "Desayuno cereales."],
+      ["lunch", "comida (de mediodía)", "We have lunch at two.", "Comemos a las dos."],
+      ["dinner", "cena", "Dinner is fish tonight.", "Hoy hay pescado para cenar."],
+      ["hungry / thirsty", "con hambre / con sed", "After football I'm always thirsty.", "Después del fútbol siempre tengo sed."],
+      ["bread", "pan", "Buy some bread, please.", "Compra pan, por favor."],
+      ["cheese", "queso", "I like cheese on my pizza.", "Me gusta el queso en la pizza."],
+      ["spoon / fork / knife", "cuchara / tenedor / cuchillo", "The knife is next to the plate.", "El cuchillo está al lado del plato."],
+      ["vegetables", "verduras", "Grandma grows vegetables.", "La abuela cultiva verduras."],
+    ],
+    points: [
+      {
+        title: "Pedir y ofrecer",
+        text: "Para pedir: Can I have…, please? Para ofrecer: Would you like…? Se contesta Yes, please o No, thank you.",
+        examples: [
+          ["Can I have a glass of milk, please?", "¿Me das un vaso de leche, por favor?"],
+          ["Would you like some soup?", "¿Quieres sopa?"],
+        ],
+      },
+      {
+        title: "Some y any",
+        text: "Some en frases normales; any en preguntas y en frases con not.",
+        examples: [
+          ["There's some juice in the fridge.", "Hay zumo en la nevera."],
+          ["Have we got any eggs?", "¿Tenemos huevos?"],
+        ],
+      },
+    ],
+    tip: "«Dinner» es la cena, no la comida. La comida de mediodía es «lunch».",
+  },
+  "pri-animales": {
+    intro: "Animales, sus partes y cómo compararlos.",
+    words: [
+      ["pet", "mascota", "A hamster is a good pet.", "Un hámster es una buena mascota."],
+      ["wings", "alas", "The butterfly has got pretty wings.", "La mariposa tiene unas alas bonitas."],
+      ["tail", "cola", "The monkey hangs from its tail.", "El mono se cuelga de la cola."],
+      ["neck", "cuello", "Swans have got white necks.", "Los cisnes tienen el cuello blanco."],
+      ["farm", "granja", "There are cows on the farm.", "En la granja hay vacas."],
+      ["mouse / mice", "ratón / ratones", "A mouse lives in the barn.", "Un ratón vive en el granero."],
+      ["sheep", "oveja, ovejas", "Ten sheep are eating grass.", "Diez ovejas comen hierba."],
+      ["fly / swim / run", "volar / nadar / correr", "Horses run very fast.", "Los caballos corren muy rápido."],
+    ],
+    points: [
+      {
+        title: "Can y can't",
+        text: "Can dice lo que un animal sabe o puede hacer; can't, lo que no. El verbo no cambia.",
+        examples: [
+          ["Ducks can swim and fly.", "Los patos saben nadar y volar."],
+          ["A tortoise can't run.", "Una tortuga no puede correr."],
+        ],
+      },
+      {
+        title: "Comparar: -er than",
+        text: "Para comparar dos se añade -er al adjetivo corto y luego than.",
+        examples: [
+          ["A whale is bigger than a shark.", "Una ballena es más grande que un tiburón."],
+          ["My cat is older than my dog.", "Mi gato es mayor que mi perro."],
+        ],
+      },
+    ],
+    tip: "«Sheep» y «fish» no cambian en plural: one sheep, five sheep.",
+  },
+  "pri-ropa": {
+    intro: "La ropa de cada estación, lo que llevas puesto y de quién es.",
+    words: [
+      ["jumper", "jersey", "This jumper is very warm.", "Este jersey abriga mucho."],
+      ["trousers", "pantalones", "My trousers are dirty.", "Mis pantalones están sucios."],
+      ["shoes / boots", "zapatos / botas", "Wear boots in the snow.", "Ponte botas en la nieve."],
+      ["coat / jacket", "abrigo / chaqueta", "Hang your jacket here.", "Cuelga aquí tu chaqueta."],
+      ["dress / skirt", "vestido / falda", "Her skirt is yellow.", "Su falda es amarilla."],
+      ["cap / hat", "gorra / gorro, sombrero", "Grandpa wears a hat in summer.", "El abuelo lleva sombrero en verano."],
+      ["socks", "calcetines", "I can't find my socks.", "No encuentro mis calcetines."],
+      ["put on / take off", "ponerse / quitarse", "Take off your shoes at the door.", "Quítate los zapatos en la puerta."],
+    ],
+    points: [
+      {
+        title: "Lo que llevas ahora: I'm wearing",
+        text: "Para la ropa que llevas puesta en este momento se usa am, is o are + wearing.",
+        examples: [
+          ["He's wearing a green cap.", "Lleva una gorra verde."],
+          ["What are you wearing?", "¿Qué llevas puesto?"],
+        ],
+      },
+      {
+        title: "De quién es: whose, mine, yours",
+        text: "Whose pregunta de quién es. Se contesta con mine (mío), yours (tuyo), his, hers o con 's.",
+        examples: [
+          ["Whose socks are these?", "¿De quién son estos calcetines?"],
+          ["That coat is mine.", "Ese abrigo es mío."],
+        ],
+      },
+    ],
+    tip: "«Trousers», «jeans» y «shorts» son siempre plurales: my jeans are…",
+  },
+  "pri-tiempo": {
+    intro: "Qué tiempo hace, las estaciones y qué ropa y planes van con cada una.",
+    words: [
+      ["sunny", "soleado", "It's sunny, let's go out.", "Hace sol, salgamos."],
+      ["rainy / rain", "lluvioso / lluvia", "I don't like rainy days.", "No me gustan los días de lluvia."],
+      ["windy", "con viento", "It's too windy for a picnic.", "Hace demasiado viento para un pícnic."],
+      ["cloudy", "nublado", "The sky is cloudy and grey.", "El cielo está nublado y gris."],
+      ["snow", "nieve, nevar", "We play in the snow.", "Jugamos en la nieve."],
+      ["hot / cold", "calor / frío", "My hands are cold.", "Tengo las manos frías."],
+      ["spring / summer", "primavera / verano", "We go to the beach in summer.", "En verano vamos a la playa."],
+      ["autumn / winter", "otoño / invierno", "Autumn leaves are orange.", "Las hojas de otoño son naranjas."],
+    ],
+    points: [
+      {
+        title: "Qué tiempo hace",
+        text: "Se pregunta What's the weather like? y se contesta con It's + adjetivo, o It's + -ing si está pasando.",
+        examples: [
+          ["It's cloudy but warm.", "Está nublado pero hace buen tiempo."],
+          ["Is it raining in Bilbao?", "¿Está lloviendo en Bilbao?"],
+        ],
+      },
+      {
+        title: "In + estación",
+        text: "Las estaciones y los meses van con in.",
+        examples: [
+          ["We ski in winter.", "En invierno esquiamos."],
+          ["My birthday is in spring.", "Mi cumpleaños es en primavera."],
+        ],
+      },
+    ],
+    tip: "No confundas «sunny» (soleado) con «Sunday» (domingo).",
+  },
+  "pri-cuerpo": {
+    intro: "Las partes del cuerpo, cómo describir a alguien y cómo decir qué te duele.",
+    words: [
+      ["head", "cabeza", "Put a hat on your head.", "Ponte un gorro en la cabeza."],
+      ["eyes / ears", "ojos / orejas", "Rabbits have got long ears.", "Los conejos tienen las orejas largas."],
+      ["mouth / teeth", "boca / dientes", "Brush your teeth every night.", "Lávate los dientes cada noche."],
+      ["hand / fingers", "mano / dedos", "Raise your hand to speak.", "Levanta la mano para hablar."],
+      ["foot / feet", "pie / pies", "My feet are wet.", "Tengo los pies mojados."],
+      ["arm / leg", "brazo / pierna", "She broke her arm.", "Se rompió el brazo."],
+      ["knee", "rodilla", "I've got a plaster on my knee.", "Tengo una tirita en la rodilla."],
+      ["hurt", "doler", "Does it hurt?", "¿Te duele?"],
+    ],
+    points: [
+      {
+        title: "Qué te duele",
+        text: "My + parte del cuerpo + hurts. O I've got a + dolor con -ache.",
+        examples: [
+          ["My ear hurts.", "Me duele el oído."],
+          ["I've got a toothache.", "Me duelen las muelas."],
+        ],
+      },
+      {
+        title: "Describir: has got",
+        text: "Para describir a alguien: He's got o She's got. El color va delante de la parte del cuerpo.",
+        examples: [
+          ["My cousin has got curly hair.", "Mi prima tiene el pelo rizado."],
+          ["He's got big brown eyes.", "Tiene los ojos grandes y marrones."],
+        ],
+      },
+    ],
+    tip: "Plurales especiales: one foot, two feet; one tooth, two teeth.",
+  },
+  "pri-compras": {
+    intro: "Números grandes, precios y frases para comprar en una tienda.",
+    words: [
+      ["shop", "tienda", "The shop opens at ten.", "La tienda abre a las diez."],
+      ["money", "dinero", "I keep my money in a box.", "Guardo mi dinero en una caja."],
+      ["price", "precio", "What's the price of this game?", "¿Qué precio tiene este juego?"],
+      ["cheap / expensive", "barato / caro", "These sweets are cheap.", "Estas chuches son baratas."],
+      ["change", "cambio, la vuelta", "Count your change.", "Cuenta la vuelta."],
+      ["thirteen / thirty", "13 / 30", "There are thirty kids in the shop.", "Hay treinta niños en la tienda."],
+      ["forty / fifty", "40 / 50", "The bike costs forty euros.", "La bici cuesta cuarenta euros."],
+      ["buy / pay", "comprar / pagar", "I want to buy a present.", "Quiero comprar un regalo."],
+    ],
+    points: [
+      {
+        title: "Preguntar el precio",
+        text: "How much is…? para una cosa; How much are…? para varias.",
+        examples: [
+          ["How much is the red ball?", "¿Cuánto cuesta la pelota roja?"],
+          ["How much are these stickers?", "¿Cuánto valen estas pegatinas?"],
+        ],
+      },
+      {
+        title: "Pedir en la tienda",
+        text: "I'd like… es más educado que I want. Al dar algo se dice Here you are.",
+        examples: [
+          ["I'd like a comic, please.", "Quería un cómic, por favor."],
+          ["Here you are. Thanks!", "Aquí tiene. ¡Gracias!"],
+        ],
+      },
+    ],
+    tip: "Escucha el final: -teen (13 a 19) suena largo y fuerte; -ty (20, 30…) suena corto.",
+  },
+  "pri-transporte": {
+    intro: "Los medios de transporte y cómo decir cómo vas a los sitios.",
+    words: [
+      ["bus / train", "autobús / tren", "The train leaves at six.", "El tren sale a las seis."],
+      ["car", "coche", "Our car is old but nice.", "Nuestro coche es viejo pero bonito."],
+      ["plane", "avión", "The plane lands in Paris.", "El avión aterriza en París."],
+      ["boat", "barco", "We see a boat on the river.", "Vemos un barco en el río."],
+      ["bike", "bici", "My bike has got a basket.", "Mi bici tiene una cesta."],
+      ["station / airport", "estación / aeropuerto", "We meet at the station.", "Quedamos en la estación."],
+      ["ticket", "billete", "Two tickets, please.", "Dos billetes, por favor."],
+      ["early / late", "temprano / tarde", "Let's leave early.", "Salgamos temprano."],
+    ],
+    points: [
+      {
+        title: "By + transporte",
+        text: "Para decir cómo vas: by bus, by car, by plane. Andando es on foot.",
+        examples: [
+          ["My uncle goes to work by train.", "Mi tío va a trabajar en tren."],
+          ["The park is near, let's go on foot.", "El parque está cerca, vamos andando."],
+        ],
+      },
+      {
+        title: "Ride o drive",
+        text: "Ride para bici, moto y caballo; drive para coche, autobús y camión.",
+        examples: [
+          ["Can you ride a horse?", "¿Sabes montar a caballo?"],
+          ["My mum drives a van.", "Mi madre conduce una furgoneta."],
+        ],
+      },
+    ],
+    tip: "«On foot», nunca «by foot».",
+  },
+  "pri-emociones": {
+    intro: "Cómo te sientes, por qué, y qué decir a alguien que está mal.",
+    words: [
+      ["happy", "contento, feliz", "The baby looks happy.", "El bebé parece contento."],
+      ["sad", "triste", "The film is a bit sad.", "La peli es un poco triste."],
+      ["angry", "enfadado", "Dad is angry with the dog.", "Papá está enfadado con el perro."],
+      ["tired", "cansado", "We're tired after the trip.", "Estamos cansados después del viaje."],
+      ["scared", "asustado", "The cat is scared of the vacuum.", "Al gato le asusta la aspiradora."],
+      ["excited", "emocionado, con ganas", "I'm excited about the holidays.", "Tengo muchas ganas de vacaciones."],
+      ["bored", "aburrido", "I'm bored, let's play a game.", "Me aburro, juguemos a algo."],
+      ["worried", "preocupado", "Mum is worried about Grandpa.", "Mamá está preocupada por el abuelo."],
+    ],
+    points: [
+      {
+        title: "Decir cómo estás y por qué",
+        text: "I'm + emoción. Para explicar el motivo se añade because.",
+        examples: [
+          ["I'm excited because we're going to the zoo.", "Estoy emocionado porque vamos al zoo."],
+          ["She's angry because it's raining.", "Está enfadada porque llueve."],
+        ],
+      },
+      {
+        title: "Animar a alguien",
+        text: "I'm sorry si le pasa algo malo; Don't worry para tranquilizar; Well done para felicitar.",
+        examples: [
+          ["Don't be sad, it's OK.", "No estés triste, no pasa nada."],
+          ["Well done! You're great.", "¡Bien hecho! Eres genial."],
+        ],
+      },
+    ],
+    tip: "«Bored» es aburrirse; «boring» es algo que aburre: The film is boring, so I'm bored.",
+  },
+  "pri-fiestas": {
+    intro: "Cumpleaños y fiestas: felicitar, invitar, las fechas y los números de orden.",
+    words: [
+      ["party", "fiesta", "The party starts at five.", "La fiesta empieza a las cinco."],
+      ["present", "regalo", "I wrap the present in paper.", "Envuelvo el regalo en papel."],
+      ["cake / candles", "tarta / velas", "There are eight candles on the cake.", "Hay ocho velas en la tarta."],
+      ["invite", "invitar", "I invite all my class.", "Invito a toda mi clase."],
+      ["balloon", "globo", "The balloons are red and blue.", "Los globos son rojos y azules."],
+      ["Christmas", "Navidad", "We sing songs at Christmas.", "En Navidad cantamos canciones."],
+      ["first / second / third", "primero / segundo / tercero", "This is my first party.", "Es mi primera fiesta."],
+      ["celebrate", "celebrar", "We celebrate with the family.", "Lo celebramos con la familia."],
+    ],
+    points: [
+      {
+        title: "Fechas: on + día, in + mes",
+        text: "Con un día concreto, on; con solo el mes, in. El día se dice con el ordinal: the fifth, the twenty-first.",
+        examples: [
+          ["The party is on the third of June.", "La fiesta es el tres de junio."],
+          ["Christmas is in December.", "La Navidad es en diciembre."],
+        ],
+      },
+      {
+        title: "Invitar y contestar",
+        text: "Para invitar: Do you want to come…? o Can you come…? Para aceptar: I'd love to. Para decir que no: Sorry, I can't.",
+        examples: [
+          ["Can you come to the cinema on Saturday?", "¿Puedes venir al cine el sábado?"],
+          ["Sorry, I can't. I'm at my grandma's.", "Lo siento, no puedo. Estoy en casa de mi abuela."],
+        ],
+      },
+    ],
+    tip: "Los ordinales acaban casi todos en -th, menos first, second y third.",
   },
 };
 

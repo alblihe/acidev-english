@@ -31,7 +31,7 @@ async function FichaContent({ params }: Pick<PageProps<"/practicar/ficha/[slug]"
   return (
     <>
       <PageHeader eyebrow={`Ficha del tema · ${pack.topic.split(":")[0]}`} title={pack.title} />
-      <article className={`${styles.card} ${styles.fichaPage}`} aria-label={`Ficha: ${pack.title}`}>
+      <article className={styles.card} aria-label={`Ficha: ${pack.title}`}>
         <FichaView ficha={ficha} />
         <div className={styles.actions}>
           <PackForm slug={slug} label="Empezar los retos" primary />

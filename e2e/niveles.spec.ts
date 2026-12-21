@@ -39,7 +39,7 @@ test("una menor sin permisos hace los avisos del B1, sin gastar respuestas, y sa
   await expect(page).toHaveURL(/\/$/);
   await page.getByRole("link", { name: /Practicar un tema/ }).click();
   await expect(page.getByRole("heading", { name: "Preparar el B1" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Empezar: / })).toHaveCount(34);
+  await expect(page.getByRole("button", { name: /^Empezar: / })).toHaveCount(44);
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await expectNoHorizontalScroll(page);
@@ -96,18 +96,18 @@ test("una menor sin permisos hace los avisos del B1, sin gastar respuestas, y sa
   await expect(page.getByRole("region", { name: "Retos" })).toContainText("B1: Avisos y mensajes");
 });
 
-test("los 34 grupos se abren con 8 retos", async ({ page }) => {
-  test.setTimeout(240_000);
+test("los 44 grupos se abren con 8 retos", async ({ page }) => {
+  test.setTimeout(320_000);
   const adult = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
   await login(page, adult.username, adult.password);
   await expect(page).toHaveURL(/\/$/);
-  for (let i = 0; i < 34; i++) {
+  for (let i = 0; i < 44; i++) {
     await page.goto("/practicar");
     await page.getByRole("button", { name: /^(Empezar|Seguir): / }).nth(i).click();
     await expect(page.getByText("Reto 1 de 8")).toBeVisible();
   }
   await page.goto("/practicar");
-  await expect(page.getByRole("button", { name: /^Seguir: / })).toHaveCount(34);
+  await expect(page.getByRole("button", { name: /^Seguir: / })).toHaveCount(44);
 });
 
 test("de 6 a 9 años: Primaria y Secundaria, sin los de examen, y una ronda de Primaria", async ({ page }) => {
@@ -135,7 +135,7 @@ test("la ficha del tema: antes de los retos y durante la ronda (D-056)", async (
   await expect(page).toHaveURL(/\/$/);
   await page.goto("/practicar");
   // Por ahora, solo Primaria y Secundaria tienen ficha.
-  await expect(page.getByRole("link", { name: /^Ver la ficha: / })).toHaveCount(18);
+  await expect(page.getByRole("link", { name: /^Ver la ficha: / })).toHaveCount(28);
   await expect(page.getByRole("link", { name: /^Ver la ficha: B1/ })).toHaveCount(0);
 
   await page.getByRole("link", { name: "Ver la ficha: Primaria, La familia" }).click();

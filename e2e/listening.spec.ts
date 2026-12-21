@@ -162,8 +162,10 @@ test("modo examen: suena dos veces, sin ir despacio, y si falla al corregir no s
   expect((await getExerciseRounds(adult.id))[0]).toMatchObject({ source: "listening", topic: `${listening.title} (modo examen)` });
 });
 
-test("los doce audios se abren, se corrigen y caben en el móvil", async ({ page }) => {
-  for (const level of ["inicial", "a1_a2", "b1", "b2"]) expect(LISTENINGS.filter((item) => item.level === level)).toHaveLength(3);
+test("todos los audios se abren, se corrigen y caben en el móvil", async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const level of ["inicial", "a1_a2", "b1", "b2"])
+    expect(LISTENINGS.filter((item) => item.level === level).length).toBeGreaterThanOrEqual(3);
   // Quienes hablan en un diálogo tienen voces distintas.
   for (const { cast, slug } of LISTENINGS) if (cast[0] !== cast[1]) expect(voiceOf(cast[0]), slug).not.toBe(voiceOf(cast[1]));
   const adult = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
@@ -171,7 +173,7 @@ test("los doce audios se abren, se corrigen y caben en el móvil", async ({ page
   await expect(page).toHaveURL(/\/$/);
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/listening");
-  await expect(page.getByRole("list", { name: "Audios" }).getByRole("listitem")).toHaveCount(12);
+  await expect(page.getByRole("list", { name: "Audios" }).getByRole("listitem")).toHaveCount(LISTENINGS.length);
   await capture(page, "88-doce-320");
   for (const listening of LISTENINGS) {
     await page.goto(`/listening/${listening.slug}`);

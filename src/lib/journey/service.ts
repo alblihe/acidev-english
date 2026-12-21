@@ -7,7 +7,7 @@ import { sceneLevelFor, type SceneLevel } from "@/lib/scenes/content";
 import { createClient } from "@/lib/supabase/server";
 import { findWritingTask } from "@/lib/writing/content";
 import { getDoneTasks } from "@/lib/writing/service";
-import { activityOf, castleGoal, isPassed, PATHS, ZONES, type Activity, type Zone } from "./content";
+import { activityOf, isPassed, PATHS, ZONES, zoneGoal, type Activity, type Zone } from "./content";
 
 /** El mapa (D-049). No guarda nada: sale de los resultados que ya hay. */
 
@@ -21,7 +21,16 @@ export type Stop = Activity & {
   best: string | null;
 };
 
-export type JourneyZone = Zone & { stops: Stop[]; done: boolean };
+export type JourneyZone = Zone & {
+  stops: Stop[];
+  /** Todas superadas: da la medalla. */
+  done: boolean;
+  /** Se puede entrar: es la primera o la anterior está superada (D-059). */
+  open: boolean;
+  /** Paradas que abren la siguiente zona. */
+  goal: number;
+  passed: number;
+};
 
 export function journeyLevel(profile: Pick<Profile, "age_band" | "english_level">): SceneLevel {
   return sceneLevelFor(profile.age_band, profile.english_level);
@@ -38,7 +47,8 @@ export async function getJourney(userId: string, level: SceneLevel) {
 }
 
 export function buildJourney(level: SceneLevel, { results, tasks }: Awaited<ReturnType<typeof loadStopResults>>) {
-  const zones: JourneyZone[] = ZONES.map((zone, i) => {
+  let open = true;
+  const zones: JourneyZone[] = ZONES[level].map((zone, i) => {
     const stops = PATHS[level][i].map((slug): Stop => {
       const result = results.get(slug);
       const best = result?.best ?? null;
@@ -51,18 +61,25 @@ export function buildJourney(level: SceneLevel, { results, tasks }: Awaited<Retu
         best: best === null ? null : `${best} de ${result!.total}`,
       };
     });
-    return { ...zone, stops, done: stops.every((stop) => stop.passed) };
+    const passed = stops.filter((stop) => stop.passed).length;
+    const goal = zoneGoal(stops.length);
+    const item = { ...zone, stops, done: passed === stops.length, open, goal, passed };
+    // La siguiente se abre al superar casi todas las de esta.
+    open = open && passed >= goal;
+    return item;
   });
   const stops = zones.flatMap((zone) => zone.stops);
-  const pending = stops.filter((stop) => !stop.passed);
+  // Lo siguiente, solo de las zonas abiertas.
+  const pending = zones.filter((zone) => zone.open).flatMap((zone) => zone.stops.filter((stop) => !stop.passed));
   // Primero, lo que dejó a medias; después, el orden del camino.
   const steps = [...pending.filter((stop) => stop.open_round), ...pending.filter((stop) => !stop.open_round)].slice(
     0,
     3,
   );
-  const passed = stops.length - pending.length;
-  const goal = castleGoal(stops.length);
-  return { level, zones, steps, passed, total: stops.length, goal, conquered: passed >= goal };
+  const passed = stops.filter((stop) => stop.passed).length;
+  const castle = zones[zones.length - 1];
+  // El castillo se conquista como cualquier zona: abierto y con casi todas superadas.
+  return { level, zones, steps, passed, total: stops.length, conquered: castle.open && castle.passed >= castle.goal };
 }
 
 const SOURCES: Record<string, string> = {

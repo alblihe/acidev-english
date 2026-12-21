@@ -2,13 +2,9 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 16rem;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
-}
-
-.summary {
-  max-width: 52rem;
 }
 
 .card {
@@ -239,20 +235,6 @@
   gap: 0.5rem;
 }
 
-.companion {
-  display: grid;
-  justify-items: start;
-  gap: 0.75rem;
-  padding: 1.25rem;
-  background: var(--color-surface);
-  border: 2px solid var(--color-line);
-  border-radius: 12px;
-}
-
-.companion p {
-  margin: 0;
-}
-
 .score {
   display: flex;
   align-items: center;
@@ -322,10 +304,6 @@
 @media (max-width: 52rem) {
   .layout {
     grid-template-columns: 1fr;
-  }
-
-  .companion {
-    display: none;
   }
 
   .card {
@@ -504,10 +482,6 @@
   gap: 0.5rem;
 }
 
-.fichaPage {
-  max-width: 52rem;
-}
-
 .ficha {
   display: grid;
   gap: 0.75rem;
@@ -612,7 +586,7 @@
   background: rgb(7 16 31 / 75%);
 }
 
-.fichaDialog > .button {
+.fichaDialog > :global(.button) {
   margin-top: 1.25rem;
 }
 
@@ -629,6 +603,14 @@
   font-size: 1.4rem;
 }
 
-.fichaDialogHead .link-button {
+.fichaDialogHead :global(.link-button) {
   min-height: 44px;
+}
+
+/* Salidas de una ronda de retos */
+.roundNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }

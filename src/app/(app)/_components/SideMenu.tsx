@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 
 import { Icon } from "@/components/Icon";
 import { MENU_HIDDEN, MENU_STORAGE_KEY } from "@/components/menu";
@@ -23,8 +31,9 @@ function setHiddenOnDesktop(hidden: boolean) {
 /**
  * Menú lateral (D-029). En escritorio se ve y se puede esconder; en tableta
  * está escondido y se abre por encima. En móvil no existe: hay barra inferior.
+ * Sin menú a la vista, la barra de arriba lleva el logo (`brand`).
  */
-export function SideMenu({ children }: { children: ReactNode }) {
+export function SideMenu({ brand, children }: { brand: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const showRef = useRef<HTMLButtonElement>(null);
   const hideRef = useRef<HTMLButtonElement>(null);
@@ -75,6 +84,7 @@ export function SideMenu({ children }: { children: ReactNode }) {
           <Icon name="menu" />
           <span>Menú</span>
         </button>
+        {brand}
       </div>
       {open && <div className={styles.backdrop} onClick={hide} />}
       <header

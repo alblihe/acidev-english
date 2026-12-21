@@ -66,8 +66,8 @@ async function ExamContent() {
           <section className={styles.card} aria-labelledby="estado">
             <h2 id="estado">Primero, conquista el castillo</h2>
             <p>
-              La prueba se abre al superar {journey.goal} de las {journey.total} paradas del mapa de tu nivel. Llevas{" "}
-              {journey.passed}.
+              La prueba se abre al conquistar el castillo, la última zona del mapa de tu nivel. Llevas {journey.passed}{" "}
+              de {journey.total} paradas.
             </p>
             <Link href="/mapa" className="button button-primary">
               <Icon name="map" size={18} />

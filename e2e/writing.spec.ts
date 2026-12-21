@@ -33,7 +33,8 @@ const editor = (page: Page) => page.getByRole("textbox", { name: "Tu texto, en i
 
 test("cada tarea cuadra y su ejemplo cumple la longitud que pide", () => {
   expect(new Set(WRITING_TASKS.map(({ slug }) => slug)).size).toBe(WRITING_TASKS.length);
-  for (const level of ["inicial", "a1_a2", "b1", "b2"]) expect(WRITING_TASKS.filter((task) => task.level === level)).toHaveLength(2);
+  for (const level of ["inicial", "a1_a2", "b1", "b2"])
+    expect(WRITING_TASKS.filter((task) => task.level === level).length).toBeGreaterThanOrEqual(2);
   for (const { slug, model, words } of WRITING_TASKS) {
     expect(slug).toMatch(/^writing-/);
     expect(countWords(model), slug).toBeGreaterThanOrEqual(words[0]);
@@ -121,7 +122,7 @@ test("un adulto escribe, Lemon corrige, mejora el texto y lo borra", async ({ pa
   await login(page, adult.username, adult.password);
   await page.getByRole("link", { name: /Writing.*Escribe y mejora/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Writing" })).toBeVisible();
-  await expect(page.getByRole("list", { name: "Tareas" }).getByRole("listitem")).toHaveCount(9);
+  await expect(page.getByRole("list", { name: "Tareas" }).getByRole("listitem")).toHaveCount(WRITING_TASKS.length + 1);
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await expectNoHorizontalScroll(page);

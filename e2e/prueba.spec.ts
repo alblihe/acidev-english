@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { buildExam, correctExam, examView, type Exam } from "../src/lib/exam/content";
 import { EXAMS } from "../src/lib/exam/questions";
-import { castleGoal, PATHS } from "../src/lib/journey/content";
+import { PATHS } from "../src/lib/journey/content";
 import type { SceneLevel } from "../src/lib/scenes/content";
 import {
   createTestAdmin,
@@ -29,7 +29,7 @@ const capture = (page: Page, name: string) =>
 /** Con todas las paradas superadas, salvo las de Writing, que no son rondas. */
 async function conquer(userId: string, level: SceneLevel) {
   const slugs = PATHS[level].flat().filter((slug) => !slug.startsWith("writing-"));
-  expect(slugs.length).toBeGreaterThanOrEqual(castleGoal(PATHS[level].flat().length));
+
   await setStopResults(
     userId,
     slugs.map((scene) => ({ source: "juego", scene, total: 6, correct: 6 })),

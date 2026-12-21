@@ -9,6 +9,11 @@ export const MEDALS: Record<Zone["id"], string> = {
   playa: "Medalla de la Playa Eco",
   montana: "Medalla de la Montaña Ajá",
   castillo: "Medalla del Castillo",
+  puerto: "Medalla del Puerto Ancla",
+  granja: "Medalla de la Granja Muu",
+  ciudad: "Medalla de la Ciudad Farol",
+  lago: "Medalla del Lago Espejo",
+  torre: "Medalla de la Torre del Búho",
 };
 
 export const CUPS: Record<SceneLevel, string> = {
@@ -25,6 +30,11 @@ export const MEDALS_EN: Record<Zone["id"], { name: string; place: string }> = {
   playa: { name: "The Echo Beach medal", place: "Echo Beach" },
   montana: { name: "The Aha Mountain medal", place: "Aha Mountain" },
   castillo: { name: "The Castle medal", place: "the Castle" },
+  puerto: { name: "The Anchor Port medal", place: "Anchor Port" },
+  granja: { name: "The Moo Farm medal", place: "Moo Farm" },
+  ciudad: { name: "The Lantern City medal", place: "Lantern City" },
+  lago: { name: "The Mirror Lake medal", place: "Mirror Lake" },
+  torre: { name: "The Owl Tower medal", place: "Owl Tower" },
 };
 
 export const CUPS_EN: Record<SceneLevel, string> = {
