@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { arcadeOpen } from "@/lib/arcade/content";
 import { requireUser } from "@/lib/auth/session";
 import { formatDateTime, listConversations } from "@/lib/conversations/queries";
+import { getReviewSummary, syncReview } from "@/lib/review/service";
 import { QuickTopicForm } from "./_components/QuickTopicForm";
 import { WelcomeBack } from "./_components/WelcomeBack";
 import { WorryAlert } from "./admin/_components/WorryAlert";
@@ -66,7 +67,10 @@ const todayFormat = new Intl.DateTimeFormat("es-ES", {
 // Lee la sesión, así que va dentro de <Suspense> (D-009).
 async function Welcome() {
   const profile = await requireUser();
-  const [lastConversation] = await listConversations(profile.id, 1);
+  const [[lastConversation], review] = await Promise.all([
+    listConversations(profile.id, 1),
+    syncReview(profile.id).then(() => getReviewSummary(profile.id)),
+  ]);
 
   return (
     <>
@@ -79,6 +83,25 @@ async function Welcome() {
       {profile.role === "admin" && <WorryAlert />}
 
       <WelcomeBack profile={profile} />
+
+      {review.total > 0 && (
+        <Link href="/repaso" className={styles.continue}>
+          <span className={styles.mapIcon} aria-hidden="true">
+            <Icon name="refresh" size={28} />
+          </span>
+          <span className={styles.continueText}>
+            <span className={styles.continueLabel}>Repaso de hoy</span>
+            <strong>{review.due ? `Tienes ${review.due} para repasar` : "¡Lo tienes al día!"}</strong>
+            <span>
+              {review.due ? "Unos minutos para no olvidar lo aprendido." : "Mañana habrá más."}
+              {review.learned > 0 && ` Llevas ${review.learned} aprendidas.`}
+            </span>
+          </span>
+          <span className={styles.play}>
+            <Icon name="arrow" />
+          </span>
+        </Link>
+      )}
 
       <section className={styles.hero} aria-labelledby="aprender">
         <div className={styles.heroCopy}>

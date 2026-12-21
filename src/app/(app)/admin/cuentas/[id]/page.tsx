@@ -24,6 +24,7 @@ import {
 } from "@/lib/consent";
 import { ARCADE_GAMES } from "@/lib/arcade/content";
 import { getArcade } from "@/lib/arcade/service";
+import { getReviewSummary } from "@/lib/review/service";
 import { getExams } from "@/lib/exam/service";
 import { getJourney, journeyLevel } from "@/lib/journey/service";
 import { getShowcase } from "@/lib/rewards/service";
@@ -117,7 +118,7 @@ async function Account({ params, searchParams }: Pick<PageProps<"/admin/cuentas/
   const [{ id }, { aviso, abrir }] = await Promise.all([params, searchParams]);
   const student = await getStudent(id);
   if (!student) notFound();
-  const [{ current: month, all, week, weeksMet, achievements }, weakTopics, journey, prizes, exams, arcade] =
+  const [{ current: month, all, week, weeksMet, achievements }, weakTopics, journey, prizes, exams, arcade, review] =
     await Promise.all([
       getProgress(id, "mes"),
       getWeakTopics(id),
@@ -125,6 +126,7 @@ async function Account({ params, searchParams }: Pick<PageProps<"/admin/cuentas/
       getShowcase(id),
       getExams(id, journeyLevel(student)),
       getArcade(id),
+      getReviewSummary(id),
     ]);
   const exam = exams.find(({ passed }) => passed) ?? exams[0];
   const earned = achievements.filter((item) => item.earnedOn);
@@ -289,6 +291,11 @@ async function Account({ params, searchParams }: Pick<PageProps<"/admin/cuentas/
             {exam?.passed &&
               student.english_level_source === "admin" &&
               ". Como su nivel lo fijaste tú, súbelo con «Cambiar nivel» si te parece bien"}
+          </dd>
+          <dt>Repaso</dt>
+          <dd>
+            {plural(review.learned, "palabra o expresión aprendida", "palabras y expresiones aprendidas")} ·{" "}
+            {review.due} para repasar hoy · {review.total} en el repaso
           </dd>
           <dt>Arcade</dt>
           <dd>

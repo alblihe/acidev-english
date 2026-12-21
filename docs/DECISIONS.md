@@ -741,3 +741,29 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 **Contexto:** al terminar un texto de Writing, la ventana del premio salía nada más cargar y tapaba la corrección, que es lo que había que leer.
 
 **Decisión:** en las páginas donde lo importante es leer lo que viene después (el texto corregido y la tarea hecha de Writing, el resumen de los retos, el resultado de Listening y la explicación de Descifra), el premio se recoge igual, pero no se abre solo. Junto a los botones del final aparece «Ver tu premio», y un lector de pantalla oye «Tienes un premio nuevo». Al cerrarlo, en su sitio queda «Ver mi vitrina», que recibe el foco. En Inicio, el mapa y los juegos se sigue abriendo solo. Si no se pulsa, el premio no se pierde: está en la vitrina.
+
+## D-058 · Repaso diario con repetición espaciada
+
+**Fecha:** 2026-12-21 · **Estado:** aceptada. Fase A de `docs/PLAN.md`.
+
+**Contexto:** lo aprendido se olvida si no se repasa. Babbel, Duolingo y Speak repasan lo fallado o lo visto en intervalos crecientes; la app no lo hacía.
+
+**Decisión:**
+- **Qué entra, sin que el alumno haga nada:**
+  - los retos fallados de cualquier ronda, también los de antes de existir el repaso;
+  - las 8–10 palabras de la ficha de cada tema terminado;
+  - las expresiones del cajón de Descifra.
+- **Cuándo entra:** se sincroniza al abrir Inicio o el repaso.
+- **Intervalos:** al acertar, vuelve a los 1, 3, 7, 16, 35 y 90 días. Al fallar, al día siguiente y desde el principio.
+  - Una palabra o expresión cuenta como **aprendida** al acertarla en el repaso de 7 días (paso 4).
+- **Cómo se repasa:** de 10 en 10, en `/repaso`.
+  - **Retos:** las mismas opciones en otro orden, que cambia en cada repaso para no aprender la posición.
+  - **Palabras:** «¿Qué significa?», con dos significados de la misma ficha como opciones falsas.
+  - **Expresiones:** tarjeta. Se piensa, se mira el significado y se dice «La sabía» o «No la sabía».
+- **Dónde se ve:**
+  - **Inicio:** una tarjeta con lo pendiente.
+  - **Menú:** el enlace «Repaso».
+  - **Mi progreso:** «Vocabulario» con las aprendidas.
+  - **Ficha del alumno:** aprendidas, pendientes de hoy y total.
+- **Sin IA y sin copiar contenido:** `review_items` solo apunta al reto, a la palabra de la ficha o a la expresión. Lo escribe solo el servidor, y la corrección se hace allí con el mismo orden de opciones. Lo leen la persona y su tutor.
+- **Fuera por ahora:** puntos y fichas del Arcade por repasar, y elegir cuántos repasar al día.

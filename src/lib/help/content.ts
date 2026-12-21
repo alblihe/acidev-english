@@ -73,6 +73,19 @@ export const STUDENT_HELP: HelpSection[] = [
     alt: "Mapa del nivel A1–A2 con el camino de paradas, unas superadas y el avatar en la siguiente.",
   },
   {
+    id: "repaso",
+    title: "Repaso de hoy",
+    intro: "Unos minutos al día para no olvidar lo aprendido.",
+    steps: [
+      "Entran solos los retos que fallas, las palabras de las fichas de los temas que terminas y las expresiones que guardas en tu cajón de Descifra.",
+      "Cada día te tocan los que vencen, de 10 en 10. En Inicio ves cuántos tienes.",
+      "Si aciertas, vuelven más tarde: al día siguiente, a los 3 días, a la semana, a las dos semanas y al mes. Si fallas, mañana.",
+      "En las expresiones del cajón piensas qué significan, miras la respuesta y dices si la sabías.",
+      "Una palabra o expresión cuenta como aprendida cuando la aciertas en el repaso de la semana. Las ves en Mi progreso.",
+    ],
+    example: "Fallas «I ___ to the park» (went): mañana vuelve. Si lo aciertas, vuelve a los 3 días, y luego a la semana.",
+  },
+  {
     id: "lemon",
     title: "Hablar con Lemon",
     intro: "Lemon es el tutor de la app: conversa contigo en inglés sobre lo que quieras, a tu nivel.",

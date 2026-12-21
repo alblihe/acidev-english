@@ -20,6 +20,7 @@ Estado (18 de diciembre de 2026): **en uso**. Las seis fases del [documento de a
 | Canciones | Canciones tradicionales para cantar, entender y practicar | D-044 |
 | Juegos | Chistes, juegos de palabras, ordenar y parejas | D-043 |
 | Arcade | Partidas cortas en inglés como premio: penaltis, canasta, marcianitos, béisbol, coches, un parque con obstáculos y saltos de esquí. Cada actividad da una ficha. Lo activa el tutor en cada cuenta | D-053 |
+| Repaso de hoy | Repetición espaciada de los retos fallados, las palabras de las fichas y las expresiones del cajón, y contador de vocabulario aprendido | D-058 |
 | Progreso | Reloj de práctica, puntos, objetivo semanal, logros, premios y cofres | D-036 a D-038, D-050 |
 | Prueba de nivel | Al conquistar el castillo, para subir de nivel | D-051 |
 | Ayuda | Cómo se usa cada parte, con un ejemplo y una captura. La parte del tutor solo la ve el administrador | D-054 |

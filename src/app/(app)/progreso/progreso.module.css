@@ -30,7 +30,7 @@
 
 .stats {
   display: grid;
-  grid-template-columns: 1.2fr repeat(3, 1fr);
+  grid-template-columns: 1.2fr repeat(4, 1fr);
   gap: 0.75rem;
   margin: 0 0 1.1rem;
 }

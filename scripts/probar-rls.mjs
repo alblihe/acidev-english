@@ -440,6 +440,28 @@ try {
   const { error: decodedByUser } = await kidClient.rpc("record_decoded", { p_user_id: kid.id });
   check("un alumno no puede sumarse puntos de Descifra", Boolean(decodedByUser));
 
+  // Repaso (D-058): lo escribe solo el servidor; cada uno ve el suyo.
+  const { data: savedRow } = await admin.from("saved_expressions").select("id").eq("user_id", kid.id).single();
+  const reviewRow = { user_id: kid.id, kind: "expresion", expression_id: savedRow?.id };
+  const { error: reviewByUser } = await kidClient.from("review_items").insert(reviewRow);
+  const { error: syncByUser } = await kidClient.rpc("sync_failed_reviews", { p_user_id: kid.id });
+  check("un alumno no puede escribir en su repaso", Boolean(reviewByUser) && Boolean(syncByUser));
+  const { error: reviewByServer } = await admin.from("review_items").insert(reviewRow);
+  const { error: reviewTwice } = await admin.from("review_items").insert(reviewRow);
+  check("el servidor añade al repaso, sin repetir", !reviewByServer && Boolean(reviewTwice));
+  const { error: reviewUpdate } = await kidClient.from("review_items").update({ step: 6 }).eq("user_id", kid.id);
+  const { data: stepAfter } = await admin.from("review_items").select("step").eq("user_id", kid.id).single();
+  void reviewUpdate;
+  check("un alumno no puede darse por aprendido", stepAfter?.step === 0);
+  const { data: ownReview } = await kidClient.from("review_items").select("id");
+  const { data: otherReview } = await teenClient.from("review_items").select("id");
+  const { data: adminReview } = await adminClient.from("review_items").select("id").eq("user_id", kid.id);
+  const { data: anonReview } = await anon.from("review_items").select("id");
+  check(
+    "el repaso lo ven su dueño y el administrador",
+    ownReview?.length === 1 && otherReview?.length === 0 && adminReview?.length === 1 && !anonReview?.length,
+  );
+
   // Arcade (D-053): fichas y partidas.
   const { error: tokensByUser } = await kidClient.from("arcade_tokens").insert({ user_id: kid.id, tokens: 3 });
   check("un alumno no puede darse fichas", Boolean(tokensByUser));

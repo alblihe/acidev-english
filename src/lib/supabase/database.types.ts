@@ -295,6 +295,38 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"review_items": {
+                  Row: {
+                    "created_at": string,"due_on": string,"exercise_item_id": number | null,"expression_id": string | null,"ficha": string | null,"id": string,"kind": string,"lapses": number,"reviewed_at": string | null,"step": number,"user_id": string,"word": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"due_on"?: string,"exercise_item_id"?: number | null,"expression_id"?: string | null,"ficha"?: string | null,"id"?: string,"kind": string,"lapses"?: number,"reviewed_at"?: string | null,"step"?: number,"user_id": string,"word"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"due_on"?: string,"exercise_item_id"?: number | null,"expression_id"?: string | null,"ficha"?: string | null,"id"?: string,"kind"?: string,"lapses"?: number,"reviewed_at"?: string | null,"step"?: number,"user_id"?: string,"word"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "review_items_exercise_item_id_fkey"
+      columns: ["exercise_item_id"]
+isOneToOne: false
+      referencedRelation: "exercise_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "review_items_expression_id_fkey"
+      columns: ["expression_id"]
+isOneToOne: false
+      referencedRelation: "saved_expressions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "review_items_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"rewards": {
                   Row: {
                     "earned_on": string,"reward": string,"user_id": string
@@ -446,6 +478,9 @@ isOneToOne: false
                            },
 "start_arcade_play":
 { Args: { "p_game": string,"p_user_id": string }; Returns: string
+                           },
+"sync_failed_reviews":
+{ Args: { "p_user_id": string }; Returns: undefined
                            },
 "transcription_seconds_today":
 { Args: { "p_user_id": string }; Returns: number

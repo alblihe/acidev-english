@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
 import { LEVELS } from "@/lib/learning";
+import { getReviewSummary } from "@/lib/review/service";
 import { formatDay, formatDuration, getProgress, getWeakTopics, percentage, plural, type Period } from "@/lib/progress";
 import { ActivityChart } from "./_components/ActivityChart";
 import { WeeklyGoalForm } from "./_components/WeeklyGoalForm";
@@ -30,9 +31,10 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
   const profile = await requireUser();
   const { ver } = await searchParams;
   const period = PERIODS.find((item) => item.value === ver) ?? PERIODS[0];
-  const [{ chart, current, all, week, weeksMet, achievements }, weakTopics] = await Promise.all([
+  const [{ chart, current, all, week, weeksMet, achievements }, weakTopics, review] = await Promise.all([
     getProgress(profile.id, period.value),
     getWeakTopics(profile.id),
+    getReviewSummary(profile.id),
   ]);
   const level = LEVELS.find((item) => item.value === profile.english_level);
   const goal = profile.weekly_goal;
@@ -98,6 +100,14 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
             <span>{all.points.toLocaleString("es-ES")} en total</span>
           </dd>
         </div>
+        <div>
+          <dt>Vocabulario</dt>
+          <dd>
+            <strong>{review.learned}</strong>
+            <span>{review.learned === 1 ? "palabra o expresión aprendida" : "palabras y expresiones aprendidas"}</span>
+            <Link href="/repaso">{review.due ? `Repasar hoy: ${review.due}` : "Ir al repaso"}</Link>
+          </dd>
+        </div>
       </dl>
 
       <section className={`${styles.card} ${styles.goal}`} aria-labelledby="objetivo">
@@ -146,8 +156,8 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
               <li>20 puntos por un texto de Writing.</li>
               <li>10 puntos por descifrar un texto, una vez al día.</li>
               <li>
-                Las actividades escritas en la app (escenas, niveles, juegos, canciones, Listening y Writing) suman una vez al
-                día cada una: repetirlas es para repasar.
+                Las actividades escritas en la app (escenas, niveles, juegos, canciones, Listening y Writing) suman una
+                vez al día cada una: repetirlas es para repasar.
               </li>
             </ul>
             <p>Los puntos nunca bajan, aunque estés días sin practicar o borres una conversación.</p>
@@ -204,7 +214,9 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
                       </small>
                     </span>
                     <Link
-                      href={item.scene ? `/practicar#${item.scene}` : `/practicar?tema=${encodeURIComponent(item.topic)}`}
+                      href={
+                        item.scene ? `/practicar#${item.scene}` : `/practicar?tema=${encodeURIComponent(item.topic)}`
+                      }
                       className="button button-secondary button-small"
                       aria-label={`Repasar ${item.topic}`}
                     >

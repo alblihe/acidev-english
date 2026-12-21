@@ -456,3 +456,66 @@ export async function addPracticeToday(userId: string, values: { rounds?: number
   });
   if (error) throw error;
 }
+
+/** Repaso (D-058). */
+export async function getReviewItems(userId: string) {
+  const { data, error } = await admin
+    .from("review_items")
+    .select("kind, ficha, word, step, due_on, lapses")
+    .eq("user_id", userId)
+    .order("created_at");
+  if (error) throw error;
+  return data;
+}
+
+export async function setReviewItems(userId: string, values: { step?: number; due_on?: string }, kind?: string) {
+  let query = admin.from("review_items").update(values).eq("user_id", userId);
+  if (kind) query = query.eq("kind", kind);
+  const { error } = await query;
+  if (error) throw error;
+}
+
+export async function addSavedExpression(userId: string, text: string, meaning: string) {
+  const { error } = await admin.from("saved_expressions").insert({
+    user_id: userId,
+    kind: "modismo",
+    text,
+    meaning,
+    usage: "Se usa al hablar de algo muy fácil.",
+    examples: [{ en: "The test was a piece of cake.", es: "El examen fue pan comido." }],
+    source: "otro",
+  });
+  if (error) throw error;
+}
+
+/** Una ronda de un tema con un reto fallado. */
+export async function addFailedItem(userId: string) {
+  const { data: set, error } = await admin
+    .from("exercise_sets")
+    .insert({
+      user_id: userId,
+      source: "tema",
+      topic: "Past simple",
+      provider: "app",
+      total: 4,
+      answered: 1,
+      correct: 0,
+    })
+    .select("id")
+    .single();
+  if (error) throw error;
+  const { error: itemError } = await admin.from("exercise_items").insert({
+    set_id: set.id,
+    position: 1,
+    kind: "completar",
+    context: "Ayer.",
+    prompt: "Yesterday I ___ to the park.",
+    options: ["went", "goed", "go"],
+    correct_index: 0,
+    explanation: "«Go» es irregular: en pasado es «went».",
+    hint: "",
+    chosen_index: 1,
+    answered_at: new Date().toISOString(),
+  });
+  if (itemError) throw itemError;
+}
