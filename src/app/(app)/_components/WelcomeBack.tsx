@@ -8,6 +8,7 @@ import { getJourney, getLastActivity, journeyLevel } from "@/lib/journey/service
 import { CHEST_STEPS, getProgress, madridDay, plural } from "@/lib/progress";
 import { SPEAKERS } from "@/lib/rewards/content";
 import { SCENE_LEVELS } from "@/lib/scenes/content";
+import { planIndex, WEEK_PLAN } from "@/lib/week-plan";
 import { AvatarSays } from "./AvatarSays";
 import { Celebration } from "./Celebration";
 import { StopLink } from "../mapa/_components/StopLink";
@@ -25,7 +26,7 @@ function phraseOfToday(userId: string) {
 
 /** Al volver a entrar (D-049): dónde lo dejó, la racha y los pasos siguientes del mapa. */
 export async function WelcomeBack({ profile }: { profile: Profile }) {
-  const [journey, last, { week, streak, stepsToday }, signIn] = await Promise.all([
+  const [journey, last, { week, streak, stepsToday, minutesToday }, signIn] = await Promise.all([
     getJourney(profile.id, journeyLevel(profile)),
     getLastActivity(profile.id),
     getProgress(profile.id, "semana"),
@@ -38,6 +39,9 @@ export async function WelcomeBack({ profile }: { profile: Profile }) {
   const left = profile.weekly_goal - week.days;
   const steps3 = Math.min(stepsToday, CHEST_STEPS);
   const chestLeft = CHEST_STEPS - steps3;
+  const goal = profile.daily_minutes;
+  const minutesLeft = Math.max(0, goal - minutesToday);
+  const plan = WEEK_PLAN[planIndex(madridDay())];
 
   return (
     <section className={styles.card} aria-labelledby="aventura">
@@ -144,6 +148,20 @@ export async function WelcomeBack({ profile }: { profile: Profile }) {
           </dd>
         </div>
         <div>
+          <dt>Hoy</dt>
+          <dd className={styles.today}>
+            <span>
+              <strong>
+                {Math.min(minutesToday, goal)} de {goal} min
+              </strong>
+              {minutesLeft
+                ? `${minutesLeft === 1 ? "Te falta 1 minuto" : `Te faltan ${minutesLeft} minutos`} para tu meta`
+                : "¡Meta de hoy cumplida!"}
+            </span>
+            <meter min={0} max={goal} value={Math.min(minutesToday, goal)} aria-label="Minutos de hoy" />
+          </dd>
+        </div>
+        <div>
           <dt>Mapa {SCENE_LEVELS[level]}</dt>
           <dd>
             <span>
@@ -155,6 +173,19 @@ export async function WelcomeBack({ profile }: { profile: Profile }) {
           </dd>
         </div>
       </dl>
+
+      <p className={styles.plan}>
+        <Icon name={plan.icon} size={20} />
+        <span>
+          <strong>Hoy toca: {plan.title.toLowerCase()}.</strong> {plan.text}{" "}
+          {plan.links.map((link, i) => (
+            <span key={link.href}>
+              {i > 0 && " · "}
+              <Link href={link.href}>{link.label}</Link>
+            </span>
+          ))}
+        </span>
+      </p>
 
       {steps.length > 1 && (
         <div className={styles.steps}>

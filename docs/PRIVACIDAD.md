@@ -104,6 +104,7 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 | Premios: qué medalla, copa o cofre y en qué fecha | `rewards` | Motivar (D-050). Los ven la persona y su tutor. Se borra con la cuenta |
 | Prueba de nivel: nivel, versión, aciertos, si está superada, fecha y hasta cinco actividades para repasar, sin las respuestas | `level_exams` | Saber si puede subir de nivel (D-051). La ven la persona y su tutor. Se borra con la cuenta |
 | Objetivo semanal (de 1 a 7 días) y semanas cumplidas | `profiles`, `practice_weeks` | Objetivo y logros (D-038). Los logros se calculan, no se guardan. Se borra con la cuenta |
+| Meta diaria: 5, 10 o 20 minutos | `profiles.daily_minutes` | Meta diaria (D-070). La cambia la propia persona. Se borra con la cuenta |
 
 - **Solo en el navegador, sin llegar al servidor:** si ya se ha saludado hoy (D-050), el tema de color, el menú, la voz elegida y el reloj de práctica (D-036). Del reloj se guardan la cuenta atrás, hasta cerrar la pestaña, y los minutos elegidos, junto al identificador interno de la cuenta para no mezclar a quienes comparten dispositivo. Los segundos practicados sí se envían (ver la tabla).
 - Cada persona puede borrar sus conversaciones. El registro de uso se conserva sin el contenido, porque cuenta para el presupuesto.
@@ -170,6 +171,7 @@ Permiso 5 (D-063) y ejercicio (D-064). Comprobado en la documentación oficial d
 
 - **Cada alumno:** su propio perfil, sus conversaciones, sus retos y sus cifras de uso. Con su sesión no puede leer la respuesta correcta de un reto antes de contestarlo: la comprueba el servidor.
 - **El administrador:** todos los perfiles, los consentimientos, los resultados de los retos, el progreso y las cifras de uso. Como tutor, **también lee las conversaciones de todos los alumnos**, sin poder cambiarlas (D-019), **y los textos de Writing que corrige Lemon** (D-046). La pantalla lo avisa antes de escribir. Si Lemon cree que un texto cuenta algo que preocupa, el administrador ve un aviso; el alumno lo sabe y puede borrar el texto, y con él el aviso (D-047). Cada alumno ve un aviso, y las conversaciones anteriores a ese aviso siguen siendo privadas.
+- **Informe semanal (D-070):** el administrador ve en la ficha de cada alumno un resumen de la semana: minutos, días, temas trabajados, retos que ha vuelto a fallar en el repaso y palabras aprendidas. Se calcula al abrir la ficha con datos que ya podía ver; no se guarda ni se envía a nadie.
 - **Sin sesión:** nada.
 - Las reglas están en la base de datos (RLS) y se comprueban con `npm run test:rls`.
 

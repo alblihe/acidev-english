@@ -283,14 +283,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"arcade_enabled": boolean,"avatar": number | null,"created_at": string,"daily_reply_limit": number | null,"english_level": string | null,"english_level_source": string | null,"id": string,"learning_goals": (string)[],"must_change_password": boolean,"onboarded_at": string | null,"role": Database["public"]['Enums']["app_role"],"spanish_help": string,"updated_at": string,"username": string,"weekly_goal": number
+                    "active": boolean,"age_band": Database["public"]['Enums']["age_band"] | null,"arcade_enabled": boolean,"avatar": number | null,"created_at": string,"daily_minutes": number,"daily_reply_limit": number | null,"english_level": string | null,"english_level_source": string | null,"id": string,"learning_goals": (string)[],"must_change_password": boolean,"onboarded_at": string | null,"role": Database["public"]['Enums']["app_role"],"spanish_help": string,"updated_at": string,"username": string,"weekly_goal": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"arcade_enabled"?: boolean,"avatar"?: number | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id": string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username": string,"weekly_goal"?: number
+                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"arcade_enabled"?: boolean,"avatar"?: number | null,"created_at"?: string,"daily_minutes"?: number,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id": string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username": string,"weekly_goal"?: number
                   }
                   Update: {
-                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"arcade_enabled"?: boolean,"avatar"?: number | null,"created_at"?: string,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id"?: string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username"?: string,"weekly_goal"?: number
+                    "active"?: boolean,"age_band"?: Database["public"]['Enums']["age_band"] | null,"arcade_enabled"?: boolean,"avatar"?: number | null,"created_at"?: string,"daily_minutes"?: number,"daily_reply_limit"?: number | null,"english_level"?: string | null,"english_level_source"?: string | null,"id"?: string,"learning_goals"?: (string)[],"must_change_password"?: boolean,"onboarded_at"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"spanish_help"?: string,"updated_at"?: string,"username"?: string,"weekly_goal"?: number
                   }
                   Relationships: [
                     

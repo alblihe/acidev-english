@@ -996,3 +996,26 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Textos auténticos en Descifra:** quien está en C1 o C2 puede cargar en el formulario uno de 6 fragmentos breves de obras de dominio público (Austen, Dickens, Wilde, Shakespeare y Jerome K. Jerome). El texto se copia en el formulario con la fuente «Un libro» y solo se envía a Lemon si el alumno pulsa «Explicar con Lemon», como cualquier otro texto. No cambia nada en la privacidad.
 - **Sin migración:** el contenido usa el nivel `c1`, que la base de datos ya admite.
 - **Comprobaciones:** ningún reto nuevo repite uno anterior y los ejemplos de las fichas no dan las respuestas; pasan las pruebas de niveles, mapa, escenas, Listening, juegos, misiones y Descifra, con una prueba nueva para los clásicos; axe no da fallos a 360 y 1280 px en el mapa, las 2 escenas, un audio, una ficha, una ronda de bromas, Descifra y las misiones.
+
+## D-070 · Meta diaria, plan de la semana e informe para el tutor
+
+**Fecha:** 2026-12-22 · **Estado:** aceptada. Fase F de `docs/PLAN.md`.
+
+**Contexto:** el objetivo semanal cuenta días, pero no dice cuánto practicar cada día ni qué hacer. El tutor veía cifras del mes, pero no un resumen de la semana.
+
+**Decisión:**
+- **Meta diaria de minutos:** cada persona elige 5, 10 o 20 minutos en «Mi progreso». Por defecto, 10. Cuenta el tiempo del reloj de práctica, como la gráfica de minutos. Solo es una referencia: no da ni quita premios, logros ni rachas, que siguen dependiendo del objetivo semanal.
+  - En Inicio, la tarjeta «Sigue tu camino» muestra «Hoy: X de N min», con una barra y lo que falta.
+  - En «Mi progreso», una tarjeta con la meta y un formulario para cambiarla.
+- **Plan de la semana sugerido:** una idea fija para cada día, con dos enlaces: lunes repaso y retos, martes escucha, miércoles expresiones, jueves habla, viernes juega, sábado escribe y domingo a tu aire. En Inicio sale la de hoy; en «Mi progreso», la semana entera con el día de hoy marcado. Es solo una propuesta.
+- **Informe semanal para el tutor:** en la ficha de cada alumno, antes de «Progreso», con «Esta semana» y «La semana pasada» (de lunes a domingo, hora de Madrid):
+  - minutos de práctica y la diferencia con la semana anterior;
+  - días practicados y días con la meta diaria cumplida;
+  - temas trabajados: rondas terminadas esa semana, con sus aciertos;
+  - errores que se repiten: hasta 5 retos que ha vuelto a fallar en el repaso, con la respuesta correcta;
+  - palabras y expresiones aprendidas esa semana en el repaso.
+  
+  Se calcula al abrir la ficha con datos que el tutor ya podía ver. No se guarda ni se envía por correo.
+- **Migración `20270105090000_meta_diaria.sql`:** añade `profiles.daily_minutes` (5, 10 o 20; por defecto 10).
+- **Recordatorios:** quedan para más adelante, como decía el plan. Necesitan notificaciones del navegador y un permiso propio.
+- **Comprobaciones:** pruebas nuevas de la meta diaria y del informe; axe no da fallos a 360 y 1280 px en Inicio, «Mi progreso» y la ficha con el informe.

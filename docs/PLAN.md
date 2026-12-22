@@ -1,6 +1,6 @@
 # Plan de crecimiento de contenidos y aprendizaje
 
-**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: los cuatro mapas tienen 60 paradas (D-059 y D-061). Fase C hecha: misiones de conversación (D-062) y pronunciación (D-063 y D-064). Fase D hecha: historias (D-065) y Radio Acidev (D-066). Fase E en curso: C1 y C2 separados en el perfil (D-067), primer mapa de C1 (D-068) y contenido de C2 (D-069).
+**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: los cuatro mapas tienen 60 paradas (D-059 y D-061). Fase C hecha: misiones de conversación (D-062) y pronunciación (D-063 y D-064). Fase D hecha: historias (D-065) y Radio Acidev (D-066). Fase E en curso: C1 y C2 separados en el perfil (D-067), primer mapa de C1 (D-068) y contenido de C2 (D-069). Fase F en curso: meta diaria, plan de la semana e informe para el tutor (D-070); faltan los recordatorios.
 
 ## 1. Dónde estamos
 
@@ -95,8 +95,8 @@ Es lo que más ayuda a consolidar, y aprovecha el contenido que ya existe.
 
 ### Fase F · Constancia y seguimiento
 
-- **Meta diaria** a elegir (5, 10 o 20 minutos) y un plan semanal sugerido: lunes repaso y retos, martes escucha…
-- **Informe semanal para el tutor:**
+- **Meta diaria** a elegir (5, 10 o 20 minutos) y un plan semanal sugerido: lunes repaso y retos, martes escucha… (hecho, D-070)
+- **Informe semanal para el tutor (hecho, D-070):**
   - minutos de práctica;
   - temas trabajados;
   - errores que se repiten;

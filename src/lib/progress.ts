@@ -216,6 +216,8 @@ export async function getProgress(userId: string, period: Period) {
       days: sum(week.flatMap((day) => byDay.get(day) ?? [])).days,
       met: weeks.some((item) => item.week === week[0]),
     },
+    /** Minutos de reloj de hoy, para la meta diaria (D-070). */
+    minutesToday: Math.floor((now?.seconds ?? 0) / 60),
     /** Actividades de hoy, para el cofre. */
     stepsToday: now ? stepsOf(now) : 0,
     weeksMet: weeks.length,

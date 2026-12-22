@@ -8,6 +8,7 @@ import {
   expectNoHorizontalScroll,
   getPracticeDays,
   login,
+  seedWeeklyReport,
   setPracticeDay,
 } from "./helpers";
 
@@ -151,6 +152,73 @@ test("el objetivo semanal se cambia y las semanas cumplidas y los logros no se p
     await page.setViewportSize({ width: 360, height: 800 });
     await page.screenshot({ path: `${process.env.CAPTURAS}/44-objetivo-movil.png`, fullPage: true });
   }
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expectNoHorizontalScroll(page);
+});
+
+test("la meta diaria se cambia y el plan marca el día de hoy (D-070)", async ({ page }) => {
+  const student = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+  const weekday = (new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7;
+  const names = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+  // 7 minutos de reloj hoy.
+  await setPracticeDay(student.id, today, { seconds: 7 * 60 + 20 });
+
+  await login(page, student.username, student.password);
+  await expect(page).toHaveURL(/\/$/);
+  const home = page.getByRole("region", { name: /parada/ });
+  await expect(home).toContainText("7 de 10 min");
+  await expect(home).toContainText("Te faltan 3 minutos para tu meta");
+  await expect(home).toContainText("Hoy toca:");
+
+  await page.goto("/progreso");
+  const daily = page.getByRole("region", { name: "Tu meta diaria" });
+  await expect(daily).toContainText("Hoy: 7 de 10 minutos");
+  const plan = page.getByRole("region", { name: "Plan de la semana" });
+  await expect(plan.getByRole("listitem")).toHaveCount(7);
+  await expect(plan.locator('li[aria-current="date"]')).toContainText(names[weekday]);
+
+  // Con 5 minutos, la de hoy queda cumplida.
+  await daily.getByText("Cambiar mi meta diaria").click();
+  await daily.getByRole("radio", { name: "5 min" }).check();
+  await daily.getByRole("button", { name: "Guardar meta" }).click();
+  await expect(daily).toContainText("Hoy: 5 de 5 minutos");
+  await expect(daily).toContainText("¡Meta de hoy cumplida!");
+  await expect(daily.getByRole("button", { name: "Guardar meta" })).toBeHidden();
+
+  await page.goto("/");
+  await expect(home).toContainText("¡Meta de hoy cumplida!");
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expectNoHorizontalScroll(page);
+});
+
+test("el tutor ve el informe de la semana: minutos, temas, errores y palabras (D-070)", async ({ page }) => {
+  const admin = await createTestAdmin();
+  const student = await createTestStudent({ mustChangePassword: false, ageBand: "14_17" });
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+  const weekday = (new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7;
+  const daysAgo = (ago: number) =>
+    new Date(Date.parse(`${today}T00:00:00Z`) - ago * 86_400_000).toISOString().slice(0, 10);
+  // Esta semana, 12 minutos hoy. La pasada, 5 minutos el lunes.
+  await setPracticeDay(student.id, today, { seconds: 12 * 60 });
+  await setPracticeDay(student.id, daysAgo(weekday + 7), { seconds: 5 * 60 });
+  await seedWeeklyReport(student.id);
+
+  await login(page, admin.username, admin.password);
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto(`/admin/cuentas/${student.id}`);
+  const report = page.getByRole("region", { name: "Informe de la semana" });
+  await expect(report).toContainText("12 min · 7 min más que la semana anterior");
+  await expect(report).toContainText("1 día · 1 día con su meta de 10 minutos");
+  await expect(report).toContainText("Past simple: 1 ronda, 5 de 8 aciertos");
+  await expect(report).toContainText("Yesterday I ___ to the cinema. · lo correcto es «went» · fallado 3 veces");
+  await expect(report).toContainText("1 palabra o expresión: thrilled");
+
+  await report.getByRole("link", { name: "La semana pasada" }).click();
+  await expect(report.getByRole("link", { name: "La semana pasada" })).toHaveAttribute("aria-current", "page");
+  await expect(report).toContainText("5 min · 5 min más que la semana anterior");
+  await expect(report).toContainText("Ninguna ronda terminada");
+  await expect(report).toContainText("Ninguna nueva");
   await page.setViewportSize({ width: 360, height: 800 });
   await expectNoHorizontalScroll(page);
 });

@@ -224,3 +224,56 @@ div.person {
   margin: 0 0 0.25rem;
   font-size: 1.15rem;
 }
+
+/* ---------- Informe semanal (D-070) ---------- */
+.reportHeader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reportHeader h2 {
+  margin: 0;
+}
+
+.periods {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-field-border);
+  border-radius: 8px;
+}
+
+.periods a {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 1rem;
+  color: var(--color-text-muted);
+  border-radius: 5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.periods a:hover {
+  color: var(--color-text);
+}
+
+.periods a[aria-current] {
+  color: var(--color-text);
+  background: var(--color-lime-bg);
+  box-shadow: inset 0 -3px var(--color-lime);
+}
+
+.reportList {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.muted {
+  margin: 0.4rem 0 0.75rem;
+  color: var(--color-text-muted);
+}

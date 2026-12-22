@@ -258,3 +258,38 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Meta diaria y plan de la semana (D-070). */
+.today {
+  flex-wrap: wrap;
+}
+
+.today span {
+  display: grid;
+}
+
+.today meter {
+  width: 100%;
+  height: 0.75rem;
+}
+
+.plan {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--color-surface-2);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+}
+
+.plan > svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--color-cyan);
+}
+
+.plan a {
+  font-weight: 700;
+}

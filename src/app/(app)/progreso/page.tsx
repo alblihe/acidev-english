@@ -7,9 +7,20 @@ import { PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth/session";
 import { LEVELS } from "@/lib/learning";
 import { getReviewSummary } from "@/lib/review/service";
-import { formatDay, formatDuration, getProgress, getWeakTopics, percentage, plural, type Period } from "@/lib/progress";
+import { planIndex, WEEK_PLAN } from "@/lib/week-plan";
+import {
+  formatDay,
+  formatDuration,
+  getProgress,
+  getWeakTopics,
+  madridDay,
+  percentage,
+  plural,
+  type Period,
+} from "@/lib/progress";
 import { ActivityChart } from "./_components/ActivityChart";
 import { WeeklyGoalForm } from "./_components/WeeklyGoalForm";
+import { DailyGoalForm } from "./_components/DailyGoalForm";
 import styles from "./progreso.module.css";
 
 export const metadata: Metadata = { title: "Mi progreso" };
@@ -31,13 +42,15 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
   const profile = await requireUser();
   const { ver } = await searchParams;
   const period = PERIODS.find((item) => item.value === ver) ?? PERIODS[0];
-  const [{ chart, current, all, week, weeksMet, achievements }, weakTopics, review] = await Promise.all([
+  const [{ chart, current, all, week, weeksMet, achievements, minutesToday }, weakTopics, review] = await Promise.all([
     getProgress(profile.id, period.value),
     getWeakTopics(profile.id),
     getReviewSummary(profile.id),
   ]);
   const level = LEVELS.find((item) => item.value === profile.english_level);
   const goal = profile.weekly_goal;
+  const daily = profile.daily_minutes;
+  const todayIndex = planIndex(madridDay());
   const earned = achievements.filter((item) => item.earnedOn).length;
   const results = [
     { label: "Sobre tus conversaciones", score: current.conversation },
@@ -136,6 +149,62 @@ async function Progress({ searchParams }: Pick<PageProps<"/progreso">, "searchPa
           <p className={styles.muted}>{plural(weeksMet, "semana cumplida", "semanas cumplidas")} en total</p>
         </div>
         <WeeklyGoalForm key={goal} goal={goal} />
+      </section>
+
+      <section className={`${styles.card} ${styles.goal}`} aria-labelledby="meta-diaria">
+        <div>
+          <h2 id="meta-diaria">Tu meta diaria</h2>
+          <p className={styles.goalText}>
+            Hoy: <strong>{Math.min(minutesToday, daily)}</strong> de {daily} minutos
+          </p>
+          <meter
+            className={styles.meter}
+            min={0}
+            max={daily}
+            value={Math.min(minutesToday, daily)}
+            aria-label="Minutos de hoy"
+          />
+        </div>
+        <div>
+          <p>
+            {minutesToday >= daily ? (
+              <b className={styles.met}>
+                <Icon name="check" size={20} />
+                ¡Meta de hoy cumplida!
+              </b>
+            ) : (
+              "Cuenta el tiempo del reloj mientras practicas. Mejor un poco cada día que mucho de golpe."
+            )}
+          </p>
+        </div>
+        <DailyGoalForm key={daily} minutes={daily} />
+      </section>
+
+      <section className={`${styles.card} ${styles.planCard}`} aria-labelledby="plan">
+        <h2 id="plan">Plan de la semana</h2>
+        <p className={styles.muted}>Una idea para cada día. Es solo una propuesta: practica lo que te apetezca.</p>
+        <ol className={styles.plan}>
+          {WEEK_PLAN.map((day, i) => (
+            <li key={day.day} aria-current={i === todayIndex ? "date" : undefined}>
+              <Icon name={day.icon} size={22} />
+              <div>
+                <h3>
+                  {day.day}: {day.title.toLowerCase()}
+                  {i === todayIndex && <span className={styles.todayBadge}>Hoy</span>}
+                </h3>
+                <p>
+                  {day.text}{" "}
+                  {day.links.map((link, j) => (
+                    <span key={link.href}>
+                      {j > 0 && " · "}
+                      <Link href={link.href}>{link.label}</Link>
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <div className={styles.layout}>

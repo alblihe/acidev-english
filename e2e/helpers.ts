@@ -519,3 +519,46 @@ export async function addFailedItem(userId: string) {
   });
   if (itemError) throw itemError;
 }
+
+/** Informe semanal (D-070): una ronda terminada hoy, un reto fallado tres veces y una palabra aprendida. */
+export async function seedWeeklyReport(userId: string) {
+  const now = new Date().toISOString();
+  const { data: set, error } = await admin
+    .from("exercise_sets")
+    .insert({
+      user_id: userId,
+      source: "tema",
+      topic: "Past simple",
+      provider: "demo",
+      total: 8,
+      answered: 8,
+      correct: 5,
+      completed_at: now,
+    })
+    .select("id")
+    .single();
+  if (error) throw error;
+  const { data: item, error: itemError } = await admin
+    .from("exercise_items")
+    .insert({
+      set_id: set.id,
+      position: 1,
+      kind: "completar",
+      context: "",
+      prompt: "Yesterday I ___ to the cinema.",
+      options: ["went", "go", "goed"],
+      correct_index: 0,
+      explanation: "Pasado irregular de go.",
+      hint: "Es irregular.",
+      chosen_index: 2,
+      answered_at: now,
+    })
+    .select("id")
+    .single();
+  if (itemError) throw itemError;
+  const { error: reviewError } = await admin.from("review_items").insert([
+    { user_id: userId, kind: "reto", exercise_item_id: item.id, step: 0, lapses: 2, reviewed_at: now },
+    { user_id: userId, kind: "palabra", ficha: "sec-sentimientos", word: "thrilled", step: 4, lapses: 0, reviewed_at: now },
+  ]);
+  if (reviewError) throw reviewError;
+}

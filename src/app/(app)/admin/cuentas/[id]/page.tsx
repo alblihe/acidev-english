@@ -30,6 +30,7 @@ import { getJourney, journeyLevel } from "@/lib/journey/service";
 import { getShowcase } from "@/lib/rewards/service";
 import { SCENE_LEVELS } from "@/lib/scenes/content";
 import { formatDay, formatDuration, getProgress, getWeakTopics, percentage, plural } from "@/lib/progress";
+import { getWeeklyReport } from "@/lib/report";
 import { findSong } from "@/lib/songs/content";
 import { AccountStatusForm } from "../../_components/AccountStatusForm";
 import { ArcadeForm } from "../../_components/ArcadeForm";
@@ -116,19 +117,30 @@ function describeConsent(consent: { granted_at: string; consent_text_version: st
 
 async function Account({ params, searchParams }: Pick<PageProps<"/admin/cuentas/[id]">, "params" | "searchParams">) {
   await requireAdmin();
-  const [{ id }, { aviso, abrir }] = await Promise.all([params, searchParams]);
+  const [{ id }, { aviso, abrir, informe }] = await Promise.all([params, searchParams]);
   const student = await getStudent(id);
   if (!student) notFound();
-  const [{ current: month, all, week, weeksMet, achievements }, weakTopics, journey, prizes, exams, arcade, review] =
-    await Promise.all([
-      getProgress(id, "mes"),
-      getWeakTopics(id),
-      getJourney(id, journeyLevel(student)),
-      getShowcase(id),
-      getExams(id, journeyLevel(student)),
-      getArcade(id),
-      getReviewSummary(id),
-    ]);
+  const reportWeek = informe === "pasada" ? "pasada" : "esta";
+  const [
+    { current: month, all, week, weeksMet, achievements },
+    weakTopics,
+    journey,
+    prizes,
+    exams,
+    arcade,
+    review,
+    report,
+  ] = await Promise.all([
+    getProgress(id, "mes"),
+    getWeakTopics(id),
+    getJourney(id, journeyLevel(student)),
+    getShowcase(id),
+    getExams(id, journeyLevel(student)),
+    getArcade(id),
+    getReviewSummary(id),
+    getWeeklyReport(id, student.daily_minutes, reportWeek),
+  ]);
+  const change = report.seconds - report.previousSeconds;
   const exam = exams.find(({ passed }) => passed) ?? exams[0];
   const earned = achievements.filter((item) => item.earnedOn);
 
@@ -336,6 +348,84 @@ async function Account({ params, searchParams }: Pick<PageProps<"/admin/cuentas/
               : []),
           ]}
         />
+      </section>
+
+      <section className={styles.panel} aria-labelledby="informe">
+        <div className={styles.reportHeader}>
+          <h2 id="informe">Informe de la semana</h2>
+          <nav aria-label="Semana del informe" className={styles.periods}>
+            <Link
+              href={`/admin/cuentas/${student.id}#informe`}
+              aria-current={reportWeek === "esta" ? "page" : undefined}
+            >
+              Esta semana
+            </Link>
+            <Link
+              href={`/admin/cuentas/${student.id}?informe=pasada#informe`}
+              aria-current={reportWeek === "pasada" ? "page" : undefined}
+            >
+              La semana pasada
+            </Link>
+          </nav>
+        </div>
+        <p className={styles.muted}>
+          Del {formatDay(report.from)} al {formatDay(report.to)}
+          {reportWeek === "esta" && ", hasta hoy"}.
+        </p>
+        <dl className={styles.details}>
+          <dt>Tiempo de práctica</dt>
+          <dd>
+            {formatDuration(report.seconds)} ·{" "}
+            {change === 0
+              ? "lo mismo que la semana anterior"
+              : `${formatDuration(Math.abs(change))} ${change > 0 ? "más" : "menos"} que la semana anterior`}
+          </dd>
+          <dt>Días practicados</dt>
+          <dd>
+            {plural(report.days, "día", "días")} · {plural(report.goalDays, "día", "días")} con su meta de{" "}
+            {student.daily_minutes} minutos
+          </dd>
+          <dt>Temas trabajados</dt>
+          <dd>
+            {report.topics.length ? (
+              <ul className={styles.reportList}>
+                {report.topics.map((item) => (
+                  <li key={item.topic}>
+                    {item.topic}: {plural(item.rounds, "ronda", "rondas")}, {item.correct} de {item.total} aciertos
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              "Ninguna ronda terminada"
+            )}
+          </dd>
+          <dt>Errores que se repiten</dt>
+          <dd>
+            {report.errors.length ? (
+              <ul className={styles.reportList}>
+                {report.errors.map((item) => (
+                  <li key={item.prompt}>
+                    <span lang="en">{item.prompt}</span> · lo correcto es «<span lang="en">{item.answer}</span>» ·
+                    fallado {item.times} veces
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              "Ninguno: no ha vuelto a fallar ningún reto en el repaso"
+            )}
+          </dd>
+          <dt>Palabras aprendidas</dt>
+          <dd>
+            {report.learned.length ? (
+              <>
+                {plural(report.learned.length, "palabra o expresión", "palabras y expresiones")}:{" "}
+                <span lang="en">{report.learned.join(" · ")}</span>
+              </>
+            ) : (
+              "Ninguna nueva"
+            )}
+          </dd>
+        </dl>
       </section>
 
       <section className={styles.panel} aria-labelledby="progreso">

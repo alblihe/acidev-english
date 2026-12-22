@@ -46,7 +46,7 @@ export async function getStudent(id: string) {
   const { data: student } = await supabase
     .from("profiles")
     .select(
-      "id, username, role, age_band, active, must_change_password, created_at, daily_reply_limit, english_level, english_level_source, learning_goals, spanish_help, weekly_goal, onboarded_at, avatar, arcade_enabled",
+      "id, username, role, age_band, active, must_change_password, created_at, daily_reply_limit, english_level, english_level_source, learning_goals, spanish_help, weekly_goal, daily_minutes, onboarded_at, avatar, arcade_enabled",
     )
     .eq("id", id)
     .eq("role", "alumno")
