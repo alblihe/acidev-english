@@ -9,7 +9,7 @@ Cada nivel tiene un mapa de diez zonas con estas paradas (desde D-059):
 | Nivel | Paradas | Tiempo aproximado |
 |---|---|---|
 | Inicial | 60 | 6–10 h |
-| A1–A2 | 50 | 6–10 h |
+| A1–A2 | 60 | 7–11 h |
 | B1 | 48 | 6–10 h |
 | B2 y C1–C2 (comparten mapa) | 47 | 6–10 h |
 
@@ -57,8 +57,8 @@ Es lo que más ayuda a consolidar, y aprovecha el contenido que ya existe.
 
 - **Mapa más largo:** unas **60 paradas** por nivel en una sola ruta, con el castillo al final. Las zonas se abren en orden (D-059).
   - **Hecho:** Inicial, de 22 a 45 paradas en 10 zonas, A1–A2, de 28 a 50; B1, de 25 a 48, y B2 y C1–C2, de 24 a 47, todos en 10 zonas.
-  - **60 paradas (D-061):** hecho en Inicial, con 6 paradas por zona.
-  - **Siguiente:** A1–A2, B1 y B2 hasta 60.
+  - **60 paradas (D-061):** hecho en Inicial y A1–A2, con 6 paradas por zona.
+  - **Siguiente:** B1 y B2 hasta 60.
 - **Fichas para todos los temas:** hecho; también los 16 temas de examen de B1 y B2. Cada tema nuevo llevará la suya.
 - **Más de cada tipo:** retos, escenas, audios, juegos y tareas de Writing nuevos en cada zona, siguiendo los temarios oficiales de Primaria, ESO y Cambridge (A2 Key, B1 Preliminary y B2 First).
 - **Cómo se hace:** contenido fijo preparado y revisado por una IA (D-055). Se comprueba con guiones:

@@ -850,4 +850,9 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - 3 escenas con 4 retos cada una: la clase de música, en la playa y la cometa perdida;
   - 3 audios de Listening: el concierto del cole, un día de playa y los trabajos de mi familia;
   - 1 ronda de bromas (para reír) y 1 Writing (mi juguete favorito).
+- **A1–A2** pasa de 50 a 60 paradas (2026-12-22):
+  - 5 temas de Secundaria con 8 retos y su ficha: cómo es la gente, en el instituto, quedar y hacer planes, en la cocina y dar tu opinión;
+  - 2 escenas con 4 retos cada una: el trabajo en grupo y el vecino nuevo;
+  - 2 audios de Listening: una receta de tortitas y elegir película;
+  - 1 ronda de bromas (en el insti).
 - **Comprobaciones:** las mismas de D-059, y una prueba nueva: con una sola parada superada en la tercera zona, las tres primeras están abiertas.

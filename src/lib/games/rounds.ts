@@ -17,6 +17,7 @@ export const JOKE_ROUNDS: JokeRound[] = [
   { slug: "broma-cada-dia", title: "Cada día", detail: "Una clase, unas llaves y un mes agotador", level: "a1_a2" },
   { slug: "broma-casa", title: "En casa", detail: "Un reloj que vuela y una habitación muy rara", level: "a1_a2" },
   { slug: "broma-deporte", title: "Deporte", detail: "Un estadio fresquito y un bumerán que no vuelve", level: "a1_a2" },
+  { slug: "broma-insti", title: "En el insti", detail: "Una escalera, un país raro y un oso sin dientes", level: "a1_a2" },
   { slug: "broma-trabajo", title: "En el trabajo", detail: "Con un hombre bala que llega tarde", level: "b1" },
   { slug: "broma-misterios", title: "Cosas raras", detail: "Escaleras que traman algo", level: "b1" },
   { slug: "broma-salud", title: "En el médico", detail: "Unas cortinas, un plátano y una galleta", level: "b1" },

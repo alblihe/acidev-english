@@ -2619,6 +2619,166 @@ export const FICHAS: Record<string, Ficha> = {
     ],
     tip: "Detrás de like y love, el verbo suele ir con -ing: I like dancing.",
   },
+  "sec-personas": {
+    intro: "Describir a la gente por fuera y por dentro, y hablar de cómo te llevas con ella.",
+    words: [
+      ["get on (well) with", "llevarse (bien) con", "I get on well with my cousins.", "Me llevo bien con mis primos."],
+      ["look like", "parecerse (físicamente)", "Do I look like my grandad?", "¿Me parezco a mi abuelo?"],
+      ["curly / straight hair", "pelo rizado / liso", "My sister has got straight hair.", "Mi hermana tiene el pelo liso."],
+      ["friendly", "simpático, amable", "Our neighbours are very friendly.", "Nuestros vecinos son muy simpáticos."],
+      ["shy", "tímido", "He's a bit shy at first.", "Al principio es un poco tímido."],
+      ["selfish / generous", "egoísta / generoso", "Don't be selfish, share it.", "No seas egoísta, compártelo."],
+      ["fall out", "pelearse", "They fell out about money.", "Se pelearon por dinero."],
+      ["make up", "hacer las paces", "Did you make up with Leo?", "¿Hiciste las paces con Leo?"],
+    ],
+    points: [
+      {
+        title: "What is she like? o What does she look like?",
+        text: "What is she like? pregunta por el carácter; What does she look like?, por el físico.",
+        examples: [
+          ["What's your coach like? — He's strict but fair.", "¿Cómo es tu entrenador? — Es estricto pero justo."],
+          ["What does she look like? — She's short with dark hair.", "¿Cómo es físicamente? — Es bajita y morena."],
+        ],
+      },
+      {
+        title: "Have got para el físico",
+        text: "Para el pelo y los ojos se usa have got; para la altura y el carácter, be.",
+        examples: [
+          ["He's got blue eyes.", "Tiene los ojos azules."],
+          ["She's tall and very funny.", "Es alta y muy divertida."],
+        ],
+      },
+    ],
+    tip: "Like sin look es gustar: I like her. Look like es parecerse: I look like her.",
+  },
+  "sec-instituto": {
+    intro: "Asignaturas, horarios, exámenes y lo que se te da bien.",
+    words: [
+      ["subject", "asignatura", "Science is my best subject.", "Ciencias es mi mejor asignatura."],
+      ["timetable", "horario", "Check the timetable for Friday.", "Mira el horario del viernes."],
+      ["revise", "repasar, estudiar", "I revise with my friends.", "Repaso con mis amigos."],
+      ["pass / fail", "aprobar / suspender", "I hope I pass Maths.", "Espero aprobar Mates."],
+      ["mark", "nota", "What mark did you get?", "¿Qué nota has sacado?"],
+      ["good at", "bueno en, que se le da bien", "She's good at Chemistry.", "Se le da bien la Química."],
+      ["homework", "deberes (incontable)", "The homework is for Monday.", "Los deberes son para el lunes."],
+      ["break", "recreo", "We play basketball at break.", "Jugamos al baloncesto en el recreo."],
+    ],
+    points: [
+      {
+        title: "Preposiciones de tiempo",
+        text: "On con los días, at con las horas e in con los meses y las partes del día.",
+        examples: [
+          ["The exam is on Thursday at nine.", "El examen es el jueves a las nueve."],
+          ["We've got English in the afternoon.", "Tenemos Inglés por la tarde."],
+        ],
+      },
+      {
+        title: "Have to para lo obligatorio",
+        text: "Have to dice lo que tienes que hacer; don't have to, lo que no hace falta.",
+        examples: [
+          ["We have to wear a uniform.", "Tenemos que llevar uniforme."],
+          ["You don't have to bring a calculator.", "No hace falta traer calculadora."],
+        ],
+      },
+    ],
+    tip: "Revise es un falso amigo: es repasar, no revisar. Revisar se dice check.",
+  },
+  "sec-planes": {
+    intro: "Quedar, invitar, aceptar y decir que no con educación.",
+    words: [
+      ["Would you like to…?", "¿Te gustaría…?", "Would you like to join us?", "¿Te quieres apuntar?"],
+      ["How about…?", "¿Qué tal si…?", "How about a film tonight?", "¿Qué tal una peli esta noche?"],
+      ["Shall we…?", "¿…? (propuesta)", "Shall we meet at seven?", "¿Quedamos a las siete?"],
+      ["free", "libre (sin planes)", "Are you free tomorrow?", "¿Estás libre mañana?"],
+      ["I'd love to", "me encantaría", "I'd love to come!", "¡Me encantaría ir!"],
+      ["busy", "ocupado", "Sorry, I'm busy on Sunday.", "Lo siento, el domingo estoy ocupado."],
+      ["meet", "quedar, encontrarse", "Where shall we meet?", "¿Dónde quedamos?"],
+      ["another time", "otro día, en otro momento", "Let's do it another time.", "Lo hacemos otro día."],
+    ],
+    points: [
+      {
+        title: "Proponer",
+        text: "Would you like to + verbo; How about + -ing; Shall we + verbo; Let's + verbo.",
+        examples: [
+          ["How about going bowling?", "¿Qué tal si vamos a jugar a los bolos?"],
+          ["Let's meet at the bus stop.", "Quedamos en la parada del autobús."],
+        ],
+      },
+      {
+        title: "Planes ya decididos",
+        text: "Para lo que ya has organizado, con hora y sitio, se usa el presente continuo.",
+        examples: [
+          ["I'm seeing my cousins on Saturday.", "El sábado veo a mis primos."],
+          ["We're having dinner at Grandma's.", "Cenamos en casa de la abuela."],
+        ],
+      },
+    ],
+    tip: "Para decir que no, suaviza: I'd love to, but… o Sorry, I can't.",
+  },
+  "sec-cocina": {
+    intro: "Seguir y explicar una receta: verbos de cocina, cantidades y pasos.",
+    words: [
+      ["boil", "hervir, cocer", "Boil the eggs for ten minutes.", "Cuece los huevos diez minutos."],
+      ["fry", "freír", "Fry the onion in a little oil.", "Fríe la cebolla en un poco de aceite."],
+      ["peel", "pelar", "Peel the apples first.", "Pela primero las manzanas."],
+      ["stir", "remover", "Stir the soup slowly.", "Remueve la sopa despacio."],
+      ["bake", "hornear", "We baked cookies on Sunday.", "El domingo hicimos galletas al horno."],
+      ["flour", "harina", "Add some flour to the bowl.", "Añade harina al bol."],
+      ["a pinch of", "una pizca de", "Add a pinch of salt.", "Añade una pizca de sal."],
+      ["recipe", "receta", "This is my grandma's recipe.", "Esta es la receta de mi abuela."],
+    ],
+    points: [
+      {
+        title: "Ordenar los pasos",
+        text: "First, then, next, after that y finally ordenan una receta. Los pasos van con el verbo tal cual, como órdenes.",
+        examples: [
+          ["First, heat the oil.", "Primero, calienta el aceite."],
+          ["Finally, serve it with rice.", "Por último, sírvelo con arroz."],
+        ],
+      },
+      {
+        title: "How much o how many",
+        text: "How many con lo que se cuenta (tomatoes, eggs); how much con lo que no (sugar, milk).",
+        examples: [
+          ["How much sugar do you put in?", "¿Cuánto azúcar le echas?"],
+          ["How many tomatoes are there?", "¿Cuántos tomates hay?"],
+        ],
+      },
+    ],
+    tip: "Recipe es la receta de cocina; la del médico es prescription.",
+  },
+  "sec-opiniones": {
+    intro: "Dar tu opinión sobre películas, libros y series, y estar de acuerdo o no.",
+    words: [
+      ["I think…", "creo que…", "I think it's his best song.", "Creo que es su mejor canción."],
+      ["in my opinion", "en mi opinión", "In my opinion, the end is perfect.", "En mi opinión, el final es perfecto."],
+      ["agree / disagree", "estar de acuerdo / no estarlo", "I disagree with the critics.", "No estoy de acuerdo con la crítica."],
+      ["exciting", "emocionante", "The last episode was exciting.", "El último capítulo fue emocionante."],
+      ["boring", "aburrido (que aburre)", "Some parts are a bit boring.", "Algunas partes son un poco aburridas."],
+      ["scary", "que da miedo", "It's too scary for my brother.", "Da demasiado miedo para mi hermano."],
+      ["recommend", "recomendar", "I'd recommend it to everyone.", "Se la recomendaría a todo el mundo."],
+      ["too", "demasiado", "The film is too long.", "La película es demasiado larga."],
+    ],
+    points: [
+      {
+        title: "-ing o -ed",
+        text: "Con -ing se describe lo que provoca la emoción (an exciting match); con -ed, cómo se siente la persona (I was excited).",
+        examples: [
+          ["The ending was surprising.", "El final fue sorprendente."],
+          ["I was surprised by the ending.", "Me sorprendió el final."],
+        ],
+      },
+      {
+        title: "Estar o no de acuerdo",
+        text: "Para darle la razón a alguien: I agree, You're right, So do I. Para no dársela con educación: I'm not sure, I see what you mean, but…",
+        examples: [
+          ["You're right, the music is amazing.", "Tienes razón, la música es increíble."],
+          ["I see what you mean, but I liked it.", "Entiendo lo que dices, pero a mí me gustó."],
+        ],
+      },
+    ],
+    tip: "Agree es un verbo: I agree, no «I am agree».",
+  },
 };
 
 export function findFicha(slug: string | null): Ficha | null {

@@ -972,6 +972,103 @@ export const SCENES: Scene[] = [
     ],
   },
 
+  // Para llegar a unas 60 paradas (D-061)
+  {
+    slug: "the-group-project",
+    level: "a1_a2",
+    genre: "Instituto",
+    title: "The group project",
+    titleEs: "El trabajo en grupo",
+    place: "En la biblioteca del instituto",
+    cast: [26, 11],
+    lines: [
+      [0, "Ariel, have you finished your part of the project?", "Ariel, ¿has terminado tu parte del trabajo?"],
+      [1, "Almost. I just need to add some photos.", "Casi. Solo me falta poner unas fotos."],
+      [0, "Great. It's due on Friday, so there's no rush.", "Genial. Es para el viernes, así que no hay prisa."],
+      [1, "What about the presentation? Who's going to speak?", "¿Y la presentación? ¿Quién va a hablar?"],
+      [0, "I can do the introduction, if you like.", "Yo puedo hacer la introducción, si quieres."],
+      [1, "Perfect. And I'll do the rest.", "Perfecto. Y yo hago el resto."],
+      [0, "Deal! Let's practise together tomorrow.", "¡Trato hecho! Mañana ensayamos juntos."],
+    ],
+    expressions: [
+      {
+        text: "there's no rush",
+        meaning: "no hay prisa",
+        use: "Para tranquilizar a alguien: hay tiempo de sobra.",
+        examples: [
+          ["Take your time, there's no rush.", "Tómatelo con calma, no hay prisa."],
+          ["There's no rush, the film starts at nine.", "No hay prisa, la peli empieza a las nueve."],
+        ],
+      },
+      {
+        text: "if you like",
+        meaning: "si quieres",
+        use: "Para ofrecer algo con amabilidad.",
+        examples: [
+          ["I can help you, if you like.", "Te puedo ayudar, si quieres."],
+          ["We can watch a film, if you like.", "Podemos ver una peli, si quieres."],
+        ],
+      },
+      {
+        text: "Deal!",
+        meaning: "¡Trato hecho!",
+        use: "Para aceptar un acuerdo.",
+        examples: [
+          ["You cook, I wash up. Deal!", "Tú cocinas y yo friego. ¡Trato hecho!"],
+          ["Deal! See you at five.", "¡Trato hecho! Nos vemos a las cinco."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-new-neighbour",
+    level: "a1_a2",
+    genre: "Vida diaria",
+    title: "The new neighbour",
+    titleEs: "El vecino nuevo",
+    place: "En el rellano de un edificio",
+    cast: [32, 16],
+    lines: [
+      [1, "Hi! I'm Kenji. We've just moved into the flat next door.", "¡Hola! Soy Kenji. Nos acabamos de mudar al piso de al lado."],
+      [0, "Hi, I'm Peter. Welcome to the building!", "Hola, soy Peter. ¡Bienvenido al edificio!"],
+      [1, "Thanks. Do you know where the nearest supermarket is?", "Gracias. ¿Sabes dónde está el supermercado más cercano?"],
+      [0, "Sure. It's just around the corner, opposite the bank.", "Claro. Está a la vuelta de la esquina, enfrente del banco."],
+      [1, "Great. And is there a park near here?", "Genial. ¿Y hay algún parque cerca?"],
+      [0, "Yes, there's a big one. I go there every Saturday to play basketball.", "Sí, hay uno grande. Yo voy todos los sábados a jugar al baloncesto."],
+      [1, "Really? I love basketball!", "¿En serio? ¡Me encanta el baloncesto!"],
+      [0, "Why don't you come with us this weekend?", "¿Por qué no te vienes con nosotros este fin de semana?"],
+    ],
+    expressions: [
+      {
+        text: "next door",
+        meaning: "al lado, en la casa de al lado",
+        use: "Para hablar de los vecinos o de la casa de al lado.",
+        examples: [
+          ["The people next door are very nice.", "Los vecinos de al lado son muy majos."],
+          ["She lives next door.", "Vive en la casa de al lado."],
+        ],
+      },
+      {
+        text: "around the corner",
+        meaning: "a la vuelta de la esquina",
+        use: "Para algo que está muy cerca.",
+        examples: [
+          ["The bakery is just around the corner.", "La panadería está a la vuelta de la esquina."],
+          ["Summer is around the corner!", "¡El verano está a la vuelta de la esquina!"],
+        ],
+      },
+      {
+        text: "Why don't you",
+        meaning: "¿Por qué no…?",
+        use: "Para proponer algo o invitar a alguien.",
+        examples: [
+          ["Why don't you call her?", "¿Por qué no la llamas?"],
+          ["Why don't you stay for dinner?", "¿Por qué no te quedas a cenar?"],
+        ],
+      },
+    ],
+  },
+
   // ---------- B1 ----------
   {
     slug: "the-last-train",

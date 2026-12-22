@@ -70,6 +70,11 @@ export const PACK_GROUPS: PackGroup[] = [
       { slug: "sec-ciudad", title: "Por la ciudad", detail: "Opposite, between, turn left" },
       { slug: "sec-sentimientos", title: "Sentimientos", detail: "Bored o boring, proud of, fed up" },
       { slug: "sec-preguntas", title: "Hacer preguntas", detail: "How often, whose, which, who…?" },
+      { slug: "sec-personas", title: "Cómo es la gente", detail: "Look like, get on with, shy" },
+      { slug: "sec-instituto", title: "En el instituto", detail: "Revise, good at, on Monday" },
+      { slug: "sec-planes", title: "Quedar y hacer planes", detail: "Would you like to…?, How about…?" },
+      { slug: "sec-cocina", title: "En la cocina", detail: "First, then, peel, how much" },
+      { slug: "sec-opiniones", title: "Dar tu opinión", detail: "I think, boring o bored, I agree" },
     ],
   },
   {
