@@ -82,6 +82,7 @@ export async function getStudent(id: string) {
     voiceConsent: active("voz_natural"),
     aiConsent: active("ia"),
     micConsent: active("microfono"),
+    pronunciationConsent: active("pronunciacion"),
     lastTest,
     // Las conversaciones anteriores al aviso de lectura son privadas: tampoco se enseña su tema (D-019).
     rounds: (rounds ?? []).map(({ conversations, ...round }) => ({

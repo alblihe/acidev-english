@@ -835,6 +835,8 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - La barra de arriba no se queda fija al bajar, para no tapar el reloj de práctica.
 - **Ancho:** las páginas de una actividad y la ronda de retos ocupan todo el ancho disponible. Solo los párrafos sueltos, los formularios y el Arcade mantienen un ancho cómodo.
 - **Lemon dice:** se quita la tarjeta lateral de los retos.
+- **Menú en el móvil (2026-12-22):** ya no sale por la derecha: baja desde la barra de arriba, a todo el ancho y con su propio scroll, y el botón pasa a ser «Cerrar menú» con una X (en tableta también cambia el texto). Si la página estaba desplazada, sube a la barra al abrirlo y vuelve donde estaba al cerrarlo. Se cierra con el mismo botón, con Escape, tocando fuera, al elegir una sección o al salir con el tabulador; volver con el tabulador al botón no lo cierra.
+- **Cabecera de escritorio (2026-12-22):** una barra arriba, a todo el ancho y fija al bajar, con el logo, una línea y el botón para esconder o mostrar el menú («Esconder el menú» / «Mostrar el menú»). El menú queda debajo, a la izquierda; abajo del todo van Ayuda, Ajustes, Administración, «Cerrar sesión» y tu ficha. El reloj de práctica se pega justo debajo de la barra. Con el menú escondido, la barra se queda y el contenido ocupa todo el ancho.
 
 ## D-061 · Unas 60 paradas por nivel, sin cerrar lo ya abierto
 
@@ -883,3 +885,32 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Límites:** terminar cuenta como una respuesta de Lemon en el límite diario y en el presupuesto.
 - **Privacidad:** no se envía nada nuevo a OpenAI: la conversación ya iba con el permiso 3, y la misión son textos de la app. Sin ese permiso, los menores hacen las misiones en modo demostración.
 - **Comprobaciones:** `e2e/misiones.spec.ts` prueba las dos formas (demostración e IA falsa): las pistas, el resultado, que no se corrige lo que el alumno no escribió, que no se envía el nombre de usuario y que no se puede escribir en una misión terminada. axe no da fallos a 360 y 1280 px.
+
+## D-063 · Permiso 5: pronunciación
+
+**Fecha:** 2026-12-22 · **Estado:** aceptada. Fase C de `docs/PLAN.md`. Versión `2026-12-v8` del consentimiento.
+
+**Contexto:** el ejercicio de pronunciación envía la voz del alumno a Microsoft (Azure Speech) para darle una nota por palabra. Ningún permiso lo cubría: el 2 solo envía a Microsoft el texto de Lemon, y el 4 envía la voz a OpenAI, no a Microsoft.
+
+**Decisión:**
+- **Permiso 5 nuevo, opcional y sin marcar**, en la versión `2026-12-v8`. Solo para los menores de 14, igual que la voz natural: de 14 a 17 deciden ellos (LOPDGDD, art. 7) y Microsoft no exige el del tutor.
+- **Sin él** el alumno no ve los ejercicios de pronunciación. Retirarlo tiene efecto inmediato.
+- **Las cuentas con la v7 siguen valiendo:** sus permisos 1 a 4 tienen el mismo texto que en la v8. La ficha de la cuenta muestra el permiso 5 como «Sin permiso» hasta que el tutor lo dé.
+- **Qué dice Microsoft** (comprobado el 2026-12-22): no guarda los datos de la evaluación de pronunciación; el audio se procesa en memoria. No dice si los usa para entrenar.
+- **Migración:** `guardian_consents.purpose` admite `pronunciacion`. La función `canUsePronunciation` lo comprobará en el ejercicio.
+
+## D-064 · Pronunciación con nota por palabra
+
+**Fecha:** 2026-12-22 · **Estado:** aceptada. Fase C de `docs/PLAN.md`. Usa el permiso 5 (D-063).
+
+**Contexto:** el plan pedía repetir una frase y recibir una nota por palabra. Azure Speech, que ya pone la voz natural, tiene una evaluación de pronunciación por su API REST de audio corto (comprobada el 2026-12-22).
+
+**Decisión:**
+- **16 grupos de 5 frases, 4 por nivel** (`src/lib/pronunciation/content.ts`), cada uno centrado en un sonido que cuesta a quien habla español: la h, b y v, la th, el pasado en -ed, vocales largas y cortas, la vocal débil, palabras que se unen, el acento que cambia el sentido… Cada grupo trae un truco en español.
+- **Dónde:** «Pronunciación» en el menú lateral. Primero salen los grupos de su nivel.
+- **Cómo:** el alumno escucha la frase con la voz del dispositivo, pulsa «Grabar», la dice y pulsa «Terminar» (15 segundos como mucho). Ve la nota de la frase, la precisión, la fluidez y la nota de cada palabra con su etiqueta («bien», «casi», «repítela», «no se oye»), nunca solo con color.
+- **La grabación:** el navegador la graba en WAV de 16 kHz, el formato que pide Azure, y el servidor la reenvía con la frase de referencia y la descarta. El navegador solo manda qué frase es; el texto lo pone el servidor. Inglés británico (en-GB), como las voces de la app.
+- **Qué se guarda:** de cada intento, la frase, los segundos y las notas (`pronunciation_attempts`). Se usa para la mejor nota de cada frase y para los límites.
+- **Límites:** 5 minutos de grabación por persona y día, y 4 horas al mes para toda la app, por debajo de las 5 horas gratis de Azure.
+- **Quién:** cuentas de 14 años o más y los menores de 14 con el permiso 5. Sin él, la página explica cómo pedirlo y el servidor rechaza la grabación.
+- **Comprobaciones:** `e2e/pronunciacion.spec.ts`, con el micrófono simulado de Chromium y un Azure falso: a Azure solo llegan la frase y un WAV de 16 kHz, sin el nombre de usuario; una avería no guarda nada; sin voz se pide repetir; un menor sin permiso no puede.

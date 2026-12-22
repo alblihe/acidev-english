@@ -1,35 +1,43 @@
 import type { AgeBand } from "@/lib/accounts";
 
 /**
- * Permisos del tutor para menores de edad (D-026, D-030 y D-031).
+ * Permisos del tutor para menores de edad (D-026, D-030, D-031 y D-063).
  * Si cambia cualquier texto, sube la versión, guárdala en docs/PRIVACIDAD.md y
  * añade el texto anterior a PREVIOUS_TEXTS (más abajo), para que la ficha lo siga enseñando.
  */
 
-export const CONSENT_VERSION = "2026-12-v7";
+export const CONSENT_VERSION = "2026-12-v8";
 
-/** Versiones cuyo permiso 1 es el actual: desde la v2 solo han cambiado los permisos 3 y 4. */
-export const CURRENT_ACCOUNT_VERSIONS = ["2026-12-v2", "2026-12-v3", "2026-12-v4", "2026-12-v5", "2026-12-v6", CONSENT_VERSION];
+/** Versiones cuyo permiso 1 es el actual: desde la v2 solo han cambiado los permisos 3 y 4, y la v8 añade el 5. */
+export const CURRENT_ACCOUNT_VERSIONS = [
+  "2026-12-v2",
+  "2026-12-v3",
+  "2026-12-v4",
+  "2026-12-v5",
+  "2026-12-v6",
+  "2026-12-v7",
+  CONSENT_VERSION,
+];
 
 /**
  * Versiones del permiso 3 que incluyen el nivel y los objetivos (D-032). Con
  * una anterior, Lemon sigue respondiendo, pero sin enviar esos datos a OpenAI.
  */
-export const AI_PROFILE_VERSIONS = ["2026-12-v5", "2026-12-v6", CONSENT_VERSION];
+export const AI_PROFILE_VERSIONS = ["2026-12-v5", "2026-12-v6", "2026-12-v7", CONSENT_VERSION];
 
 /**
  * Versiones del permiso 3 que incluyen preparar ejercicios (D-035). Con una
  * anterior, los retos son de ejemplo y no se puede practicar un tema.
  */
-export const AI_EXERCISE_VERSIONS = ["2026-12-v6", CONSENT_VERSION];
+export const AI_EXERCISE_VERSIONS = ["2026-12-v6", "2026-12-v7", CONSENT_VERSION];
 
 /**
  * Versiones del permiso 3 que incluyen corregir textos y explicar fragmentos, y
  * guardarlos (D-046). Con una anterior, Writing funciona sin corrección y sin guardar el texto.
  */
-export const AI_WRITING_VERSIONS = [CONSENT_VERSION];
+export const AI_WRITING_VERSIONS = ["2026-12-v7", CONSENT_VERSION];
 
-export type ConsentPurpose = "cuenta" | "voz_natural" | "ia" | "microfono";
+export type ConsentPurpose = "cuenta" | "voz_natural" | "ia" | "microfono" | "pronunciacion";
 
 export const CONSENT_PERMISSIONS: { purpose: ConsentPurpose; field: string; title: string; text: string }[] = [
   {
@@ -56,13 +64,19 @@ export const CONSENT_PERMISSIONS: { purpose: ConsentPurpose; field: string; titl
     title: "4. Micrófono",
     text: "Autorizo que la voz del alumno se grabe cuando pulse el micrófono y se envíe a OpenAI para pasarla a texto, también fuera de la Unión Europea. Acidev English no guarda la grabación, solo el texto que el alumno envíe. OpenAI indica que tampoco la guarda. Sin este permiso, el alumno puede escribir.",
   },
+  {
+    purpose: "pronunciacion",
+    field: "permiso_pronunciacion",
+    title: "5. Pronunciación",
+    text: "Autorizo que, cuando el alumno practique la pronunciación y pulse el micrófono, su voz se grabe y se envíe a Microsoft, en la Unión Europea, junto con la frase en inglés que intenta decir, para darle una nota por palabra. No se envía el nombre de usuario. Acidev English no guarda la grabación, solo las notas, como el resto de su progreso. Microsoft indica que no guarda el audio ni el resultado. La nota es orientativa y puede equivocarse. Sin este permiso, el alumno no ve los ejercicios de pronunciación.",
+  },
 ];
 
 export const ALL_PURPOSES = CONSENT_PERMISSIONS.map(({ purpose }) => purpose);
 
 /** Menores de 14: todos los permisos. De 14 a 17: los de OpenAI, porque su contrato exige el del tutor. */
 export function permissionsFor(ageBand: AgeBand | null | undefined): ConsentPurpose[] {
-  if (ageBand === "6_9" || ageBand === "10_13") return ["cuenta", "voz_natural", "ia", "microfono"];
+  if (ageBand === "6_9" || ageBand === "10_13") return ["cuenta", "voz_natural", "ia", "microfono", "pronunciacion"];
   if (ageBand === "14_17") return ["ia", "microfono"];
   return [];
 }
@@ -93,7 +107,7 @@ export const GUARDIAN_STATEMENT = "Declaro que soy madre, padre o tutor legal de
 const PREFIX = "2026-12-v";
 
 /** Primera versión en la que existe cada permiso. */
-const FIRST_VERSION: Record<ConsentPurpose, number> = { cuenta: 1, voz_natural: 2, ia: 3, microfono: 4 };
+const FIRST_VERSION: Record<ConsentPurpose, number> = { cuenta: 1, voz_natural: 2, ia: 3, microfono: 4, pronunciacion: 8 };
 
 /** Permiso 3 de la v3 y la v4: aún no mencionaba el nivel ni los objetivos. La v5 los añadió, sin los ejercicios. */
 const AI_TEXT_V3 =

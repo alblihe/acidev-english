@@ -21,6 +21,15 @@ export async function canUseNaturalVoice(profile: Profile) {
   return !needsGuardianConsent(profile.age_band) || hasActiveConsent(profile.id, "voz_natural");
 }
 
+/**
+ * Pronunciación (D-063): la voz del alumno va a Microsoft. Los menores de 14
+ * necesitan el permiso 5 del tutor; sin él no ven los ejercicios.
+ */
+export async function canUsePronunciation(profile: Profile) {
+  if (!isAzureConfigured()) return false;
+  return !needsGuardianConsent(profile.age_band) || hasActiveConsent(profile.id, "pronunciacion");
+}
+
 export async function getVoiceUsage(userId: string) {
   const admin = createAdminClient();
   const { data, error } = await admin.rpc("voice_usage_summary", { p_user_id: userId }).single();

@@ -23,6 +23,50 @@ createServer((request, response) => {
     response.setHeader("Content-Type", "application/json");
     return response.end(JSON.stringify(requests));
   }
+  // Evaluación de pronunciación (D-064): nota por palabra de la frase de referencia.
+  if (request.url?.startsWith("/speech/recognition")) {
+    const chunks = [];
+    request.on("data", (chunk) => chunks.push(chunk));
+    request.on("end", () => {
+      const assessment = JSON.parse(Buffer.from(request.headers["pronunciation-assessment"] ?? "", "base64").toString() || "{}");
+      const audio = Buffer.concat(chunks);
+      requests.push({
+        path: request.url,
+        assessment,
+        contentType: request.headers["content-type"],
+        bytes: audio.length,
+        riff: audio.subarray(0, 4).toString(),
+      });
+      response.setHeader("Content-Type", "application/json");
+      const reference = String(assessment.ReferenceText ?? "");
+      // «Stop the bus!» simula una grabación sin voz; «Thank you very much.», una avería.
+      if (reference.startsWith("Thank you")) {
+        response.statusCode = 500;
+        return response.end("{}");
+      }
+      if (reference.startsWith("Stop the bus")) return response.end(JSON.stringify({ RecognitionStatus: "InitialSilenceTimeout" }));
+      const words = reference.replace(/[^\p{L}\p{N}' ]/gu, "").split(/\s+/).filter(Boolean);
+      response.end(
+        JSON.stringify({
+          RecognitionStatus: "Success",
+          NBest: [
+            {
+              AccuracyScore: 81,
+              FluencyScore: 90,
+              CompletenessScore: 100,
+              PronScore: 84.4,
+              Words: words.map((word, i) => ({
+                Word: word.toLowerCase(),
+                AccuracyScore: i === 1 ? 42 : i === 2 ? 70 : 95,
+                ErrorType: i === 1 ? "Mispronunciation" : "None",
+              })),
+            },
+          ],
+        }),
+      );
+    });
+    return;
+  }
   let body = "";
   request.on("data", (chunk) => (body += chunk));
   request.on("end", () => {

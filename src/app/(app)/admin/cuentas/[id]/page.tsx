@@ -54,6 +54,7 @@ const NOTICES: Record<string, string> = {
   "sin-ia": "Permiso retirado. Lemon solo dará respuestas de ejemplo a esta cuenta.",
   "sin-voz": "Permiso retirado. Ahora usa la voz de su dispositivo.",
   "sin-microfono": "Permiso retirado. Ya no puede usar el micrófono; puede seguir escribiendo.",
+  "sin-pronunciacion": "Permiso retirado. Ya no verá los ejercicios de pronunciación.",
   "sin-permiso": "Permisos retirados y cuenta desactivada. Si quieres eliminar también sus datos, borra la cuenta.",
   "sin-varios": "Permisos retirados. La cuenta sigue funcionando con lo que queda autorizado.",
   limite: "Límite diario guardado.",
@@ -132,8 +133,14 @@ async function Account({ params, searchParams }: Pick<PageProps<"/admin/cuentas/
   const earned = achievements.filter((item) => item.earnedOn);
 
   const notice = typeof aviso === "string" ? NOTICES[aviso] : undefined;
-  const { accountConsent, voiceConsent, aiConsent, micConsent } = student;
-  const consents = { cuenta: accountConsent, voz_natural: voiceConsent, ia: aiConsent, microfono: micConsent };
+  const { accountConsent, voiceConsent, aiConsent, micConsent, pronunciationConsent } = student;
+  const consents = {
+    cuenta: accountConsent,
+    voz_natural: voiceConsent,
+    ia: aiConsent,
+    microfono: micConsent,
+    pronunciacion: pronunciationConsent,
+  };
   const accountIsCurrent = CURRENT_ACCOUNT_VERSIONS.includes(accountConsent?.consent_text_version ?? "");
   const purposes = permissionsFor(student.age_band);
   // Un permiso 1 antiguo se vuelve a pedir con el texto nuevo.

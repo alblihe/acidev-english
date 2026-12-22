@@ -221,6 +221,7 @@ const WITHDRAWN_NOTICE: Record<ConsentPurpose, string> = {
   voz_natural: "sin-voz",
   ia: "sin-ia",
   microfono: "sin-microfono",
+  pronunciacion: "sin-pronunciacion",
 };
 
 export async function withdrawConsentsAction(

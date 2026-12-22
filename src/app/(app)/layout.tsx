@@ -26,9 +26,6 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           </Link>
         }
       >
-        <Link href="/" className={styles.home} aria-label="Acidev English, ir al inicio">
-          <Logo />
-        </Link>
         <div className={styles.account}>
           <Suspense fallback={null}>
             <MiniProfile />

@@ -182,7 +182,7 @@ test("en tableta el menú está escondido, se abre por encima y deja sitio al te
   const before = await topic.boundingBox();
   await show.click();
   await expect(hide).toBeFocused();
-  await expect(show).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("button", { name: "Cerrar menú" })).toHaveAttribute("aria-expanded", "true");
   expect(await topic.boundingBox()).toEqual(before);
   await page.screenshot({ path: "test-results/capturas/tableta-abierto.png" });
 
@@ -195,6 +195,9 @@ test("en tableta el menú está escondido, se abre por encima y deja sitio al te
   await expect(history).toHaveCount(0);
   await show.click();
   await expect(hide).toBeFocused();
+  // Volver con el tabulador a «Cerrar menú» no lo cierra; salir más allá, sí.
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByRole("button", { name: "Cerrar menú" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await expect(history).toHaveCount(0);
   await show.click();
@@ -206,36 +209,67 @@ test("en tableta el menú está escondido, se abre por encima y deja sitio al te
   await page.setViewportSize({ width: 390, height: 800 });
   await expect(show).toBeVisible();
   await expect(history).toHaveCount(1);
+
+  // En el móvil baja desde la barra de arriba, a todo el ancho, y el botón pasa a «Cerrar menú».
+  await page.mouse.wheel(0, 400);
+  await show.click();
+  const close = page.getByRole("button", { name: "Cerrar menú" });
+  await expect(close).toBeFocused();
+  await expect(close).toHaveAttribute("aria-expanded", "true");
+  const panel = (await page.locator("#menu-lateral").boundingBox())!;
+  const bar = (await close.boundingBox())!;
+  expect(panel.x).toBe(0);
+  expect(panel.width).toBeCloseTo(390, 0);
+  expect(panel.y).toBeGreaterThan(bar.y + bar.height);
+  await expect(page.locator("#menu-lateral").getByRole("link", { name: "Canciones" })).toBeVisible();
+  await page.screenshot({ path: "test-results/capturas/movil-menu-abierto.png" });
+  await close.click();
+  await expect(show).toBeFocused();
+  await expect(show).toHaveAttribute("aria-expanded", "false");
 });
 
-test("en escritorio el menú se esconde y se recuerda", async ({ page }) => {
+test("en escritorio el logo y el botón del menú van en la barra de arriba, y el menú se esconde y se recuerda", async ({
+  page,
+}) => {
   const student = await createTestStudent({ mustChangePassword: false });
   await page.setViewportSize({ width: 1280, height: 800 });
   await login(page, student.username, student.password);
-  const show = page.getByRole("button", { name: "Menú", exact: true });
   const hide = page.getByRole("button", { name: "Esconder el menú" });
+  const show = page.getByRole("button", { name: "Mostrar el menú" });
+  const sections = page.getByRole("navigation", { name: "Secciones" }).filter({ visible: true });
   const title = page.getByRole("heading", { level: 1, name: /¡Hola/ });
   await expect(title).toBeVisible();
+  // Arriba, el logo y a su derecha el botón; el menú empieza debajo de la barra.
+  const logo = page.getByRole("link", { name: "Acidev English, ir al inicio" }).filter({ visible: true });
+  await expect(logo).toHaveCount(1);
+  const logoBox = (await logo.boundingBox())!;
+  const hideBox = (await hide.boundingBox())!;
+  expect(hideBox.x).toBeGreaterThan(logoBox.x + logoBox.width);
+  expect(hideBox.x).toBeLessThan(400);
+  expect((await sections.boundingBox())!.y).toBeGreaterThan(logoBox.y + logoBox.height);
+  await expect(hide).toHaveAttribute("aria-expanded", "true");
+  // Abajo del menú, «Cerrar sesión» y luego quién ha entrado.
+  const logout = page.getByRole("button", { name: "Cerrar sesión" });
+  const who = page.getByText(student.username, { exact: true }).filter({ visible: true });
+  expect((await who.boundingBox())!.y).toBeGreaterThan((await logout.boundingBox())!.y);
+  expect((await logout.boundingBox())!.y).toBeGreaterThan((await sections.boundingBox())!.y);
+  await expect(page.getByRole("button", { name: "Menú", exact: true })).toHaveCount(0);
   await page.screenshot({ path: "test-results/capturas/menu-escritorio.png" });
+
   await hide.click();
   await expect(show).toBeFocused();
-  await expect(hide).toHaveCount(0);
+  await expect(show).toHaveAttribute("aria-expanded", "false");
+  await expect(sections).toHaveCount(0);
   await page.reload();
   await expect(show).toBeVisible();
-  await expect(hide).toHaveCount(0);
+  await expect(sections).toHaveCount(0);
   await expect(title).toBeVisible();
-  // El logo a la izquierda, alineado con el título, y el botón del menú a la derecha.
-  const logo = page.getByRole("link", { name: "Acidev English, ir al inicio" }).filter({ visible: true });
-  const titleBox = (await title.boundingBox())!;
-  const showBox = (await show.boundingBox())!;
-  expect((await logo.boundingBox())!.x).toBeCloseTo(titleBox.x, 0);
-  expect(showBox.x + showBox.width).toBeGreaterThan(titleBox.x + 600);
   await page.screenshot({ path: "test-results/capturas/menu-escritorio-oculto.png" });
   await show.click();
   await expect(hide).toBeFocused();
   await page.reload();
   await expect(hide).toBeVisible();
-  await expect(show).toHaveCount(0);
+  await expect(sections).toHaveCount(1);
 });
 
 test("se puede entrar solo con el teclado", async ({ page }) => {

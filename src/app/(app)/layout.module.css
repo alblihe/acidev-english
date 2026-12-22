@@ -1,4 +1,6 @@
 .shell {
+  /* Alto de la barra de arriba fija; el reloj de práctica se pega debajo. */
+  --app-header: 0px;
   min-height: 100vh;
   display: grid;
   grid-template: auto 1fr / 15.5rem minmax(0, 1fr);
@@ -175,6 +177,23 @@
   display: none;
 }
 
+.desktopToggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.desktopToggle:hover {
+  color: var(--color-text);
+  background: var(--color-surface-2);
+}
+
 /* ---------- Contenido ---------- */
 .main {
   grid-area: 2 / 2;
@@ -189,18 +208,77 @@
   display: none;
 }
 
-/* ---------- Escritorio con el menú escondido ---------- */
+/* ---------- Escritorio: barra arriba con el logo y el botón; el menú, debajo ---------- */
 @media (min-width: 66.01rem) {
+  .shell {
+    --app-header: 4.5rem;
+  }
+
+  .topbar {
+    grid-column: 1 / -1;
+    position: sticky;
+    z-index: 25;
+    top: 0;
+    display: flex;
+    gap: 0.75rem;
+    max-width: none;
+    height: var(--app-header);
+    margin: 0;
+    padding: 0 1.25rem 0 1.5rem;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  /* Entre el logo y el botón, una línea. */
+  .topHome {
+    padding-right: 1.1rem;
+    border-right: 1px solid var(--color-line);
+    border-radius: 0;
+  }
+
+  .menuButton,
+  .hideButton {
+    display: none;
+  }
+
+  .desktopToggle {
+    display: grid;
+  }
+
+  .sidebar {
+    grid-area: 2 / 1;
+    top: var(--app-header);
+    height: calc(100vh - var(--app-header));
+    height: calc(100dvh - var(--app-header));
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  /* Abajo del todo: salir y quién ha entrado. */
+  .account {
+    order: 3;
+    display: flex;
+    flex-direction: column-reverse;
+    margin: 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .account .profile {
+    margin-top: 0.75rem;
+    padding: 1rem 0.5rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .foot {
+    order: 2;
+  }
+
   :global(html[data-menu="oculto"]) .shell {
     display: block;
   }
 
   :global(html[data-menu="oculto"]) .sidebar {
     display: none;
-  }
-
-  :global(html[data-menu="oculto"]) .topbar {
-    display: flex;
   }
 }
 
@@ -260,12 +338,40 @@
 /* ---------- Móvil y zoom alto: barra inferior ---------- */
 @media (max-width: 45rem) {
   /* Arriba, el logo y el botón del menú (todas las secciones); abajo, los atajos. */
+  /* El menú baja desde la barra, a todo el ancho y con su propio scroll. La barra queda por encima. */
   .topbar {
-    padding: 0.85rem 1rem 0;
+    position: relative;
+    z-index: 42;
+    height: 4.25rem;
+    padding: 0 1rem;
+  }
+
+  .menuButton[data-open] {
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 0 1px var(--color-cyan);
   }
 
   .sidebar[data-open] {
-    width: min(17rem, 85vw);
+    inset: 4.25rem 0 auto;
+    width: auto;
+    max-height: calc(100dvh - 4.25rem - 4.5rem);
+    padding: 0.75rem 1rem 1rem;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    border-left: 0;
+    box-shadow: 0 16px 24px rgb(0 0 0 / 45%);
+  }
+
+  .sidebar[data-open] .hideButton {
+    display: none;
+  }
+
+  .sidebar[data-open] .profile {
+    padding-right: 0;
+  }
+
+  .backdrop {
+    inset: 4.25rem 0 0;
   }
 
   .onlyMobile {

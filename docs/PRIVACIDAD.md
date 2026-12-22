@@ -21,11 +21,11 @@ Documento vivo: se actualiza cuando cambian los datos que guarda la app o quién
 - La base de datos no deja crear la cuenta de un menor de 14 años sin ese registro.
 - **Si algún día la usan otras familias:** cada familia necesitará su propio tutor que dé el consentimiento. Además, habrá que revisar este documento, el texto del consentimiento y la base legal antes de abrir el acceso.
 
-### Texto del consentimiento, versión `2026-12-v7` (actual)
+### Texto del consentimiento, versión `2026-12-v8` (actual)
 
 Cada permiso tiene su casilla, sin marcar de partida (D-026). Está en `src/lib/consent.ts`.
 
-- **Menores de 14:** los permisos 1, 2, 3 y 4. El 1 es obligatorio.
+- **Menores de 14:** los permisos 1, 2, 3, 4 y 5. El 1 es obligatorio.
 - **De 14 a 17:** solo el 3 y el 4, los de OpenAI, porque su contrato exige el permiso del tutor (D-030 y D-031). Para lo demás deciden ellos (LOPDGDD, art. 7).
 
 > Puedes aceptar solo una parte. El permiso 1 es necesario para tener cuenta; los demás son opcionales.
@@ -38,13 +38,20 @@ Cada permiso tiene su casilla, sin marcar de partida (D-026). Está en `src/lib/
 >
 > **4. Micrófono.** Autorizo que la voz del alumno se grabe cuando pulse el micrófono y se envíe a OpenAI para pasarla a texto, también fuera de la Unión Europea. Acidev English no guarda la grabación, solo el texto que el alumno envíe. OpenAI indica que tampoco la guarda. Sin este permiso, el alumno puede escribir.
 >
+> **5. Pronunciación.** Autorizo que, cuando el alumno practique la pronunciación y pulse el micrófono, su voz se grabe y se envíe a Microsoft, en la Unión Europea, junto con la frase en inglés que intenta decir, para darle una nota por palabra. No se envía el nombre de usuario. Acidev English no guarda la grabación, solo las notas, como el resto de su progreso. Microsoft indica que no guarda el audio ni el resultado. La nota es orientativa y puede equivocarse. Sin este permiso, el alumno no ve los ejercicios de pronunciación.
+>
 > **Tus derechos.** Puedes retirar cualquier permiso cuando quieras, sin que afecte a lo hecho hasta entonces. También puedes pedir ver, corregir o borrar los datos a quien administra la app, y reclamar ante la Agencia Española de Protección de Datos (aepd.es). Las conversaciones se guardan hasta que se borren o se elimine la cuenta.
 >
 > Declaro que soy madre, padre o tutor legal de este alumno.
 
 - **Introducción para 14 a 17 años:** «Con 14 años o más, el alumno puede usar su cuenta sin tu permiso. Para que Lemon responda con inteligencia artificial y para usar el micrófono, OpenAI exige además el de su madre, padre o tutor. Los dos son opcionales.»
+- **Retirar el permiso 5:** el alumno deja de ver los ejercicios de pronunciación; las notas ya guardadas siguen hasta que se borre la cuenta.
 - **Retirar el permiso 2, el 3 o el 4:** se aplica en la siguiente petición. Sin el 3, Lemon vuelve a las respuestas y los retos de ejemplo, y Writing deja de corregir y guardar textos (los ya guardados siguen hasta que se borren); sin el 4, desaparece el botón «Hablar».
 - **Retirar el permiso 1:** retira también los demás y desactiva la cuenta. No se puede reactivar sin volver a darlo.
+
+### Versión `2026-12-v7` (anterior)
+
+Igual que la v8, sin el permiso 5. Una cuenta con la v7 sigue valiendo: sus permisos 1 a 4 tienen el texto actual.
 
 ### Versiones `2026-12-v6`, `2026-12-v5`, `2026-12-v4`, `2026-12-v3` y `2026-12-v2` (anteriores)
 
@@ -78,6 +85,7 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 | Dato | Dónde | Por qué |
 |---|---|---|
 | Tema de cada conversación | `conversations.topic` | Mostrar el historial y dar contexto al tutor |
+| Pronunciación: de cada intento, qué frase, los segundos grabados y las notas, sin la grabación | `pronunciation_attempts` | Ver la mejor nota de cada frase y los límites de uso (D-064). Lo ven la persona y su tutor. Al borrar la cuenta, la cifra queda anónima |
 | Misión: cuál es y qué objetivos se cumplieron, sin texto propio | `conversations.mission`, `conversations.mission_done` | Misiones de conversación (D-062). El resultado de Lemon se guarda como un mensaje más. Se borra con la conversación |
 | Mensajes del alumno y respuestas de Lemon | `messages` | Ver y continuar la conversación |
 | Cifras de uso: fecha, proveedor, modelo, tokens y coste, sin contenido | `ai_usage` | Límites diarios, presupuesto y, más adelante, estadísticas |
@@ -132,6 +140,17 @@ Comprobado en la documentación oficial de OpenAI el 2026-12-11.
 - **Qué guarda OpenAI:** según su tabla de controles de datos, el servicio de transcripción no conserva nada, ni siquiera en los registros de vigilancia de abusos, y no entrena con ello.
 - **Dónde y contrato:** los mismos que las respuestas de Lemon: fuera de la UE, con el acuerdo de tratamiento de datos y las cláusulas contractuales tipo.
 - **Permiso del navegador:** además, el propio navegador pide permiso para usar el micrófono la primera vez.
+
+### Pronunciación (Microsoft Azure)
+
+Permiso 5 (D-063) y ejercicio (D-064). Comprobado en la documentación oficial de Microsoft el 2026-12-22.
+
+- **Qué recibe:** la grabación, de 15 segundos como mucho, y la frase en inglés que el alumno intenta decir, que es un texto fijo de la app. Nunca el nombre de usuario.
+- **Qué guarda la app:** nada del audio. De cada intento, la frase, los segundos y las notas (`pronunciation_attempts`).
+- **Dónde:** en la región de la UE del recurso de Azure, la misma que la voz natural.
+- **Quién:** cuentas de 14 años o más y el administrador. Los menores de 14, solo con el permiso 5 del tutor.
+- **Qué guarda Microsoft:** según su página de privacidad de voz a texto, no guarda los datos de la evaluación de pronunciación: el audio se procesa en la memoria de sus servidores y no se almacena. Esa página no dice si los usa para entrenar.
+- **Datos biométricos:** la evaluación no identifica a la persona por su voz; compara cómo suena con la frase. Aun así, se pide permiso expreso y se informa de que no se guarda la grabación.
 
 ### Voz natural (Microsoft Azure)
 

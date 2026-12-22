@@ -27,11 +27,10 @@ function getConfig() {
   }
   // Para las pruebas automáticas: un servidor falso en este mismo equipo.
   const testUrl = process.env.AZURE_SPEECH_TEST_URL;
-  const url =
-    testUrl && /^http:\/\/localhost:\d+$/.test(testUrl)
-      ? testUrl
-      : `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`;
-  return { key, url };
+  const fake = testUrl && /^http:\/\/localhost:\d+$/.test(testUrl) ? testUrl : null;
+  const url = fake ?? `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`;
+  const sttUrl = `${fake ?? `https://${region}.stt.speech.microsoft.com`}/speech/recognition/conversation/cognitiveservices/v1`;
+  return { key, url, sttUrl };
 }
 
 export function isAzureConfigured() {
@@ -69,4 +68,84 @@ export async function synthesize(text: string, voice: NaturalVoiceId): Promise<A
   const audio = await response.arrayBuffer();
   if (audio.byteLength === 0) throw new Error("Azure Speech ha devuelto un audio vacío.");
   return audio;
+}
+
+export type WordScore = { word: string; score: number; error: "None" | "Omission" | "Insertion" | "Mispronunciation" | string };
+export type PronunciationScores = {
+  score: number;
+  accuracy: number;
+  fluency: number;
+  completeness: number;
+  words: WordScore[];
+};
+
+type AzureWord = {
+  Word?: string;
+  AccuracyScore?: number;
+  ErrorType?: string;
+  PronunciationAssessment?: { AccuracyScore?: number; ErrorType?: string };
+};
+type AzureBest = {
+  AccuracyScore?: number;
+  FluencyScore?: number;
+  CompletenessScore?: number;
+  PronScore?: number;
+  PronunciationAssessment?: { AccuracyScore?: number; FluencyScore?: number; CompletenessScore?: number; PronScore?: number };
+  Words?: AzureWord[];
+};
+
+const round = (value: number | undefined) => Math.max(0, Math.min(100, Math.round(value ?? 0)));
+
+/**
+ * Evaluación de pronunciación (D-064), con la API REST de voz a texto para audio
+ * corto, comprobada el 2026-12-22. Solo se envían la grabación (WAV PCM de 16 kHz)
+ * y la frase de referencia: ningún dato de la cuenta. Null si no ha oído voz.
+ * https://learn.microsoft.com/azure/ai-services/speech-service/rest-speech-to-text-short
+ */
+export async function assessPronunciation(wav: ArrayBuffer, referenceText: string): Promise<PronunciationScores | null> {
+  const config = getConfig();
+  if (!config) throw new Error("Azure Speech no está configurado.");
+  const assessment = Buffer.from(
+    JSON.stringify({
+      ReferenceText: referenceText,
+      GradingSystem: "HundredMark",
+      Granularity: "Word",
+      Dimension: "Comprehensive",
+      EnableMiscue: true,
+    }),
+  ).toString("base64");
+
+  const response = await fetch(`${config.sttUrl}?language=en-GB&format=detailed`, {
+    method: "POST",
+    headers: {
+      "Ocp-Apim-Subscription-Key": config.key,
+      "Content-Type": "audio/wav; codecs=audio/pcm; samplerate=16000",
+      Accept: "application/json",
+      "Pronunciation-Assessment": assessment,
+    },
+    body: wav,
+    cache: "no-store",
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok) throw new Error(`Azure Speech ha respondido ${response.status}.`);
+  const body = (await response.json()) as { RecognitionStatus?: string; NBest?: AzureBest[] };
+  if (body.RecognitionStatus !== "Success") {
+    if (["NoMatch", "InitialSilenceTimeout", "BabbleTimeout"].includes(body.RecognitionStatus ?? "")) return null;
+    throw new Error(`Azure Speech no ha reconocido el audio: ${body.RecognitionStatus}`);
+  }
+  const best = body.NBest?.[0];
+  if (!best) return null;
+  // La API REST las da directamente; el SDK, dentro de PronunciationAssessment. Se aceptan las dos.
+  const scores = { ...best.PronunciationAssessment, ...best };
+  return {
+    score: round(scores.PronScore),
+    accuracy: round(scores.AccuracyScore),
+    fluency: round(scores.FluencyScore),
+    completeness: round(scores.CompletenessScore),
+    words: (best.Words ?? []).map((word) => ({
+      word: String(word.Word ?? ""),
+      score: round(word.AccuracyScore ?? word.PronunciationAssessment?.AccuracyScore),
+      error: word.ErrorType ?? word.PronunciationAssessment?.ErrorType ?? "None",
+    })),
+  };
 }

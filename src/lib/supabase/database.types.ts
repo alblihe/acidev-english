@@ -367,6 +367,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"pronunciation_attempts": {
+                  Row: {
+                    "accuracy": number | null,"completeness": number | null,"created_at": string,"fluency": number | null,"id": number,"phrase": string,"score": number | null,"seconds": number,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accuracy"?: number | null,"completeness"?: number | null,"created_at"?: string,"fluency"?: number | null,"id"?: never,"phrase": string,"score"?: number | null,"seconds": number,"user_id"?: string | null
+                  }
+                  Update: {
+                    "accuracy"?: number | null,"completeness"?: number | null,"created_at"?: string,"fluency"?: number | null,"id"?: never,"phrase"?: string,"score"?: number | null,"seconds"?: number,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pronunciation_attempts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"transcription_usage": {
                   Row: {
                     "cost_usd": number,"created_at": string,"id": number,"model": string,"provider": string,"seconds": number,"user_id": string | null
@@ -481,6 +501,11 @@ isOneToOne: false
                            },
 "sync_failed_reviews":
 { Args: { "p_user_id": string }; Returns: undefined
+                           },
+"pronunciation_seconds":
+{ Args: { "p_user_id": string }; Returns: {
+              "this_month": number,"today": number
+            }[]
                            },
 "transcription_seconds_today":
 { Args: { "p_user_id": string }; Returns: number

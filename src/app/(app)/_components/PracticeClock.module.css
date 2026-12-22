@@ -2,7 +2,7 @@
 .clock {
   position: sticky;
   z-index: 20;
-  top: 0.5rem;
+  top: calc(var(--app-header, 0px) + 0.5rem);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
