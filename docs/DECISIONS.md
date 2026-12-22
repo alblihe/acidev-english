@@ -860,4 +860,10 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - 2 escenas con 4 retos cada una: entradas agotadas y la reunión del piso;
   - 2 audios de Listening: reservar mesa por teléfono y un mensaje sobre un piso nuevo;
   - 1 ronda de bromas (cosas de casa) y 1 Writing (la reseña de un sitio para comer).
+- **B2** (también para C1–C2) pasa de 47 a 60 paradas (2026-12-22):
+  - 7 temas con 8 retos y su ficha: frases hechas, educación, ciudad y sociedad, deporte y competición, libros, cine y arte, inversión y énfasis, y falsos amigos;
+  - 2 escenas con 4 retos cada una: el club de lectura y el pitido final;
+  - 2 audios de Listening: una visita guiada a un museo y una entrevista sobre voluntariado;
+  - 1 ronda de bromas (con agallas) y 1 Writing de opinión (móviles en el instituto).
+- **Resultado:** los cuatro mapas tienen 60 paradas, 6 por zona.
 - **Comprobaciones:** las mismas de D-059, y una prueba nueva: con una sola parada superada en la tercera zona, las tres primeras están abiertas.

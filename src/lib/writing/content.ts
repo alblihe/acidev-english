@@ -637,6 +637,42 @@ export const WRITING_TASKS: WritingTask[] = [
       "El tono es neutro y sin contracciones.",
     ],
   },
+  {
+    slug: "writing-phones-at-school",
+    level: "b2",
+    kind: "Redacción",
+    title: "Phones at School",
+    titleEs: "Móviles en el instituto",
+    prompt: "Write an essay: “Mobile phones should be banned in schools.” Do you agree?",
+    promptEs: "Escribe una redacción de opinión: «Habría que prohibir los móviles en los institutos». ¿Estás de acuerdo?",
+    include: [
+      ["Write about learning.", "El aprendizaje"],
+      ["Write about safety and communication.", "La seguridad y estar comunicado"],
+      ["Add an idea of your own.", "Otra idea tuya"],
+    ],
+    words: [140, 190],
+    outline: [
+      "Introducción: presenta el debate.",
+      "Un párrafo con argumentos a favor de prohibirlos.",
+      "Un párrafo con argumentos en contra.",
+      "Conclusión con tu opinión, sin ideas nuevas.",
+    ],
+    expressions: [
+      ["It is often argued that…", "Se suele decir que…"],
+      ["There is no doubt that…", "No cabe duda de que…"],
+      ["Nevertheless, …", "Sin embargo, …"],
+      ["Not only… but also…", "No solo… sino también…"],
+      ["All things considered, …", "Teniéndolo todo en cuenta, …"],
+    ],
+    model:
+      "Almost every teenager owns a smartphone, and many schools are now deciding whether to ban them. Should they?\n\nIt is often argued that phones are a constant distraction. There is no doubt that a single notification can break a student's concentration, and some pupils spend break time staring at screens instead of talking to each other. Not only does this affect learning, but it may also harm friendships.\n\nNevertheless, phones can be useful tools. Students can look up information, record their homework or use language apps. Moreover, many parents feel safer knowing that their children can contact them on the way home.\n\nA further point is that young people need to learn how to use technology responsibly. A total ban would simply avoid the problem instead of teaching them self-control.\n\nAll things considered, I believe that phones should not be banned completely. Instead, schools should set clear rules, such as keeping them switched off during lessons, so that students enjoy the benefits without the distractions.",
+    modelNotes: [
+      "La redacción presenta los dos lados antes de dar la opinión.",
+      "«Not only does this affect…» usa la inversión para dar énfasis.",
+      "Conectores formales: Nevertheless, Moreover, All things considered.",
+      "La conclusión propone una solución intermedia, sin ideas nuevas.",
+    ],
+  },
 ];
 
 export const FREE_WRITING = "writing-libre";

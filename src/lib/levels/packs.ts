@@ -133,6 +133,13 @@ export const PACK_GROUPS: PackGroup[] = [
       { slug: "b2-modales-pasado", title: "Modales en pasado", detail: "Must have, can't have, needn't have" },
       { slug: "b2-causativa-relativos", title: "Have something done y relativos", detail: "Have my hair cut, whose, which" },
       { slug: "b2-conectores-formales", title: "Conectores formales", detail: "Nevertheless, whereas, owing to" },
+      { slug: "b2-idioms", title: "Frases hechas", detail: "A piece of cake, call it a day" },
+      { slug: "b2-educacion", title: "Educación", detail: "Degree, drop out, pass o approve" },
+      { slug: "b2-sociedad", title: "Ciudad y sociedad", detail: "Commute, homeless, I see your point" },
+      { slug: "b2-deporte", title: "Deporte y competición", detail: "Beat o win, draw, take up" },
+      { slug: "b2-arte", title: "Libros, cine y arte", detail: "Plot, gripping, set in" },
+      { slug: "b2-enfasis", title: "Inversión y énfasis", detail: "Never have I, what I need is" },
+      { slug: "b2-falsos-amigos", title: "Falsos amigos", detail: "Actually, eventually, sensible" },
     ],
   },
 ];

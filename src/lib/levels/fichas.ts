@@ -2971,6 +2971,230 @@ export const FICHAS: Record<string, Ficha> = {
     ],
     tip: "Embarrassed es avergonzado; embarazada se dice pregnant.",
   },
+  "b2-idioms": {
+    intro: "Frases hechas que no se entienden palabra por palabra y que suenan muy naturales.",
+    words: [
+      ["a piece of cake", "pan comido", "The first level is a piece of cake.", "El primer nivel está chupado."],
+      ["once in a blue moon", "muy de vez en cuando", "I eat fast food once in a blue moon.", "Como comida rápida muy de tarde en tarde."],
+      ["cost an arm and a leg", "costar un ojo de la cara", "Fixing the roof cost an arm and a leg.", "Arreglar el tejado costó un ojo de la cara."],
+      ["hit the books", "hincar los codos", "Time to hit the books!", "¡Toca hincar los codos!"],
+      ["call it a day", "dejarlo por hoy", "We called it a day at six.", "A las seis lo dejamos por hoy."],
+      ["let the cat out of the bag", "irse de la lengua", "Sorry, I let the cat out of the bag.", "Perdona, me fui de la lengua."],
+      ["break a leg", "¡mucha suerte! (en el teatro)", "Break a leg on opening night!", "¡Mucha suerte en el estreno!"],
+      ["lost for words", "sin palabras", "I was completely lost for words.", "Me quedé sin palabras."],
+    ],
+    points: [
+      {
+        title: "No se traducen palabra por palabra",
+        text: "Muchas frases hechas tienen un equivalente en español con otras imágenes: costar un ojo de la cara es cost an arm and a leg.",
+        examples: [
+          ["It's raining cats and dogs.", "Está lloviendo a cántaros."],
+          ["He has a heart of gold.", "Tiene un corazón de oro."],
+        ],
+      },
+      {
+        title: "Cuándo usarlas",
+        text: "Son informales: van bien al hablar y en correos a amigos, pero no en una redacción formal.",
+        examples: [
+          ["The test was really easy. (formal)", "El examen era muy fácil. (formal)"],
+          ["The test was a breeze! (informal)", "¡El examen fue coser y cantar! (informal)"],
+        ],
+      },
+    ],
+    tip: "Aprende cada frase hecha con una situación en la que la usarías.",
+  },
+  "b2-educacion": {
+    intro: "Estudios, universidad y aprendizaje, con los falsos amigos más típicos.",
+    words: [
+      ["degree", "carrera, título universitario", "He's doing a degree in Law.", "Está haciendo la carrera de Derecho."],
+      ["drop out", "dejar los estudios", "Fewer students drop out now.", "Ahora abandonan menos alumnos."],
+      ["scholarship", "beca", "She won a scholarship to Oxford.", "Consiguió una beca para Oxford."],
+      ["make an effort", "esforzarse", "Please make an effort to be on time.", "Por favor, haz un esfuerzo por ser puntual."],
+      ["pass", "aprobar (un examen)", "Everyone passed the test.", "Todo el mundo aprobó el examen."],
+      ["brush up on", "refrescar, repasar", "I'm brushing up on my German.", "Estoy refrescando el alemán."],
+      ["tuition fees", "matrícula, tasas", "Tuition fees have gone up.", "Han subido las tasas."],
+      ["encourage", "animar", "Teachers should encourage creativity.", "Los profesores deberían fomentar la creatividad."],
+    ],
+    points: [
+      {
+        title: "Falsos amigos del estudio",
+        text: "Approve no es aprobar un examen (es pass); career es la trayectoria profesional, no la carrera universitaria (degree).",
+        examples: [
+          ["She had a long career in teaching.", "Tuvo una larga trayectoria como docente."],
+          ["The board approved the new timetable.", "La dirección aprobó el nuevo horario."],
+        ],
+      },
+      {
+        title: "Encourage, allow y persuade",
+        text: "Estos verbos van con persona + to + infinitivo.",
+        examples: [
+          ["My tutor persuaded me to retake the exam.", "Mi tutor me convenció de repetir el examen."],
+          ["They allowed us to use dictionaries.", "Nos dejaron usar diccionarios."],
+        ],
+      },
+    ],
+    tip: "Asignatura es subject; carrera es degree o course.",
+  },
+  "b2-sociedad": {
+    intro: "La ciudad, los problemas sociales y cómo debatirlos.",
+    words: [
+      ["commute", "trayecto diario; ir a trabajar", "I commute by bike.", "Voy a trabajar en bici."],
+      ["crime rate", "índice de delincuencia", "The crime rate is low here.", "Aquí el índice de delincuencia es bajo."],
+      ["homeless", "sin hogar", "The charity helps homeless people.", "La ONG ayuda a personas sin hogar."],
+      ["unemployment", "paro, desempleo", "Unemployment has fallen.", "Ha bajado el paro."],
+      ["council", "ayuntamiento", "The council is building a new library.", "El ayuntamiento está construyendo una biblioteca."],
+      ["volunteer", "voluntario; hacer voluntariado", "I volunteer at a food bank.", "Hago voluntariado en un banco de alimentos."],
+      ["neighbourhood", "barrio", "It's a quiet neighbourhood.", "Es un barrio tranquilo."],
+      ["I see your point, but…", "entiendo lo que dices, pero…", "I see your point, but it's too expensive.", "Entiendo lo que dices, pero es demasiado caro."],
+    ],
+    points: [
+      {
+        title: "Cada vez más",
+        text: "Comparativo + and + comparativo, o more and more: para cambios que crecen.",
+        examples: [
+          ["Cities are getting busier and busier.", "Las ciudades tienen cada vez más ajetreo."],
+          ["More and more people work from home.", "Cada vez más gente trabaja desde casa."],
+        ],
+      },
+      {
+        title: "Debatir con educación",
+        text: "Para no estar de acuerdo sin chocar: I see your point, but…; That's true, but…; Have you thought about…?",
+        examples: [
+          ["That's true, but it isn't the only problem.", "Es verdad, pero no es el único problema."],
+          ["Have you thought about the cost?", "¿Has pensado en el coste?"],
+        ],
+      },
+    ],
+    tip: "Homesick es echar de menos tu casa; homeless, no tener casa.",
+  },
+  "b2-deporte": {
+    intro: "Competir, ganar, perder y ponerse en forma.",
+    words: [
+      ["beat", "ganar a (alguien)", "Spain beat France in the semi-final.", "España ganó a Francia en la semifinal."],
+      ["win", "ganar (algo)", "Who won the league?", "¿Quién ganó la liga?"],
+      ["draw", "empate; empatar", "We drew one-all.", "Empatamos a uno."],
+      ["referee", "árbitro (fútbol, baloncesto)", "The referee didn't see it.", "El árbitro no lo vio."],
+      ["take up", "empezar (una afición)", "I've taken up yoga.", "He empezado a hacer yoga."],
+      ["pull out of", "retirarse de", "He pulled out of the final.", "Se retiró de la final."],
+      ["get into shape", "ponerse en forma", "I'm trying to get into shape.", "Intento ponerme en forma."],
+      ["by far", "con diferencia", "She's by far the fastest.", "Es con diferencia la más rápida."],
+    ],
+    points: [
+      {
+        title: "Win o beat",
+        text: "Win va con lo que se gana (a match, a prize, a medal); beat, con el rival.",
+        examples: [
+          ["She won a gold medal.", "Ganó una medalla de oro."],
+          ["We beat the best team in the country.", "Ganamos al mejor equipo del país."],
+        ],
+      },
+      {
+        title: "Play, go y do",
+        text: "Play con deportes de pelota, go con los que acaban en -ing y do con artes marciales y actividades.",
+        examples: [
+          ["I go cycling at weekends.", "Salgo en bici los fines de semana."],
+          ["He does karate twice a week.", "Hace kárate dos veces por semana."],
+        ],
+      },
+    ],
+    tip: "En tenis el árbitro es umpire; en fútbol, referee.",
+  },
+  "b2-arte": {
+    intro: "Hablar de libros, películas, conciertos y exposiciones como un crítico.",
+    words: [
+      ["plot", "argumento", "The plot is hard to follow.", "El argumento cuesta de seguir."],
+      ["gripping", "que engancha", "It's a gripping read.", "Es una lectura que engancha."],
+      ["be set in", "estar ambientado en", "The play is set in a hospital.", "La obra está ambientada en un hospital."],
+      ["performance", "interpretación, actuación", "What a performance!", "¡Qué actuación!"],
+      ["worth watching", "que merece la pena ver", "This documentary is worth watching.", "Este documental merece la pena."],
+      ["let down", "decepcionar", "The sequel really let me down.", "La segunda parte me decepcionó mucho."],
+      ["gig", "concierto (informal)", "We're going to a gig tonight.", "Esta noche vamos a un concierto."],
+      ["review", "crítica, reseña", "It got great reviews.", "Tuvo muy buenas críticas."],
+    ],
+    points: [
+      {
+        title: "Adjetivos precisos",
+        text: "En vez de good o bad: gripping, moving (emotivo), predictable (previsible), overrated (sobrevalorado), stunning (impresionante).",
+        examples: [
+          ["The ending was really moving.", "El final era muy emotivo."],
+          ["I think the film is overrated.", "Creo que la película está sobrevalorada."],
+        ],
+      },
+      {
+        title: "Worth + -ing",
+        text: "It's worth + -ing es merecer la pena. Con not, para desaconsejar.",
+        examples: [
+          ["It's worth reading the book first.", "Merece la pena leer antes el libro."],
+          ["It isn't worth paying for.", "No merece la pena pagar por ello."],
+        ],
+      },
+    ],
+    tip: "Argument es una discusión; el argumento de una historia es plot.",
+  },
+  "b2-enfasis": {
+    intro: "Destacar una parte de la frase: inversión, what… is, it was… who y el do enfático.",
+    words: [
+      ["Never have I…", "nunca he…", "Never have I felt so tired.", "Nunca me había sentido tan cansado."],
+      ["Rarely do we…", "rara vez…", "Rarely do we see snow here.", "Rara vez vemos nieve aquí."],
+      ["No sooner… than", "nada más… cuando", "No sooner had I left than it rained.", "Nada más salir, se puso a llover."],
+      ["Under no circumstances", "bajo ningún concepto", "Under no circumstances will we give up.", "Bajo ningún concepto nos rendiremos."],
+      ["What I need is…", "lo que necesito es…", "What I want is some peace.", "Lo que quiero es un poco de paz."],
+      ["It was… who", "fue… quien", "It was my aunt who taught me.", "Fue mi tía quien me enseñó."],
+      ["The thing that…", "lo que…", "The thing that surprised me was the price.", "Lo que me sorprendió fue el precio."],
+      ["I do like…", "sí que me gusta…", "I do miss you.", "Te echo de menos de verdad."],
+    ],
+    points: [
+      {
+        title: "Inversión",
+        text: "Con never, rarely, seldom, no sooner, not only o under no circumstances al principio, el auxiliar va antes del sujeto, como en una pregunta. Es formal.",
+        examples: [
+          ["Seldom have I heard such nonsense.", "Pocas veces he oído semejante tontería."],
+          ["Not only is it cheap, but it's healthy.", "No solo es barato, sino que es sano."],
+        ],
+      },
+      {
+        title: "Frases partidas",
+        text: "What… is y It is/was… that/who ponen el foco en una parte de la frase.",
+        examples: [
+          ["What surprised me was her answer.", "Lo que me sorprendió fue su respuesta."],
+          ["It was in Lisbon that we met.", "Fue en Lisboa donde nos conocimos."],
+        ],
+      },
+    ],
+    tip: "En la inversión con never, rarely o seldom, si no hay auxiliar se añade do, does o did: Rarely did he smile.",
+  },
+  "b2-falsos-amigos": {
+    intro: "Palabras que se parecen al español pero significan otra cosa.",
+    words: [
+      ["actually", "en realidad", "Actually, I'm from Cádiz.", "En realidad, soy de Cádiz."],
+      ["currently", "actualmente", "She's currently in Japan.", "Ahora mismo está en Japón."],
+      ["eventually", "al final", "We eventually got home at three.", "Al final llegamos a casa a las tres."],
+      ["attend", "asistir a", "Did you attend the meeting?", "¿Fuiste a la reunión?"],
+      ["sensible", "sensato", "It's sensible to save money.", "Es sensato ahorrar."],
+      ["sympathetic", "comprensivo", "My boss was very sympathetic.", "Mi jefe fue muy comprensivo."],
+      ["library", "biblioteca", "The library opens at nine.", "La biblioteca abre a las nueve."],
+      ["advice", "consejo (incontable)", "That's good advice.", "Es un buen consejo."],
+    ],
+    points: [
+      {
+        title: "Los más traicioneros",
+        text: "Actually no es actualmente; eventually no es eventualmente; assist no es asistir, sino ayudar; carpet no es carpeta, sino alfombra.",
+        examples: [
+          ["The nurse assisted the surgeon.", "La enfermera ayudó al cirujano."],
+          ["We bought a new carpet.", "Compramos una alfombra nueva."],
+        ],
+      },
+      {
+        title: "Advice y advise",
+        text: "Advice es el nombre (incontable: a piece of advice); advise, el verbo.",
+        examples: [
+          ["She gave me a useful piece of advice.", "Me dio un consejo útil."],
+          ["I'd advise you to wait.", "Te aconsejaría esperar."],
+        ],
+      },
+    ],
+    tip: "Simpático es nice o friendly; sympathetic es comprensivo.",
+  },
 };
 
 export function findFicha(slug: string | null): Ficha | null {

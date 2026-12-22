@@ -27,6 +27,7 @@ export const JOKE_ROUNDS: JokeRound[] = [
   { slug: "broma-dobles", title: "Doble sentido", detail: "Una panadera, una vaca y una pintora", level: "b2" },
   { slug: "broma-oficina", title: "En la oficina", detail: "Un calendario, una banquera y unas suelas", level: "b2" },
   { slug: "broma-ciencia", title: "Ciencia", detail: "Átomos, un libro sin gravedad y química", level: "b2" },
+  { slug: "broma-agallas", title: "Con agallas", detail: "Unos esqueletos, un campo mojado y un ascensor", level: "b2" },
 ];
 
 export function findJokeRound(slug: string) {

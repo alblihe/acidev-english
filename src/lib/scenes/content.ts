@@ -1933,4 +1933,99 @@ export const SCENES: Scene[] = [
       },
     ],
   },
+  // Para llegar a unas 60 paradas (D-061)
+  {
+    slug: "the-book-club",
+    level: "b2",
+    genre: "Cultura",
+    title: "The book club",
+    titleEs: "El club de lectura",
+    place: "En una cafetería, en el club de lectura",
+    cast: [4, 12],
+    lines: [
+      [0, "So, Malik, what did you think of the novel?", "Bueno, Malik, ¿qué te pareció la novela?"],
+      [1, "I loved it. I couldn't put it down, honestly.", "Me encantó. No podía dejar de leerla, de verdad."],
+      [0, "Really? I found the plot rather slow at the beginning.", "¿En serio? A mí el argumento me pareció bastante lento al principio."],
+      [1, "To be fair, the first fifty pages are a bit slow. But then it gets brilliant.", "Para ser justos, las primeras cincuenta páginas son algo lentas. Pero luego se pone genial."],
+      [0, "And the ending? I thought it was far too predictable.", "¿Y el final? A mí me pareció demasiado previsible."],
+      [1, "Predictable? I didn't see it coming at all!", "¿Previsible? ¡Yo no me lo esperaba para nada!"],
+      [0, "Well, let's agree to disagree. Shall we choose next month's book?", "Bueno, aceptemos que no pensamos igual. ¿Elegimos el libro del mes que viene?"],
+    ],
+    expressions: [
+      {
+        text: "I couldn't put it down",
+        meaning: "No podía dejar de leerlo",
+        use: "Para un libro que engancha muchísimo.",
+        examples: [
+          ["It's so exciting that I couldn't put it down.", "Es tan emocionante que no podía dejarlo."],
+          ["Have you read it? I couldn't put it down!", "¿Lo has leído? ¡No podía dejarlo!"],
+        ],
+      },
+      {
+        text: "To be fair",
+        meaning: "Para ser justos, la verdad es que",
+        use: "Para reconocer algo que da parte de razón al otro.",
+        examples: [
+          ["To be fair, he did apologise.", "Para ser justos, sí que pidió perdón."],
+          ["To be fair, it was a difficult match.", "La verdad es que fue un partido difícil."],
+        ],
+      },
+      {
+        text: "agree to disagree",
+        meaning: "aceptar que no se piensa igual",
+        use: "Para cerrar una discusión sin enfadarse.",
+        examples: [
+          ["We'll never agree on football, so let's agree to disagree.", "En fútbol nunca vamos a estar de acuerdo, así que dejémoslo."],
+          ["They agreed to disagree and went for dinner.", "Aceptaron que no pensaban igual y se fueron a cenar."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-final-whistle",
+    level: "b2",
+    genre: "Deporte",
+    title: "The final whistle",
+    titleEs: "El pitido final",
+    place: "En el vestuario, después de la final",
+    cast: [17, 9],
+    lines: [
+      [1, "Ajax, are you OK? You haven't said a word since the final whistle.", "Ajax, ¿estás bien? No has dicho ni una palabra desde el pitido final."],
+      [0, "I'm absolutely gutted. We were so close.", "Estoy hecho polvo. Estuvimos tan cerca."],
+      [1, "I know. But we were up against the best team in the league.", "Lo sé. Pero nos enfrentábamos al mejor equipo de la liga."],
+      [0, "If I'd scored that penalty, we would have won.", "Si hubiera metido ese penalti, habríamos ganado."],
+      [1, "Don't beat yourself up about it. Everyone misses sometimes.", "No te machaques por eso. Todo el mundo falla alguna vez."],
+      [0, "I suppose you're right. It's just hard to accept.", "Supongo que tienes razón. Es que cuesta aceptarlo."],
+      [1, "Come on, there's always next season. Let's go and celebrate getting to the final!", "Venga, siempre está la temporada que viene. ¡Vamos a celebrar que llegamos a la final!"],
+    ],
+    expressions: [
+      {
+        text: "gutted",
+        meaning: "hecho polvo, muy decepcionado",
+        use: "Para una decepción muy grande. Es informal.",
+        examples: [
+          ["I was gutted when the concert was cancelled.", "Me quedé hecho polvo cuando cancelaron el concierto."],
+          ["She's gutted about losing.", "Está muy decepcionada por haber perdido."],
+        ],
+      },
+      {
+        text: "up against",
+        meaning: "enfrentarse a, tener delante",
+        use: "Para un rival o una dificultad grande.",
+        examples: [
+          ["We're up against a very strong team.", "Nos enfrentamos a un equipo muy fuerte."],
+          ["You're up against a lot of candidates.", "Compites con muchos candidatos."],
+        ],
+      },
+      {
+        text: "Don't beat yourself up",
+        meaning: "No te machaques",
+        use: "Para que alguien no se culpe demasiado.",
+        examples: [
+          ["Don't beat yourself up, it was an accident.", "No te machaques, fue un accidente."],
+          ["Don't beat yourself up about one bad mark.", "No te machaques por una mala nota."],
+        ],
+      },
+    ],
+  },
 ];

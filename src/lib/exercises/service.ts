@@ -14,6 +14,7 @@ import { B1_2_EXERCISES } from "@/lib/levels/b1_2";
 import { B1_3_EXERCISES } from "@/lib/levels/b1_3";
 import { B2_EXERCISES } from "@/lib/levels/b2";
 import { B2_2_EXERCISES } from "@/lib/levels/b2_2";
+import { B2_3_EXERCISES } from "@/lib/levels/b2_3";
 import { JOKES } from "@/lib/games/jokes";
 import { GAME_SIZE, gameTopic, type Game } from "@/lib/games/arcade";
 import type { Listening } from "@/lib/listening/content";
@@ -298,6 +299,7 @@ const LEVEL_EXERCISES: Record<string, ExerciseItem[]> = {
   ...B1_3_EXERCISES,
   ...B2_EXERCISES,
   ...B2_2_EXERCISES,
+  ...B2_3_EXERCISES,
 };
 
 /** Los retos de un nivel (D-041). */
