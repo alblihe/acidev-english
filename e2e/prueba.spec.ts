@@ -250,7 +250,7 @@ test("en el nivel más alto no hay adónde subir: propone seguir practicando", a
   test.slow();
   await useDeviceVoice(page);
   const student = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
-  await setLevel(student.id, "c1_c2", "alumno");
+  await setLevel(student.id, "c1", "alumno");
   await conquer(student.id, "b2");
   await login(page, student.username, student.password);
   await closePrizes(page);

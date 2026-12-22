@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { scoreTest, testQuestions } from "../src/lib/level-test";
 import { expect, test, type Page } from "@playwright/test";
 
 import {
@@ -105,7 +106,7 @@ test("el test completo se para al fallar un nivel y sugiere el anterior", async 
   await expect(page).toHaveURL(/\/empezar$/);
 
   await page.getByRole("button", { name: "No lo sé: hacer un test corto" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Pregunta 1 de 10" })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 1, name: "Pregunta 1 de 12" })).toBeFocused();
   await expect(page.getByRole("button", { name: "Siguiente" })).toBeDisabled();
   // A1, A2 y B1 bien; las dos de B2 mal: se para ahí.
   for (const option of ["is", "Cocina", "went", "any", "will stay", "since", "already starts", "take"]) {
@@ -117,7 +118,7 @@ test("el test completo se para al fallar un nivel y sugiere el anterior", async 
   await finishSteps(page);
   await expect(page).toHaveURL(/\/\?aviso=perfil$/);
 
-  expect(await levelTests(teen.id)).toEqual([{ kind: "completo", correct: 6, answered: 8, total: 10, suggested_level: "b1" }]);
+  expect(await levelTests(teen.id)).toEqual([{ kind: "completo", correct: 6, answered: 8, total: 12, suggested_level: "b1" }]);
   expect(await getProfileByUsername(teen.username)).toMatchObject({ english_level: "b1", english_level_source: "test" });
 });
 
@@ -255,4 +256,15 @@ test("la ficha enseña el texto aceptado de cada permiso y el actual si ha cambi
 
   await ai.click();
   await expect(permissions).not.toContainText("Texto aceptado (2026-12-v4)");
+});
+
+test("el test completo distingue C1 de C2", () => {
+  const right = testQuestions("completo").map(({ answer }) => answer);
+  expect(right).toHaveLength(12);
+  expect(scoreTest("completo", right)?.suggested).toBe("c2");
+  // Falla las dos de C2: C1.
+  const c1 = right.map((answer, i) => (i >= 10 ? (answer + 1) % 3 : answer));
+  expect(scoreTest("completo", c1)?.suggested).toBe("c1");
+  // Falla las dos de C1: para ahí, con B2.
+  expect(scoreTest("completo", right.slice(0, 10).map((answer, i) => (i >= 8 ? (answer + 1) % 3 : answer)))?.suggested).toBe("b2");
 });

@@ -19,7 +19,8 @@ const ENGLISH_LEVEL: Record<string, string> = {
   a1_a2: "a beginner (CEFR A1-A2)",
   b1: "intermediate (CEFR B1)",
   b2: "upper intermediate (CEFR B2)",
-  c1_c2: "advanced (CEFR C1-C2): you can use natural, idiomatic English",
+  c1: "advanced (CEFR C1): use natural, idiomatic English, with phrasal verbs, collocations and a range of registers",
+  c2: "proficient (CEFR C2): talk as with a well-read native speaker, including irony, wordplay and subtle shades of meaning",
 };
 
 const GOAL: Record<string, string> = {

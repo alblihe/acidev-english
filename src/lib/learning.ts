@@ -5,7 +5,7 @@ import type { AgeBand } from "@/lib/accounts";
  * Los valores coinciden con las restricciones de la tabla profiles.
  */
 
-export type EnglishLevel = "inicial" | "a1_a2" | "b1" | "b2" | "c1_c2";
+export type EnglishLevel = "inicial" | "a1_a2" | "b1" | "b2" | "c1" | "c2";
 export type LearningGoal = "conversacion" | "viajes" | "estudios" | "series" | "pronunciacion" | "vocabulario";
 export type SpanishHelp = "casi_nada" | "cuando_lo_necesite" | "bastante";
 
@@ -14,7 +14,8 @@ export const LEVELS: { value: EnglishLevel; label: string; detail: string }[] = 
   { value: "a1_a2", label: "Principiante", detail: "A1–A2" },
   { value: "b1", label: "Intermedio", detail: "B1" },
   { value: "b2", label: "Intermedio alto", detail: "B2" },
-  { value: "c1_c2", label: "Avanzado", detail: "C1–C2" },
+  { value: "c1", label: "Avanzado", detail: "C1" },
+  { value: "c2", label: "Dominio", detail: "C2" },
 ];
 
 /** Los de 6 a 9 años solo eligen entre los dos primeros. */

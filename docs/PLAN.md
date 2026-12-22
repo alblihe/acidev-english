@@ -1,6 +1,6 @@
 # Plan de crecimiento de contenidos y aprendizaje
 
-**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: los cuatro mapas tienen 60 paradas (D-059 y D-061). Fase C hecha: misiones de conversación (D-062) y pronunciación (D-063 y D-064). Fase D hecha: historias (D-065) y Radio Acidev (D-066).
+**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: los cuatro mapas tienen 60 paradas (D-059 y D-061). Fase C hecha: misiones de conversación (D-062) y pronunciación (D-063 y D-064). Fase D hecha: historias (D-065) y Radio Acidev (D-066). Fase E en curso: C1 y C2 separados en el perfil (D-067).
 
 ## 1. Dónde estamos
 
@@ -81,7 +81,7 @@ Es lo que más ayuda a consolidar, y aprovecha el contenido que ya existe.
 
 ### Fase E · Niveles C1 y C2
 
-- **Separar los niveles:**
+- **Separar los niveles (en el perfil, hecho, D-067):**
   - C1–C2 deja de compartir mapa con B2;
   - en Ajustes y en la prueba de nivel se puede elegir C1 o C2.
 - **Contenido C1:**

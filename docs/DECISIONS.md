@@ -942,3 +942,17 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Funcionan como cualquier audio de Listening** (D-045): cuatro preguntas, modo práctica o examen, voz natural y el mismo guardado. El tipo empieza por «Radio:» y el título por «Radio Acidev:», así se reconocen en la lista.
 - **Fuera del mapa:** los mapas tienen 60 paradas (D-061) y no se alargan. La radio, como las historias (D-065), se abre desde su sección.
 - **Comprobaciones:** `e2e/listening.spec.ts` comprueba que hay dos por nivel y abre y corrige todos los audios; `e2e/mapa.spec.ts` deja la radio fuera del mapa.
+
+## D-067 · C1 y C2, dos niveles distintos
+
+**Fecha:** 2026-12-22 · **Estado:** aceptada. Fase E de `docs/PLAN.md`, primer paso.
+
+**Contexto:** el perfil tenía un solo nivel «Avanzado (C1–C2)», con el mismo contenido que B2. Para preparar contenido propio de C1 y de C2, primero hay que poder distinguirlos.
+
+**Decisión:**
+- **Dos niveles en el perfil:** «Avanzado (C1)» y «Dominio (C2)», en Ajustes, en la ficha del tutor y al empezar.
+- **Migración `20270103090000_niveles_c1_c2.sql`:** quien tenía «C1–C2» pasa a C1, la opción prudente; puede cambiarlo en Ajustes o con el test. Lo mismo con los resultados antiguos del test.
+- **Test de nivel:** dos preguntas más, de C2 (12 en total). Con 9 o 10 aciertos sugiere C1; con 11 o 12, C2. Sigue parando si alguien falla las dos de un nivel.
+- **Lemon se adapta:** en C1 usa inglés natural, con *phrasal verbs*, colocaciones y registros; en C2 habla como con un nativo culto, con ironía, juegos de palabras y matices. Los temas sugeridos para practicar cambian en C1 y C2 (inversión, *cleft sentences*, colocaciones, registro…).
+- **Hasta que tengan contenido propio,** C1 y C2 usan el mapa y las actividades de B2. La prueba del mapa de B2 no sube de C1 a C2: dice que es el nivel más alto que hay aquí.
+- **Comprobaciones:** `e2e/perfil.spec.ts` comprueba que el test distingue C1 de C2; las pruebas del perfil y de la prueba de nivel pasan con 12 preguntas.

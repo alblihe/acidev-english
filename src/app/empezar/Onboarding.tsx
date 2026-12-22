@@ -306,7 +306,7 @@ function LevelTest({
         <p className={styles.intro}>
           {kind === "corto"
             ? "Son 5 preguntas. Pulsa «Escuchar» y elige el dibujo."
-            : "Como mucho son 10 preguntas, cada vez un poco más difíciles. Si no sabes una, elige la que te parezca."}
+            : "Como mucho son 12 preguntas, cada vez un poco más difíciles. Si no sabes una, elige la que te parezca."}
         </p>
       )}
       <fieldset className={styles.fieldset}>

@@ -26,7 +26,7 @@ export type TestQuestion = {
   /** Índice de la opción correcta. */
   answer: number;
   /** Nivel al que pertenece (solo el test completo). */
-  band?: "A1" | "A2" | "B1" | "B2" | "C1";
+  band?: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 };
 
 /** 6 a 9 años: escuchar y elegir el dibujo. Casi sin leer. */
@@ -38,7 +38,7 @@ const SHORT: TestQuestion[] = [
   { prompt: "Escucha y elige el dibujo.", english: "Good night!", options: [{ text: "🌞" }, { text: "🍎" }, { text: "🌙" }], answer: 2 },
 ];
 
-/** Resto de edades: de A1 a C1, dos preguntas por nivel, de menos a más difícil. */
+/** Resto de edades: de A1 a C2, dos preguntas por nivel, de menos a más difícil. */
 const FULL: TestQuestion[] = [
   { band: "A1", prompt: "Elige la palabra que falta.", english: "She ___ a teacher.", options: [{ text: "is" }, { text: "are" }, { text: "am" }], answer: 0 },
   { band: "A1", prompt: "¿Qué significa «kitchen»?", options: [{ text: "Dormitorio" }, { text: "Cocina" }, { text: "Jardín" }], answer: 1 },
@@ -50,6 +50,8 @@ const FULL: TestQuestion[] = [
   { band: "B2", prompt: "Elige lo que falta.", english: "She suggested ___ a taxi to save time.", options: [{ text: "to take" }, { text: "taking" }, { text: "take" }], answer: 1 },
   { band: "C1", prompt: "Elige lo que falta.", english: "Hardly ___ the house when it started to rain.", options: [{ text: "I had left" }, { text: "I left" }, { text: "had I left" }], answer: 2 },
   { band: "C1", prompt: "¿Qué significa «to beat around the bush»?", options: [{ text: "Andarse con rodeos" }, { text: "Ganar por muy poco" }, { text: "Perderse en el campo" }], answer: 0 },
+  { band: "C2", prompt: "Elige lo que falta.", english: "The plan went ahead, ___ the objections of several members.", options: [{ text: "albeit" }, { text: "notwithstanding" }, { text: "whereas" }], answer: 1 },
+  { band: "C2", prompt: "¿Qué quiere decir «I could have done without that meeting»?", options: [{ text: "No pude ir a esa reunión" }, { text: "Esa reunión me sobraba" }, { text: "Esa reunión me vino muy bien" }], answer: 1 },
 ];
 
 export function testKindFor(ageBand: AgeBand | null): LevelTestKind {
@@ -100,8 +102,10 @@ export function scoreTest(kind: LevelTestKind, answers: number[]): TestResult | 
     suggested = "b1";
   } else if (correct <= 8) {
     suggested = "b2";
+  } else if (correct <= 10) {
+    suggested = "c1";
   } else {
-    suggested = "c1_c2";
+    suggested = "c2";
   }
   return { correct, answered: answers.length, total: questions.length, suggested };
 }

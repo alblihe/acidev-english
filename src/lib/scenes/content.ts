@@ -77,7 +77,8 @@ export function findScene(slug: string) {
 
 /** Las escenas que se enseñan primero, según el perfil. */
 export function sceneLevelFor(ageBand: AgeBand | null, level: string | null): SceneLevel {
-  if (level === "c1_c2") return "b2";
+  // C1 y C2 comparten el contenido de B2 hasta que tengan el suyo (D-067).
+  if (level === "c1" || level === "c2") return "b2";
   if (level && level in SCENE_LEVELS) return level as SceneLevel;
   return ageBand === "6_9" ? "inicial" : "a1_a2";
 }

@@ -146,7 +146,7 @@ export const PACK_GROUPS: PackGroup[] = [
 
 /** El que encaja con la persona: por su nivel de inglés y, si empieza o no lo ha dicho, también por su edad. */
 function startingGroup(ageBand: AgeBand | null, level: string | null) {
-  if (level === "b2" || level === "c1_c2") return 3;
+  if (level === "b2" || level === "c1" || level === "c2") return 3;
   if (level === "b1") return 2;
   if (level === "inicial" || ageBand === "10_13") return 0;
   return 1;

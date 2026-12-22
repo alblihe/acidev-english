@@ -37,7 +37,10 @@ export function topicIdeas(ageBand: AgeBand | null, level: string | null): strin
   if (level === "b1") {
     return ["Present perfect", "Past simple / past continuous", "First and second conditional", "Passive voice", "Modal verbs", "Phrasal verbs"];
   }
-  if (level === "b2" || level === "c1_c2") {
+  if (level === "c1" || level === "c2") {
+    return ["Inversion", "Cleft sentences", "Advanced collocations", "Formal and informal register", "Idioms", "Mixed conditionals"];
+  }
+  if (level === "b2") {
     return ["Third conditional", "Reported speech", "Relative clauses", "Gerund or infinitive", "Phrasal verbs", "Idioms"];
   }
   return ["Present simple", "Present continuous", "Past simple", "There is / there are", "Comparatives", "Irregular verbs"];
@@ -172,7 +175,8 @@ const LEVEL: Record<string, string> = {
   a1_a2: "a beginner (CEFR A1-A2)",
   b1: "intermediate (CEFR B1)",
   b2: "upper intermediate (CEFR B2)",
-  c1_c2: "advanced (CEFR C1-C2)",
+  c1: "advanced (CEFR C1)",
+  c2: "proficient (CEFR C2)",
 };
 
 export type ExerciseSource =
@@ -427,7 +431,7 @@ export function demoItems(ageBand: AgeBand | null, level: string | null, random 
   const bank: Bank =
     ageBand === "6_9" || ageBand === "10_13" || level === "inicial" || level === "a1_a2"
       ? "basico"
-      : level === "b2" || level === "c1_c2"
+      : level === "b2" || level === "c1" || level === "c2"
         ? "alto"
         : "medio";
   return DEMO[bank].map((item) => shuffle(item, random));
