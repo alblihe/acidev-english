@@ -11,6 +11,7 @@ import { AI_EXERCISE_VERSIONS, permissionsFor } from "@/lib/consent";
 import { countStudentMessages, getOwnedConversation, loadHistory } from "@/lib/conversations/service";
 import { B1_EXERCISES } from "@/lib/levels/b1";
 import { B1_2_EXERCISES } from "@/lib/levels/b1_2";
+import { B1_3_EXERCISES } from "@/lib/levels/b1_3";
 import { B2_EXERCISES } from "@/lib/levels/b2";
 import { B2_2_EXERCISES } from "@/lib/levels/b2_2";
 import { JOKES } from "@/lib/games/jokes";
@@ -294,6 +295,7 @@ const LEVEL_EXERCISES: Record<string, ExerciseItem[]> = {
   ...SECUNDARIA_3_EXERCISES,
   ...B1_EXERCISES,
   ...B1_2_EXERCISES,
+  ...B1_3_EXERCISES,
   ...B2_EXERCISES,
   ...B2_2_EXERCISES,
 };

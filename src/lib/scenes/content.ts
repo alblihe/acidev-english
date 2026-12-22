@@ -1452,6 +1452,102 @@ export const SCENES: Scene[] = [
     ],
   },
 
+  // Para llegar a unas 60 paradas (D-061)
+  {
+    slug: "sold-out",
+    level: "b1",
+    genre: "Ocio",
+    title: "Sold out",
+    titleEs: "Entradas agotadas",
+    place: "En la taquilla de una sala de conciertos",
+    cast: [19, 3],
+    lines: [
+      [0, "Hi, two tickets for tonight's concert, please.", "Hola, dos entradas para el concierto de esta noche, por favor."],
+      [1, "I'm sorry, it's completely sold out.", "Lo siento, están totalmente agotadas."],
+      [0, "Oh no, what a shame! We've come all the way from Burgos.", "¡Oh, no, qué pena! Venimos desde Burgos."],
+      [1, "Hold on, let me check. Someone has just cancelled two seats.", "Espere, déjeme mirar. Alguien acaba de cancelar dos asientos."],
+      [0, "Really? Where are they?", "¿En serio? ¿Dónde están?"],
+      [1, "At the back, I'm afraid, and they're forty euros each.", "Al fondo, me temo, y cuestan cuarenta euros cada una."],
+      [0, "That's a lot, but it's worth it. We'll take them!", "Es mucho, pero merece la pena. ¡Nos las quedamos!"],
+    ],
+    expressions: [
+      {
+        text: "what a shame",
+        meaning: "qué pena",
+        use: "Para lamentar algo que no ha salido bien.",
+        examples: [
+          ["You can't come? What a shame!", "¿No puedes venir? ¡Qué pena!"],
+          ["What a shame it rained.", "Qué pena que lloviera."],
+        ],
+      },
+      {
+        text: "Hold on",
+        meaning: "Espere, un momento",
+        use: "Para pedir que esperen un poco mientras miras algo.",
+        examples: [
+          ["Hold on, I'll ask my mum.", "Espera, que le pregunto a mi madre."],
+          ["Hold on a second, please.", "Un segundo, por favor."],
+        ],
+      },
+      {
+        text: "it's worth it",
+        meaning: "merece la pena",
+        use: "Para decir que algo compensa aunque cueste dinero o esfuerzo.",
+        examples: [
+          ["The climb is hard, but it's worth it.", "La subida es dura, pero merece la pena."],
+          ["Is it worth it?", "¿Merece la pena?"],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-flat-meeting",
+    level: "b1",
+    genre: "Vida diaria",
+    title: "The flat meeting",
+    titleEs: "La reunión del piso",
+    place: "En el salón de un piso compartido",
+    cast: [30, 17],
+    lines: [
+      [0, "Ajax, we need to talk about the kitchen. It's a mess again.", "Ajax, tenemos que hablar de la cocina. Otra vez está hecha un desastre."],
+      [1, "I know, I know. I've been really busy with exams.", "Ya lo sé, ya lo sé. He estado muy liado con los exámenes."],
+      [0, "We're all busy. It's not fair if I always clean up.", "Todos estamos liados. No es justo que siempre limpie yo."],
+      [1, "You're right. What if we take turns?", "Tienes razón. ¿Y si nos turnamos?"],
+      [0, "Good idea. I'll do this week, and you do next week.", "Buena idea. Yo hago esta semana y tú la que viene."],
+      [1, "Fine. And I'll take out the rubbish every day, to make up for it.", "Vale. Y yo saco la basura todos los días, para compensar."],
+      [0, "Deal. Let's write it on a list and put it on the fridge.", "Hecho. Vamos a escribirlo en una lista y a ponerla en la nevera."],
+    ],
+    expressions: [
+      {
+        text: "It's not fair",
+        meaning: "No es justo",
+        use: "Para quejarte de algo injusto.",
+        examples: [
+          ["It's not fair! He's got more than me.", "¡No es justo! Él tiene más que yo."],
+          ["It's not fair to blame her.", "No es justo echarle la culpa a ella."],
+        ],
+      },
+      {
+        text: "take turns",
+        meaning: "turnarse",
+        use: "Para repartir una tarea por turnos.",
+        examples: [
+          ["Let's take turns to drive.", "Turnémonos para conducir."],
+          ["The kids take turns on the swing.", "Los niños se turnan en el columpio."],
+        ],
+      },
+      {
+        text: "make up for it",
+        meaning: "compensarlo",
+        use: "Para ofrecer algo a cambio de un error o de un favor.",
+        examples: [
+          ["I missed your party, but I'll make up for it.", "Me perdí tu fiesta, pero te lo compensaré."],
+          ["Let me make up for it with dinner.", "Déjame compensarte con una cena."],
+        ],
+      },
+    ],
+  },
+
   // ---------- B2 o más ----------
   {
     slug: "the-wrong-room",

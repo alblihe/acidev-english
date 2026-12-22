@@ -22,6 +22,7 @@ export const JOKE_ROUNDS: JokeRound[] = [
   { slug: "broma-misterios", title: "Cosas raras", detail: "Escaleras que traman algo", level: "b1" },
   { slug: "broma-salud", title: "En el médico", detail: "Unas cortinas, un plátano y una galleta", level: "b1" },
   { slug: "broma-tecnologia", title: "Tecnología", detail: "Un ordenador con frío y un móvil con gafas", level: "b1" },
+  { slug: "broma-hogar", title: "Cosas de casa", detail: "Un café, unas cejas y un tomate", level: "b1" },
   { slug: "broma-literal", title: "Al pie de la letra", detail: "Frases hechas que alguien se toma en serio", level: "b2" },
   { slug: "broma-dobles", title: "Doble sentido", detail: "Una panadera, una vaca y una pintora", level: "b2" },
   { slug: "broma-oficina", title: "En la oficina", detail: "Un calendario, una banquera y unas suelas", level: "b2" },

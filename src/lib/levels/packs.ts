@@ -101,6 +101,12 @@ export const PACK_GROUPS: PackGroup[] = [
       { slug: "b1-comparar-cuantificar", title: "Comparar y cuantificar", detail: "Not as… as, few, hardly any" },
       { slug: "b1-conectores", title: "Conectores", detail: "Although, despite, unless" },
       { slug: "b1-preguntas-cortas", title: "Question tags y preguntas", detail: "Isn't it?, So do I, Do you know…?" },
+      { slug: "b1-compras", title: "De compras", detail: "Bargain, refund, try on" },
+      { slug: "b1-ocio", title: "Ocio y cultura", detail: "Sold out, book in advance, keen on" },
+      { slug: "b1-vivienda", title: "Vivir en un piso", detail: "Rent, landlord, take turns" },
+      { slug: "b1-comer", title: "Comer fuera", detail: "Order, allergic to, it's on me" },
+      { slug: "b1-phrasal-verbs", title: "Phrasal verbs", detail: "Look for, set off, find out" },
+      { slug: "b1-emociones", title: "Emociones", detail: "Worried about, can't stand, embarrassed" },
     ],
   },
   {

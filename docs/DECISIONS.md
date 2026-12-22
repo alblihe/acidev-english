@@ -855,4 +855,9 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - 2 escenas con 4 retos cada una: el trabajo en grupo y el vecino nuevo;
   - 2 audios de Listening: una receta de tortitas y elegir película;
   - 1 ronda de bromas (en el insti).
+- **B1** pasa de 48 a 60 paradas (2026-12-22):
+  - 6 temas con 8 retos y su ficha: de compras, ocio y cultura, vivir en un piso, comer fuera, phrasal verbs y emociones;
+  - 2 escenas con 4 retos cada una: entradas agotadas y la reunión del piso;
+  - 2 audios de Listening: reservar mesa por teléfono y un mensaje sobre un piso nuevo;
+  - 1 ronda de bromas (cosas de casa) y 1 Writing (la reseña de un sitio para comer).
 - **Comprobaciones:** las mismas de D-059, y una prueba nueva: con una sola parada superada en la tercera zona, las tres primeras están abiertas.

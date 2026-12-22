@@ -454,6 +454,41 @@ export const WRITING_TASKS: WritingTask[] = [
     ],
   },
 
+  {
+    slug: "writing-review-restaurant",
+    level: "b1",
+    kind: "Reseña",
+    title: "A Place to Eat",
+    titleEs: "Un sitio para comer",
+    prompt: "Write a review of a restaurant, café or food stall you have been to for a website for young people.",
+    promptEs: "Escribe una reseña de un restaurante, una cafetería o un puesto de comida en el que hayas estado, para una web para jóvenes.",
+    include: [
+      ["Where is it and what kind of food does it serve?", "Dónde está y qué tipo de comida sirve"],
+      ["What did you eat and what was it like?", "Qué comiste y qué tal estaba"],
+      ["Would you recommend it? Why?", "Si lo recomiendas y por qué"],
+    ],
+    words: [80, 120],
+    outline: [
+      "Presenta el sitio: dónde está y qué sirve.",
+      "Cuenta qué comiste y qué te pareció, con algo bueno y algo malo.",
+      "Termina con tu recomendación.",
+    ],
+    expressions: [
+      ["It's located…", "Está en…"],
+      ["I ordered…", "Pedí…"],
+      ["It was delicious, although…", "Estaba buenísimo, aunque…"],
+      ["The best thing about it is…", "Lo mejor es…"],
+      ["I'd definitely recommend it to…", "Se lo recomendaría sin duda a…"],
+    ],
+    model:
+      "Burger Bus\n\nBurger Bus is an old red bus that has been turned into a small restaurant. It's located near the beach, and it serves burgers, chips and milkshakes.\n\nI went there with my friends last Saturday. I ordered a veggie burger with sweet potato chips. It was delicious, although we had to wait almost half an hour because it was very busy.\n\nThe best thing about it is the atmosphere: you eat upstairs on the bus with a view of the sea. It isn't the cheapest place in town, but it's worth it.\n\nI'd definitely recommend it to anyone who wants to try something different.",
+    modelNotes: [
+      "Una reseña lleva título y cuenta tu experiencia en pasado: I went, I ordered.",
+      "«Although» y «but» equilibran lo bueno y lo malo.",
+      "Acaba con una recomendación clara para el lector.",
+    ],
+  },
+
   // ---------- B2 o más ----------
   {
     slug: "writing-sunday-shops",

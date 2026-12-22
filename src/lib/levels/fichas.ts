@@ -2779,6 +2779,198 @@ export const FICHAS: Record<string, Ficha> = {
     ],
     tip: "Agree es un verbo: I agree, no «I am agree».",
   },
+  "b1-compras": {
+    intro: "Comprar en tiendas y por internet, cambiar cosas y pedir que te devuelvan el dinero.",
+    words: [
+      ["bargain", "ganga", "These boots were a bargain.", "Estas botas fueron una ganga."],
+      ["refund", "devolución del dinero", "I'd like a refund, please.", "Quiero que me devuelvan el dinero, por favor."],
+      ["receipt", "tique, recibo", "Don't throw away the receipt.", "No tires el tique."],
+      ["try on", "probarse", "Where can I try this on?", "¿Dónde me puedo probar esto?"],
+      ["exchange", "cambiar (en una tienda)", "You can exchange it within 30 days.", "Lo puedes cambiar en 30 días."],
+      ["in the sales", "en las rebajas", "I bought it in the sales.", "Lo compré en las rebajas."],
+      ["pay by card / in cash", "pagar con tarjeta / en efectivo", "I always pay in cash.", "Siempre pago en efectivo."],
+      ["delivery", "entrega, envío", "Delivery is free.", "El envío es gratis."],
+    ],
+    points: [
+      {
+        title: "Phrasal verbs de compras",
+        text: "Try on es probarse; take back, devolver a la tienda; pick up, recoger un pedido.",
+        examples: [
+          ["I took the jacket back because it was torn.", "Devolví la chaqueta porque estaba rota."],
+          ["You can pick it up at the post office.", "Lo puedes recoger en Correos."],
+        ],
+      },
+      {
+        title: "Quejarse con educación",
+        text: "Para reclamar: I'm afraid there's a problem with…, I'd like to…, Could you…?",
+        examples: [
+          ["I'm afraid this doesn't work.", "Me temo que esto no funciona."],
+          ["Could I speak to the manager?", "¿Podría hablar con el encargado?"],
+        ],
+      },
+    ],
+    tip: "Receipt se pronuncia sin p: /rɪˈsiːt/.",
+  },
+  "b1-ocio": {
+    intro: "Conciertos, cine, teatro y museos: reservar, opinar y proponer planes.",
+    words: [
+      ["book", "reservar", "Shall I book a table?", "¿Reservo mesa?"],
+      ["sold out", "agotado", "The match is sold out.", "No quedan entradas para el partido."],
+      ["exhibition", "exposición", "The exhibition closes on Sunday.", "La exposición cierra el domingo."],
+      ["in advance", "con antelación", "Buy your tickets in advance.", "Compra las entradas con antelación."],
+      ["keen on", "entusiasmado con, aficionado a", "I'm not very keen on jazz.", "No me entusiasma el jazz."],
+      ["fancy", "apetecer", "Do you fancy a walk?", "¿Te apetece dar un paseo?"],
+      ["based on", "basado en", "The series is based on a comic.", "La serie está basada en un cómic."],
+      ["audience", "público", "The audience loved it.", "Al público le encantó."],
+    ],
+    points: [
+      {
+        title: "Do you fancy…?",
+        text: "Fancy es apetecer: va con un nombre o con -ing. Es informal y muy británico.",
+        examples: [
+          ["Do you fancy going to the theatre?", "¿Te apetece ir al teatro?"],
+          ["I don't fancy pizza tonight.", "Esta noche no me apetece pizza."],
+        ],
+      },
+      {
+        title: "Comparar con lo que esperabas",
+        text: "Better than I expected, not as good as I thought: para dar una opinión matizada.",
+        examples: [
+          ["The show was better than I expected.", "El espectáculo fue mejor de lo que esperaba."],
+          ["It wasn't as funny as the trailer.", "No era tan divertida como el tráiler."],
+        ],
+      },
+    ],
+    tip: "Exposición es exhibition; exposition es otra cosa.",
+  },
+  "b1-vivienda": {
+    intro: "Alquilar, compartir piso y repartir las tareas.",
+    words: [
+      ["rent", "alquiler; alquilar", "We rent a flat near the station.", "Alquilamos un piso cerca de la estación."],
+      ["landlord / landlady", "casero, casera", "The landlady fixed the window.", "La casera arregló la ventana."],
+      ["flatmate", "compañero de piso", "My flatmate is from Italy.", "Mi compañero de piso es italiano."],
+      ["share", "compartir", "We share the kitchen.", "Compartimos la cocina."],
+      ["move in / move out", "entrar a vivir / dejar el piso", "They moved in last week.", "Se mudaron la semana pasada."],
+      ["bills", "facturas (luz, agua…)", "The bills are included.", "Los gastos están incluidos."],
+      ["take out the rubbish", "sacar la basura", "It's my turn to take out the rubbish.", "Me toca sacar la basura."],
+      ["close to", "cerca de", "It's close to the university.", "Está cerca de la universidad."],
+    ],
+    points: [
+      {
+        title: "So y such con that",
+        text: "So + adjetivo + that; such + (a) + adjetivo + nombre + that. Las dos dicen «tan… que».",
+        examples: [
+          ["The kitchen is so dirty that nobody cooks.", "La cocina está tan sucia que nadie cocina."],
+          ["It's such a noisy street that I can't sleep.", "Es una calle tan ruidosa que no puedo dormir."],
+        ],
+      },
+      {
+        title: "Turnos y tareas",
+        text: "It's my turn to + verbo: me toca. Whose turn is it? ¿A quién le toca?",
+        examples: [
+          ["It's your turn to clean the bathroom.", "Te toca limpiar el baño."],
+          ["Whose turn is it to cook?", "¿A quién le toca cocinar?"],
+        ],
+      },
+    ],
+    tip: "Close (cerca) suena con s; close (cerrar), con z.",
+  },
+  "b1-comer": {
+    intro: "Pedir en un restaurante, hablar de alergias y describir la comida.",
+    words: [
+      ["order", "pedir (en un restaurante)", "Can we order now?", "¿Podemos pedir ya?"],
+      ["allergic to", "alérgico a", "My dad is allergic to shellfish.", "Mi padre es alérgico al marisco."],
+      ["dish", "plato (comida)", "What's your favourite dish?", "¿Cuál es tu plato favorito?"],
+      ["spicy", "picante", "Is the sauce spicy?", "¿La salsa pica?"],
+      ["tasty", "sabroso, rico", "The bread was really tasty.", "El pan estaba muy rico."],
+      ["the bill", "la cuenta", "Could we have the bill?", "¿Nos trae la cuenta?"],
+      ["tip", "propina", "We left a tip for the waiter.", "Dejamos propina al camarero."],
+      ["It's on me", "invito yo", "Coffee's on me today.", "Hoy invito yo al café."],
+    ],
+    points: [
+      {
+        title: "Pedir con educación",
+        text: "I'd like…, Could I have…?, I'll have… son más educados que I want.",
+        examples: [
+          ["I'll have the chicken, please.", "Yo tomaré el pollo, por favor."],
+          ["Could I have some water?", "¿Me trae agua?"],
+        ],
+      },
+      {
+        title: "El mejor que he probado",
+        text: "Superlativo + I've ever + participio: lo mejor de tu experiencia.",
+        examples: [
+          ["It's the tastiest pizza I've ever eaten.", "Es la pizza más rica que he comido nunca."],
+          ["That was the longest dinner I've ever had.", "Fue la cena más larga de mi vida."],
+        ],
+      },
+    ],
+    tip: "Vegetable es una verdura; la persona que no come carne es vegetarian.",
+  },
+  "b1-phrasal-verbs": {
+    intro: "Los phrasal verbs más comunes del B1, con su significado y un ejemplo.",
+    words: [
+      ["look for", "buscar", "I'm looking for a present.", "Estoy buscando un regalo."],
+      ["look after", "cuidar", "She looks after her little sister.", "Cuida de su hermana pequeña."],
+      ["set off", "salir (de viaje)", "We set off at dawn.", "Salimos al amanecer."],
+      ["find out", "enterarse, averiguar", "Did you find out his name?", "¿Averiguaste cómo se llama?"],
+      ["turn up", "aparecer, presentarse", "She turned up an hour late.", "Apareció una hora tarde."],
+      ["give up", "dejar, rendirse", "Never give up!", "¡No te rindas nunca!"],
+      ["break down", "averiarse", "The bus broke down on the way.", "El autobús se averió por el camino."],
+      ["wake up", "despertarse", "I woke up in the middle of the night.", "Me desperté en mitad de la noche."],
+    ],
+    points: [
+      {
+        title: "Una partícula, otro significado",
+        text: "Con look, la partícula lo cambia todo: look at (mirar), look for (buscar), look after (cuidar), look up (buscar en un diccionario).",
+        examples: [
+          ["Look up the word online.", "Busca la palabra en internet."],
+          ["Look at that rainbow!", "¡Mira ese arcoíris!"],
+        ],
+      },
+      {
+        title: "Con o sin objeto",
+        text: "Algunos no llevan objeto (set off, wake up, break down); otros sí (look after someone, give up something).",
+        examples: [
+          ["Our car broke down.", "Se nos averió el coche."],
+          ["He gave up chocolate for a month.", "Dejó el chocolate un mes."],
+        ],
+      },
+    ],
+    tip: "Get up es levantarse de la cama; wake up, despertarse.",
+  },
+  "b1-emociones": {
+    intro: "Contar cómo te sientes y qué te gusta, te molesta o te preocupa.",
+    words: [
+      ["worried about", "preocupado por", "She's worried about her grandma.", "Está preocupada por su abuela."],
+      ["scared of", "con miedo de", "Are you scared of heights?", "¿Te dan miedo las alturas?"],
+      ["embarrassed", "avergonzado", "I was so embarrassed!", "¡Qué vergüenza pasé!"],
+      ["disappointed", "decepcionado", "We were disappointed with the hotel.", "El hotel nos decepcionó."],
+      ["proud of", "orgulloso de", "I'm proud of you.", "Estoy orgulloso de ti."],
+      ["can't stand", "no soportar", "I can't stand loud music.", "No soporto la música alta."],
+      ["look forward to", "tener ganas de", "We're looking forward to the trip.", "Tenemos ganas de que llegue el viaje."],
+      ["get on someone's nerves", "sacar de quicio", "His jokes get on my nerves.", "Sus bromas me sacan de quicio."],
+    ],
+    points: [
+      {
+        title: "Cada adjetivo con su preposición",
+        text: "Worried about, scared of, proud of, interested in, good at: se aprenden juntos.",
+        examples: [
+          ["He's interested in history.", "Le interesa la historia."],
+          ["I'm proud of my team.", "Estoy orgulloso de mi equipo."],
+        ],
+      },
+      {
+        title: "-ed o -ing",
+        text: "Con -ed, cómo te sientes (I'm bored); con -ing, lo que lo provoca (it's boring).",
+        examples: [
+          ["The news was shocking.", "La noticia fue impactante."],
+          ["We were shocked.", "Nos quedamos impactados."],
+        ],
+      },
+    ],
+    tip: "Embarrassed es avergonzado; embarazada se dice pregnant.",
+  },
 };
 
 export function findFicha(slug: string | null): Ficha | null {
