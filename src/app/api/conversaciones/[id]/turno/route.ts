@@ -62,6 +62,8 @@ export async function POST(request: Request, ctx: RouteContext<"/api/conversacio
 
   const conversation = await getOwnedConversation(id, profile.id);
   if (!conversation) return jsonError(404, "Esta conversación no existe.");
+  // Una misión terminada queda cerrada (D-062): para repetirla se empieza otra.
+  if (conversation.mission_done) return jsonError(409, "Esta misión ya está terminada. Puedes repetirla o elegir otra.");
 
   const provider = await getTutorProvider(profile);
   const limits = await checkLimits(profile, provider);

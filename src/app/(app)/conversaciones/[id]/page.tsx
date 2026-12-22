@@ -12,6 +12,7 @@ import { getConversationWithMessages, toChatMessages } from "@/lib/conversations
 import { canUseNaturalVoice } from "@/lib/voice/service";
 import { canUseMicrophone } from "@/lib/ai/transcription";
 import { exerciseMode } from "@/lib/exercises/service";
+import { getMission } from "@/lib/missions/content";
 import { defaultPracticeMinutes } from "@/lib/practice-clock";
 import { PracticeClock } from "../../_components/PracticeClock";
 import { Chat } from "../_components/Chat";
@@ -39,12 +40,13 @@ async function Conversation({ params }: Pick<PageProps<"/conversaciones/[id]">, 
   if (!data) notFound();
   const { conversation, messages } = data;
   const isDemo = (await getTutorProvider(profile)).isDemo;
+  const mission = conversation.mission ? getMission(conversation.mission) : null;
 
   return (
     <>
       <PracticeClock ownerId={profile.id} defaultMinutes={defaultPracticeMinutes(profile.age_band)} />
       <PageHeader
-        eyebrow="Conversación"
+        eyebrow={mission ? "Misión" : "Conversación"}
         title={conversation.topic}
         action={
           <Link href="/conversaciones" className="button button-secondary button-small">
@@ -63,6 +65,17 @@ async function Conversation({ params }: Pick<PageProps<"/conversaciones/[id]">, 
           microphone={await canUseMicrophone(profile)}
           notice={profile.role === "alumno" && <ReaderNotice tutorCanRead={conversation.tutor_can_read} />}
           ai={!isDemo}
+          mission={
+            mission
+              ? {
+                  slug: mission.slug,
+                  title: mission.title,
+                  summary: mission.summary,
+                  goals: mission.goals.map((goal) => goal.es),
+                  done: conversation.mission_done,
+                }
+              : undefined
+          }
         />
         <aside className={styles.side} aria-label="Sobre esta conversación">
           <PracticeButton conversationId={conversation.id} isDemo={(await exerciseMode(profile)) === "demo"} />

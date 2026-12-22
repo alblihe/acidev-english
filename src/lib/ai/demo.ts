@@ -1,3 +1,4 @@
+import { demoGoalsDone, getMission } from "@/lib/missions/content";
 import type { TutorChunk, TutorProvider, TutorRequest } from "./types";
 
 /**
@@ -14,8 +15,24 @@ const FOLLOW_UPS = [
   "Cool! Tip: in English, questions often start with \"Do you…?\". Can you ask me something?",
 ];
 
+/** Misión (D-062): abre la escena y luego propone el primer objetivo que falte. */
+function demoMissionText(request: TutorRequest): string | null {
+  const mission = request.mission && getMission(request.mission.slug);
+  if (!mission) return null;
+  if (request.kind === "inicio") return mission.opener;
+  if (request.kind !== "mensaje") return null;
+  const said = request.history.filter((turn) => turn.role === "alumno").map((turn) => turn.content).join(" ");
+  const done = demoGoalsDone(mission, said);
+  const next = mission.goals.find((_, i) => !done[i]);
+  return next
+    ? `Okay! Now try this: ${next.en.charAt(0).toLowerCase()}${next.en.slice(1)}.`
+    : "Great job! You did everything. Now you can finish the mission to see your result.";
+}
+
 function demoText(request: TutorRequest): string {
   const studentTurns = request.history.filter((turn) => turn.role === "alumno").length;
+  const missionText = demoMissionText(request);
+  if (missionText) return missionText;
 
   switch (request.kind) {
     case "inicio":

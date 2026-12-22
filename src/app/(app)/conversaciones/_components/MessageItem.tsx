@@ -8,7 +8,7 @@ import styles from "../conversaciones.module.css";
 export type ChatMessage = {
   id: number | string;
   role: "alumno" | "tutor";
-  kind: "mensaje" | "explicacion" | "repaso";
+  kind: "mensaje" | "explicacion" | "repaso" | "mision";
   content: string;
   demo: boolean;
 };
@@ -17,6 +17,7 @@ const KIND_LABEL: Record<ChatMessage["kind"], string> = {
   mensaje: "",
   explicacion: "Explicación en español",
   repaso: "Repaso",
+  mision: "Resultado de la misión",
 };
 
 /** Un mensaje, en el chat del alumno y en la vista del tutor. */

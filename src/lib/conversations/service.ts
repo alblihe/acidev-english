@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Profile } from "@/lib/auth/session";
 import { canShareLearnerProfile, type TutorProvider, type TutorRequestKind, type TutorTurn } from "@/lib/ai";
+import { getMission, tutorMission } from "@/lib/missions/content";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Database } from "@/lib/supabase/database.types";
 import { REVIEW_EVERY, REVIEW_POSTPONE } from "./constants";
@@ -29,12 +30,13 @@ export async function getOwnedConversation(conversationId: string, userId: strin
   return data;
 }
 
-export async function createConversation(profile: Profile, topic: string) {
+/** Con misión (D-062), el tema es su título. */
+export async function createConversation(profile: Profile, topic: string, mission: string | null = null) {
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("conversations")
     // La pantalla avisa al alumno de que su tutor puede leerla (D-019).
-    .insert({ user_id: profile.id, topic, tutor_can_read: profile.role === "alumno" })
+    .insert({ user_id: profile.id, topic, mission, tutor_can_read: profile.role === "alumno" })
     .select("*")
     .single();
   if (error) throw new Error(`No se ha podido crear la conversación: ${error.message}`);
@@ -147,6 +149,7 @@ export async function* runTutorTurn(options: {
 }): AsyncGenerator<TurnEvent> {
   const { provider, profile, conversation, kind, signal } = options;
   const history = await loadHistory(conversation.id);
+  const mission = conversation.mission ? getMission(conversation.mission) : null;
 
   let text = "";
   let usage = null;
@@ -159,6 +162,7 @@ export async function* runTutorTurn(options: {
       learner: (await canShareLearnerProfile(profile))
         ? { level: profile.english_level, goals: profile.learning_goals, spanishHelp: profile.spanish_help }
         : undefined,
+      mission: mission ? tutorMission(mission) : undefined,
     },
     signal,
   )) {

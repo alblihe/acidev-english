@@ -96,13 +96,27 @@ export const TASK_REQUEST: Record<TutorRequest["kind"], string | null> = {
   repaso: "Hazme un repaso de lo que hemos practicado, por favor.",
 };
 
+/** Misión (D-062): Lemon hace un papel y lleva al alumno hacia sus objetivos sin hacerlos por él. */
+function missionBlock(mission: TutorRequest["mission"]) {
+  if (!mission) return null;
+  return [
+    `This conversation is a role-play mission. You play ${mission.role}. Setting: ${mission.setting}.`,
+    `The learner's goals are: ${mission.goals.map((goal, i) => `${i + 1}. ${goal}`).join(" ")}`,
+    "Stay in your role and keep the scene going naturally. Do not complete the goals for the learner and do not list them unless they ask what to do. If they seem stuck, give a small hint inside the scene, for example by asking a question that invites the next goal. The safety rules above always come first.",
+  ].join("\n");
+}
+
+const MISSION_START =
+  "Start the mission: greet the learner in your role, set the scene in one sentence and ask a first easy question that invites the first goal. Write only in English.";
+
 export function tutorInstructions(request: TutorRequest) {
+  const task = request.mission && request.kind === "inicio" ? MISSION_START : TASK[request.kind];
   return [
     BASE,
     LEVEL[request.ageBand ?? "18_mas"],
     learnerProfile(request.learner),
-    `Conversation topic chosen by the learner: «${request.topic}».`,
-    `Task now: ${TASK[request.kind]}`,
+    missionBlock(request.mission) ?? `Conversation topic chosen by the learner: «${request.topic}».`,
+    `Task now: ${task}`,
   ]
     .filter(Boolean)
     .join("\n\n");

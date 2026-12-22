@@ -6,10 +6,11 @@ import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent,
 import { VoiceHint } from "@/components/ListenButtons";
 import { MAX_MESSAGE_LENGTH, REVIEW_EVERY, REVIEW_POSTPONE } from "@/lib/conversations/constants";
 import { startClockOnPractice } from "@/lib/practice-clock";
-import { reviewChoiceAction } from "../actions";
+import { finishMissionAction, reviewChoiceAction } from "../actions";
 import styles from "../conversaciones.module.css";
 import { MessageItem, type ChatMessage } from "./MessageItem";
 import { MicButton } from "./MicButton";
+import { MissionPanel, type ChatMission } from "./MissionPanel";
 
 type TurnKind = "mensaje" | "explicacion" | "repaso";
 
@@ -26,7 +27,10 @@ export function Chat({
   microphone,
   notice,
   ai,
+  mission,
 }: {
+  /** Misión (D-062): sus objetivos y, si ya se terminó, cuáles se cumplieron. */
+  mission?: ChatMission;
   /** Responde la IA (no el modo demostración): se dice desde el principio (D-055). */
   ai: boolean;
   conversationId: string;
@@ -45,6 +49,8 @@ export function Chat({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [missionDone, setMissionDone] = useState(mission?.done ?? null);
+  const finished = missionDone !== null;
 
   const inputId = useId();
   const hintId = `${inputId}-pista`;
@@ -55,7 +61,8 @@ export function Chat({
   const lastMessage = messages.at(-1);
   const studentCount = messages.filter((message) => message.role === "alumno").length;
   const awaitingReply = lastMessage?.role === "alumno";
-  const reviewDue = !pending && !awaitingReply && nextReviewAt !== null && studentCount >= nextReviewAt;
+  // En una misión no se ofrece el repaso: el resultado ya lo hace.
+  const reviewDue = !mission && !pending && !awaitingReply && nextReviewAt !== null && studentCount >= nextReviewAt;
 
   const isStreaming = streaming !== null;
 
@@ -167,6 +174,31 @@ export function Chat({
     }
   }
 
+  async function finishMission() {
+    startClockOnPractice();
+    setPending(true);
+    setError(null);
+    setAnnouncement("");
+    try {
+      const result = await finishMissionAction(conversationId);
+      if (result.error || !result.message || !result.goals) {
+        setError(result.error ?? "Lemon no ha podido revisar la misión. Inténtalo otra vez.");
+        return;
+      }
+      const saved = result.message;
+      setMessages((current) => [
+        ...current,
+        { id: saved.id, role: "tutor", kind: "mision", content: saved.content, demo: saved.provider === "demo" },
+      ]);
+      setMissionDone(result.goals);
+      setAnnouncement(`Misión terminada. ${saved.content}`);
+    } catch {
+      setError("Se ha cortado la conexión. Inténtalo otra vez.");
+    } finally {
+      setPending(false);
+    }
+  }
+
   async function chooseReview(choice: "later" | "never") {
     setError(null);
     const result = await reviewChoiceAction(conversationId, choice);
@@ -194,6 +226,15 @@ export function Chat({
         <VoiceHint naturalVoice={naturalVoice} />
       </div>
       {notice && <div className={styles.notice}>{notice}</div>}
+      {mission && (
+        <MissionPanel
+          mission={mission}
+          done={missionDone}
+          canFinish={!pending && !finished && studentCount > 0 && !awaitingReply}
+          pending={pending}
+          onFinish={() => void finishMission()}
+        />
+      )}
 
       <div className={styles.conversation}>
         <ol className={styles.messages} aria-label="Mensajes de la conversación">
@@ -262,32 +303,34 @@ export function Chat({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className={styles.composer}>
-        <div className="field">
-          <label htmlFor={inputId}>Tu mensaje (en inglés si puedes)</label>
-          <p id={hintId} className="field-hint">
-            {microphone && "También puedes pulsar «Hablar»: lo que digas aparecerá aquí para que lo revises. "}
-            Intro envía y Mayús+Intro añade una línea. {draft.length}/{MAX_MESSAGE_LENGTH} caracteres.
-          </p>
-          <textarea
-            ref={textareaRef}
-            id={inputId}
-            className={`input ${styles.textarea}`}
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={handleKeyDown}
-            maxLength={MAX_MESSAGE_LENGTH}
-            rows={2}
-            aria-describedby={hintId}
-          />
-        </div>
-        <div className={styles.actions}>
-          <button type="submit" className="button button-primary" disabled={pending}>
-            {pending ? "Lemon está escribiendo…" : "Enviar"}
-          </button>
-          {microphone && <MicButton disabled={pending} onText={addSpokenText} onError={setError} />}
-        </div>
-      </form>
+      {finished ? null : (
+        <form onSubmit={handleSubmit} className={styles.composer}>
+          <div className="field">
+            <label htmlFor={inputId}>Tu mensaje (en inglés si puedes)</label>
+            <p id={hintId} className="field-hint">
+              {microphone && "También puedes pulsar «Hablar»: lo que digas aparecerá aquí para que lo revises. "}
+              Intro envía y Mayús+Intro añade una línea. {draft.length}/{MAX_MESSAGE_LENGTH} caracteres.
+            </p>
+            <textarea
+              ref={textareaRef}
+              id={inputId}
+              className={`input ${styles.textarea}`}
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={handleKeyDown}
+              maxLength={MAX_MESSAGE_LENGTH}
+              rows={2}
+              aria-describedby={hintId}
+            />
+          </div>
+          <div className={styles.actions}>
+            <button type="submit" className="button button-primary" disabled={pending}>
+              {pending ? "Lemon está escribiendo…" : "Enviar"}
+            </button>
+            {microphone && <MicButton disabled={pending} onText={addSpokenText} onError={setError} />}
+          </div>
+        </form>
+      )}
     </section>
   );
 }

@@ -1,6 +1,6 @@
 # Plan de crecimiento de contenidos y aprendizaje
 
-**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: los cuatro mapas tienen 60 paradas (D-059 y D-061).
+**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: los cuatro mapas tienen 60 paradas (D-059 y D-061). Fase C empezada: misiones de conversación (D-062).
 
 ## 1. Dónde estamos
 
@@ -71,7 +71,7 @@ Es lo que más ayuda a consolidar, y aprovecha el contenido que ya existe.
 
 - **Pronunciación:** repetir una frase y recibir una nota por palabra, con la evaluación de pronunciación de Azure Speech. Es el mismo servicio que ya pone la voz natural.
   - **Ojo:** envía la voz del alumno a Microsoft. Hay que revisar si lo cubre el permiso 2 o hace falta una versión nueva, sobre todo para los menores de 14.
-- **Misiones de conversación:** Lemon propone un objetivo concreto, por ejemplo «pide un helado, pregunta el precio y paga». Al terminar marca qué objetivos se han cumplido y da un resumen de errores, como Loora y el rol de Duolingo.
+- **Misiones de conversación (hecho, D-062):** 20 misiones, 5 por nivel. Lemon propone un objetivo concreto, por ejemplo «pide un helado, pregunta el precio y paga». Al terminar marca qué objetivos se han cumplido y da un resumen de errores, como Loora y el rol de Duolingo.
 - **Lo que necesita:** IA y voz en el servidor, con los límites diarios que ya existen.
 
 ### Fase D · Leer y escuchar más: historias y audios

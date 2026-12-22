@@ -867,3 +867,19 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - 1 ronda de bromas (con agallas) y 1 Writing de opinión (móviles en el instituto).
 - **Resultado:** los cuatro mapas tienen 60 paradas, 6 por zona.
 - **Comprobaciones:** las mismas de D-059, y una prueba nueva: con una sola parada superada en la tercera zona, las tres primeras están abiertas.
+
+## D-062 · Misiones de conversación
+
+**Fecha:** 2026-12-22 · **Estado:** aceptada. Fase C de `docs/PLAN.md`.
+
+**Contexto:** en «Hablar con Lemon» el alumno elige un tema y charla, pero no tiene un objetivo claro ni sabe al final si lo ha hecho bien. El plan pedía misiones: Lemon propone una situación con objetivos concretos y, al terminar, dice cuáles se han cumplido y qué mejorar.
+
+**Decisión:**
+- **20 misiones fijas, 5 por nivel** (`src/lib/missions/content.ts`), escritas para la app. Cada una tiene una situación, el papel de Lemon y tres objetivos, en español para el alumno y en inglés para la IA. Por ejemplo, «Un helado, por favor» (Inicial), «En la cafetería» (A1–A2), «En el médico» (B1) y «Negociar el alquiler» (B2).
+- **Dónde:** en «Hablar con Lemon», debajo del tema libre. Se ofrecen las del nivel del alumno (el mismo que el mapa) y, plegadas, las de los demás.
+- **Durante la misión:** es una conversación normal, con el micrófono, la voz y «Explícamelo en español». Lemon hace su papel y, si el alumno se atasca, le da una pista dentro de la escena, sin hacer los objetivos por él. No se ofrece el repaso: el resultado ya lo hace.
+- **Al terminar:** el alumno pulsa «Terminar la misión» cuando quiera, con al menos un mensaje. Con la IA, el modelo lee la conversación y devuelve, con formato fijo, qué objetivos se han cumplido, hasta tres fallos con su corrección y un resumen en español. Solo se aceptan correcciones de frases que el alumno escribió de verdad. En el modo demostración se buscan palabras clave en sus mensajes y se dice que es un resultado de ejemplo.
+- **Qué se guarda:** qué misión es (`conversations.mission`), qué objetivos se cumplieron (`conversations.mission_done`) y el resultado como un mensaje más de Lemon (`messages.kind = 'mision'`). Una misión terminada queda cerrada: se puede repetir, en una conversación nueva, o elegir otra.
+- **Límites:** terminar cuenta como una respuesta de Lemon en el límite diario y en el presupuesto.
+- **Privacidad:** no se envía nada nuevo a OpenAI: la conversación ya iba con el permiso 3, y la misión son textos de la app. Sin ese permiso, los menores hacen las misiones en modo demostración.
+- **Comprobaciones:** `e2e/misiones.spec.ts` prueba las dos formas (demostración e IA falsa): las pistas, el resultado, que no se corrige lo que el alumno no escribió, que no se envía el nombre de usuario y que no se puede escribir en una misión terminada. axe no da fallos a 360 y 1280 px.

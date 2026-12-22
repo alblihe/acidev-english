@@ -78,6 +78,7 @@ Las cuentas que la aceptaron siguen funcionando, sin voz natural. El panel avisa
 | Dato | Dónde | Por qué |
 |---|---|---|
 | Tema de cada conversación | `conversations.topic` | Mostrar el historial y dar contexto al tutor |
+| Misión: cuál es y qué objetivos se cumplieron, sin texto propio | `conversations.mission`, `conversations.mission_done` | Misiones de conversación (D-062). El resultado de Lemon se guarda como un mensaje más. Se borra con la conversación |
 | Mensajes del alumno y respuestas de Lemon | `messages` | Ver y continuar la conversación |
 | Cifras de uso: fecha, proveedor, modelo, tokens y coste, sin contenido | `ai_usage` | Límites diarios, presupuesto y, más adelante, estadísticas |
 | Caracteres leídos con la voz natural: fecha, voz y cantidad, sin contenido | `voice_usage` | Límites de la voz |
@@ -108,6 +109,7 @@ Comprobado en la documentación y los contratos oficiales de OpenAI el 2026-12-1
 - **Qué recibe:** el tema, el tramo de edad, el nivel de inglés, los objetivos y la ayuda en español elegidos (D-032; en menores, solo con el permiso 3 de la v5 o posterior), las instrucciones de Lemon y los últimos 40 mensajes de la conversación. Nunca el nombre de usuario.
 - **Retos (D-035):** para preparar los retos de una conversación recibe el tema, el tramo de edad, el nivel de inglés y los últimos 40 mensajes. Para practicar un tema, el tema que escribe el alumno (150 caracteres como mucho), su tramo de edad, su nivel y, si ya había practicado ese tema, las frases de los retos de las 2 últimas rondas, para no repetirlas. En menores, solo con el permiso 3 de la v6; si no, los retos son de ejemplo y no se envía nada.
 - **Writing (D-046):** para corregir un texto recibe el texto, la tarea (que lleva su nivel), el tramo de edad, si ha dictado algo y, en un texto libre, el tema que haya puesto. Antes de enviarlo, la pantalla recuerda no escribir datos personales. En menores, solo con el permiso 3 de la v7.
+- **Misiones (D-062):** lo mismo que una conversación, más el papel de Lemon y los objetivos, que son textos fijos de la app. Para el resultado, recibe la misión y los últimos 40 mensajes. Nada más.
 - **Descifra un texto (D-052):** recibe el fragmento (800 caracteres como mucho), de qué tipo de texto es, el tramo de edad, el nivel y si lo ha dictado. Ni el fragmento ni la explicación se guardan en la app; solo las expresiones que el alumno lleve a su cajón. En menores, solo con el permiso 3 de la v7.
 - **Identificador de seguridad:** un resumen SHA-256 del identificador interno de la cuenta, que no permite saber quién es. OpenAI lo pide para detectar abusos sin bloquear la app entera.
 - **Papel de OpenAI:** encargado del tratamiento. Su acuerdo de tratamiento de datos se acepta al usar la API y forma parte del contrato. Para el Espacio Económico Europeo, la otra parte es OpenAI Ireland Ltd.

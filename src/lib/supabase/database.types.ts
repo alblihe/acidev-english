@@ -91,14 +91,14 @@ isOneToOne: true
                   ]
                 },"conversations": {
                   Row: {
-                    "created_at": string,"id": string,"last_message_at": string,"next_review_at": number | null,"topic": string,"tutor_can_read": boolean,"updated_at": string,"user_id": string
+                    "created_at": string,"id": string,"last_message_at": string,"mission": string | null,"mission_done": (boolean)[] | null,"next_review_at": number | null,"topic": string,"tutor_can_read": boolean,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: string,"last_message_at"?: string,"next_review_at"?: number | null,"topic": string,"tutor_can_read"?: boolean,"updated_at"?: string,"user_id": string
+                    "created_at"?: string,"id"?: string,"last_message_at"?: string,"mission"?: string | null,"mission_done"?: (boolean)[] | null,"next_review_at"?: number | null,"topic": string,"tutor_can_read"?: boolean,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"last_message_at"?: string,"next_review_at"?: number | null,"topic"?: string,"tutor_can_read"?: boolean,"updated_at"?: string,"user_id"?: string
+                    "created_at"?: string,"id"?: string,"last_message_at"?: string,"mission"?: string | null,"mission_done"?: (boolean)[] | null,"next_review_at"?: number | null,"topic"?: string,"tutor_can_read"?: boolean,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {

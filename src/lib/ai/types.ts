@@ -34,6 +34,16 @@ export type TutorRequest = {
   history: TutorTurn[];
   /** Perfil de aprendizaje (D-032). Sin datos personales: solo opciones fijas. */
   learner?: { level: string | null; goals: string[]; spanishHelp: string };
+  /** Misión de conversación (D-062): textos fijos de la app, sin nada del alumno. */
+  mission?: TutorMission;
+};
+
+export type TutorMission = {
+  /** Solo para el modo demostración; no se envía al proveedor. */
+  slug: string;
+  role: string;
+  setting: string;
+  goals: string[];
 };
 
 export type TutorUsage = {

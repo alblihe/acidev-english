@@ -82,6 +82,23 @@ function decoded(body) {
   };
 }
 
+/** Resultado de una misión: el segundo objetivo sin hacer, un fallo real del alumno y otro inventado, que la app debe descartar. */
+function missionResult(body) {
+  const learner = body.input.at(-1).content.match(/^Learner: (.*)$/m)?.[1] ?? "";
+  return {
+    goals: [
+      { evidence: learner, done: true },
+      { evidence: "", done: false },
+      { evidence: learner, done: true },
+    ],
+    mistakes: [
+      { wrote: learner.split(/\s+/).slice(0, 2).join(" "), better: "Better version", why: "Regla de prueba." },
+      { wrote: "palabras que no están", better: "invented", why: "Esto no debe verse." },
+    ],
+    summary: "Resumen de prueba de la misión.",
+  };
+}
+
 function structured(response, body) {
   const input = body.input.at(-1)?.content ?? "";
   if (input.includes("averia")) {
@@ -91,7 +108,7 @@ function structured(response, body) {
   response.setHeader("Content-Type", "application/json");
   const content = input.includes("negativa")
     ? [{ type: "refusal", refusal: "Sorry, I can't help with that." }]
-    : [{ type: "output_text", text: JSON.stringify(body.text.format.name === "writing_correction" ? correction(body) : body.text.format.name === "decoded_text" ? decoded(body) : exercises(body.text.format.schema.properties.items.minItems)) }];
+    : [{ type: "output_text", text: JSON.stringify(body.text.format.name === "mission_result" ? missionResult(body) : body.text.format.name === "writing_correction" ? correction(body) : body.text.format.name === "decoded_text" ? decoded(body) : exercises(body.text.format.schema.properties.items.minItems)) }];
   response.end(
     JSON.stringify({
       status: "completed",

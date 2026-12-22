@@ -5,15 +5,19 @@ import { z } from "zod";
 
 import { getTutorProvider } from "@/lib/ai";
 import { checkLimits } from "@/lib/ai/limits";
-import { requireUser } from "@/lib/auth/session";
+import { TutorDeclinedError } from "@/lib/ai/types";
+import { requireUser, type Profile } from "@/lib/auth/session";
 import { MAX_TOPIC_LENGTH } from "@/lib/conversations/constants";
 import {
   createConversation,
   deleteConversation,
   getOwnedConversation,
   runTutorTurn,
+  countStudentMessages,
   updateReviewSchedule,
 } from "@/lib/conversations/service";
+import { getMission } from "@/lib/missions/content";
+import { finishMission, missionOf } from "@/lib/missions/service";
 
 export type StartState = { error?: string; topic?: string };
 
@@ -30,11 +34,28 @@ export async function startConversationAction(_prev: StartState, formData: FormD
   const topic = topicSchema.safeParse(raw);
   if (!topic.success) return { error: topic.error.issues[0]?.message, topic: raw };
 
+  return openConversation(profile, topic.data, null, raw);
+}
+
+/** Misión (D-062): la misma conversación, con un papel y tres objetivos. */
+export async function startMissionAction(_prev: StartState, formData: FormData): Promise<StartState> {
+  const profile = await requireUser();
+  const mission = getMission(String(formData.get("mision") ?? ""));
+  if (!mission) return { error: "Esa misión no existe." };
+  return openConversation(profile, mission.title, mission.slug);
+}
+
+async function openConversation(
+  profile: Profile,
+  topic: string,
+  mission: string | null,
+  raw?: string,
+): Promise<StartState> {
   const provider = await getTutorProvider(profile);
   const limits = await checkLimits(profile, provider);
   if (!limits.ok) return { error: limits.reason, topic: raw };
 
-  const conversation = await createConversation(profile, topic.data);
+  const conversation = await createConversation(profile, topic, mission);
   try {
     // Solo hace falta que termine: la página mostrará el saludo guardado.
     for await (const event of runTutorTurn({ provider, profile, conversation, kind: "inicio" })) {
@@ -73,4 +94,36 @@ export async function deleteConversationAction(
   if (!conversation) return { error: "Esta conversación no existe." };
   await deleteConversation(conversation.id, profile.id);
   redirect("/historial?aviso=borrada");
+}
+
+export type FinishState = { error?: string; message?: { id: number; content: string; provider: string | null }; goals?: boolean[] };
+
+/** «Terminar la misión»: Lemon marca los objetivos y da un resumen. Solo una vez por misión. */
+export async function finishMissionAction(conversationId: string): Promise<FinishState> {
+  const profile = await requireUser();
+  const conversation = await getOwnedConversation(conversationId, profile.id);
+  if (!conversation) return { error: "Esta conversación no existe." };
+  const mission = missionOf(conversation);
+  if (!mission) return { error: "Esta conversación no es una misión." };
+  if (conversation.mission_done) return { error: "Esta misión ya está terminada." };
+  if ((await countStudentMessages(conversation.id)) === 0) {
+    return { error: "Escribe al menos un mensaje antes de terminar la misión." };
+  }
+
+  const provider = await getTutorProvider(profile);
+  const limits = await checkLimits(profile, provider);
+  if (!limits.ok) return { error: limits.reason };
+
+  try {
+    const { message, goals } = await finishMission({ provider, profile, conversation, mission });
+    return { message: { id: message.id, content: message.content, provider: message.provider }, goals };
+  } catch (error) {
+    console.error("No se ha podido terminar la misión", error);
+    return {
+      error:
+        error instanceof TutorDeclinedError
+          ? "Lemon no puede revisar esta conversación. Puedes empezar la misión otra vez."
+          : "Lemon no ha podido revisar la misión. Inténtalo otra vez.",
+    };
+  }
 }
