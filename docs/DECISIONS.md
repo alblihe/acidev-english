@@ -772,16 +772,22 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 
 **Fecha:** 2026-12-21 · **Estado:** aceptada. Fase B de `docs/PLAN.md`. Cambia D-049.
 
-**Contexto:** el mapa de Inicial tenía 22 paradas, unas pocas horas de práctica, y todas estaban abiertas desde el primer día. Sin un orden, el camino no guiaba, sobre todo a los peques.
+**Contexto:** el mapa de Inicial tenía 22 paradas, y el de A1–A2, 28, unas pocas horas de práctica, y todas estaban abiertas desde el primer día. Sin un orden, el camino no guiaba, sobre todo a los peques.
 
 **Decisión:**
-- **Una sola ruta por nivel, más larga.** Inicial pasa de 5 a 10 zonas y de 22 a 45 paradas, con el castillo siempre al final. Las zonas nuevas son Puerto Ancla, Granja Muu, Ciudad Farol, Lago Espejo y Torre del Búho, cada una con su dibujo y su medalla.
+- **Una sola ruta por nivel, más larga.** Inicial pasa de 5 a 10 zonas y de 22 a 45 paradas, y A1–A2, de 5 a 10 zonas y de 28 a 50 paradas, con el castillo siempre al final. Las zonas nuevas son Puerto Ancla, Granja Muu, Ciudad Farol, Lago Espejo y Torre del Búho, cada una con su dibujo y su medalla.
 - **Contenido nuevo de Inicial:**
   - 10 temas de Primaria con 8 retos y su ficha: en clase, comida, animales, ropa, tiempo, cuerpo, compras, transporte, emociones y fiestas;
   - 5 escenas con 4 retos cada una;
   - 4 audios de Listening;
   - 2 rondas de bromas;
   - 2 tareas de Writing.
+- **Contenido nuevo de A1–A2** (2026-12-22), igual de repartido:
+  - 10 temas de Secundaria con 8 retos y su ficha: experiencias (present perfect), viajes, tareas de casa, tiendas, profesiones, deportes, restaurante, ciudad, sentimientos y preguntas;
+  - 5 escenas con 4 retos cada una: en el aeropuerto, en la cocina, en una tienda de deporte, en un restaurante y en una final de fútbol;
+  - 4 audios de Listening: un mensaje de voz, dos diálogos y un anuncio;
+  - 2 rondas de bromas (en casa y deporte);
+  - 2 tareas de Writing (una postal y el trabajo de tus sueños).
 - **Las zonas se abren en orden:**
   - la primera está abierta;
   - cada zona se abre al superar casi todas las paradas de la anterior, con la regla del 70 %: 3 de 4, 4 de 5, 4 de 6. Así una sola parada, como un Writing que un menor sin permiso de IA no puede hacer, no cierra el camino;

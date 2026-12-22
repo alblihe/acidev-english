@@ -591,6 +591,244 @@ export const SCENES: Scene[] = [
     ],
   },
 
+  // Zonas nuevas del mapa A1–A2 (D-059)
+  {
+    slug: "the-missing-passport",
+    level: "a1_a2",
+    genre: "Comedia",
+    title: "The missing passport",
+    titleEs: "El pasaporte perdido",
+    place: "En el aeropuerto",
+    cast: [12, 11],
+    lines: [
+      [1, "Good morning. Can I see your passport, please?", "Buenos días. ¿Me enseña el pasaporte, por favor?"],
+      [0, "Sure, it's in my bag… Wait. Where is it?", "Claro, está en mi bolsa… Espere. ¿Dónde está?"],
+      [1, "Take your time. The flight is delayed anyway.", "Tómese su tiempo. De todas formas, el vuelo lleva retraso."],
+      [0, "I've looked everywhere! I think I've lost it.", "¡He buscado por todas partes! Creo que lo he perdido."],
+      [1, "Er… what's that in your hand?", "Eh… ¿qué es eso que tiene en la mano?"],
+      [0, "Oh! My passport! How embarrassing.", "¡Oh! ¡Mi pasaporte! Qué vergüenza."],
+      [1, "Don't worry. It happens all the time.", "No se preocupe. Pasa todo el rato."],
+    ],
+    expressions: [
+      {
+        text: "Take your time",
+        meaning: "Tómate tu tiempo / Sin prisa",
+        use: "Para decirle a alguien que no hace falta que se dé prisa.",
+        examples: [
+          ["Take your time, the bus isn't here yet.", "Sin prisa, el autobús aún no ha llegado."],
+          ["You can take your time with the test.", "Puedes hacer el examen con calma."],
+        ],
+      },
+      {
+        text: "anyway",
+        meaning: "de todas formas",
+        use: "Para añadir algo que hace que lo anterior importe menos.",
+        examples: [
+          ["It's raining, but I'm going out anyway.", "Está lloviendo, pero salgo de todas formas."],
+          ["I didn't like the film. Anyway, the popcorn was good.", "No me gustó la peli. De todas formas, las palomitas estaban buenas."],
+        ],
+      },
+      {
+        text: "I've looked everywhere",
+        meaning: "He buscado por todas partes",
+        use: "Cuando no encuentras algo después de buscarlo mucho.",
+        examples: [
+          ["I've looked everywhere for my keys.", "He buscado las llaves por todas partes."],
+          ["Have you looked everywhere? Try the car.", "¿Has buscado por todas partes? Mira en el coche."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "my-turn-to-cook",
+    level: "a1_a2",
+    genre: "Vida diaria",
+    title: "My turn to cook",
+    titleEs: "Me toca cocinar",
+    place: "En la cocina de casa",
+    cast: [16, 9],
+    lines: [
+      [1, "Kenji, it's your turn to make dinner tonight.", "Kenji, esta noche te toca hacer la cena."],
+      [0, "No problem. I'm going to make pasta.", "Sin problema. Voy a hacer pasta."],
+      [1, "Great. Have you done the washing-up yet?", "Genial. ¿Has fregado ya los platos?"],
+      [0, "Not yet. I'll do it after dinner, I promise.", "Todavía no. Lo hago después de cenar, te lo prometo."],
+      [1, "Hmm… what's that smell?", "Mmm… ¿qué es ese olor?"],
+      [0, "Oh no! I forgot the water. The pasta is burnt!", "¡Oh, no! Se me olvidó el agua. ¡La pasta se ha quemado!"],
+      [1, "Never mind. Let's order a pizza.", "No pasa nada. Pidamos una pizza."],
+    ],
+    expressions: [
+      {
+        text: "it's your turn",
+        meaning: "te toca",
+        use: "Para decir a quién le toca hacer algo, en un juego o en casa.",
+        examples: [
+          ["Throw the dice. It's your turn.", "Tira el dado. Te toca."],
+          ["Whose turn is it to walk the dog?", "¿A quién le toca sacar al perro?"],
+        ],
+      },
+      {
+        text: "Not yet",
+        meaning: "Todavía no",
+        use: "Para contestar que algo aún no ha pasado o no lo has hecho.",
+        examples: [
+          ["Is dinner ready? Not yet.", "¿Está la cena? Todavía no."],
+          ["Have you read it? Not yet, sorry.", "¿Lo has leído? Todavía no, lo siento."],
+        ],
+      },
+      {
+        text: "I promise",
+        meaning: "Te lo prometo",
+        use: "Para asegurar que vas a hacer algo.",
+        examples: [
+          ["I'll be home at nine, I promise.", "Estaré en casa a las nueve, te lo prometo."],
+          ["I promise I won't tell anyone.", "Te prometo que no se lo diré a nadie."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "too-small",
+    level: "a1_a2",
+    genre: "Comedia",
+    title: "Too small!",
+    titleEs: "¡Demasiado pequeñas!",
+    place: "En una tienda de deporte",
+    cast: [24, 17],
+    lines: [
+      [1, "Hi! Are you looking for anything special?", "¡Hola! ¿Buscas algo en concreto?"],
+      [0, "Yes. Can I try on these trainers?", "Sí. ¿Me puedo probar estas zapatillas?"],
+      [1, "Of course. What size are you?", "Claro. ¿Qué número usas?"],
+      [0, "Thirty-eight. Ouch… they're too small.", "Treinta y ocho. Ay… me quedan pequeñas."],
+      [1, "Here's a thirty-nine. How do they feel?", "Aquí tienes un treinta y nueve. ¿Qué tal te quedan?"],
+      [0, "Perfect! But they're a bit expensive.", "¡Perfectas! Pero son un poco caras."],
+      [1, "Good news: they're twenty percent off today.", "Buenas noticias: hoy tienen un veinte por ciento de descuento."],
+      [0, "Then I'll take them!", "¡Entonces me las llevo!"],
+    ],
+    expressions: [
+      {
+        text: "try on",
+        meaning: "probarse (ropa o calzado)",
+        use: "Para ponerte algo en una tienda y ver cómo te queda.",
+        examples: [
+          ["You can try on the jeans over there.", "Puedes probarte los vaqueros allí."],
+          ["I tried on five hats!", "¡Me probé cinco sombreros!"],
+        ],
+      },
+      {
+        text: "a bit",
+        meaning: "un poco",
+        use: "Delante de un adjetivo, para suavizarlo.",
+        examples: [
+          ["I'm a bit tired today.", "Hoy estoy un poco cansado."],
+          ["The soup is a bit cold.", "La sopa está un poco fría."],
+        ],
+      },
+      {
+        text: "I'll take them",
+        meaning: "Me los llevo",
+        use: "En una tienda, para decir que vas a comprar algo. Con una sola cosa: I'll take it.",
+        examples: [
+          ["I like this bag. I'll take it.", "Me gusta este bolso. Me lo llevo."],
+          ["Two lemons? Yes, I'll take them.", "¿Dos limones? Sí, me los llevo."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "a-table-for-two",
+    level: "a1_a2",
+    genre: "Comedia",
+    title: "A table for two",
+    titleEs: "Una mesa para dos",
+    place: "En un restaurante",
+    cast: [21, 10],
+    lines: [
+      [1, "Good evening. A table for two?", "Buenas noches. ¿Una mesa para dos?"],
+      [0, "Yes, please. My friend is coming later.", "Sí, por favor. Mi amiga viene más tarde."],
+      [1, "Here's the menu. Today's special is fish soup.", "Aquí tiene la carta. El plato del día es sopa de pescado."],
+      [0, "Does it have prawns? I can't eat them.", "¿Lleva gambas? No puedo comerlas."],
+      [1, "Yes, it does. How about the chicken with rice?", "Sí, lleva. ¿Qué tal el pollo con arroz?"],
+      [0, "Perfect. I'll have that.", "Perfecto. Tomaré eso."],
+      [1, "And for your friend?", "¿Y para su amiga?"],
+      [0, "She's just sent a message… She isn't coming!", "Acaba de mandar un mensaje… ¡No viene!"],
+    ],
+    expressions: [
+      {
+        text: "Today's special",
+        meaning: "El plato del día",
+        use: "En un restaurante, el plato que preparan solo ese día.",
+        examples: [
+          ["What's today's special?", "¿Cuál es el plato del día?"],
+          ["Today's special is lasagne.", "El plato del día es lasaña."],
+        ],
+      },
+      {
+        text: "How about",
+        meaning: "¿Qué tal…? / ¿Y si…?",
+        use: "Para proponer algo.",
+        examples: [
+          ["How about a walk after lunch?", "¿Qué tal un paseo después de comer?"],
+          ["How about going to the cinema?", "¿Y si vamos al cine?"],
+        ],
+      },
+      {
+        text: "I'll have that",
+        meaning: "Tomaré eso",
+        use: "Para pedir en un restaurante lo que te acaban de recomendar.",
+        examples: [
+          ["The pasta is very good. Then I'll have that.", "La pasta está muy buena. Entonces tomaré eso."],
+          ["I'll have the same, please.", "Yo tomaré lo mismo, por favor."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-big-match",
+    level: "a1_a2",
+    genre: "Deporte",
+    title: "The big match",
+    titleEs: "El gran partido",
+    place: "En el campo de fútbol",
+    cast: [14, 26],
+    lines: [
+      [0, "I'm so nervous. It's the final today!", "Estoy muy nerviosa. ¡Hoy es la final!"],
+      [1, "Relax. You've trained really hard all year.", "Tranquila. Has entrenado muchísimo todo el año."],
+      [0, "I know, but the other team has never lost a match.", "Ya, pero el otro equipo no ha perdido nunca un partido."],
+      [1, "There's a first time for everything!", "¡Siempre hay una primera vez!"],
+      [0, "Two to one! We won! I can't believe it!", "¡Dos a uno! ¡Hemos ganado! ¡No me lo puedo creer!"],
+      [1, "And you scored the second goal. Well done!", "Y tú marcaste el segundo gol. ¡Muy bien!"],
+    ],
+    expressions: [
+      {
+        text: "Relax",
+        meaning: "Tranquilo / Tranquila",
+        use: "Para calmar a alguien que está nervioso.",
+        examples: [
+          ["Relax, it's only a game.", "Tranquilo, solo es un juego."],
+          ["Sit down and relax.", "Siéntate y descansa."],
+        ],
+      },
+      {
+        text: "There's a first time for everything",
+        meaning: "Siempre hay una primera vez",
+        use: "Cuando algo que nunca ha pasado puede pasar ahora.",
+        examples: [
+          ["I've never cooked, but there's a first time for everything.", "Nunca he cocinado, pero siempre hay una primera vez."],
+          ["You've never won? There's a first time for everything!", "¿No has ganado nunca? ¡Siempre hay una primera vez!"],
+        ],
+      },
+      {
+        text: "I can't believe it!",
+        meaning: "¡No me lo puedo creer!",
+        use: "Para una sorpresa muy grande, buena o mala.",
+        examples: [
+          ["We've got tickets for the concert? I can't believe it!", "¿Tenemos entradas para el concierto? ¡No me lo puedo creer!"],
+          ["It's snowing in May! I can't believe it.", "¡Está nevando en mayo! No me lo puedo creer."],
+        ],
+      },
+    ],
+  },
+
   // ---------- B1 ----------
   {
     slug: "the-last-train",

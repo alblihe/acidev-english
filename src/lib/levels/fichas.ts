@@ -923,6 +923,326 @@ export const FICHAS: Record<string, Ficha> = {
     ],
     tip: "Los ordinales acaban casi todos en -th, menos first, second y third.",
   },
+  "sec-experiencias": {
+    intro: "Contar lo que has hecho alguna vez, lo que acabas de hacer y desde cuándo.",
+    words: [
+      ["ever", "alguna vez", "Have you ever seen a whale?", "¿Has visto alguna vez una ballena?"],
+      ["never", "nunca", "I've never tried snails.", "Nunca he probado los caracoles."],
+      ["already", "ya", "They've already had lunch.", "Ya han comido."],
+      ["yet", "todavía, ya (en preguntas)", "Has the parcel arrived yet?", "¿Ha llegado ya el paquete?"],
+      ["just", "acabar de", "Mum has just called.", "Mamá acaba de llamar."],
+      ["for", "desde hace (cantidad de tiempo)", "We've had this dog for two years.", "Tenemos este perro desde hace dos años."],
+      ["since", "desde (un momento)", "I've known Leo since primary school.", "Conozco a Leo desde Primaria."],
+      ["been / gone", "estado (y vuelto) / ido (y sigue allí)", "Sara has gone to Paris; she's back on Friday.", "Sara se ha ido a París; vuelve el viernes."],
+    ],
+    points: [
+      {
+        title: "Present perfect: have + participio",
+        text: "Para experiencias sin decir cuándo, y para cosas que acaban de pasar. Con un momento concreto del pasado (yesterday, last year) se usa el pasado simple.",
+        examples: [
+          ["I've visited Rome twice.", "He visitado Roma dos veces."],
+          ["I visited Rome in 2023.", "Visité Roma en 2023."],
+        ],
+      },
+      {
+        title: "For y since",
+        text: "For va con una cantidad de tiempo (for a week) y since, con el momento en que empezó (since June).",
+        examples: [
+          ["She's played the piano for six years.", "Toca el piano desde hace seis años."],
+          ["We've been friends since 2020.", "Somos amigos desde 2020."],
+        ],
+      },
+    ],
+    tip: "A «Have you ever…?» se contesta corto: Yes, I have o No, I haven't.",
+  },
+  "sec-viajes": {
+    intro: "Aeropuertos, estaciones y hoteles: lo que hace falta para viajar.",
+    words: [
+      ["check in", "facturar, registrarse", "We checked in two hours early.", "Facturamos dos horas antes."],
+      ["boarding pass", "tarjeta de embarque", "Show your boarding pass at the gate.", "Enseña la tarjeta de embarque en la puerta."],
+      ["miss", "perder (un transporte)", "I missed the last train.", "Perdí el último tren."],
+      ["luggage", "equipaje (incontable)", "Is this all your luggage?", "¿Es todo tu equipaje?"],
+      ["book", "reservar", "Dad booked a table for four.", "Papá reservó una mesa para cuatro."],
+      ["delayed / cancelled", "con retraso / cancelado", "Our bus was cancelled because of the snow.", "Cancelaron nuestro autobús por la nieve."],
+      ["platform", "andén", "The train to Valencia is on platform 6.", "El tren a Valencia está en el andén 6."],
+      ["return ticket", "billete de ida y vuelta", "A return ticket to Seville, please.", "Un billete de ida y vuelta a Sevilla, por favor."],
+    ],
+    points: [
+      {
+        title: "Miss o lose",
+        text: "Miss es perder un transporte o una oportunidad; lose, perder un objeto o un partido.",
+        examples: [
+          ["Run or you'll miss the ferry!", "¡Corre o perderás el ferri!"],
+          ["I lost my sunglasses at the beach.", "Perdí las gafas de sol en la playa."],
+        ],
+      },
+      {
+        title: "Palabras que no se cuentan",
+        text: "Luggage, baggage e information no llevan -s ni van con a. Para contar se usa otra palabra: two bags, a piece of information.",
+        examples: [
+          ["We've got a lot of luggage.", "Llevamos mucho equipaje."],
+          ["I need some information about trains.", "Necesito información sobre los trenes."],
+        ],
+      },
+    ],
+    tip: "Book también es un verbo: book a room, book tickets.",
+  },
+  "sec-tareas": {
+    intro: "Las tareas de casa, quién hace qué y a quién le toca.",
+    words: [
+      ["make the bed", "hacer la cama", "I make the bed before breakfast.", "Hago la cama antes de desayunar."],
+      ["do the washing-up", "fregar los platos", "Who's doing the washing-up tonight?", "¿Quién friega los platos esta noche?"],
+      ["tidy", "ordenar", "Your desk is very tidy!", "¡Tu mesa está muy ordenada!"],
+      ["take out the rubbish", "sacar la basura", "Can you take out the rubbish after dinner?", "¿Puedes sacar la basura después de cenar?"],
+      ["hoover", "pasar la aspiradora", "I hoover the living room on Fridays.", "Paso la aspiradora por el salón los viernes."],
+      ["set / clear the table", "poner / quitar la mesa", "Please set the table for five.", "Pon la mesa para cinco, por favor."],
+      ["feed", "dar de comer", "My sister feeds the fish.", "Mi hermana da de comer a los peces."],
+      ["It's your turn", "te toca", "It's your turn to walk the dog.", "Te toca sacar al perro."],
+    ],
+    points: [
+      {
+        title: "Make o do",
+        text: "No hay una regla fija: hay que aprenderlas juntas. Make the bed, make dinner, make a mess; do homework, do the ironing, do the shopping.",
+        examples: [
+          ["I'll make dinner tonight.", "Esta noche hago yo la cena."],
+          ["We do the shopping on Saturdays.", "Hacemos la compra los sábados."],
+        ],
+      },
+      {
+        title: "Make y let + persona + verbo",
+        text: "Make someone do es obligar; let someone do, dejar. El verbo va sin to.",
+        examples: [
+          ["Our teacher makes us read every day.", "Nuestra profe nos hace leer todos los días."],
+          ["My parents let me choose the film.", "Mis padres me dejan elegir la película."],
+        ],
+      },
+    ],
+    tip: "A mess es un desorden: What a mess! (¡Qué desastre!).",
+  },
+  "sec-compras": {
+    intro: "Comprar ropa y otras cosas: tallas, precios, pagar y devolver.",
+    words: [
+      ["size", "talla", "Do you have a smaller size?", "¿Tiene una talla más pequeña?"],
+      ["try on", "probarse", "Can I try on this jumper?", "¿Me puedo probar este jersey?"],
+      ["fit", "quedar bien (de talla)", "These boots fit perfectly.", "Estas botas me quedan perfectas."],
+      ["changing room", "probador", "The changing rooms are at the back.", "Los probadores están al fondo."],
+      ["receipt", "tique, recibo", "Keep the receipt, just in case.", "Guarda el tique, por si acaso."],
+      ["refund", "devolución del dinero", "They gave me a refund.", "Me devolvieron el dinero."],
+      ["in cash / by card", "en efectivo / con tarjeta", "I always pay in cash.", "Siempre pago en efectivo."],
+      ["sold out", "agotado", "The blue ones are sold out.", "Las azules están agotadas."],
+    ],
+    points: [
+      {
+        title: "Too y enough",
+        text: "Too va delante del adjetivo y significa «demasiado». Enough va detrás del adjetivo y delante del nombre.",
+        examples: [
+          ["This shirt is too tight.", "Esta camisa me queda demasiado estrecha."],
+          ["Is the jacket warm enough?", "¿Abriga lo suficiente la chaqueta?"],
+        ],
+      },
+      {
+        title: "Frases de tienda",
+        text: "El dependiente pregunta Can I help you? y tú puedes decir que solo miras o pedir algo concreto.",
+        examples: [
+          ["Have you got this in green?", "¿Lo tienen en verde?"],
+          ["How much are these socks?", "¿Cuánto cuestan estos calcetines?"],
+        ],
+      },
+    ],
+    tip: "Fit es la talla; suit es que te sienta bien el estilo o el color: Red suits you.",
+  },
+  "sec-profesiones": {
+    intro: "Hablar de trabajos: qué hace cada uno y qué te gustaría ser.",
+    words: [
+      ["nurse", "enfermero, enfermera", "The nurse took my temperature.", "El enfermero me tomó la temperatura."],
+      ["firefighter", "bombero, bombera", "Firefighters work very long shifts.", "Los bomberos hacen turnos muy largos."],
+      ["vet", "veterinario, veterinaria", "We took the cat to the vet.", "Llevamos el gato al veterinario."],
+      ["engineer", "ingeniero, ingeniera", "My aunt is an engineer.", "Mi tía es ingeniera."],
+      ["job", "trabajo, empleo", "He's got a new job in Madrid.", "Tiene un trabajo nuevo en Madrid."],
+      ["earn", "ganar (dinero)", "She earns money babysitting.", "Gana dinero cuidando niños."],
+      ["skill", "habilidad", "Teamwork is an important skill.", "Trabajar en equipo es una habilidad importante."],
+      ["grow up", "hacerse mayor", "My brother wants to be a pilot when he grows up.", "Mi hermano quiere ser piloto de mayor."],
+    ],
+    points: [
+      {
+        title: "A o an delante de la profesión",
+        text: "En inglés, la profesión lleva a o an, aunque en español no lleve nada.",
+        examples: [
+          ["My dad is a cook.", "Mi padre es cocinero."],
+          ["She wants to be an artist.", "Quiere ser artista."],
+        ],
+      },
+      {
+        title: "Who, which y where",
+        text: "Para unir dos frases: who para personas, which para cosas y where para lugares.",
+        examples: [
+          ["A pilot is a person who flies planes.", "Un piloto es una persona que pilota aviones."],
+          ["A hospital is a place where doctors work.", "Un hospital es un lugar donde trabajan los médicos."],
+        ],
+      },
+    ],
+    tip: "Para preguntar por el trabajo: What do you do? Para lo que está haciendo ahora: What are you doing?",
+  },
+  "sec-deportes": {
+    intro: "Los deportes, los partidos y cómo hablar de lo que te gusta hacer.",
+    words: [
+      ["match", "partido", "The match starts at six.", "El partido empieza a las seis."],
+      ["win / lose", "ganar / perder", "We lost the final, but we played well.", "Perdimos la final, pero jugamos bien."],
+      ["draw", "empate", "The game ended in a draw.", "El partido terminó en empate."],
+      ["score", "marcar", "Who scored the first goal?", "¿Quién marcó el primer gol?"],
+      ["team", "equipo", "I'm in the school volleyball team.", "Estoy en el equipo de voleibol del colegio."],
+      ["coach", "entrenador, entrenadora", "Our coach is very patient.", "Nuestra entrenadora es muy paciente."],
+      ["referee", "árbitro, árbitra", "The referee blew the whistle.", "El árbitro pitó."],
+      ["train", "entrenar", "They train three times a week.", "Entrenan tres veces por semana."],
+    ],
+    points: [
+      {
+        title: "Play, go y do",
+        text: "Play con los deportes de pelota (play tennis), go con los que acaban en -ing (go skiing) y do con las artes marciales y otros (do judo, do gymnastics).",
+        examples: [
+          ["We go cycling on Sundays.", "Los domingos vamos en bici."],
+          ["My cousin does taekwondo.", "Mi primo hace taekwondo."],
+        ],
+      },
+      {
+        title: "Love, like y hate + -ing",
+        text: "Detrás de los verbos de gustos se suele poner el verbo en -ing.",
+        examples: [
+          ["I enjoy watching tennis.", "Me gusta ver el tenis."],
+          ["She hates losing.", "Odia perder."],
+        ],
+      },
+    ],
+    tip: "Mustn't es «está prohibido»; don't have to es «no hace falta».",
+  },
+  "sec-restaurante": {
+    intro: "Pedir en un restaurante, avisar de una alergia y pagar.",
+    words: [
+      ["menu", "carta", "Can we see the menu, please?", "¿Nos trae la carta, por favor?"],
+      ["starter / main course", "primer plato / segundo plato", "For the main course I'd like fish.", "De segundo quiero pescado."],
+      ["dessert", "postre", "The chocolate dessert is delicious.", "El postre de chocolate está buenísimo."],
+      ["order", "pedir (en un restaurante)", "We ordered two pizzas.", "Pedimos dos pizzas."],
+      ["the bill", "la cuenta", "Let's ask for the bill.", "Pidamos la cuenta."],
+      ["tip", "propina", "We left a small tip.", "Dejamos una pequeña propina."],
+      ["allergic to", "alérgico a", "My friend is allergic to eggs.", "Mi amigo es alérgico al huevo."],
+      ["still / sparkling", "sin gas / con gas", "A bottle of sparkling water, please.", "Una botella de agua con gas, por favor."],
+    ],
+    points: [
+      {
+        title: "Pedir con educación",
+        text: "Para pedir se usa I'd like… o I'll have…, y Could I have…? para preguntar. Please al final suena más amable.",
+        examples: [
+          ["I'd like the vegetable soup, please.", "Quiero la sopa de verduras, por favor."],
+          ["Could I have some more bread?", "¿Me pone un poco más de pan?"],
+        ],
+      },
+      {
+        title: "Much, many y a lot of",
+        text: "Much con lo que no se cuenta (much salt), many con lo que se cuenta (many tables) y a lot of con los dos.",
+        examples: [
+          ["There isn't much rice left.", "No queda mucho arroz."],
+          ["How many people are coming?", "¿Cuántas personas vienen?"],
+        ],
+      },
+    ],
+    tip: "Para ofrecer algo se usa some, aunque sea una pregunta: Would you like some juice?",
+  },
+  "sec-ciudad": {
+    intro: "Moverse por la ciudad: dónde están las cosas y cómo llegar.",
+    words: [
+      ["between", "entre (dos)", "The pharmacy is between the bakery and the bank.", "La farmacia está entre la panadería y el banco."],
+      ["opposite", "enfrente de", "There's a bus stop opposite my school.", "Hay una parada enfrente de mi colegio."],
+      ["next to", "al lado de", "The library is next to the town hall.", "La biblioteca está al lado del ayuntamiento."],
+      ["turn left / right", "girar a la izquierda / derecha", "Turn right at the traffic lights.", "Gira a la derecha en el semáforo."],
+      ["go straight on", "seguir recto", "Go straight on until you see the river.", "Sigue recto hasta que veas el río."],
+      ["corner", "esquina", "The café is on the corner.", "La cafetería está en la esquina."],
+      ["get on / get off", "subir / bajar (bus, tren)", "Get on the number 12.", "Súbete al 12."],
+      ["neighbourhood", "barrio", "My neighbourhood is quiet.", "Mi barrio es tranquilo."],
+    ],
+    points: [
+      {
+        title: "There is y there are",
+        text: "There is con una cosa y there are con varias. En negativa y en preguntas, any con los plurales.",
+        examples: [
+          ["There are two parks near my house.", "Hay dos parques cerca de mi casa."],
+          ["Is there a cinema in your town?", "¿Hay un cine en tu pueblo?"],
+        ],
+      },
+      {
+        title: "El superlativo",
+        text: "Para decir «el más…»: the + adjetivo con -est en los cortos y the most en los largos.",
+        examples: [
+          ["It's the oldest bridge in the city.", "Es el puente más antiguo de la ciudad."],
+          ["This is the most beautiful square.", "Esta es la plaza más bonita."],
+        ],
+      },
+    ],
+    tip: "Coche y taxi: get in y get out. Autobús, tren y avión: get on y get off.",
+  },
+  "sec-sentimientos": {
+    intro: "Decir cómo te sientes y por qué, sin confundir -ed y -ing.",
+    words: [
+      ["worried", "preocupado", "Dad looks worried today.", "Papá parece preocupado hoy."],
+      ["excited", "emocionado, con ganas", "We're excited about the concert.", "Tenemos muchas ganas del concierto."],
+      ["nervous", "nervioso", "I always get nervous before a match.", "Siempre me pongo nervioso antes de un partido."],
+      ["upset", "disgustado", "She was upset because she lost her bracelet.", "Estaba disgustada porque perdió su pulsera."],
+      ["proud", "orgulloso", "Grandma is proud of her garden.", "La abuela está orgullosa de su jardín."],
+      ["fed up", "harto", "I'm fed up with this cold.", "Estoy harto de este resfriado."],
+      ["embarrassed", "avergonzado", "He went red because he was embarrassed.", "Se puso rojo porque le dio vergüenza."],
+      ["scared of", "con miedo de", "My cat is scared of thunder.", "A mi gato le dan miedo los truenos."],
+    ],
+    points: [
+      {
+        title: "-ed o -ing",
+        text: "Con -ed se dice cómo te sientes; con -ing, cómo es lo que provoca ese sentimiento.",
+        examples: [
+          ["I was tired after the trip.", "Estaba cansado después del viaje."],
+          ["The trip was tiring.", "El viaje fue cansado."],
+        ],
+      },
+      {
+        title: "Preposiciones que van con cada adjetivo",
+        text: "Cada adjetivo lleva su preposición: afraid of, proud of, worried about, excited about, interested in.",
+        examples: [
+          ["Are you interested in history?", "¿Te interesa la historia?"],
+          ["She's worried about her grandad.", "Está preocupada por su abuelo."],
+        ],
+      },
+    ],
+    tip: "Embarrassed no es «embarazada»: eso es pregnant.",
+  },
+  "sec-preguntas": {
+    intro: "Hacer todo tipo de preguntas: cuánto, cada cuánto, de quién, cuál.",
+    words: [
+      ["How often…?", "¿Cada cuánto…?", "How often do you see your cousins?", "¿Cada cuánto ves a tus primos?"],
+      ["How long…?", "¿Cuánto tiempo…?", "How long does it take to get there?", "¿Cuánto se tarda en llegar?"],
+      ["How far…?", "¿A qué distancia…?", "How far is the beach?", "¿A qué distancia está la playa?"],
+      ["Whose…?", "¿De quién…?", "Whose jacket is on the chair?", "¿De quién es la chaqueta de la silla?"],
+      ["Which…?", "¿Cuál…?, ¿qué… (de unos pocos)?", "Which team won?", "¿Qué equipo ganó?"],
+      ["What… like?", "¿Cómo es…?", "What's your new school like?", "¿Cómo es tu colegio nuevo?"],
+      ["Why…?", "¿Por qué…?", "Why are you laughing?", "¿Por qué te ríes?"],
+      ["How many…?", "¿Cuántos…?", "How many languages do you speak?", "¿Cuántos idiomas hablas?"],
+    ],
+    points: [
+      {
+        title: "Preguntas con do, does y did",
+        text: "En presente y en pasado simple, la pregunta lleva do, does o did y el verbo tal cual.",
+        examples: [
+          ["What time does the film start?", "¿A qué hora empieza la película?"],
+          ["Did you enjoy the party?", "¿Te lo pasaste bien en la fiesta?"],
+        ],
+      },
+      {
+        title: "Cuando who o what es el sujeto",
+        text: "Si la pregunta es sobre quién o qué hace la acción, no se usa do ni did.",
+        examples: [
+          ["Who ate my sandwich?", "¿Quién se ha comido mi bocadillo?"],
+          ["What happened at school?", "¿Qué pasó en el colegio?"],
+        ],
+      },
+    ],
+    tip: "What's she like? pregunta cómo es; What does she like? pregunta qué le gusta.",
+  },
 };
 
 export function findFicha(slug: string | null): Ficha | null {

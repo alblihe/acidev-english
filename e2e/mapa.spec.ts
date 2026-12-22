@@ -5,7 +5,7 @@ import { JOKE_ROUNDS } from "../src/lib/games/rounds";
 import { activityOf, isPassed, PATHS, ZONES, zoneGoal } from "../src/lib/journey/content";
 import { PACK_GROUPS } from "../src/lib/levels/packs";
 import { LISTENINGS } from "../src/lib/listening/content";
-import { SPEAKERS, TREASURES, treasureOf } from "../src/lib/rewards/content";
+import { MEDALS_EN, SPEAKERS, TREASURES, treasureOf } from "../src/lib/rewards/content";
 import { SCENES, type SceneLevel } from "../src/lib/scenes/content";
 import { SONGS } from "../src/lib/songs/content";
 import { WRITING_TASKS } from "../src/lib/writing/content";
@@ -67,11 +67,11 @@ test("el primer día invita a empezar, y una ronda a medias es lo primero al vol
   await expect(page).toHaveURL(/\/$/);
   await expect(card(page).getByRole("heading", { level: 2 })).toHaveText("Tu primera parada: Presente");
   await expect(card(page)).toContainText("Empieza al cumplir tu objetivo");
-  await expect(card(page)).toContainText("0 de 27");
+  await expect(card(page)).toContainText(`0 de ${PATHS.a1_a2.flat().length}`);
 
   await page.getByRole("link", { name: "Ver el mapa" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Mapa · A1–A2" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Llevas 0 de 27 paradas" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: `Llevas 0 de ${PATHS.a1_a2.flat().length} paradas` })).toBeVisible();
   // Las zonas siguientes están cerradas, y en la primera se puede ir en cualquier orden.
   await expect(stop(page, /Salud/)).toContainText("cerrada");
   await expect(stop(page, /Salud/).getByRole("button")).toHaveCount(0);
@@ -132,7 +132,7 @@ test("el mapa marca lo superado, la racha se pausa y el castillo se conquista zo
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(card(page)).toContainText("2 semanas");
   await expect(card(page)).toContainText("En pausa: no la pierdes");
-  await expect(card(page)).toContainText("6 de 27");
+  await expect(card(page)).toContainText(`6 de ${PATHS.a1_a2.flat().length}`);
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await expectNoHorizontalScroll(page);
@@ -169,16 +169,20 @@ test("el mapa marca lo superado, la racha se pausa y el castillo se conquista zo
   await page.goto("/mapa");
   const prizes = page.getByRole("dialog");
   await expect(prizes).toContainText("The Silver Cup");
-  await expect(prizes).toContainText("1 of 3");
+  // La copa y una medalla por cada zona que se acaba de superar: se enseñan 3 y el resto (si no se ganó antes) queda en la vitrina.
+  const medals = ZONES.a1_a2.slice(2, -1).map(({ id }) => MEDALS_EN[id].name);
+  await expect(prizes).toContainText("1 of 4");
   await page.waitForTimeout(500);
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await capture(page, `103-copa-${width}`);
   }
+  for (const medal of medals.slice(0, 2)) {
+    await page.getByRole("button", { name: "Next prize" }).click();
+    await expect(prizes).toContainText(medal);
+  }
   await page.getByRole("button", { name: "Next prize" }).click();
-  await expect(prizes).toContainText("The Echo Beach medal");
-  await page.getByRole("button", { name: "Next prize" }).click();
-  await expect(prizes).toContainText("The Aha Mountain medal");
+  await expect(prizes).toContainText(/And \d+ more prizes!/);
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(prizes).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "¡Has conquistado el castillo!" })).toBeVisible();

@@ -20,6 +20,7 @@ import type { findPack } from "@/lib/levels/packs";
 import { PRIMARIA_EXERCISES } from "@/lib/levels/primaria";
 import { PRIMARIA_2_EXERCISES } from "@/lib/levels/primaria2";
 import { SECUNDARIA_EXERCISES } from "@/lib/levels/secundaria";
+import { SECUNDARIA_2_EXERCISES } from "@/lib/levels/secundaria2";
 import type { Scene } from "@/lib/scenes/content";
 import { SCENE_EXERCISES } from "@/lib/scenes/exercises";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -284,6 +285,7 @@ const LEVEL_EXERCISES: Record<string, ExerciseItem[]> = {
   ...PRIMARIA_EXERCISES,
   ...PRIMARIA_2_EXERCISES,
   ...SECUNDARIA_EXERCISES,
+  ...SECUNDARIA_2_EXERCISES,
   ...B1_EXERCISES,
   ...B2_EXERCISES,
 };

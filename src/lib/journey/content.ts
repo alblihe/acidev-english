@@ -34,7 +34,7 @@ const zones = (...ids: ZoneId[]): Zone[] => ids.map((id) => ({ id, name: ZONE_NA
 /** Las zonas de cada nivel, en orden. La última es siempre el castillo. */
 export const ZONES: Record<SceneLevel, Zone[]> = {
   inicial: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
-  a1_a2: zones("pueblo", "bosque", "playa", "montana", "castillo"),
+  a1_a2: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
   b1: zones("pueblo", "bosque", "playa", "montana", "castillo"),
   b2: zones("pueblo", "bosque", "playa", "montana", "castillo"),
 };
@@ -59,6 +59,12 @@ export const PATHS: Record<SceneLevel, string[][]> = {
     ["sec-futuro", "writing-invitation", "the-wrong-bag", "sec-naturaleza", "cancion-my-bonnie", "ordena-a1-a2"],
     ["sec-pasado", "checking-in", "listening-birthday-present", "sec-comparativos", "broma-cada-dia"],
     ["sec-obligacion", "on-the-way-to-the-museum", "listening-science-museum", "sec-salud", "cancion-jingle-bells"],
+    // Desde D-059
+    ["sec-viajes", "the-missing-passport", "sec-experiencias", "listening-stuck-at-the-airport", "writing-postcard"],
+    ["sec-tareas", "my-turn-to-cook", "listening-who-does-what", "broma-casa", "sec-sentimientos"],
+    ["sec-ciudad", "listening-old-town", "sec-compras", "too-small", "sec-restaurante"],
+    ["sec-deportes", "the-big-match", "listening-sports-centre", "broma-deporte"],
+    ["sec-profesiones", "a-table-for-two", "sec-preguntas", "writing-dream-job"],
     ["sec-consejos", "at-the-hotel", "sec-tecnologia", "on-the-phone", "writing-great-day"],
   ],
   b1: [

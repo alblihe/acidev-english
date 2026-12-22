@@ -211,6 +211,74 @@ export const WRITING_TASKS: WritingTask[] = [
     ],
   },
 
+  {
+    slug: "writing-postcard",
+    level: "a1_a2",
+    kind: "Postal",
+    title: "A Postcard",
+    titleEs: "Una postal",
+    prompt: "You are on holiday. Write a postcard to a friend.",
+    promptEs: "Estás de vacaciones. Escribe una postal a un amigo o una amiga.",
+    include: [
+      ["Where are you and who are you with?", "Dónde estás y con quién"],
+      ["What have you done so far?", "Qué has hecho hasta ahora"],
+      ["What are you going to do next?", "Qué vas a hacer después"],
+    ],
+    words: [30, 60],
+    outline: [
+      "Saluda y di dónde estás.",
+      "Cuenta dos cosas que ya has hecho.",
+      "Di qué vas a hacer y despídete.",
+    ],
+    expressions: [
+      ["Greetings from…!", "¡Saludos desde…!"],
+      ["We've already visited…", "Ya hemos visitado…"],
+      ["Yesterday we…", "Ayer…"],
+      ["Tomorrow we're going to…", "Mañana vamos a…"],
+      ["See you soon!", "¡Hasta pronto!"],
+    ],
+    model:
+      "Dear Marta,\n\nGreetings from Lisbon! I'm here with my parents and my little brother. We've already visited the castle and we've eaten lots of delicious cakes. Yesterday we took an old yellow tram up the hill. Tomorrow we're going to go to the beach.\n\nSee you soon!\n\nLove,\nPablo",
+    modelNotes: [
+      "Para lo que ya has hecho sin decir cuándo: «we've already visited».",
+      "Con «yesterday» se usa el pasado simple: «we took».",
+      "Los planes van con «going to»: «we're going to go».",
+    ],
+  },
+  {
+    slug: "writing-dream-job",
+    level: "a1_a2",
+    kind: "Texto",
+    title: "My Dream Job",
+    titleEs: "El trabajo de mis sueños",
+    prompt: "What would you like to be in the future? Write about your dream job.",
+    promptEs: "¿Qué te gustaría ser en el futuro? Escribe sobre el trabajo de tus sueños.",
+    include: [
+      ["What job would you like to do?", "Qué trabajo te gustaría"],
+      ["What does a person in this job do?", "Qué hace alguien en ese trabajo"],
+      ["Why would you like it?", "Por qué te gustaría"],
+    ],
+    words: [30, 60],
+    outline: [
+      "Di qué te gustaría ser.",
+      "Explica qué hace una persona en ese trabajo.",
+      "Cuenta por qué te gustaría y qué se te da bien.",
+    ],
+    expressions: [
+      ["When I grow up, I'd like to be…", "De mayor me gustaría ser…"],
+      ["A … is a person who…", "Un o una … es una persona que…"],
+      ["I'm good at…", "Se me da bien…"],
+      ["I think it's the perfect job for me.", "Creo que es el trabajo perfecto para mí."],
+    ],
+    model:
+      "When I grow up, I'd like to be a vet. A vet is a doctor who looks after animals. Vets help sick dogs, cats and horses, and some of them work on farms. I love animals and I'm good at science, so I think it's the perfect job for me. One day I'd like to have my own clinic.",
+    modelNotes: [
+      "«I'd like to be» lleva «to» antes del verbo.",
+      "«Who» une dos ideas cuando se habla de personas.",
+      "La profesión lleva «a» o «an»: a vet, an engineer.",
+    ],
+  },
+
   // ---------- B1 ----------
   {
     slug: "writing-email-to-sam",

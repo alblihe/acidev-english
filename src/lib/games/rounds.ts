@@ -14,6 +14,8 @@ export const JOKE_ROUNDS: JokeRound[] = [
   { slug: "broma-tiempo", title: "Qué tiempo", detail: "Una nube, un muñeco de nieve y la lluvia", level: "inicial" },
   { slug: "broma-comida", title: "A comer", detail: "Una pizza, un postre y una nevera", level: "a1_a2" },
   { slug: "broma-cada-dia", title: "Cada día", detail: "Una clase, unas llaves y un mes agotador", level: "a1_a2" },
+  { slug: "broma-casa", title: "En casa", detail: "Un reloj que vuela y una habitación muy rara", level: "a1_a2" },
+  { slug: "broma-deporte", title: "Deporte", detail: "Un estadio fresquito y un bumerán que no vuelve", level: "a1_a2" },
   { slug: "broma-trabajo", title: "En el trabajo", detail: "Con un hombre bala que llega tarde", level: "b1" },
   { slug: "broma-misterios", title: "Cosas raras", detail: "Escaleras que traman algo", level: "b1" },
   { slug: "broma-literal", title: "Al pie de la letra", detail: "Frases hechas que alguien se toma en serio", level: "b2" },
