@@ -13,6 +13,8 @@
   height: 100vh;
   height: 100dvh;
   overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   padding: 1.75rem 1.25rem 1.25rem;
@@ -42,7 +44,7 @@
 
 .home {
   align-self: flex-start;
-  margin: 0 0 2rem 0.5rem;
+  margin: 0 0 1.25rem 0.5rem;
   color: inherit;
   text-decoration: none;
   border-radius: 6px;
@@ -100,13 +102,20 @@
   padding-top: 1.5rem;
 }
 
+/* Arriba del menú: quién ha entrado y cómo salir. */
+.account {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
 .profile {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  margin-top: 0.65rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-line);
+  padding: 0 0.5rem 0.4rem;
 }
 
 .profile p {
@@ -145,6 +154,7 @@
 
 .menuButton {
   display: inline-flex;
+  margin-left: auto;
   align-items: center;
   gap: 0.6rem;
   min-height: 44px;
@@ -215,10 +225,27 @@
   .sidebar[data-open] {
     position: fixed;
     z-index: 41;
-    inset: 0 auto 0 0;
+    inset: 0 0 0 auto;
     display: flex;
     width: 17rem;
-    box-shadow: 8px 0 24px rgb(0 0 0 / 45%);
+    border-right: 0;
+    border-left: 1px solid var(--color-line);
+    box-shadow: -8px 0 24px rgb(0 0 0 / 45%);
+  }
+
+  /* Abierto por encima, el logo ya está en la barra de arriba: el panel empieza por tu cuenta. */
+  .sidebar[data-open] .home {
+    display: none;
+  }
+
+  .sidebar[data-open] .profile {
+    min-height: 44px;
+    padding-right: 3rem;
+  }
+
+  /* El panel sale por la derecha: la flecha de cerrar apunta hacia allí. */
+  .sidebar[data-open] .hideButton svg {
+    transform: scaleX(-1);
   }
 
   .backdrop {
@@ -232,15 +259,13 @@
 
 /* ---------- Móvil y zoom alto: barra inferior ---------- */
 @media (max-width: 45rem) {
-  /* En el móvil hay barra inferior: arriba queda solo el logo. */
+  /* Arriba, el logo y el botón del menú (todas las secciones); abajo, los atajos. */
   .topbar {
     padding: 0.85rem 1rem 0;
   }
 
-  .menuButton,
-  .backdrop,
   .sidebar[data-open] {
-    display: none;
+    width: min(17rem, 85vw);
   }
 
   .onlyMobile {

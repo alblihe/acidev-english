@@ -345,7 +345,7 @@ Antes de crear una pantalla nueva, se mira su equivalente en el prototipo.
 
 ## D-029 · El menú lateral se puede esconder
 
-**Fecha:** 2026-12-10 · **Estado:** aceptada
+**Fecha:** 2026-12-10 · **Estado:** aceptada; D-060 cambia el lado y lleva el botón también al móvil
 
 En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototipo tenía el mismo problema.
 
@@ -808,6 +808,10 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - las escenas, los audios, las canciones, los juegos y las tareas de Writing llevan «Mapa» junto a la vuelta a su lista;
   - una ronda de retos lleva arriba «Mapa» y la vuelta a su sitio (los temas, la escena, la canción, la conversación o los juegos). La ronda queda a medias y se puede seguir después;
   - la conversación lleva «Todas las conversaciones».
-- **Logo:** cuando no se ve el menú lateral (tableta, móvil o menú escondido), arriba está el logo, que lleva a Inicio. En el móvil va solo, porque el menú es la barra inferior. No se queda fijo al bajar, para no tapar el reloj de práctica.
+- **Menú y logo:**
+  - El menú sigue siendo vertical, a la izquierda en escritorio. Arriba lleva tu cuenta (avatar, usuario y tramo) y «Cerrar sesión»; Ayuda y Ajustes, al final. Se probó una cabecera con el menú en horizontal y se descartó.
+  - Cuando no se ve el menú (tableta, móvil o menú escondido), arriba está el logo, que lleva a Inicio, a la izquierda, y el botón «Menú» a la derecha. El menú se abre por encima, por la derecha, junto al botón, sin repetir el logo; mientras está abierto, la página de detrás no se desplaza (un solo scroll).
+  - En el móvil también está ese botón, porque la barra inferior solo lleva cinco atajos y sin él no se llegaba al Mapa, las canciones o los juegos.
+  - La barra de arriba no se queda fija al bajar, para no tapar el reloj de práctica.
 - **Ancho:** las páginas de una actividad y la ronda de retos ocupan todo el ancho disponible. Solo los párrafos sueltos, los formularios y el Arcade mantienen un ancho cómodo.
 - **Lemon dice:** se quita la tarjeta lateral de los retos.

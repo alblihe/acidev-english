@@ -191,7 +191,7 @@ test("en tableta el menú está escondido, se abre por encima y deja sitio al te
   await expect(history).toHaveCount(0);
   await expect(show).toBeFocused();
   await show.click();
-  await page.mouse.click(700, 400);
+  await page.mouse.click(200, 400);
   await expect(history).toHaveCount(0);
   await show.click();
   await expect(hide).toBeFocused();
@@ -202,9 +202,9 @@ test("en tableta el menú está escondido, se abre por encima y deja sitio al te
   await expect(page).toHaveURL(/\/historial$/);
   await expect(history).toHaveCount(0);
 
-  // En móvil no hay botón: sigue la barra inferior.
+  // En móvil también está el botón (la barra inferior solo lleva atajos).
   await page.setViewportSize({ width: 390, height: 800 });
-  await expect(show).toHaveCount(0);
+  await expect(show).toBeVisible();
   await expect(history).toHaveCount(1);
 });
 
@@ -224,7 +224,12 @@ test("en escritorio el menú se esconde y se recuerda", async ({ page }) => {
   await expect(show).toBeVisible();
   await expect(hide).toHaveCount(0);
   await expect(title).toBeVisible();
-  expect((await show.boundingBox())!.x).toBeCloseTo((await title.boundingBox())!.x, 0);
+  // El logo a la izquierda, alineado con el título, y el botón del menú a la derecha.
+  const logo = page.getByRole("link", { name: "Acidev English, ir al inicio" }).filter({ visible: true });
+  const titleBox = (await title.boundingBox())!;
+  const showBox = (await show.boundingBox())!;
+  expect((await logo.boundingBox())!.x).toBeCloseTo(titleBox.x, 0);
+  expect(showBox.x + showBox.width).toBeGreaterThan(titleBox.x + 600);
   await page.screenshot({ path: "test-results/capturas/menu-escritorio-oculto.png" });
   await show.click();
   await expect(hide).toBeFocused();

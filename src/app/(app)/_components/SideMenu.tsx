@@ -29,17 +29,30 @@ function setHiddenOnDesktop(hidden: boolean) {
 }
 
 /**
- * Menú lateral (D-029). En escritorio se ve y se puede esconder; en tableta
- * está escondido y se abre por encima. En móvil no existe: hay barra inferior.
- * Sin menú a la vista, la barra de arriba lleva el logo (`brand`).
+ * Menú lateral (D-029 y D-060). En escritorio se ve y se puede esconder; en
+ * tableta y móvil está escondido y se abre por encima, por la derecha.
+ * Sin menú a la vista, la barra de arriba lleva el logo (`brand`) a la
+ * izquierda y el botón «Menú» a la derecha.
  */
 export function SideMenu({ brand, children }: { brand: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const showRef = useRef<HTMLButtonElement>(null);
   const hideRef = useRef<HTMLButtonElement>(null);
 
+  // Abierto por encima, la página de detrás no se mueve: así solo hay un scroll, el del menú.
   useEffect(() => {
-    if (open) hideRef.current?.focus();
+    if (!open) return;
+    hideRef.current?.focus();
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    // Si la ventana pasa a escritorio, el menú ya está a la vista: se cierra el panel.
+    const desktop = window.matchMedia(DESKTOP);
+    const close = () => desktop.matches && setOpen(false);
+    desktop.addEventListener("change", close);
+    return () => {
+      root.style.overflow = "";
+      desktop.removeEventListener("change", close);
+    };
   }, [open]);
 
   function show() {
@@ -73,6 +86,7 @@ export function SideMenu({ brand, children }: { brand: ReactNode; children: Reac
   return (
     <>
       <div className={styles.topbar}>
+        {brand}
         <button
           ref={showRef}
           type="button"
@@ -84,7 +98,6 @@ export function SideMenu({ brand, children }: { brand: ReactNode; children: Reac
           <Icon name="menu" />
           <span>Menú</span>
         </button>
-        {brand}
       </div>
       {open && <div className={styles.backdrop} onClick={hide} />}
       <header

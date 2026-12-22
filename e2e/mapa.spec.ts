@@ -86,6 +86,13 @@ test("el primer día invita a empezar, y una ronda a medias es lo primero al vol
   await expect(exits.getByRole("link", { name: "Todos los temas" })).toBeVisible();
   await page.setViewportSize({ width: 360, height: 800 });
   await expect(page.getByRole("link", { name: "Acidev English, ir al inicio" }).filter({ visible: true })).toHaveCount(1);
+  // El menú también se abre en el móvil: la barra inferior no lleva todas las secciones.
+  const menuButton = page.getByRole("button", { name: "Menú" }).filter({ visible: true });
+  await menuButton.click();
+  await expect(page.locator("#menu-lateral").getByRole("link", { name: "Canciones" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+  await expect(menuButton).toBeFocused();
   await exits.getByRole("link", { name: "Mapa" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Mapa · A1–A2" })).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 800 });

@@ -29,6 +29,12 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <Link href="/" className={styles.home} aria-label="Acidev English, ir al inicio">
           <Logo />
         </Link>
+        <div className={styles.account}>
+          <Suspense fallback={null}>
+            <MiniProfile />
+          </Suspense>
+          <LogoutForm />
+        </div>
         <nav aria-label="Secciones" className={styles.nav}>
           <Suspense fallback={<NavItems items={WITHOUT_ARCADE} />}>
             <SideItems />
@@ -43,10 +49,6 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
               <CurrentNavItems items={[HELP_ITEM, SETTINGS_ITEM]} />
             </Suspense>
           </nav>
-          <LogoutForm />
-          <Suspense fallback={null}>
-            <MiniProfile />
-          </Suspense>
         </div>
       </SideMenu>
 

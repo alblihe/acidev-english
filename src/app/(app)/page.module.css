@@ -1,6 +1,7 @@
 /* ---------- Tarjeta principal ---------- */
 .hero {
   position: relative;
+  margin-top: 1.25rem;
   overflow: hidden;
   display: flex;
   align-items: center;
