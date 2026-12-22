@@ -772,10 +772,10 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 
 **Fecha:** 2026-12-21 · **Estado:** aceptada. Fase B de `docs/PLAN.md`. Cambia D-049.
 
-**Contexto:** el mapa de Inicial tenía 22 paradas; el de A1–A2, 28, y el de B1, 25, unas pocas horas de práctica, y todas estaban abiertas desde el primer día. Sin un orden, el camino no guiaba, sobre todo a los peques.
+**Contexto:** el mapa de Inicial tenía 22 paradas; el de A1–A2, 28; el de B1, 25, y el de B2, 24, unas pocas horas de práctica, y todas estaban abiertas desde el primer día. Sin un orden, el camino no guiaba, sobre todo a los peques.
 
 **Decisión:**
-- **Una sola ruta por nivel, más larga.** Inicial pasa de 5 a 10 zonas y de 22 a 45 paradas, A1–A2, de 28 a 50, y B1, de 25 a 48, todos de 5 a 10 zonas y con el castillo siempre al final. Las zonas nuevas son Puerto Ancla, Granja Muu, Ciudad Farol, Lago Espejo y Torre del Búho, cada una con su dibujo y su medalla.
+- **Una sola ruta por nivel, más larga.** Inicial pasa de 5 a 10 zonas y de 22 a 45 paradas, A1–A2, de 28 a 50; B1, de 25 a 48, y B2 (que comparten B2 y C1–C2), de 24 a 47, todos de 5 a 10 zonas y con el castillo siempre al final. Las zonas nuevas son Puerto Ancla, Granja Muu, Ciudad Farol, Lago Espejo y Torre del Búho, cada una con su dibujo y su medalla.
 - **Contenido nuevo de Inicial:**
   - 10 temas de Primaria con 8 retos y su ficha: en clase, comida, animales, ropa, tiempo, cuerpo, compras, transporte, emociones y fiestas;
   - 5 escenas con 4 retos cada una;
@@ -794,6 +794,12 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - 4 audios de Listening: una entrevista de radio, un mensaje de voz, una charla de clase y un diálogo;
   - 2 rondas de bromas (en el médico y tecnología);
   - 2 tareas de Writing de 80 a 120 palabras (un artículo y un relato).
+- **Contenido nuevo de B2** (2026-12-22):
+  - 10 temas con 8 retos y su ficha: trabajo y dinero, viajes y cultura, medios y noticias, ciencia y tecnología, bienestar, medio ambiente, palabras que van juntas, modales en pasado, have something done y relativos, y conectores formales. Los 8 temas de examen siguen sin ficha;
+  - 5 escenas con 4 retos cada una: pedir una subida de sueldo, un vídeo viral con una oferta trampa, demasiado trabajo, un tejado que gotea y una tarta desaparecida;
+  - 4 audios de Listening: una entrevista sobre el sueño, una charla sobre bulos, un mensaje de voz del casero y un debate sobre el turismo;
+  - 2 rondas de bromas (en la oficina y ciencia);
+  - 2 tareas de Writing de 140 a 190 palabras (un correo formal de queja y un informe).
 - **Las zonas se abren en orden:**
   - la primera está abierta;
   - cada zona se abre al superar casi todas las paradas de la anterior, con la regla del 70 %: 3 de 4, 4 de 5, 4 de 6. Así una sola parada, como un Writing que un menor sin permiso de IA no puede hacer, no cierra el camino;

@@ -1563,6 +1563,326 @@ export const FICHAS: Record<string, Ficha> = {
     ],
     tip: "So y neither llevan el mismo auxiliar que la frase: I'm late. So am I. I haven't been. Neither have I.",
   },
+  "b2-trabajo-dinero": {
+    intro: "Hablar de trabajo, sueldos y gastos con el vocabulario del B2.",
+    words: [
+      ["afford", "permitirse (pagar)", "I can't afford a holiday this year.", "Este año no me puedo permitir unas vacaciones."],
+      ["pay rise", "subida de sueldo", "She asked her boss for a pay rise.", "Le pidió a su jefa una subida de sueldo."],
+      ["be laid off", "ser despedido (por recortes)", "Two hundred workers were laid off.", "Despidieron a doscientos trabajadores."],
+      ["mortgage", "hipoteca", "They took out a mortgage to buy the flat.", "Pidieron una hipoteca para comprar el piso."],
+      ["make ends meet", "llegar a fin de mes", "Many families struggle to make ends meet.", "Muchas familias tienen problemas para llegar a fin de mes."],
+      ["cut costs", "recortar gastos", "The hotel cut costs by closing the gym.", "El hotel recortó gastos cerrando el gimnasio."],
+      ["save up", "ahorrar (para algo)", "He's saving up for a motorbike.", "Está ahorrando para una moto."],
+      ["self-employed", "autónomo", "My dad has been self-employed for years.", "Mi padre lleva años de autónomo."],
+    ],
+    points: [
+      {
+        title: "Phrasal verbs del dinero",
+        text: "Pay off es terminar de pagar una deuda; pay back, devolver dinero prestado; save up, ahorrar para algo concreto.",
+        examples: [
+          ["I'll pay you back on Friday.", "Te lo devuelvo el viernes."],
+          ["We finally paid off the loan.", "Por fin terminamos de pagar el préstamo."],
+        ],
+      },
+      {
+        title: "Present perfect con since y for",
+        text: "Para algo que empezó en el pasado y sigue ahora: have been + since (desde un momento) o for (durante un tiempo).",
+        examples: [
+          ["She has worked here since 2019.", "Trabaja aquí desde 2019."],
+          ["I've been unemployed for three months.", "Llevo tres meses en el paro."],
+        ],
+      },
+    ],
+    tip: "Afford va con can o could y casi siempre en negativa o pregunta: Can we afford it?",
+  },
+  "b2-viajes-cultura": {
+    intro: "Viajar más allá del turismo: desconectar, otras culturas y consejos.",
+    words: [
+      ["get away from it all", "desconectar de todo", "We went to a tiny island to get away from it all.", "Fuimos a una isla pequeñita para desconectar de todo."],
+      ["jet lag", "desfase horario", "It took me a week to get over the jet lag.", "Tardé una semana en recuperarme del desfase horario."],
+      ["off the beaten track", "lejos de las rutas turísticas", "We stayed in a village off the beaten track.", "Nos alojamos en un pueblo apartado de las rutas turísticas."],
+      ["culture shock", "choque cultural", "The food was the biggest culture shock.", "La comida fue el mayor choque cultural."],
+      ["crowded", "abarrotado", "The beach gets very crowded in August.", "La playa se llena muchísimo en agosto."],
+      ["local", "de la zona; un vecino del lugar", "Ask a local for the best restaurant.", "Pregúntale a alguien de allí por el mejor restaurante."],
+      ["itinerary", "ruta, itinerario", "Our itinerary includes three cities.", "Nuestra ruta incluye tres ciudades."],
+      ["breathtaking", "impresionante", "The view from the top was breathtaking.", "La vista desde arriba era impresionante."],
+    ],
+    points: [
+      {
+        title: "Would rather y it's worth",
+        text: "Would rather va con el infinitivo sin to; it's worth, con -ing. Las dos sirven para dar preferencias y consejos.",
+        examples: [
+          ["I'd rather stay in a hostel.", "Prefiero quedarme en un albergue."],
+          ["It's worth booking in advance.", "Merece la pena reservar con antelación."],
+        ],
+      },
+      {
+        title: "Pasado perfecto",
+        text: "Had + participio cuenta lo que ya había pasado antes de otro momento del pasado.",
+        examples: [
+          ["When we arrived, the train had left.", "Cuando llegamos, el tren ya se había ido."],
+          ["I had never seen snow before that trip.", "Nunca había visto la nieve antes de aquel viaje."],
+        ],
+      },
+    ],
+    tip: "Make sure sirve para dar consejos: Make sure you have travel insurance.",
+  },
+  "b2-medios-noticias": {
+    intro: "Noticias, redes y cómo saber si algo es verdad.",
+    words: [
+      ["headline", "titular", "The headline was completely misleading.", "El titular era totalmente engañoso."],
+      ["biased", "parcial, tendencioso", "I think that channel is biased.", "Creo que ese canal es tendencioso."],
+      ["go viral", "hacerse viral", "Her dance video went viral overnight.", "Su vídeo bailando se hizo viral de la noche a la mañana."],
+      ["fake news", "bulos, noticias falsas", "Fake news spreads faster than the truth.", "Los bulos se difunden más rápido que la verdad."],
+      ["source", "fuente", "Journalists must protect their sources.", "Los periodistas deben proteger a sus fuentes."],
+      ["coverage", "cobertura (informativa)", "The match had live coverage on TV.", "El partido tuvo cobertura en directo en la tele."],
+      ["claim", "afirmar; afirmación", "He claims he's never met her.", "Afirma que no la ha visto nunca."],
+      ["according to", "según", "According to the forecast, it'll snow.", "Según el pronóstico, va a nevar."],
+    ],
+    points: [
+      {
+        title: "Contar lo que dicen otros",
+        text: "Claim, report y suggest van con that o con to + infinitivo. Según es according to, sin otra preposición.",
+        examples: [
+          ["The article claims that sugar is addictive.", "El artículo afirma que el azúcar crea adicción."],
+          ["According to the police, nobody was hurt.", "Según la policía, no hubo heridos."],
+        ],
+      },
+      {
+        title: "Preposiciones que siempre acompañan",
+        text: "Comment on, report on y focus on llevan on. Es una de las cosas que más se fijan en los exámenes.",
+        examples: [
+          ["She reported on the floods.", "Informó sobre las inundaciones."],
+          ["The film focuses on two sisters.", "La película se centra en dos hermanas."],
+        ],
+      },
+    ],
+    tip: "Biased es el adjetivo; bias es el sustantivo: a biased article, political bias.",
+  },
+  "b2-ciencia-tecnologia": {
+    intro: "Descubrimientos, investigación y tecnología, con pasivas y condicionales.",
+    words: [
+      ["carry out", "llevar a cabo", "They carried out a survey of 2,000 people.", "Hicieron una encuesta a 2.000 personas."],
+      ["breakthrough", "gran avance", "It was a breakthrough in battery technology.", "Fue un gran avance en la tecnología de las baterías."],
+      ["cutting-edge", "de vanguardia", "The lab has cutting-edge equipment.", "El laboratorio tiene equipos de vanguardia."],
+      ["research", "investigación (incontable)", "She does research on climate.", "Investiga sobre el clima."],
+      ["launch", "lanzar (un producto)", "The game will be launched in May.", "El juego saldrá a la venta en mayo."],
+      ["device", "aparato, dispositivo", "Switch off all electronic devices.", "Apagad todos los aparatos electrónicos."],
+      ["outdated", "anticuado", "This software is completely outdated.", "Este programa está totalmente anticuado."],
+      ["findings", "resultados (de un estudio)", "The findings were published last week.", "Los resultados se publicaron la semana pasada."],
+    ],
+    points: [
+      {
+        title: "La pasiva en los textos científicos",
+        text: "Cuando importa más lo que se hace que quién lo hace, se usa la pasiva, también en continuo: is being used, are being tested.",
+        examples: [
+          ["The samples are being analysed.", "Se están analizando las muestras."],
+          ["The results will be shared next year.", "Los resultados se compartirán el año que viene."],
+        ],
+      },
+      {
+        title: "Tercer condicional",
+        text: "If + had + participio, would have + participio: para imaginar un pasado distinto.",
+        examples: [
+          ["If she hadn't checked, she wouldn't have found the error.", "Si no lo hubiera comprobado, no habría encontrado el error."],
+          ["We would have won if we had trained more.", "Habríamos ganado si hubiéramos entrenado más."],
+        ],
+      },
+    ],
+    tip: "Research no lleva -s ni a: some research, a piece of research.",
+  },
+  "b2-bienestar": {
+    intro: "El estrés, el descanso y cómo cuidarse, con phrasal verbs y consejos.",
+    words: [
+      ["burn out", "quemarse, agotarse", "Nurses often burn out after years of night shifts.", "Las enfermeras acaban agotadas tras años de turnos de noche."],
+      ["cope with", "sobrellevar, poder con", "How do you cope with so much pressure?", "¿Cómo llevas tanta presión?"],
+      ["get over", "superar (algo malo)", "He never got over losing that final.", "Nunca superó perder aquella final."],
+      ["work-life balance", "equilibrio entre trabajo y vida personal", "This job offers a good work-life balance.", "Este trabajo permite equilibrar bien el trabajo y la vida personal."],
+      ["cut down on", "reducir (el consumo de)", "I'm cutting down on coffee.", "Estoy tomando menos café."],
+      ["exhausted", "agotado", "I was exhausted after the move.", "Acabé agotado después de la mudanza."],
+      ["unwind", "relajarse, desconectar", "Reading helps me unwind.", "Leer me ayuda a desconectar."],
+      ["take a break", "tomarse un descanso", "Let's take a five-minute break.", "Tomémonos un descanso de cinco minutos."],
+    ],
+    points: [
+      {
+        title: "Should have para lamentar",
+        text: "Should have + participio dice lo que habría sido mejor hacer; shouldn't have, lo que no tendrías que haber hecho.",
+        examples: [
+          ["I should have gone to bed earlier.", "Tendría que haberme acostado antes."],
+          ["We shouldn't have eaten so much.", "No tendríamos que haber comido tanto."],
+        ],
+      },
+      {
+        title: "Is said to…",
+        text: "Una pasiva para contar lo que se dice de algo sin decir quién lo dice: is said / thought / believed + to + infinitivo.",
+        examples: [
+          ["Green tea is believed to help concentration.", "Se cree que el té verde ayuda a concentrarse."],
+          ["She is thought to be the best in her class.", "Se piensa que es la mejor de su clase."],
+        ],
+      },
+    ],
+    tip: "Para dar un consejo amable: Why don't you…? o It might help to…",
+  },
+  "b2-medio-ambiente": {
+    intro: "El planeta con más detalle: causas, consecuencias y soluciones.",
+    words: [
+      ["carbon footprint", "huella de carbono", "Eating local food reduces your carbon footprint.", "Comer productos locales reduce tu huella de carbono."],
+      ["phase out", "eliminar poco a poco", "Plastic bags are being phased out.", "Las bolsas de plástico se están eliminando poco a poco."],
+      ["deforestation", "deforestación", "Deforestation leads to floods.", "La deforestación provoca inundaciones."],
+      ["take action", "actuar, tomar medidas", "Governments must take action now.", "Los gobiernos deben tomar medidas ya."],
+      ["sustainable", "sostenible", "We need a sustainable fishing industry.", "Necesitamos una pesca sostenible."],
+      ["landfill", "vertedero", "Most of this plastic ends up in landfill.", "La mayor parte de este plástico acaba en el vertedero."],
+      ["renewable", "renovable", "Solar power is a renewable energy.", "La energía solar es renovable."],
+      ["habitat", "hábitat", "The bears are losing their habitat.", "Los osos están perdiendo su hábitat."],
+    ],
+    points: [
+      {
+        title: "The more…, the more…",
+        text: "Dos comparativos seguidos dicen que una cosa crece con la otra. Con incontables se usa less; con plurales, fewer.",
+        examples: [
+          ["The more trees we plant, the cleaner the air.", "Cuantos más árboles plantemos, más limpio estará el aire."],
+          ["The less we drive, the fewer accidents there are.", "Cuanto menos conducimos, menos accidentes hay."],
+        ],
+      },
+      {
+        title: "Unless y la inversión con had",
+        text: "Unless es «a menos que» y ya es negativo. En registro formal, had al principio sustituye a if en el tercer condicional.",
+        examples: [
+          ["Unless it rains, the fields will dry up.", "A menos que llueva, los campos se secarán."],
+          ["Had they known, they would have helped.", "Si lo hubieran sabido, habrían ayudado."],
+        ],
+      },
+    ],
+    tip: "Sustainable es «que se puede mantener»; sustained es «continuado»: sustained growth.",
+  },
+  "b2-colocaciones": {
+    intro: "Palabras que van juntas en inglés, aunque en español usemos otro verbo.",
+    words: [
+      ["raise awareness", "concienciar", "The campaign raised awareness of the problem.", "La campaña concienció sobre el problema."],
+      ["take advantage of", "aprovechar", "Take advantage of the sales.", "Aprovecha las rebajas."],
+      ["pay attention", "prestar atención", "Pay attention to the road.", "Presta atención a la carretera."],
+      ["make an impression", "causar una impresión", "She made a great impression on everyone.", "Causó una gran impresión a todo el mundo."],
+      ["make a complaint", "poner una reclamación", "I made a complaint at reception.", "Puse una reclamación en recepción."],
+      ["heavy rain", "lluvia fuerte", "Heavy rain is expected tonight.", "Se espera lluvia fuerte esta noche."],
+      ["slight chance", "una pequeña posibilidad", "There's a slight chance we'll be late.", "Hay una pequeña posibilidad de que lleguemos tarde."],
+      ["make up your mind", "decidirse", "Make up your mind, we're leaving!", "¡Decídete, que nos vamos!"],
+    ],
+    points: [
+      {
+        title: "Make o do",
+        text: "Make suele ir con lo que se crea o produce (a mistake, a decision, a noise); do, con tareas y actividades (homework, the shopping, a favour).",
+        examples: [
+          ["Could you do me a favour?", "¿Me haces un favor?"],
+          ["Try not to make any noise.", "Intenta no hacer ruido."],
+        ],
+      },
+      {
+        title: "Adjetivos que van con cada palabra",
+        text: "El tráfico y la lluvia son heavy, el viento es strong y un error puede ser serious o big. Se aprenden por parejas.",
+        examples: [
+          ["There was heavy traffic on the way.", "Había mucho tráfico por el camino."],
+          ["A strong wind blew the tent away.", "Un viento fuerte se llevó la tienda."],
+        ],
+      },
+    ],
+    tip: "Raise lleva objeto (raise your hand); rise, no (prices rise).",
+  },
+  "b2-modales-pasado": {
+    intro: "Deducir, lamentar y criticar lo que pasó con modal + have + participio.",
+    words: [
+      ["must have", "seguro que (pasó)", "She must have forgotten.", "Seguro que se le ha olvidado."],
+      ["can't have", "es imposible que (pasara)", "He can't have finished already.", "Es imposible que ya haya terminado."],
+      ["might have", "puede que (pasara)", "They might have got lost.", "Puede que se hayan perdido."],
+      ["could have", "podría haber", "You could have hurt yourself!", "¡Te podrías haber hecho daño!"],
+      ["should have", "tendría que haber", "I should have listened to you.", "Tendría que haberte hecho caso."],
+      ["needn't have", "no hacía falta (y se hizo)", "You needn't have waited for me.", "No hacía falta que me esperaras."],
+      ["didn't need to", "no hacía falta (y no se hizo)", "I didn't need to pay, so I didn't.", "No tuve que pagar, así que no pagué."],
+      ["blame", "echar la culpa", "Don't blame me, it wasn't my idea.", "No me eches la culpa, no fue idea mía."],
+    ],
+    points: [
+      {
+        title: "Deducciones sobre el pasado",
+        text: "Must have es casi seguro que sí; can't have, casi seguro que no; might o could have, quizá.",
+        examples: [
+          ["The lights are off. They must have gone out.", "Las luces están apagadas. Seguro que han salido."],
+          ["She can't have seen us, she didn't wave.", "No nos ha podido ver, no ha saludado."],
+        ],
+      },
+      {
+        title: "Needn't have o didn't need to",
+        text: "Needn't have + participio: lo hiciste y no hacía falta. Didn't need to + infinitivo: no hacía falta, y normalmente no lo hiciste.",
+        examples: [
+          ["You needn't have cooked, I've already eaten.", "No hacía falta que cocinaras, ya he comido."],
+          ["I didn't need to set an alarm. It was Sunday.", "No necesité poner alarma. Era domingo."],
+        ],
+      },
+    ],
+    tip: "Mustn't have no sirve para deducir: para decir que es imposible se usa can't have.",
+  },
+  "b2-causativa-relativos": {
+    intro: "Mandar hacer algo (have something done) y unir frases con relativos.",
+    words: [
+      ["have something done", "hacer que te hagan algo", "We're having the kitchen painted.", "Nos están pintando la cocina."],
+      ["get something done", "lo mismo, más informal", "I need to get my bike fixed.", "Tengo que llevar la bici a arreglar."],
+      ["renew", "renovar", "I have to renew my ID card.", "Tengo que renovar el carné."],
+      ["expire", "caducar", "My passport expires in June.", "Mi pasaporte caduca en junio."],
+      ["who / which", "que (personas / cosas)", "The man who called is my uncle.", "El hombre que ha llamado es mi tío."],
+      ["whose", "cuyo, de quien", "That's the girl whose dog bit me.", "Esa es la chica cuyo perro me mordió."],
+      ["where", "donde", "This is the café where we met.", "Esta es la cafetería donde nos conocimos."],
+      ["at the hairdresser's", "en la peluquería", "She's at the hairdresser's.", "Está en la peluquería."],
+    ],
+    points: [
+      {
+        title: "Have o get + objeto + participio",
+        text: "Para algo que otra persona hace por ti, normalmente pagando: have your hair cut, get the car washed.",
+        examples: [
+          ["I had my eyes tested last week.", "Me revisaron la vista la semana pasada."],
+          ["You should get that tooth checked.", "Deberías ir a que te miren esa muela."],
+        ],
+      },
+      {
+        title: "Relativas con comas",
+        text: "Si la información es extra, va entre comas y no se puede usar that. Which puede referirse a toda la frase anterior.",
+        examples: [
+          ["My brother, who lives in Bilbao, is coming.", "Mi hermano, que vive en Bilbao, viene."],
+          ["It rained all week, which ruined our plans.", "Llovió toda la semana, lo que nos fastidió los planes."],
+        ],
+      },
+    ],
+    tip: "What no sirve como relativo detrás de un nombre: the book which I read, no «the book what».",
+  },
+  "b2-conectores-formales": {
+    intro: "Conectores para escribir redacciones y correos formales.",
+    words: [
+      ["nevertheless", "sin embargo, aun así", "It was risky. Nevertheless, they tried.", "Era arriesgado. Aun así, lo intentaron."],
+      ["whereas", "mientras que", "I like tea, whereas my sister likes coffee.", "A mí me gusta el té, mientras que a mi hermana le gusta el café."],
+      ["owing to", "debido a", "The flight was delayed owing to fog.", "El vuelo se retrasó debido a la niebla."],
+      ["in spite of", "a pesar de", "In spite of the cold, we swam.", "A pesar del frío, nos bañamos."],
+      ["furthermore", "además", "Furthermore, the rooms were clean.", "Además, las habitaciones estaban limpias."],
+      ["provided that", "siempre que, con tal de que", "You can go provided that you're back by ten.", "Puedes ir siempre que vuelvas antes de las diez."],
+      ["otherwise", "si no, de lo contrario", "Hurry up, otherwise we'll miss it.", "Date prisa, si no lo perderemos."],
+      ["as a result", "como resultado", "He didn't study. As a result, he failed.", "No estudió. Como resultado, suspendió."],
+    ],
+    points: [
+      {
+        title: "Despite / in spite of o although",
+        text: "Despite e in spite of van con un nombre o con -ing; although y even though, con una frase completa.",
+        examples: [
+          ["Despite the noise, I slept well.", "A pesar del ruido, dormí bien."],
+          ["Although it was noisy, I slept well.", "Aunque había ruido, dormí bien."],
+        ],
+      },
+      {
+        title: "Conectores al principio de frase",
+        text: "However, nevertheless, furthermore y as a result suelen abrir la frase y llevan coma detrás.",
+        examples: [
+          ["The film was long. However, it was never boring.", "La película era larga. Sin embargo, nunca aburría."],
+          ["Prices rose. As a result, sales fell.", "Subieron los precios. Como resultado, bajaron las ventas."],
+        ],
+      },
+    ],
+    tip: "Due to y owing to van con un nombre: due to the rain, no «due to it rained».",
+  },
 };
 
 export function findFicha(slug: string | null): Ficha | null {

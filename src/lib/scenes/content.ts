@@ -1358,4 +1358,246 @@ export const SCENES: Scene[] = [
   },
   // ---------- Situaciones prácticas ----------
   ...PRACTICAL_SCENES,
+  // Zonas nuevas del mapa B2 (D-059)
+  {
+    slug: "the-pay-rise",
+    level: "b2",
+    genre: "Trabajo",
+    title: "The pay rise",
+    titleEs: "La subida de sueldo",
+    place: "En el despacho de Geppetto",
+    cast: [9, 10],
+    lines: [
+      [0, "Have you got a minute, Geppetto? There's something I'd like to discuss.", "¿Tienes un minuto, Geppetto? Hay algo que me gustaría comentar."],
+      [1, "Of course, Amira. Take a seat.", "Claro, Amira. Siéntate."],
+      [0, "I've been here for three years, and I've taken on a lot of extra work.", "Llevo tres años aquí y he asumido mucho trabajo extra."],
+      [1, "That's true. You've been running the team since Clara left.", "Es verdad. Llevas el equipo desde que se fue Clara."],
+      [0, "To be honest, I think my salary should reflect that.", "Sinceramente, creo que mi sueldo debería reflejarlo."],
+      [1, "That's reasonable. Bear in mind that the budget is tight this year, though.", "Es razonable. Pero ten en cuenta que este año el presupuesto va justo."],
+      [0, "I understand. Could we at least review it in the spring?", "Lo entiendo. ¿Podríamos al menos revisarlo en primavera?"],
+      [1, "Leave it with me. I'll talk to the directors and get back to you.", "Déjalo en mis manos. Hablaré con la dirección y te digo algo."],
+    ],
+    expressions: [
+      {
+        text: "To be honest",
+        meaning: "Sinceramente, la verdad",
+        use: "Para decir lo que piensas de verdad, a veces algo que cuesta decir.",
+        examples: [
+          ["To be honest, I didn't like the film.", "La verdad, no me gustó la película."],
+          ["To be honest, I'm a bit nervous.", "Sinceramente, estoy un poco nervioso."],
+        ],
+      },
+      {
+        text: "Bear in mind",
+        meaning: "Ten en cuenta",
+        use: "Para avisar de algo importante antes de decidir.",
+        examples: [
+          ["Bear in mind that the shop closes at eight.", "Ten en cuenta que la tienda cierra a las ocho."],
+          ["Bear in mind it might rain.", "Ten en cuenta que puede llover."],
+        ],
+      },
+      {
+        text: "Leave it with me",
+        meaning: "Déjalo en mis manos",
+        use: "Para decir que tú te ocupas de algo y darás una respuesta.",
+        examples: [
+          ["I'm not sure if there are tickets. Leave it with me.", "No sé si quedan entradas. Déjalo en mis manos."],
+          ["Leave it with me, I'll call them tomorrow.", "Déjamelo a mí, los llamo mañana."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-viral-video",
+    level: "b2",
+    genre: "Redes",
+    title: "The viral video",
+    titleEs: "El vídeo viral",
+    place: "En el salón de casa",
+    cast: [30, 12],
+    lines: [
+      [1, "Have you seen this? My video of the cat has gone viral!", "¿Has visto esto? ¡Mi vídeo del gato se ha hecho viral!"],
+      [0, "Wow, two million views overnight. That's incredible.", "Hala, dos millones de visitas en una noche. Es increíble."],
+      [1, "A news website wants to use it. They're offering me fifty pounds.", "Una web de noticias quiere usarlo. Me ofrecen cincuenta libras."],
+      [0, "Hang on. Have you checked that it's a real website?", "Espera. ¿Has comprobado que es una web de verdad?"],
+      [1, "Not really. They just sent me a link to fill in my bank details.", "La verdad es que no. Solo me han mandado un enlace para poner mis datos del banco."],
+      [0, "That sounds fishy. I wouldn't click on it if I were you.", "Eso me huele mal. Yo en tu lugar no lo pulsaría."],
+      [1, "You're right. It's too good to be true, isn't it?", "Tienes razón. Es demasiado bueno para ser verdad, ¿no?"],
+      [0, "Exactly. Let's report it and enjoy the fame for free.", "Exacto. Vamos a denunciarlo y a disfrutar de la fama gratis."],
+    ],
+    expressions: [
+      {
+        text: "Hang on",
+        meaning: "Espera, un momento",
+        use: "Para frenar a alguien porque algo no te cuadra o necesitas un segundo.",
+        examples: [
+          ["Hang on, I'll get my coat.", "Espera, que cojo el abrigo."],
+          ["Hang on, that's not what you said yesterday.", "Un momento, eso no es lo que dijiste ayer."],
+        ],
+      },
+      {
+        text: "sounds fishy",
+        meaning: "huele mal, es sospechoso",
+        use: "Para algo que parece un engaño o no termina de cuadrar.",
+        examples: [
+          ["A free phone? That sounds fishy.", "¿Un móvil gratis? Eso huele mal."],
+          ["His excuse sounds a bit fishy to me.", "Su excusa me parece un poco sospechosa."],
+        ],
+      },
+      {
+        text: "too good to be true",
+        meaning: "demasiado bueno para ser verdad",
+        use: "Para una oferta o una noticia que parece imposible.",
+        examples: [
+          ["A week in Paris for 50 euros? It's too good to be true.", "¿Una semana en París por 50 euros? Es demasiado bueno para ser verdad."],
+          ["The price seemed too good to be true, and it was.", "El precio parecía demasiado bueno para ser verdad, y lo era."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "too-much-work",
+    level: "b2",
+    genre: "Bienestar",
+    title: "Too much work",
+    titleEs: "Demasiado trabajo",
+    place: "En un banco del parque",
+    cast: [25, 22],
+    lines: [
+      [0, "You look exhausted, Watson. Is everything all right?", "Pareces agotado, Watson. ¿Va todo bien?"],
+      [1, "Not really. I've been working twelve hours a day for weeks.", "La verdad es que no. Llevo semanas trabajando doce horas al día."],
+      [0, "That's far too much. You'll burn out if you carry on like this.", "Eso es demasiado. Te vas a quemar si sigues así."],
+      [1, "I know, but I find it hard to say no to my boss.", "Lo sé, pero me cuesta decirle que no a mi jefa."],
+      [0, "Have you tried talking to her about it?", "¿Has probado a hablar con ella?"],
+      [1, "Not yet. I'm worried she'll think I can't cope.", "Todavía no. Me preocupa que piense que no puedo con todo."],
+      [0, "Your health comes first, you know.", "Tu salud es lo primero, ¿sabes?"],
+      [1, "You're right. Maybe I should take some time off.", "Tienes razón. Igual debería cogerme unos días libres."],
+      [0, "Good idea. Talk to her tomorrow and let me know how it goes.", "Buena idea. Habla con ella mañana y cuéntame qué tal."],
+    ],
+    expressions: [
+      {
+        text: "burn out",
+        meaning: "quemarse, acabar agotado",
+        use: "Para el cansancio extremo de trabajar o estudiar demasiado.",
+        examples: [
+          ["Teachers sometimes burn out at the end of the year.", "A veces los profes acaban quemados a final de curso."],
+          ["Take breaks or you'll burn out.", "Descansa o te vas a quemar."],
+        ],
+      },
+      {
+        text: "comes first",
+        meaning: "es lo primero",
+        use: "Para decir qué es lo más importante.",
+        examples: [
+          ["For her, family always comes first.", "Para ella, la familia siempre es lo primero."],
+          ["Safety comes first.", "La seguridad es lo primero."],
+        ],
+      },
+      {
+        text: "take some time off",
+        meaning: "cogerse unos días libres",
+        use: "Para descansar del trabajo o los estudios.",
+        examples: [
+          ["I'm going to take some time off in March.", "Me voy a coger unos días libres en marzo."],
+          ["You need to take some time off.", "Necesitas tomarte unos días."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-leaking-roof",
+    level: "b2",
+    genre: "Vida diaria",
+    title: "The leaking roof",
+    titleEs: "El tejado que gotea",
+    place: "En casa de Éowyn",
+    cast: [27, 3],
+    lines: [
+      [1, "Morning, Éowyn! I hear you've got a problem with the roof.", "¡Buenos días, Éowyn! Me han dicho que tienes un problema con el tejado."],
+      [0, "Yes, it's been leaking since the storm. There's water all over the kitchen.", "Sí, gotea desde la tormenta. Hay agua por toda la cocina."],
+      [1, "Let me have a look. Hmm, a few tiles are missing.", "Déjame echar un vistazo. Mmm, faltan unas cuantas tejas."],
+      [0, "Can you fix it today?", "¿Puedes arreglarlo hoy?"],
+      [1, "I'm afraid not. I'll have to get some new tiles delivered first.", "Me temo que no. Primero tengo que pedir que me traigan tejas nuevas."],
+      [0, "In that case, could you at least cover it with something?", "En ese caso, ¿podrías al menos taparlo con algo?"],
+      [1, "Sure, I'll put a plastic sheet over it for now.", "Claro, de momento le pongo un plástico encima."],
+      [0, "Thanks. While you're at it, could you check the chimney?", "Gracias. Ya que estás, ¿podrías mirar la chimenea?"],
+    ],
+    expressions: [
+      {
+        text: "I'm afraid not",
+        meaning: "Me temo que no",
+        use: "Para decir que no con educación.",
+        examples: [
+          ["Is there any cake left? I'm afraid not.", "¿Queda tarta? Me temo que no."],
+          ["Can we change the date? I'm afraid not.", "¿Podemos cambiar la fecha? Me temo que no."],
+        ],
+      },
+      {
+        text: "In that case",
+        meaning: "En ese caso",
+        use: "Para cambiar de plan según lo que te acaban de decir.",
+        examples: [
+          ["It's raining. In that case, let's stay in.", "Está lloviendo. En ese caso, quedémonos en casa."],
+          ["In that case, I'll call you tomorrow.", "En ese caso, te llamo mañana."],
+        ],
+      },
+      {
+        text: "While you're at it",
+        meaning: "Ya que estás",
+        use: "Para pedir algo más a alguien que ya está haciendo una tarea.",
+        examples: [
+          ["While you're at it, can you buy some bread?", "Ya que estás, ¿puedes comprar pan?"],
+          ["Close the window, and while you're at it, turn off the light.", "Cierra la ventana y, ya que estás, apaga la luz."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-missing-cake",
+    level: "b2",
+    genre: "Misterio ligero",
+    title: "The missing cake",
+    titleEs: "La tarta desaparecida",
+    place: "En la cocina de un piso compartido",
+    cast: [19, 15],
+    lines: [
+      [1, "Sky, someone has eaten my cream cake! The whole thing!", "¡Sky, alguien se ha comido mi tarta de nata! ¡Entera!"],
+      [0, "It can't have been me. I've been at the library all day.", "No he podido ser yo. He estado en la biblioteca todo el día."],
+      [1, "Then it must have been Leo. He's always hungry.", "Entonces tiene que haber sido Leo. Siempre tiene hambre."],
+      [0, "Don't jump to conclusions. He might have been out too.", "No saques conclusiones precipitadas. Puede que él también haya salido."],
+      [1, "But there's cream all over the floor!", "¡Pero hay nata por todo el suelo!"],
+      [0, "Wait a second. Are those paw prints?", "Espera un momento. ¿Eso son huellas de patas?"],
+      [1, "Pixel! I should have closed the kitchen door.", "¡Pixel! Tendría que haber cerrado la puerta de la cocina."],
+      [0, "Never mind. Let's make another one, you and me.", "No pasa nada. Hagamos otra, tú y yo."],
+    ],
+    expressions: [
+      {
+        text: "jump to conclusions",
+        meaning: "sacar conclusiones precipitadas",
+        use: "Para pedir que no se decida nada sin pruebas.",
+        examples: [
+          ["Let's not jump to conclusions until we know more.", "No saquemos conclusiones hasta saber más."],
+          ["She always jumps to conclusions.", "Siempre saca conclusiones precipitadas."],
+        ],
+      },
+      {
+        text: "Wait a second",
+        meaning: "Espera un momento",
+        use: "Para pararte a mirar algo que acabas de notar.",
+        examples: [
+          ["Wait a second, where's my phone?", "Espera un momento, ¿dónde está mi móvil?"],
+          ["Wait a second, I know that song!", "¡Espera, conozco esa canción!"],
+        ],
+      },
+      {
+        text: "Never mind",
+        meaning: "No pasa nada, da igual",
+        use: "Para quitarle importancia a un problema.",
+        examples: [
+          ["I forgot your book. Never mind, bring it tomorrow.", "Se me ha olvidado tu libro. No pasa nada, tráelo mañana."],
+          ["Never mind, we'll get the next bus.", "Da igual, cogemos el siguiente autobús."],
+        ],
+      },
+    ],
+  },
 ];

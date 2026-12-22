@@ -500,6 +500,78 @@ export const WRITING_TASKS: WritingTask[] = [
       "«As if the designers had run out of time» compara con algo que no es real.",
     ],
   },
+  {
+    slug: "writing-complaint-email",
+    level: "b2",
+    kind: "Correo formal",
+    title: "A Disappointing Course",
+    titleEs: "Un curso decepcionante",
+    prompt: "You paid for a two-week summer course, but it was very different from the advertisement. Write an email to the director of the school to complain.",
+    promptEs: "Pagaste un curso de verano de dos semanas, pero fue muy distinto de lo que decía el anuncio. Escribe un correo a la directora de la escuela para quejarte.",
+    include: [
+      ["Explain why you are writing.", "Por qué escribes"],
+      ["Say what the advert promised and what actually happened.", "Qué prometía el anuncio y qué pasó en realidad"],
+      ["Explain how this affected you.", "Cómo te afectó"],
+      ["Say what you would like the school to do.", "Qué quieres que haga la escuela"],
+    ],
+    words: [140, 190],
+    outline: [
+      "Saludo formal y el motivo del correo en una frase.",
+      "Un párrafo por cada problema, comparando el anuncio con la realidad.",
+      "Qué pides: un reembolso, una disculpa o un cambio.",
+      "Despedida formal.",
+    ],
+    expressions: [
+      ["I am writing to complain about…", "Le escribo para quejarme de…"],
+      ["According to the advertisement, …", "Según el anuncio, …"],
+      ["However, …", "Sin embargo, …"],
+      ["To make matters worse, …", "Para colmo, …"],
+      ["I would be grateful if you could…", "Le agradecería que…"],
+    ],
+    model:
+      "Dear Ms Collins,\n\nI am writing to complain about the summer English course I attended at your school from 1st to 14th July.\n\nAccording to the advertisement, classes would have a maximum of eight students. However, there were fifteen people in my group, which meant that we hardly had any chance to speak. The advert also promised daily excursions, but we only went on two trips in two weeks.\n\nTo make matters worse, the accommodation was nothing like the photos on your website. My room was tiny and the Wi-Fi did not work, so I could not do the online homework.\n\nI was really looking forward to this course, and I feel that I did not get what I paid for. I would be grateful if you could refund part of the fee, or at least offer me a discount on a future course.\n\nI look forward to hearing from you.\n\nYours sincerely,\nPeter Wood",
+    modelNotes: [
+      "Si sabes el nombre, se empieza con «Dear Ms…» y se acaba con «Yours sincerely».",
+      "Sin contracciones: «did not», «could not». Es un correo formal.",
+      "Cada problema compara lo prometido («According to the advertisement») con la realidad («However»).",
+      "Acaba con una petición clara y educada: «I would be grateful if you could…».",
+    ],
+  },
+  {
+    slug: "writing-report-young-people",
+    level: "b2",
+    kind: "Informe",
+    title: "Things to Do for Young People",
+    titleEs: "Qué pueden hacer los jóvenes",
+    prompt: "Your town council wants to know what young people think about leisure facilities in your town. Write a report describing the current situation and suggesting improvements.",
+    promptEs: "El ayuntamiento quiere saber qué opinan los jóvenes de las instalaciones de ocio del pueblo. Escribe un informe que describa la situación actual y proponga mejoras.",
+    include: [
+      ["Describe what is available now.", "Lo que hay ahora"],
+      ["Explain what is missing or does not work well.", "Lo que falta o no funciona"],
+      ["Make at least two suggestions.", "Al menos dos propuestas"],
+    ],
+    words: [140, 190],
+    outline: [
+      "Un título y un apartado de introducción con el objetivo del informe.",
+      "Apartados con subtítulos: lo que hay, lo que falta, propuestas.",
+      "Una conclusión breve con la propuesta más importante.",
+    ],
+    expressions: [
+      ["The aim of this report is to…", "El objetivo de este informe es…"],
+      ["Most of the people I spoke to…", "La mayoría de las personas con las que hablé…"],
+      ["A common complaint is that…", "Una queja habitual es que…"],
+      ["It would be a good idea to…", "Sería buena idea…"],
+      ["I would strongly recommend…", "Recomendaría sin dudar…"],
+    ],
+    model:
+      "Leisure Facilities for Young People\n\nIntroduction\nThe aim of this report is to describe the leisure facilities in our town and to suggest how they could be improved. It is based on a survey of thirty students at my school.\n\nCurrent situation\nMost of the people I spoke to are happy with the sports centre, which is modern and cheap. However, it closes at eight, and there is nowhere else to go in the evenings.\n\nWhat is missing\nA common complaint is that there is no place where teenagers can simply meet. The library is too quiet, and cafés are expensive. Several students also mentioned that the skate park has been closed for repairs for over a year.\n\nSuggestions\nIt would be a good idea to open a youth centre with games, music and free Wi-Fi. Reopening the skate park would also be popular.\n\nConclusion\nI would strongly recommend creating a youth centre, as it would give young people a safe place to spend their free time.",
+    modelNotes: [
+      "Un informe lleva título y apartados con subtítulos, para leerlo de un vistazo.",
+      "Se basa en datos: «a survey of thirty students», «Most of the people I spoke to».",
+      "Las propuestas van con «It would be a good idea to…» y «I would strongly recommend…».",
+      "El tono es neutro y sin contracciones.",
+    ],
+  },
 ];
 
 export const FREE_WRITING = "writing-libre";

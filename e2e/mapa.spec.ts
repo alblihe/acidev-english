@@ -154,7 +154,7 @@ test("el mapa marca lo superado, la racha se pausa y el castillo se conquista zo
   await capture(page, "102-mapa-claro");
 
   await page.getByRole("link", { name: "B2 o más" }).click();
-  await expect(page.getByRole("heading", { name: "Llevas 0 de 24 paradas" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: `Llevas 0 de ${PATHS.b2.flat().length} paradas` })).toBeVisible();
 
   // Las de las demás zonas, salvo los textos, que se guardan aparte.
   const done = PATHS.a1_a2

@@ -1,17 +1,17 @@
 # Plan de crecimiento de contenidos y aprendizaje
 
-**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: Inicial, A1–A2 y B1 ampliados (D-059).
+**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: Inicial, A1–A2, B1 y B2 ampliados (D-059).
 
 ## 1. Dónde estamos
 
-Cada nivel tiene un mapa de cinco zonas con estas paradas:
+Cada nivel tiene un mapa de diez zonas con estas paradas (desde D-059):
 
 | Nivel | Paradas | Tiempo aproximado |
 |---|---|---|
-| Inicial | 22 | 2–4 h |
-| A1–A2 | 28 | 3–5 h |
-| B1 | 25 | 3–5 h |
-| B2 y C1–C2 (comparten mapa) | 24 | 3–5 h |
+| Inicial | 45 | 5–8 h |
+| A1–A2 | 50 | 6–10 h |
+| B1 | 48 | 6–10 h |
+| B2 y C1–C2 (comparten mapa) | 47 | 6–10 h |
 
 - Cada parada es una ronda de 3 a 8 retos, una escena, un audio, una canción, un juego o un texto.
 - Fuera del mapa hay práctica sin límite con IA: conversación con Lemon, Writing, Descifra y retos de un tema.
@@ -56,8 +56,8 @@ Es lo que más ayuda a consolidar, y aprovecha el contenido que ya existe.
 ### Fase B · Triplicar el contenido de cada nivel
 
 - **Mapa más largo:** unas **60 paradas** por nivel en una sola ruta, con el castillo al final. Las zonas se abren en orden (D-059).
-  - **Hecho:** Inicial, de 22 a 45 paradas en 10 zonas, A1–A2, de 28 a 50, y B1, de 25 a 48, todos en 10 zonas.
-  - **Siguiente:** B2 y C1–C2, que comparten mapa.
+  - **Hecho:** Inicial, de 22 a 45 paradas en 10 zonas, A1–A2, de 28 a 50; B1, de 25 a 48, y B2 y C1–C2, de 24 a 47, todos en 10 zonas.
+  - **Siguiente:** llegar a unas 60 paradas por nivel con más zonas, y fichas para los temas de examen de B1 y B2.
 - **Fichas para todos los temas:** B1 y B2 incluidos, y una ficha nueva en cada tema nuevo.
 - **Más de cada tipo:** retos, escenas, audios, juegos y tareas de Writing nuevos en cada zona, siguiendo los temarios oficiales de Primaria, ESO y Cambridge (A2 Key, B1 Preliminary y B2 First).
 - **Cómo se hace:** contenido fijo preparado y revisado por una IA (D-055). Se comprueba con guiones:

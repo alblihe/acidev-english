@@ -22,6 +22,8 @@ export const JOKE_ROUNDS: JokeRound[] = [
   { slug: "broma-tecnologia", title: "Tecnología", detail: "Un ordenador con frío y un móvil con gafas", level: "b1" },
   { slug: "broma-literal", title: "Al pie de la letra", detail: "Frases hechas que alguien se toma en serio", level: "b2" },
   { slug: "broma-dobles", title: "Doble sentido", detail: "Una panadera, una vaca y una pintora", level: "b2" },
+  { slug: "broma-oficina", title: "En la oficina", detail: "Un calendario, una banquera y unas suelas", level: "b2" },
+  { slug: "broma-ciencia", title: "Ciencia", detail: "Átomos, un libro sin gravedad y química", level: "b2" },
 ];
 
 export function findJokeRound(slug: string) {

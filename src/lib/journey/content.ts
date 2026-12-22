@@ -36,7 +36,7 @@ export const ZONES: Record<SceneLevel, Zone[]> = {
   inicial: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
   a1_a2: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
   b1: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
-  b2: zones("pueblo", "bosque", "playa", "montana", "castillo"),
+  b2: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
 };
 
 /** Las paradas de cada zona, en orden y mezclando tipos. Una actividad nueva se añade a su nivel. */
@@ -103,6 +103,18 @@ export const PATHS: Record<SceneLevel, string[][]> = {
       "before-you-press-send",
       "cancion-auld-lang-syne",
     ],
+    // Desde D-059
+    ["b2-trabajo-dinero", "the-pay-rise", "broma-oficina", "b2-viajes-cultura", "listening-tourism-debate"],
+    [
+      "b2-medios-noticias",
+      "the-viral-video",
+      "listening-check-before-you-share",
+      "b2-ciencia-tecnologia",
+      "broma-ciencia",
+    ],
+    ["b2-bienestar", "too-much-work", "listening-sleep-science", "b2-medio-ambiente", "writing-report-young-people"],
+    ["b2-modales-pasado", "the-missing-cake", "b2-colocaciones", "listening-boiler-message"],
+    ["b2-causativa-relativos", "the-leaking-roof", "b2-conectores-formales", "writing-complaint-email"],
     ["b2-transformar-frases", "the-job-interview", "listening-audiobooks", "writing-sunday-shops"],
   ],
 };

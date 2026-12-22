@@ -138,13 +138,14 @@ test("la ficha del tema: antes de los retos y durante la ronda (D-056)", async (
   await login(page, adult.username, adult.password);
   await expect(page).toHaveURL(/\/$/);
   await page.goto("/practicar");
-  // Por ahora tienen ficha Primaria, Secundaria y los temas nuevos de B1 (D-059); los de examen de B1 y B2, todavía no.
-  const examB1 = 8;
-  const withFicha = PACK_GROUPS.filter(({ id }) => id !== "b2").flatMap(({ packs }) => packs).length - examB1;
+  // Tienen ficha Primaria, Secundaria y los temas nuevos de B1 y B2 (D-059); los 8 de examen de B1 y B2, todavía no.
+  const exam = 8 + 8;
+  const withFicha = PACK_GROUPS.flatMap(({ packs }) => packs).length - exam;
   await expect(page.getByRole("link", { name: /^Ver la ficha: / })).toHaveCount(withFicha);
   await expect(page.getByRole("link", { name: "Ver la ficha: B1, Elegir la palabra" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Ver la ficha: B1, Viajes" })).toHaveCount(1);
-  await expect(page.getByRole("link", { name: /^Ver la ficha: B2/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Ver la ficha: B2, Transformar frases" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Ver la ficha: B2, Bienestar" })).toHaveCount(1);
 
   await page.getByRole("link", { name: "Ver la ficha: Primaria, La familia" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "La familia" })).toBeVisible();
