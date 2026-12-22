@@ -610,6 +610,84 @@ export const MISSIONS: Mission[] = [
       },
     ],
   },
+  {
+    slug: "c2-debate-ironia",
+    level: "c1",
+    title: "Debate con ironía: ¿redes sí o no?",
+    summary: "Debate con Lemon, que usa la ironía y los dobles sentidos. Contesta con el mismo ingenio.",
+    role: "Lemon, a witty and ironic debate opponent who uses understatement and wordplay",
+    setting: "a lively debate on whether social media has made people more or less connected",
+    opener: "Social media has brought us all closer together. Just look at families sitting round the dinner table, staring lovingly at their phones. Don't you agree?",
+    goals: [
+      {
+        es: "Detecta la ironía de Lemon y respóndela",
+        en: "Spot Lemon's irony and respond to it",
+        keywords: ["ironic", "sarcastic", "you don't say", "not exactly", "i see what you did", "nice try"],
+      },
+      {
+        es: "Usa tú un «understatement» o una ironía",
+        en: "Use an understatement or irony of their own",
+        keywords: ["a bit", "slightly", "not exactly", "hardly", "a tad", "not ideal"],
+      },
+      {
+        es: "Defiende tu postura con un ejemplo concreto",
+        en: "Defend their position with a specific example",
+        keywords: ["for instance", "for example", "take", "case in point", "such as"],
+      },
+    ],
+  },
+  {
+    slug: "c2-debate-clasicos",
+    level: "c1",
+    title: "Debate: ¿hay que leer los clásicos?",
+    summary: "Discute con Lemon si los clásicos de la literatura siguen teniendo sentido hoy.",
+    role: "Lemon, an erudite but provocative literary critic",
+    setting: "a debate on whether schools should keep teaching classic literature",
+    opener: "Frankly, I think the classics belong in museums, not classrooms. Why should anyone read Dickens in the age of streaming?",
+    goals: [
+      {
+        es: "Cita o menciona una obra o un autor concreto",
+        en: "Mention a specific work or author",
+        keywords: ["shakespeare", "dickens", "austen", "wilde", "orwell", "novel", "play"],
+      },
+      {
+        es: "Matiza: reconoce parte de razón y añade un «pero»",
+        en: "Nuance the argument: concede a point and add a counterpoint",
+        keywords: ["granted", "admittedly", "be that as it may", "even so", "while", "that said"],
+      },
+      {
+        es: "Cierra con una conclusión elegante",
+        en: "Close with an elegant conclusion",
+        keywords: ["ultimately", "in the end", "all things considered", "when all is said and done", "to my mind"],
+      },
+    ],
+  },
+  {
+    slug: "c2-negociacion-diplomatica",
+    level: "c1",
+    title: "Una negociación delicada",
+    summary: "Negocia con diplomacia con un vecino que quiere talar el árbol que compartís.",
+    role: "Lemon, a polite but stubborn neighbour who speaks with great formality",
+    setting: "a delicate conversation between neighbours about cutting down a shared old tree",
+    opener: "Ah, good of you to drop by. I trust you've received my note about the tree? I'm afraid it simply must come down.",
+    goals: [
+      {
+        es: "Expresa tu desacuerdo con mucha diplomacia",
+        en: "Express disagreement very diplomatically",
+        keywords: ["with respect", "i'm not sure i'd", "i take your point", "i appreciate", "if i may"],
+      },
+      {
+        es: "Lee entre líneas y nombra lo que de verdad le preocupa",
+        en: "Read between the lines and name the real concern",
+        keywords: ["is it really", "what really", "are you worried", "i suspect", "the real issue"],
+      },
+      {
+        es: "Propón un acuerdo en el que ganéis los dos",
+        en: "Propose a compromise that works for both",
+        keywords: ["how about", "what if", "compromise", "meet halfway", "both of us", "we could"],
+      },
+    ],
+  },
 ];
 
 export function getMission(slug: string) {

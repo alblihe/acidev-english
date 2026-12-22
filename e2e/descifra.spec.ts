@@ -13,7 +13,9 @@ import {
   grantTestConsent,
   login,
   openaiRequests,
+  setLevel,
 } from "./helpers";
+import { CLASSICS } from "../src/lib/decode/classics";
 
 // Descifra un texto (D-052).
 
@@ -189,6 +191,24 @@ test("un adulto descifra un texto, guarda expresiones en su cajón y practica", 
   await expect(page.getByRole("status").filter({ hasText: "«Hold» ya no está en tu cajón." })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Tu cajón está vacío" })).toBeVisible();
+});
+
+test("en C1 y C2 se puede cargar un texto clásico; en B2 no sale", async ({ page }) => {
+  const adult = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
+  await setLevel(adult.id, "b2", "alumno");
+  await login(page, adult.username, adult.password);
+  await expect(page.getByRole("heading", { level: 1, name: /Hola/ })).toBeVisible();
+  await page.goto("/descifra");
+  await expect(page.getByRole("heading", { level: 1, name: "Descifra un texto" })).toBeVisible();
+  await expect(page.getByText("¿Te animas con un clásico?")).toHaveCount(0);
+
+  await setLevel(adult.id, "c2", "alumno");
+  await page.reload();
+  await page.getByText("¿Te animas con un clásico? Elige un fragmento").click();
+  await page.getByRole("button", { name: "Pride and Prejudice" }).click();
+  await expect(fragment(page)).toHaveValue(CLASSICS[0].text);
+  await expect(fragment(page)).toBeFocused();
+  await expect(page.getByRole("radio", { name: "Un libro" })).toBeChecked();
 });
 
 test("un niño sin el permiso nuevo ve un ejemplo; su tutor ve su cajón", async ({ page }) => {

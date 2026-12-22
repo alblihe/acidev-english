@@ -978,3 +978,21 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Lemon** corrige los Writing de C1 con hasta 6 mejoras y explica hasta 7 expresiones en Descifra.
 - **Migración `20270104090000_mapa_c1.sql`:** la tabla de pruebas del mapa admite el nivel `c1`.
 - **Comprobaciones:** ningún reto nuevo repite uno anterior; las pruebas de niveles, mapa, escenas, Listening, juegos, Writing, misiones y prueba del mapa pasan con C1; axe no da fallos a 360 y 1280 px en el mapa, una escena, un audio, un Writing, una ficha y las misiones.
+
+## D-069 · Contenido de C2
+
+**Fecha:** 2026-12-22 · **Estado:** aceptada. Fase E de `docs/PLAN.md`. Sigue a D-068.
+
+**Contexto:** el mapa «C1 o más» solo tenía contenido de C1. Quien está en C2 necesita ironía, dobles sentidos y textos auténticos.
+
+**Decisión:**
+- **Mismo mapa, más largo:** C2 no tiene mapa propio. El mapa «C1 o más» pasa de 5 a 8 zonas y de 22 a 34 paradas. Las 3 zonas nuevas (puerto, ciudad y torre) van antes del castillo, así que el castillo y la prueba del mapa siguen al final.
+- **Contenido nuevo:**
+  - **6 temas con ficha** en el grupo «Preparar el C2»: ironía y *understatement*, dobles sentidos, modismos cultos, colocaciones, transformar frases (como la parte 4 del C2 Proficiency) y matices finos. A quien está en C2 le sale primero este grupo.
+  - **2 escenas** con 3 expresiones y 4 retos cada una: una cena con invitados en la que nadie dice lo que piensa y la presentación de un libro con críticas veladas.
+  - **2 audios:** un debate en un pódcast literario y unas noticias satíricas.
+  - **2 rondas de bromas:** «Humor sutil» e «Ingenio».
+  - **3 misiones** de conversación: un debate con ironía, otro sobre los clásicos y una negociación diplomática.
+- **Textos auténticos en Descifra:** quien está en C1 o C2 puede cargar en el formulario uno de 6 fragmentos breves de obras de dominio público (Austen, Dickens, Wilde, Shakespeare y Jerome K. Jerome). El texto se copia en el formulario con la fuente «Un libro» y solo se envía a Lemon si el alumno pulsa «Explicar con Lemon», como cualquier otro texto. No cambia nada en la privacidad.
+- **Sin migración:** el contenido usa el nivel `c1`, que la base de datos ya admite.
+- **Comprobaciones:** ningún reto nuevo repite uno anterior y los ejemplos de las fichas no dan las respuestas; pasan las pruebas de niveles, mapa, escenas, Listening, juegos, misiones y Descifra, con una prueba nueva para los clásicos; axe no da fallos a 360 y 1280 px en el mapa, las 2 escenas, un audio, una ficha, una ronda de bromas, Descifra y las misiones.

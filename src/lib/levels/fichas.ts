@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Ficha } from "./ficha";
 import { FICHAS_C1 } from "./fichas-c1";
+import { FICHAS_C2 } from "./fichas-c2";
 
 /**
  * Las fichas de los temas de «Retos por nivel»: las palabras y la gramática que
@@ -3197,6 +3198,7 @@ export const FICHAS: Record<string, Ficha> = {
     tip: "Simpático es nice o friendly; sympathetic es comprensivo.",
   },
   ...FICHAS_C1,
+  ...FICHAS_C2,
 };
 
 export function findFicha(slug: string | null): Ficha | null {

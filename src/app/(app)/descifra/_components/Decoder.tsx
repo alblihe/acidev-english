@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 
 import { Icon } from "@/components/Icon";
+import type { Classic } from "@/lib/decode/classics";
 import {
   DECODE_SOURCES,
   DEMO_DECODED,
@@ -28,8 +29,11 @@ export function Decoder({
   microphone,
   saved,
   notice,
+  classics = [],
 }: {
   explains: boolean;
+  /** Textos de dominio público para practicar (C1 y C2). */
+  classics?: Classic[];
   microphone: boolean;
   /** Lo que ya está en el cajón, en minúsculas. */
   saved: string[];
@@ -100,6 +104,36 @@ export function Decoder({
                 </label>
               ))}
             </fieldset>
+            {classics.length > 0 && (
+              <details className={styles.classics}>
+                <summary>¿Te animas con un clásico? Elige un fragmento</summary>
+                <ul>
+                  {classics.map((classic) => (
+                    <li key={classic.id}>
+                      <button
+                        type="button"
+                        className="button button-secondary button-small"
+                        disabled={pending}
+                        onClick={() => {
+                          startClockOnPractice();
+                          setSource("libro");
+                          setText(classic.text);
+                          setSpoken(false);
+                          setError("");
+                          textRef.current?.focus();
+                        }}
+                      >
+                        <span lang="en">{classic.title}</span>
+                      </button>{" "}
+                      <span className="field-hint">
+                        {classic.author}, {classic.year}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="field-hint">Son obras de dominio público. El texto se copia aquí abajo: después pulsa «Explicar con Lemon».</p>
+              </details>
+            )}
             <label htmlFor="fragmento" className={styles.label}>
               Tu texto, en inglés
             </label>

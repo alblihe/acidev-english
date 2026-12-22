@@ -164,3 +164,24 @@
 .found {
   font-weight: 400;
 }
+
+/* Textos clásicos para C1 y C2 (D-069). */
+.classics {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-2);
+  border-radius: 8px;
+}
+
+.classics summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.classics ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}

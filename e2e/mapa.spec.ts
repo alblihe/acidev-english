@@ -35,12 +35,19 @@ const card = (page: Page) => page.getByRole("region", { name: /parada|mapa de tu
 test("cada actividad está una sola vez en el mapa de su nivel", () => {
   // Los mapas tienen 60 paradas (D-061): Radio Acidev (D-066) solo está en Listening.
   const listenings = LISTENINGS.filter(({ kind }) => !kind.startsWith("Radio"));
-  const packs: Record<SceneLevel, string> = { inicial: "primaria", a1_a2: "secundaria", b1: "b1", b2: "b2", c1: "c1" };
+  // El mapa «C1 o más» lleva los temas de C1 y también los de C2 (D-069).
+  const packs: Record<SceneLevel, string[]> = {
+    inicial: ["primaria"],
+    a1_a2: ["secundaria"],
+    b1: ["b1"],
+    b2: ["b2"],
+    c1: ["c1", "c2"],
+  };
   for (const level of Object.keys(PATHS) as SceneLevel[]) {
     const all = [...SCENES, ...listenings, ...SONGS, ...WRITING_TASKS, ...JOKE_ROUNDS, ...GAMES]
       .filter((item) => item.level === level)
       .map((item) => item.slug)
-      .concat(PACK_GROUPS.find((group) => group.id === packs[level])!.packs.map((pack) => pack.slug));
+      .concat(PACK_GROUPS.filter((group) => packs[level].includes(group.id)).flatMap((group) => group.packs.map((pack) => pack.slug)));
     expect(PATHS[level].flat().sort()).toEqual(all.sort());
     expect(PATHS[level]).toHaveLength(ZONES[level].length);
     expect(ZONES[level].at(-1)!.id).toBe("castillo");

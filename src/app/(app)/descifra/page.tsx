@@ -7,7 +7,9 @@ import { PageHeader } from "@/components/PageHeader";
 import { isRealProviderConfigured } from "@/lib/ai";
 import { canUseMicrophone } from "@/lib/ai/transcription";
 import { requireUser } from "@/lib/auth/session";
+import { CLASSICS } from "@/lib/decode/classics";
 import { decodeMode, drawerTexts } from "@/lib/decode/service";
+import { journeyLevel } from "@/lib/journey/service";
 import { defaultPracticeMinutes } from "@/lib/practice-clock";
 import { PracticeClock } from "../_components/PracticeClock";
 import { PrivacyReminder } from "../conversaciones/_components/DemoNotice";
@@ -55,6 +57,7 @@ async function DecodeView() {
         explains={mode === "ia"}
         microphone={microphone && mode === "ia"}
         saved={saved}
+        classics={journeyLevel(profile) === "c1" ? CLASSICS : []}
         notice={
           mode === "ia" ? (
             <>

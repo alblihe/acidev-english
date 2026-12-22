@@ -158,11 +158,26 @@ export const PACK_GROUPS: PackGroup[] = [
       { slug: "c1-matices", title: "Matices de significado", detail: "Stare o glance, thrifty o stingy" },
     ],
   },
+  {
+    id: "c2",
+    short: "C2",
+    title: "Preparar el C2",
+    detail: "Ironía, dobles sentidos y matices finos, como en el C2 Proficiency.",
+    packs: [
+      { slug: "c2-ironia", title: "Ironía y understatement", detail: "Just perfect, not exactly tidy" },
+      { slug: "c2-dobles-sentidos", title: "Dobles sentidos", detail: "A novel approach, a fair complexion" },
+      { slug: "c2-modismos", title: "Modismos cultos", detail: "A red herring, steal my thunder" },
+      { slug: "c2-colocaciones", title: "Colocaciones de nivel C2", detail: "Allay fears, a foregone conclusion" },
+      { slug: "c2-transformar", title: "Transformar frases", detail: "Como en la parte 4 del C2 Proficiency" },
+      { slug: "c2-matices", title: "Matices finos", detail: "Disinterested, infer, economical" },
+    ],
+  },
 ];
 
 /** El que encaja con la persona: por su nivel de inglés y, si empieza o no lo ha dicho, también por su edad. */
 function startingGroup(ageBand: AgeBand | null, level: string | null) {
-  if (level === "c1" || level === "c2") return 4;
+  if (level === "c2") return 5;
+  if (level === "c1") return 4;
   if (level === "b2") return 3;
   if (level === "b1") return 2;
   if (level === "inicial" || ageBand === "10_13") return 0;

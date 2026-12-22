@@ -1,6 +1,6 @@
 # Plan de crecimiento de contenidos y aprendizaje
 
-**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: los cuatro mapas tienen 60 paradas (D-059 y D-061). Fase C hecha: misiones de conversación (D-062) y pronunciación (D-063 y D-064). Fase D hecha: historias (D-065) y Radio Acidev (D-066). Fase E en curso: C1 y C2 separados en el perfil (D-067) y primer mapa de C1 (D-068).
+**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: los cuatro mapas tienen 60 paradas (D-059 y D-061). Fase C hecha: misiones de conversación (D-062) y pronunciación (D-063 y D-064). Fase D hecha: historias (D-065) y Radio Acidev (D-066). Fase E en curso: C1 y C2 separados en el perfil (D-067), primer mapa de C1 (D-068) y contenido de C2 (D-069).
 
 ## 1. Dónde estamos
 
@@ -90,7 +90,7 @@ Es lo que más ayuda a consolidar, y aprovecha el contenido que ya existe.
   - inversión y estructuras enfáticas;
   - matices de significado;
   - ejercicios como los de C1 Advanced (Use of English, ensayo, informe y propuesta en Writing).
-- **Contenido C2:** ironía, humor y dobles sentidos; textos auténticos en Descifra; debate con Lemon.
+- **Contenido C2 (hecho, D-069):** ironía, humor y dobles sentidos; textos auténticos en Descifra; debate con Lemon. El mapa «C1 o más» pasa a 8 zonas y 34 paradas.
 - **Prueba de nivel** para C1 y C2. Lemon se adapta a esos niveles en la conversación, Writing y Descifra.
 
 ### Fase F · Constancia y seguimiento

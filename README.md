@@ -10,7 +10,7 @@ Estado (18 de diciembre de 2026): **en uso**. Las seis fases del [documento de a
 |---|---|---|
 | Acceso y cuentas | Entrar con usuario y contraseña, sin correo. El tutor crea las cuentas y da los permisos | D-003, D-012, D-015, D-026 |
 | Perfil inicial y test de nivel | Nivel, objetivos y ayuda en español al empezar | D-032 |
-| Inicio y mapa | Bienvenida con racha, misiones y un camino por niveles que se abre zona a zona hasta el castillo | D-049, D-059, D-068 |
+| Inicio y mapa | Bienvenida con racha, misiones y un camino por niveles que se abre zona a zona hasta el castillo | D-049, D-059, D-068, D-069 |
 | Conversación con Lemon | Hablar por texto o voz, con historial y retos al terminar | D-018 a D-031 |
 | Practicar un tema | Retos sobre lo que se pida, para clase o un examen | D-035 |
 | Expresiones | Escenas originales para escuchar, entender e interpretar un personaje | D-040 a D-042 |

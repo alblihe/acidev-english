@@ -2215,4 +2215,97 @@ export const SCENES: Scene[] = [
       },
     ],
   },
+  // ---------- C2 (D-069), en el mapa «C1 o más» ----------
+  {
+    slug: "the-dinner-party",
+    level: "c1",
+    genre: "Comedia",
+    title: "The dinner party",
+    titleEs: "La cena con invitados",
+    place: "En un comedor muy formal, después del postre",
+    cast: [24, 12],
+    lines: [
+      [0, "So, how did you find the soufflé?", "Bueno, ¿qué te ha parecido el suflé?"],
+      [1, "It was certainly… memorable. I don't think I'll ever forget it.", "Desde luego ha sido… memorable. Creo que nunca lo olvidaré."],
+      [0, "You're too kind. I did leave it in the oven a tad too long.", "Eres muy amable. Puede que lo dejara un pelín de más en el horno."],
+      [1, "Not at all. I've always had a soft spot for charcoal.", "Para nada. Siempre he tenido debilidad por el carbón."],
+      [0, "I'll take that with a pinch of salt. Or was it too salty as well?", "Me lo tomaré con reservas. ¿O también estaba salado?"],
+      [1, "Let's just say it was an experience I wouldn't have missed for the world.", "Digamos que ha sido una experiencia que no me habría perdido por nada del mundo."],
+    ],
+    expressions: [
+      {
+        text: "a tad",
+        meaning: "un pelín, un poquito",
+        use: "Suaviza algo negativo, a menudo con ironía: «a tad expensive» puede ser carísimo.",
+        examples: [
+          ["The music is a tad loud, don't you think?", "La música está un pelín alta, ¿no crees?"],
+          ["I'm a tad tired after the trip.", "Estoy un poquito cansada después del viaje."],
+        ],
+      },
+      {
+        text: "a soft spot for",
+        meaning: "debilidad por",
+        use: "Con «have»: sentir cariño por alguien o algo, a veces sin razón.",
+        examples: [
+          ["She has a soft spot for old films.", "Tiene debilidad por las películas antiguas."],
+          ["I've always had a soft spot for my little cousin.", "Siempre he tenido debilidad por mi primo pequeño."],
+        ],
+      },
+      {
+        text: "wouldn't have missed for the world",
+        meaning: "no me lo habría perdido por nada",
+        use: "Muy entusiasta, pero aquí se dice con ironía.",
+        examples: [
+          ["Your wedding? I wouldn't have missed it for the world.", "¿Tu boda? No me la habría perdido por nada."],
+          ["The final was amazing. I wouldn't have missed it for the world.", "La final fue increíble. No me la habría perdido por nada."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-book-launch",
+    level: "c1",
+    genre: "Cultura",
+    title: "The book launch",
+    titleEs: "La presentación del libro",
+    place: "En una librería llena de gente con copas de zumo",
+    cast: [31, 22],
+    lines: [
+      [0, "Your critics say the novel is a thinly veiled portrait of your own family.", "Los críticos dicen que la novela es un retrato apenas disimulado de su propia familia."],
+      [1, "Any resemblance to persons living or dead is purely coincidental. Officially.", "Cualquier parecido con personas vivas o muertas es pura coincidencia. Oficialmente."],
+      [0, "Your aunt seems to think otherwise. She's been glaring at you all evening.", "Su tía parece pensar lo contrario. Lleva toda la tarde fulminándole con la mirada."],
+      [1, "Ah. Then I'd better tread carefully and keep my distance from the drinks table.", "Ah. Entonces más vale que vaya con pies de plomo y me aleje de la mesa de las bebidas."],
+      [0, "Is the ending autobiographical too?", "¿El final también es autobiográfico?"],
+      [1, "If it were, I'd hardly be here signing copies. Read between the lines.", "Si lo fuera, difícilmente estaría aquí firmando ejemplares. Lea entre líneas."],
+    ],
+    expressions: [
+      {
+        text: "thinly veiled",
+        meaning: "apenas disimulado",
+        use: "Algo que se intenta ocultar, pero se nota mucho.",
+        examples: [
+          ["It was a thinly veiled threat.", "Era una amenaza apenas disimulada."],
+          ["Her question was thinly veiled criticism.", "Su pregunta era una crítica apenas disimulada."],
+        ],
+      },
+      {
+        text: "tread carefully",
+        meaning: "ir con pies de plomo",
+        use: "Actuar con mucho cuidado en una situación delicada.",
+        examples: [
+          ["You'll need to tread carefully with your boss.", "Vas a tener que ir con pies de plomo con tu jefa."],
+          ["The topic is sensitive, so tread carefully.", "El tema es delicado, así que ve con cuidado."],
+        ],
+      },
+      {
+        text: "Read between the lines",
+        meaning: "Lee entre líneas",
+        use: "Entender lo que no se dice directamente.",
+        examples: [
+          ["If you read between the lines, she's not happy.", "Si lees entre líneas, no está contenta."],
+          ["The email is polite, but read between the lines.", "El correo es educado, pero lee entre líneas."],
+        ],
+      },
+    ],
+  },
 ];
