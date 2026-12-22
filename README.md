@@ -14,7 +14,8 @@ Estado (18 de diciembre de 2026): **en uso**. Las seis fases del [documento de a
 | Conversación con Lemon | Hablar por texto o voz, con historial y retos al terminar | D-018 a D-031 |
 | Practicar un tema | Retos sobre lo que se pida, para clase o un examen | D-035 |
 | Expresiones | Escenas originales para escuchar, entender e interpretar un personaje | D-040 a D-042 |
-| Listening | Audios con preguntas, en modo práctica o examen | D-045 |
+| Listening | Audios con preguntas, en modo práctica o examen, y la serie «Radio Acidev» | D-045, D-066 |
+| Historias | Cuentos cortos por niveles que avanzan frase a frase, con preguntas por el camino | D-065 |
 | Writing | Tareas por nivel o texto libre, con corrección de Lemon | D-046 a D-048 |
 | Descifra un texto | Lemon explica un fragmento de una canción, serie, libro o noticia; las expresiones se guardan en un cajón | D-052 |
 | Canciones | Canciones tradicionales para cantar, entender y practicar | D-044 |

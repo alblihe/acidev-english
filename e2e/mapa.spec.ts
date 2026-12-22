@@ -33,9 +33,11 @@ const stop = (page: Page, name: RegExp) => page.locator("main li").filter({ visi
 const card = (page: Page) => page.getByRole("region", { name: /parada|mapa de tu nivel/ });
 
 test("cada actividad está una sola vez en el mapa de su nivel", () => {
+  // Los mapas tienen 60 paradas (D-061): Radio Acidev (D-066) solo está en Listening.
+  const listenings = LISTENINGS.filter(({ kind }) => !kind.startsWith("Radio"));
   const packs: Record<SceneLevel, string> = { inicial: "primaria", a1_a2: "secundaria", b1: "b1", b2: "b2" };
   for (const level of Object.keys(PATHS) as SceneLevel[]) {
-    const all = [...SCENES, ...LISTENINGS, ...SONGS, ...WRITING_TASKS, ...JOKE_ROUNDS, ...GAMES]
+    const all = [...SCENES, ...listenings, ...SONGS, ...WRITING_TASKS, ...JOKE_ROUNDS, ...GAMES]
       .filter((item) => item.level === level)
       .map((item) => item.slug)
       .concat(PACK_GROUPS.find((group) => group.id === packs[level])!.packs.map((pack) => pack.slug));

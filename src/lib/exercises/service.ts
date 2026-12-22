@@ -351,6 +351,18 @@ export async function saveListening(profile: Profile, listening: Listening, corr
   if (error) throw new Error(`No se ha podido guardar el audio: ${error.message}`);
 }
 
+/** Una historia (D-065): se guarda como un audio de Listening, con su título. */
+export async function saveStory(profile: Profile, story: { slug: string; title: string }, total: number, correct: number) {
+  const { error } = await createAdminClient().rpc("record_listening", {
+    p_user_id: profile.id,
+    p_listening: story.slug,
+    p_topic: `Historia: ${story.title}`,
+    p_total: total,
+    p_correct: correct,
+  });
+  if (error) throw new Error(`No se ha podido guardar la historia: ${error.message}`);
+}
+
 /** Retos ya escritos, sin IA ni límite diario. Si hay una ronda a medias, se sigue. */
 async function startWrittenRound(
   profile: Profile,

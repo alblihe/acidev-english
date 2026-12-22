@@ -142,6 +142,17 @@ export const STUDENT_HELP: HelpSection[] = [
     alt: "Actividad de Listening con el reproductor, los modos práctica y examen y las preguntas.",
   },
   {
+    id: "historias",
+    title: "Historias",
+    intro: "Leer y escuchar un cuento corto, con preguntas por el camino.",
+    steps: [
+      "Elige una historia: arriba salen las de tu nivel.",
+      "Pulsa «Continuar» para ver la frase siguiente. Si quieres, se lee en voz alta y puedes ver la traducción.",
+      "Cuando sale una pregunta, elige una respuesta y pulsa «Comprobar»: te dice al momento si has acertado y por qué.",
+    ],
+    example: "«The Lost Teddy»: Dorothy busca su osito antes de dormir.",
+  },
+  {
     id: "writing",
     title: "Writing",
     intro: "Escribir un texto corto y que Lemon te ayude a mejorarlo.",

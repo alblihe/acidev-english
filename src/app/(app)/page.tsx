@@ -50,6 +50,7 @@ const MISSIONS: Mission[] = [
   { title: "Practicar un tema", text: "Para clase o un examen", icon: "doc", tone: "lime", href: "/practicar" },
   { title: "Expresiones", text: "Inglés de verdad", icon: "spark", tone: "violet", href: "/expresiones" },
   { title: "Listening", text: "Escucha y responde", icon: "play", tone: "cyan", href: "/listening" },
+  { title: "Historias", text: "Cuentos con preguntas", icon: "book", tone: "orange", href: "/historias" },
   { title: "Writing", text: "Escribe y mejora", icon: "edit", tone: "violet", href: "/writing" },
   { title: "Descifra un texto", text: "Canciones, series, libros…", icon: "search", tone: "lime", href: "/descifra" },
   { title: "Canciones", text: "Aprende con ritmo", icon: "headphones", tone: "orange", href: "/canciones" },

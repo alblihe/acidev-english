@@ -32,6 +32,10 @@ const question = (page: Page, text: string) => page.getByRole("group", { name: t
 
 test("cada audio cuadra, y las soluciones no llegan al navegador", () => {
   expect(new Set(LISTENINGS.map(({ slug }) => slug)).size).toBe(LISTENINGS.length);
+  // Radio Acidev (D-066): dos por nivel.
+  for (const level of ["inicial", "a1_a2", "b1", "b2"]) {
+    expect(LISTENINGS.filter((item) => item.level === level && item.kind.startsWith("Radio")).length).toBe(2);
+  }
   for (const listening of LISTENINGS) {
     expect(listening.slug).toMatch(/^listening-/);
     for (const { options, line, en } of listening.questions) {
@@ -163,7 +167,7 @@ test("modo examen: suena dos veces, sin ir despacio, y si falla al corregir no s
 });
 
 test("todos los audios se abren, se corrigen y caben en el móvil", async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   for (const level of ["inicial", "a1_a2", "b1", "b2"])
     expect(LISTENINGS.filter((item) => item.level === level).length).toBeGreaterThanOrEqual(3);
   // Quienes hablan en un diálogo tienen voces distintas.

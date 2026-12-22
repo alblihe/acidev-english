@@ -914,3 +914,31 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Límites:** 5 minutos de grabación por persona y día, y 4 horas al mes para toda la app, por debajo de las 5 horas gratis de Azure.
 - **Quién:** cuentas de 14 años o más y los menores de 14 con el permiso 5. Sin él, la página explica cómo pedirlo y el servidor rechaza la grabación.
 - **Comprobaciones:** `e2e/pronunciacion.spec.ts`, con el micrófono simulado de Chromium y un Azure falso: a Azure solo llegan la frase y un WAV de 16 kHz, sin el nombre de usuario; una avería no guarda nada; sin voz se pide repetir; un menor sin permiso no puede.
+
+## D-065 · Historias por niveles
+
+**Fecha:** 2026-12-22 · **Estado:** aceptada. Fase D de `docs/PLAN.md`.
+
+**Contexto:** el plan pedía historias cortas, de 3 a 5 minutos, con preguntas por el camino y voz natural. Listening ya tenía casi todo: contenido fijo en el servidor, voz por frase y guardado de aciertos.
+
+**Decisión:**
+- **8 historias, 2 por nivel** (`src/lib/stories/content.ts`), escritas para la app: un narrador y un personaje, de 13 a 16 frases y 4 preguntas de tres opciones cada una. Las de B2 usan estructuras de su nivel, como el condicional con inversión.
+- **Dónde:** «Historias» en el menú lateral y en las misiones de Inicio. Primero salen las de su nivel.
+- **Cómo:** la historia avanza frase a frase con «Continuar». Cada frase se lee en voz alta (se puede apagar), se puede volver a escuchar y tiene traducción opcional. Cuando toca una pregunta, «Continuar» desaparece hasta contestarla; «Comprobar» dice al momento si está bien y por qué. En el primer nivel la pregunta va también en español.
+- **Corrección en el servidor:** al navegador no llegan ni la respuesta ni la explicación; cada pregunta se corrige con una acción y, al terminar, se corrige todo otra vez antes de guardar.
+- **Guardado:** como un audio de Listening (`record_listening`), con el tema «Historia: …». Cuenta en «En listening» del progreso y, en un mismo día, cada historia solo suma puntos la primera vez. Sin tabla nueva ni migración.
+- **Voz:** la misma ruta que Listening (`/api/voz/listening/[slug]/[pieza]`), que ahora también busca historias. El texto sale siempre del código.
+- **Accesibilidad:** cada frase nueva se anuncia a los lectores de pantalla; el foco va a la pregunta, a su corrección y al final; el resultado se dice con texto («¡Bien!», «Casi»), no solo con color.
+- **Comprobaciones:** `e2e/historias.spec.ts` comprueba que cada historia cuadra y no envía las soluciones, el recorrido completo de un niño con el guardado, y que sin «Leer en voz alta» no suena nada. axe no da fallos a 360 y 1280 px en la lista, el inicio, una pregunta, su corrección y el final.
+
+## D-066 · Radio Acidev: más audios en Listening
+
+**Fecha:** 2026-12-22 · **Estado:** aceptada. Fase D de `docs/PLAN.md`.
+
+**Contexto:** el plan pedía más audios en Listening y una serie tipo «radio» con noticias inventadas y entrevistas cortas por nivel.
+
+**Decisión:**
+- **8 audios nuevos, 2 por nivel:** en cada nivel, unas noticias y una entrevista de «Radio Acidev». Las noticias son inventadas y lo dicen en la descripción; las entrevistas usan los personajes de la app.
+- **Funcionan como cualquier audio de Listening** (D-045): cuatro preguntas, modo práctica o examen, voz natural y el mismo guardado. El tipo empieza por «Radio:» y el título por «Radio Acidev:», así se reconocen en la lista.
+- **Fuera del mapa:** los mapas tienen 60 paradas (D-061) y no se alargan. La radio, como las historias (D-065), se abre desde su sección.
+- **Comprobaciones:** `e2e/listening.spec.ts` comprueba que hay dos por nivel y abre y corrige todos los audios; `e2e/mapa.spec.ts` deja la radio fuera del mapa.

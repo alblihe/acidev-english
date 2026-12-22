@@ -1,6 +1,6 @@
 # Plan de crecimiento de contenidos y aprendizaje
 
-**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: los cuatro mapas tienen 60 paradas (D-059 y D-061). Fase C: misiones de conversación (D-062) y pronunciación (D-063 y D-064).
+**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: los cuatro mapas tienen 60 paradas (D-059 y D-061). Fase C hecha: misiones de conversación (D-062) y pronunciación (D-063 y D-064). Fase D hecha: historias (D-065) y Radio Acidev (D-066).
 
 ## 1. Dónde estamos
 
@@ -76,8 +76,8 @@ Es lo que más ayuda a consolidar, y aprovecha el contenido que ya existe.
 
 ### Fase D · Leer y escuchar más: historias y audios
 
-- **Historias por niveles:** historias cortas de 3 a 5 minutos con preguntas por el camino, como las de Duolingo. Son contenido fijo con voz natural.
-- **Más audios en Listening** y una serie tipo «radio»: noticias inventadas y entrevistas cortas por nivel.
+- **Historias por niveles (hecho, D-065):** 8 historias cortas, 2 por nivel, que avanzan frase a frase con preguntas por el camino. Son contenido fijo con voz natural.
+- **Más audios en Listening (hecho, D-066):** la serie «Radio Acidev», con unas noticias inventadas y una entrevista corta por nivel.
 
 ### Fase E · Niveles C1 y C2
 
