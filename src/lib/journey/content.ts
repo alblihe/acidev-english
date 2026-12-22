@@ -42,17 +42,24 @@ export const ZONES: Record<SceneLevel, Zone[]> = {
 /** Las paradas de cada zona, en orden y mezclando tipos. Una actividad nueva se añade a su nivel. */
 export const PATHS: Record<SceneLevel, string[][]> = {
   inicial: [
-    ["pri-presentarse", "parejas-inicial", "where-is-toby", "pri-familia", "listening-new-cat"],
-    ["pri-casa", "cancion-twinkle", "pri-descripciones", "broma-animales", "writing-favourite-animal"],
-    ["snack-time", "pri-rutinas", "listening-lunch-time", "ordena-inicial"],
-    ["pri-la-hora", "broma-letras", "listening-at-the-farm", "cancion-row"],
+    ["pri-presentarse", "parejas-inicial", "where-is-toby", "pri-familia", "listening-new-cat", "pri-numeros"],
+    ["pri-casa", "cancion-twinkle", "pri-descripciones", "broma-animales", "pri-juguetes", "writing-favourite-animal"],
+    ["snack-time", "pri-rutinas", "listening-lunch-time", "pri-acciones", "ordena-inicial", "the-lost-kite"],
+    ["pri-la-hora", "broma-letras", "listening-at-the-farm", "pri-naturaleza", "cancion-row", "broma-risas"],
     // Desde D-059
-    ["pri-colegio", "ice-cream-please", "pri-comida", "listening-school-bag", "broma-colegio"],
-    ["pri-animales", "muddy-boots", "pri-cuerpo", "listening-rainy-day", "pri-tiempo"],
-    ["pri-compras", "wheres-the-library", "listening-toy-shop", "pri-ropa", "broma-tiempo"],
-    ["pri-transporte", "the-little-boat", "listening-school-trip", "writing-best-friend"],
-    ["pri-emociones", "so-many-stairs", "pri-fiestas", "writing-birthday-card"],
-    ["pri-lugares", "lets-play", "pri-tiempo-libre", "writing-my-monster"],
+    ["pri-colegio", "ice-cream-please", "pri-comida", "listening-school-bag", "pri-musica", "broma-colegio"],
+    ["pri-animales", "muddy-boots", "pri-cuerpo", "listening-rainy-day", "pri-tiempo", "the-music-class"],
+    ["pri-compras", "wheres-the-library", "listening-toy-shop", "pri-ropa", "broma-tiempo", "listening-school-concert"],
+    ["pri-transporte", "the-little-boat", "pri-playa", "listening-school-trip", "at-the-beach", "writing-best-friend"],
+    [
+      "pri-emociones",
+      "so-many-stairs",
+      "listening-beach-day",
+      "pri-fiestas",
+      "writing-birthday-card",
+      "writing-my-toy",
+    ],
+    ["pri-lugares", "lets-play", "pri-profesiones", "pri-tiempo-libre", "listening-family-jobs", "writing-my-monster"],
   ],
   a1_a2: [
     ["sec-presente", "hot-chocolate", "parejas-a1-a2", "sec-cantidades", "broma-comida", "listening-saturday-plans"],

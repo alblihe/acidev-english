@@ -451,6 +451,146 @@ export const SCENES: Scene[] = [
       },
     ],
   },
+  // Para llegar a unas 60 paradas (D-061)
+  {
+    slug: "the-music-class",
+    level: "inicial",
+    genre: "Colegio",
+    title: "The music class",
+    titleEs: "La clase de música",
+    place: "En el aula de música",
+    cast: [31, 5],
+    lines: [
+      [1, "Look! A big drum!", "¡Mira! ¡Un tambor grande!"],
+      [0, "Can I try?", "¿Puedo probar?"],
+      [1, "Of course. Here are the sticks.", "Claro. Aquí tienes los palillos."],
+      [0, "Boom, boom, boom!", "¡Bum, bum, bum!"],
+      [1, "Well done! You're very good.", "¡Muy bien! Lo haces genial."],
+      [0, "Thanks! Now it's your turn.", "¡Gracias! Ahora te toca a ti."],
+    ],
+    expressions: [
+      {
+        text: "Can I try?",
+        meaning: "¿Puedo probar?",
+        use: "Para pedir permiso para hacer algo que hace otro.",
+        examples: [
+          ["Your bike is cool! Can I try?", "¡Qué chula tu bici! ¿Puedo probar?"],
+          ["Can I try your game?", "¿Puedo probar tu juego?"],
+        ],
+      },
+      {
+        text: "Well done",
+        meaning: "Muy bien, bien hecho",
+        use: "Para felicitar a alguien.",
+        examples: [
+          ["Well done, Sam!", "¡Muy bien, Sam!"],
+          ["Ten out of ten! Well done!", "¡Un diez! ¡Bien hecho!"],
+        ],
+      },
+      {
+        text: "it's your turn",
+        meaning: "te toca a ti",
+        use: "Cuando jugáis o hacéis algo por turnos.",
+        examples: [
+          ["Throw the dice, it's your turn.", "Tira el dado, te toca a ti."],
+          ["Now it's your turn to sing.", "Ahora te toca cantar a ti."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "at-the-beach",
+    level: "inicial",
+    genre: "Vacaciones",
+    title: "At the beach",
+    titleEs: "En la playa",
+    place: "En la orilla del mar",
+    cast: [2, 20],
+    lines: [
+      [0, "Come on, Arjun! The water is warm.", "¡Vamos, Arjun! El agua está calentita."],
+      [1, "Wait! Look at this shell.", "¡Espera! Mira esta concha."],
+      [0, "Wow, it's pink and white!", "¡Hala, es rosa y blanca!"],
+      [1, "It's for my mum.", "Es para mi madre."],
+      [0, "Be careful! A big wave!", "¡Cuidado! ¡Una ola grande!"],
+      [1, "Oh no! My shell!", "¡Oh, no! ¡Mi concha!"],
+    ],
+    expressions: [
+      {
+        text: "Come on",
+        meaning: "¡Vamos!",
+        use: "Para animar a alguien a hacer algo o a darse prisa.",
+        examples: [
+          ["Come on, we're late!", "¡Vamos, que llegamos tarde!"],
+          ["Come on, you can do it!", "¡Vamos, que tú puedes!"],
+        ],
+      },
+      {
+        text: "Look at this",
+        meaning: "Mira esto",
+        use: "Para enseñarle algo a alguien.",
+        examples: [
+          ["Look at this photo!", "¡Mira esta foto!"],
+          ["Look at this, it's a frog!", "Mira esto, ¡es una rana!"],
+        ],
+      },
+      {
+        text: "Be careful",
+        meaning: "Ten cuidado",
+        use: "Para avisar de un peligro.",
+        examples: [
+          ["Be careful, it's hot!", "¡Cuidado, que quema!"],
+          ["Be careful on the stairs.", "Ten cuidado en las escaleras."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-lost-kite",
+    level: "inicial",
+    genre: "Aventura",
+    title: "The lost kite",
+    titleEs: "La cometa perdida",
+    place: "En el parque, un día de viento",
+    cast: [14, 8],
+    lines: [
+      [0, "Oh no! Where's my kite?", "¡Oh, no! ¿Dónde está mi cometa?"],
+      [1, "Up there! It's in the tree.", "¡Allí arriba! Está en el árbol."],
+      [0, "It's too high for me.", "Está demasiado alta para mí."],
+      [1, "Don't worry. I can climb trees.", "Tranquila. Yo sé trepar a los árboles."],
+      [0, "Thank you so much, Arthur!", "¡Muchísimas gracias, Arthur!"],
+      [1, "Here you go, Nala!", "¡Aquí tienes, Nala!"],
+    ],
+    expressions: [
+      {
+        text: "Up there",
+        meaning: "Allí arriba",
+        use: "Para señalar algo que está alto.",
+        examples: [
+          ["Look up there! A plane!", "¡Mira allí arriba! ¡Un avión!"],
+          ["The cat is up there.", "El gato está allí arriba."],
+        ],
+      },
+      {
+        text: "Don't worry",
+        meaning: "No te preocupes, tranquilo",
+        use: "Para calmar a alguien.",
+        examples: [
+          ["Don't worry, I've got a pen.", "No te preocupes, tengo un boli."],
+          ["Don't worry, it's OK.", "Tranquila, no pasa nada."],
+        ],
+      },
+      {
+        text: "Here you go",
+        meaning: "Toma, aquí lo tienes",
+        use: "Cuando le das algo a alguien.",
+        examples: [
+          ["Here you go, your sandwich.", "Aquí tienes, tu bocadillo."],
+          ["Here you go! Have fun!", "¡Aquí tienes! ¡Que te diviertas!"],
+        ],
+      },
+    ],
+  },
+
   // ---------- A1-A2 ----------
   {
     slug: "hot-chocolate",

@@ -192,6 +192,18 @@ test("el mapa marca lo superado, la racha se pausa y el castillo se conquista zo
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("una zona en la que ya se ha superado algo no se cierra, aunque se añadan paradas (D-061)", async ({ page }) => {
+  const student = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
+  // Solo una parada de la tercera zona: las dos primeras no llegan a lo que piden.
+  const [third] = PATHS.inicial[2];
+  await setStopResults(student.id, [{ source: "escena", scene: third, total: 4, correct: 4 }]);
+  await login(page, student.username, student.password);
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto("/mapa?nivel=inicial");
+  await expect(page.getByText(/^Cerrada: /)).toHaveCount(ZONES.inicial.length - 3);
+  await expect(stop(page, new RegExp(activityOf(third).title))).toContainText("superada");
+});
+
 test("las frases y los tesoros están completos", () => {
   for (const { avatar, hello, prize } of SPEAKERS) {
     expect(avatar).toBeGreaterThan(0);

@@ -835,3 +835,19 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - La barra de arriba no se queda fija al bajar, para no tapar el reloj de práctica.
 - **Ancho:** las páginas de una actividad y la ronda de retos ocupan todo el ancho disponible. Solo los párrafos sueltos, los formularios y el Arcade mantienen un ancho cómodo.
 - **Lemon dice:** se quita la tarjeta lateral de los retos.
+
+## D-061 · Unas 60 paradas por nivel, sin cerrar lo ya abierto
+
+**Fecha:** 2026-12-22 · **Estado:** aceptada. Fase B de `docs/PLAN.md`. Amplía D-059.
+
+**Contexto:** tras D-059 cada mapa tenía entre 45 y 50 paradas en 10 zonas, y el plan pedía unas 60. Las 10 zonas ya tienen su dibujo y su medalla, así que las paradas nuevas van dentro de ellas. Al añadirlas, una zona de 4 paradas pasa a pedir 4 en vez de 3 para abrir la siguiente, y a alguien que ya la tenía abierta se le podría volver a cerrar.
+
+**Decisión:**
+- **Seis paradas por zona:** cada zona llega a 6 paradas y pide 4 superadas (la regla del 70 % de D-059).
+- **Una zona alcanzada no se cierra:** si alguien ya ha superado alguna parada de una zona, esa zona y las anteriores siguen abiertas, aunque las anteriores pidan ahora más paradas. Se calcula con los resultados que ya hay, sin guardar nada nuevo. Una parada superada desde su sección (Expresiones, Listening…) también cuenta: si ya la ha hecho, ya ha estado allí.
+- **Inicial** pasa de 45 a 60 paradas:
+  - 7 temas de Primaria con 8 retos y su ficha: los números, ¡en marcha! (verbos de acción), juguetes y juegos, los trabajos, en el campo, en la playa y la música;
+  - 3 escenas con 4 retos cada una: la clase de música, en la playa y la cometa perdida;
+  - 3 audios de Listening: el concierto del cole, un día de playa y los trabajos de mi familia;
+  - 1 ronda de bromas (para reír) y 1 Writing (mi juguete favorito).
+- **Comprobaciones:** las mismas de D-059, y una prueba nueva: con una sola parada superada en la tercera zona, las tres primeras están abiertas.

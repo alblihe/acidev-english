@@ -35,6 +35,13 @@ export const PACK_GROUPS: PackGroup[] = [
       { slug: "pri-transporte", title: "El transporte", detail: "By bus, on foot, ride a bike" },
       { slug: "pri-emociones", title: "Cómo me siento", detail: "Happy, scared, because…" },
       { slug: "pri-fiestas", title: "Fiestas", detail: "Happy birthday, on the tenth of May" },
+      { slug: "pri-numeros", title: "Los números", detail: "Thirteen o thirty, first, a hundred" },
+      { slug: "pri-acciones", title: "¡En marcha!", detail: "Jump, clap, throw, don't run" },
+      { slug: "pri-juguetes", title: "Juguetes y juegos", detail: "It's my turn, kite, whose…?" },
+      { slug: "pri-profesiones", title: "Los trabajos", detail: "A vet, a nurse, what do you do?" },
+      { slug: "pri-naturaleza", title: "En el campo", detail: "River, flowers, there are" },
+      { slug: "pri-playa", title: "En la playa", detail: "Sand, shells, we went" },
+      { slug: "pri-musica", title: "La música", detail: "Play the guitar, sing, dance" },
     ],
   },
   {

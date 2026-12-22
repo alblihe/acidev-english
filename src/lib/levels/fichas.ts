@@ -2395,6 +2395,230 @@ export const FICHAS: Record<string, Ficha> = {
     ],
     tip: "Used to + infinitivo es «solía»; be used to + -ing, «estar acostumbrado a».",
   },
+  "pri-numeros": {
+    intro: "Contar hasta cien, decir en qué orden van las cosas y dar un número de teléfono.",
+    words: [
+      ["thirteen / thirty", "trece / treinta", "I've got thirteen marbles.", "Tengo trece canicas."],
+      ["forty", "cuarenta", "There are forty chairs.", "Hay cuarenta sillas."],
+      ["a hundred", "cien", "A hundred is a big number.", "Cien es un número grande."],
+      ["first", "primero", "Monday is the first day of the week.", "El lunes es el primer día de la semana."],
+      ["second", "segundo", "My house is the second on the left.", "Mi casa es la segunda a la izquierda."],
+      ["third", "tercero", "It's my third try!", "¡Es mi tercer intento!"],
+      ["plus / minus", "más / menos", "Ten minus two is eight.", "Diez menos dos son ocho."],
+      ["how many", "cuántos", "How many pens are there?", "¿Cuántos bolis hay?"],
+    ],
+    points: [
+      {
+        title: "-teen y -ty",
+        text: "Del 13 al 19 acaban en -teen y suenan fuerte al final. Las decenas acaban en -ty y suenan fuerte al principio.",
+        examples: [
+          ["fourteen, fifteen, sixteen", "catorce, quince, dieciséis"],
+          ["sixty, seventy, eighty", "sesenta, setenta, ochenta"],
+        ],
+      },
+      {
+        title: "Números con guion",
+        text: "Del 21 al 99, la decena y la unidad van unidas con un guion.",
+        examples: [
+          ["Grandad is eighty-one.", "El abuelo tiene ochenta y uno."],
+          ["There are thirty-six pages.", "Hay treinta y seis páginas."],
+        ],
+      },
+    ],
+    tip: "En los teléfonos, el cero se dice «oh»: oh-nine-one.",
+  },
+  "pri-acciones": {
+    intro: "Verbos para moverse, jugar y dar órdenes.",
+    words: [
+      ["jump", "saltar", "Kangaroos jump very far.", "Los canguros saltan muy lejos."],
+      ["run", "correr", "I can run fast.", "Sé correr rápido."],
+      ["clap", "dar palmas", "Clap with me!", "¡Da palmas conmigo!"],
+      ["throw", "lanzar", "Throw me the ball!", "¡Lánzame la pelota!"],
+      ["catch", "coger (al vuelo)", "Can you catch it?", "¿La puedes coger?"],
+      ["climb", "trepar", "Monkeys climb trees.", "Los monos trepan a los árboles."],
+      ["turn around", "darse la vuelta", "Turn around and smile!", "¡Date la vuelta y sonríe!"],
+      ["stop", "parar", "Stop at the line.", "Para en la raya."],
+    ],
+    points: [
+      {
+        title: "Órdenes",
+        text: "Para dar una orden se usa el verbo tal cual. Para prohibir, don't delante.",
+        examples: [
+          ["Stand up and touch your toes.", "Ponte de pie y tócate los pies."],
+          ["Don't shout, please.", "No grites, por favor."],
+        ],
+      },
+      {
+        title: "Lo que pasa ahora",
+        text: "Am, is o are + el verbo con -ing cuenta lo que está pasando en este momento.",
+        examples: [
+          ["Look! The dog is swimming.", "¡Mira! El perro está nadando."],
+          ["We're playing tag.", "Estamos jugando al pilla-pilla."],
+        ],
+      },
+    ],
+    tip: "Algunos verbos doblan la última letra con -ing: run → running, swim → swimming.",
+  },
+  "pri-juguetes": {
+    intro: "Juguetes, juegos y lo que se dice al jugar con otros.",
+    words: [
+      ["toy", "juguete", "Put your toys in the box.", "Mete los juguetes en la caja."],
+      ["doll", "muñeca", "My doll has got a red dress.", "Mi muñeca tiene un vestido rojo."],
+      ["kite", "cometa", "The kite is in the sky.", "La cometa está en el cielo."],
+      ["teddy", "peluche", "I sleep with my teddy.", "Duermo con mi peluche."],
+      ["board game", "juego de mesa", "We play board games on Sundays.", "Jugamos a juegos de mesa los domingos."],
+      ["turn", "turno", "Wait for your turn.", "Espera tu turno."],
+      ["win / lose", "ganar / perder", "Who won the game?", "¿Quién ganó la partida?"],
+      ["share", "compartir", "Let's share the crayons.", "Compartamos las ceras."],
+    ],
+    points: [
+      {
+        title: "This, these, that y those",
+        text: "This y these son para lo que está cerca (uno o varios); that y those, para lo que está lejos.",
+        examples: [
+          ["This is my robot.", "Este es mi robot."],
+          ["Those are Ana's cards.", "Esas son las cartas de Ana."],
+        ],
+      },
+      {
+        title: "¿De quién es?",
+        text: "Whose pregunta de quién es algo. Se contesta con el nombre y 's.",
+        examples: [
+          ["Whose kite is this?", "¿De quién es esta cometa?"],
+          ["It's Leo's.", "Es de Leo."],
+        ],
+      },
+    ],
+    tip: "Para jugar con alguien se dice play with: play with me.",
+  },
+  "pri-profesiones": {
+    intro: "Trabajos, dónde se hacen y qué quieres ser de mayor.",
+    words: [
+      ["teacher", "profesor, profesora", "Our teacher is funny.", "Nuestra profe es divertida."],
+      ["doctor", "médico, médica", "The doctor is very kind.", "El médico es muy amable."],
+      ["nurse", "enfermero, enfermera", "The nurse gives me a plaster.", "La enfermera me pone una tirita."],
+      ["firefighter", "bombero, bombera", "Firefighters are very brave.", "Los bomberos son muy valientes."],
+      ["vet", "veterinario, veterinaria", "We take our cat to the vet.", "Llevamos al gato al veterinario."],
+      ["farmer", "granjero, granjera", "The farmer has got six cows.", "El granjero tiene seis vacas."],
+      ["chef", "cocinero, cocinera", "The chef makes great pizza.", "El cocinero hace unas pizzas buenísimas."],
+      ["astronaut", "astronauta", "Astronauts go to space.", "Los astronautas van al espacio."],
+    ],
+    points: [
+      {
+        title: "A o an con los trabajos",
+        text: "En inglés, la profesión lleva a o an. An va delante de vocal.",
+        examples: [
+          ["My mum is a pilot.", "Mi madre es piloto."],
+          ["He's an artist.", "Es artista."],
+        ],
+      },
+      {
+        title: "Qué hace cada uno",
+        text: "Con una persona (he, she, a nurse), el verbo lleva -s.",
+        examples: [
+          ["A farmer grows vegetables.", "Un granjero cultiva verduras."],
+          ["The pilot flies the plane.", "El piloto pilota el avión."],
+        ],
+      },
+    ],
+    tip: "Para preguntar por un trabajo se dice What do you do?, no «What is your work?».",
+  },
+  "pri-naturaleza": {
+    intro: "El campo, el bosque y lo que ves en una excursión.",
+    words: [
+      ["tree", "árbol", "That tree is very old.", "Ese árbol es muy viejo."],
+      ["flower", "flor", "Bees love flowers.", "A las abejas les encantan las flores."],
+      ["river", "río", "Ducks swim in the river.", "Los patos nadan en el río."],
+      ["mountain", "montaña", "There's snow on the mountain.", "Hay nieve en la montaña."],
+      ["forest", "bosque", "We walked in the forest.", "Paseamos por el bosque."],
+      ["butterfly", "mariposa", "The butterfly is yellow.", "La mariposa es amarilla."],
+      ["grass", "hierba, césped", "The grass is wet.", "La hierba está mojada."],
+      ["picnic", "pícnic, comida en el campo", "Let's have a picnic here.", "Comamos aquí en el campo."],
+    ],
+    points: [
+      {
+        title: "There is y there are",
+        text: "There is para una cosa; there are, para varias.",
+        examples: [
+          ["There is a frog on the rock.", "Hay una rana en la roca."],
+          ["There are ducks on the lake.", "Hay patos en el lago."],
+        ],
+      },
+      {
+        title: "Dónde está",
+        text: "In es dentro; on, encima; under, debajo; next to, al lado.",
+        examples: [
+          ["The rabbit is next to the tree.", "El conejo está al lado del árbol."],
+          ["The ball is under the bench.", "La pelota está debajo del banco."],
+        ],
+      },
+    ],
+    tip: "El plural casi siempre lleva -s, pero un ratón son mice y un pie, feet.",
+  },
+  "pri-playa": {
+    intro: "Un día de playa: el mar, la arena y lo que te llevas.",
+    words: [
+      ["beach", "playa", "The beach is full today.", "Hoy la playa está llena."],
+      ["sea", "mar", "The sea is blue and green.", "El mar es azul y verde."],
+      ["sand", "arena", "The sand is very hot.", "La arena quema mucho."],
+      ["shell", "concha", "I've got a box of shells.", "Tengo una caja de conchas."],
+      ["wave", "ola", "Jump over the waves!", "¡Salta las olas!"],
+      ["towel", "toalla", "My towel has got stripes.", "Mi toalla es de rayas."],
+      ["bucket and spade", "cubo y pala", "Bring your bucket and spade.", "Trae el cubo y la pala."],
+      ["sun cream", "crema solar", "Sun cream protects your skin.", "La crema solar protege la piel."],
+    ],
+    points: [
+      {
+        title: "Ayer: el pasado",
+        text: "Para contar lo que hiciste se usa el pasado. Muchos verbos acaban en -ed; otros cambian: go → went, swim → swam.",
+        examples: [
+          ["We played in the sand.", "Jugamos en la arena."],
+          ["I swam with my dad.", "Nadé con mi padre."],
+        ],
+      },
+      {
+        title: "Pedir permiso",
+        text: "Can I…? sirve para pedir permiso con educación. Añade please.",
+        examples: [
+          ["Can I build a sandcastle, please?", "¿Puedo hacer un castillo de arena, por favor?"],
+          ["Can I have some water?", "¿Me das agua?"],
+        ],
+      },
+    ],
+    tip: "Gafas de sol siempre va en plural: sunglasses.",
+  },
+  "pri-musica": {
+    intro: "Instrumentos, canciones y bailar.",
+    words: [
+      ["guitar", "guitarra", "My cousin has got a guitar.", "Mi prima tiene una guitarra."],
+      ["piano", "piano", "The piano is in the living room.", "El piano está en el salón."],
+      ["drums", "batería, tambores", "The drums are very loud.", "La batería suena muy fuerte."],
+      ["violin", "violín", "She practises the violin every day.", "Practica el violín todos los días."],
+      ["sing", "cantar", "Let's sing together!", "¡Cantemos juntos!"],
+      ["dance", "bailar", "I dance in my bedroom.", "Bailo en mi habitación."],
+      ["song", "canción", "This song is my favourite.", "Esta canción es mi favorita."],
+      ["loud / quiet", "fuerte / bajito", "Please be quiet.", "Por favor, haced silencio."],
+    ],
+    points: [
+      {
+        title: "Play the piano, play football",
+        text: "Con los instrumentos, play lleva the; con los deportes, no.",
+        examples: [
+          ["Can you play the flute?", "¿Sabes tocar la flauta?"],
+          ["We play basketball at school.", "Jugamos al baloncesto en el cole."],
+        ],
+      },
+      {
+        title: "Cómo se hace algo",
+        text: "Para decir cómo haces algo se añade -ly al adjetivo: quiet → quietly, slow → slowly.",
+        examples: [
+          ["Sing quietly, the baby is asleep.", "Canta bajito, que el bebé duerme."],
+          ["He plays slowly.", "Toca despacio."],
+        ],
+      },
+    ],
+    tip: "Detrás de like y love, el verbo suele ir con -ing: I like dancing.",
+  },
 };
 
 export function findFicha(slug: string | null): Ficha | null {

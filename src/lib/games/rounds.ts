@@ -12,6 +12,7 @@ export const JOKE_ROUNDS: JokeRound[] = [
   { slug: "broma-letras", title: "Letras y números", detail: "Con un reloj muy friolero", level: "inicial" },
   { slug: "broma-colegio", title: "En el cole", detail: "Un libro triste y una profe con gafas de sol", level: "inicial" },
   { slug: "broma-tiempo", title: "Qué tiempo", detail: "Una nube, un muñeco de nieve y la lluvia", level: "inicial" },
+  { slug: "broma-risas", title: "Para reír", detail: "Un dinosaurio, una profe de música y un pez", level: "inicial" },
   { slug: "broma-comida", title: "A comer", detail: "Una pizza, un postre y una nevera", level: "a1_a2" },
   { slug: "broma-cada-dia", title: "Cada día", detail: "Una clase, unas llaves y un mes agotador", level: "a1_a2" },
   { slug: "broma-casa", title: "En casa", detail: "Un reloj que vuela y una habitación muy rara", level: "a1_a2" },

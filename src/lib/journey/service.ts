@@ -47,8 +47,16 @@ export async function getJourney(userId: string, level: SceneLevel) {
 }
 
 export function buildJourney(level: SceneLevel, { results, tasks }: Awaited<ReturnType<typeof loadStopResults>>) {
+  const done = (slug: string) => {
+    const best = results.get(slug)?.best ?? null;
+    return tasks.has(slug) || (best !== null && isPassed(best, results.get(slug)!.total));
+  };
+  // Una zona en la que ya ha superado algo no se vuelve a cerrar, aunque se
+  // añadan paradas a las anteriores y suba lo que piden (D-061).
+  const reached = PATHS[level].findLastIndex((slugs) => slugs.some(done));
   let open = true;
   const zones: JourneyZone[] = ZONES[level].map((zone, i) => {
+    open = open || i <= reached;
     const stops = PATHS[level][i].map((slug): Stop => {
       const result = results.get(slug);
       const best = result?.best ?? null;

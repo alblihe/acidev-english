@@ -21,6 +21,7 @@ import type { JokeRound } from "@/lib/games/rounds";
 import type { findPack } from "@/lib/levels/packs";
 import { PRIMARIA_EXERCISES } from "@/lib/levels/primaria";
 import { PRIMARIA_2_EXERCISES } from "@/lib/levels/primaria2";
+import { PRIMARIA_3_EXERCISES } from "@/lib/levels/primaria3";
 import { SECUNDARIA_EXERCISES } from "@/lib/levels/secundaria";
 import { SECUNDARIA_2_EXERCISES } from "@/lib/levels/secundaria2";
 import type { Scene } from "@/lib/scenes/content";
@@ -286,6 +287,7 @@ export function startSceneRound(profile: Profile, scene: Scene) {
 const LEVEL_EXERCISES: Record<string, ExerciseItem[]> = {
   ...PRIMARIA_EXERCISES,
   ...PRIMARIA_2_EXERCISES,
+  ...PRIMARIA_3_EXERCISES,
   ...SECUNDARIA_EXERCISES,
   ...SECUNDARIA_2_EXERCISES,
   ...B1_EXERCISES,

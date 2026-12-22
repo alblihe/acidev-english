@@ -142,6 +142,36 @@ export const WRITING_TASKS: WritingTask[] = [
       "«The best… in the world» es «el mejor… del mundo».",
     ],
   },
+  {
+    slug: "writing-my-toy",
+    level: "inicial",
+    kind: "Descripción",
+    title: "My Favourite Toy",
+    titleEs: "Mi juguete favorito",
+    prompt: "What is your favourite toy? Describe it.",
+    promptEs: "¿Cuál es tu juguete favorito? Descríbelo.",
+    include: [
+      ["What is it?", "Qué es"],
+      ["What colour is it?", "De qué color es"],
+      ["Who do you play with?", "Con quién juegas"],
+    ],
+    words: [10, 30],
+    outline: ["Di qué juguete es.", "Di cómo es y de qué color.", "Di con quién juegas."],
+    expressions: [
+      ["My favourite toy is…", "Mi juguete favorito es…"],
+      ["It is…", "Es…"],
+      ["It has got…", "Tiene…"],
+      ["I play with…", "Juego con…"],
+    ],
+    model:
+      "My favourite toy is my robot. It is grey and blue. It has got big red eyes. I play with my brother. We love it!",
+    modelNotes: [
+      "Los colores van detrás de «is»: It is grey.",
+      "Si el color va con una cosa, va delante: red eyes.",
+      "«We love it!» es una forma alegre de terminar.",
+    ],
+  },
+
   // ---------- A1–A2 ----------
   {
     slug: "writing-invitation",
