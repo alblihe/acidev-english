@@ -138,14 +138,11 @@ test("la ficha del tema: antes de los retos y durante la ronda (D-056)", async (
   await login(page, adult.username, adult.password);
   await expect(page).toHaveURL(/\/$/);
   await page.goto("/practicar");
-  // Tienen ficha Primaria, Secundaria y los temas nuevos de B1 y B2 (D-059); los 8 de examen de B1 y B2, todavía no.
-  const exam = 8 + 8;
-  const withFicha = PACK_GROUPS.flatMap(({ packs }) => packs).length - exam;
-  await expect(page.getByRole("link", { name: /^Ver la ficha: / })).toHaveCount(withFicha);
-  await expect(page.getByRole("link", { name: "Ver la ficha: B1, Elegir la palabra" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Ver la ficha: B1, Viajes" })).toHaveCount(1);
-  await expect(page.getByRole("link", { name: "Ver la ficha: B2, Transformar frases" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Ver la ficha: B2, Bienestar" })).toHaveCount(1);
+  // Todos los temas tienen ficha, también los de examen de B1 y B2.
+  const all = PACK_GROUPS.flatMap(({ packs }) => packs).length;
+  await expect(page.getByRole("link", { name: /^Ver la ficha: / })).toHaveCount(all);
+  await expect(page.getByRole("link", { name: "Ver la ficha: B1, Elegir la palabra" })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "Ver la ficha: B2, Transformar frases" })).toHaveCount(1);
 
   await page.getByRole("link", { name: "Ver la ficha: Primaria, La familia" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "La familia" })).toBeVisible();
@@ -170,7 +167,7 @@ test("la ficha del tema: antes de los retos y durante la ronda (D-056)", async (
   await expect(dialog).toBeHidden();
   await expect(page.getByText("Reto 1 de 8 · Primaria: La familia")).toBeVisible();
 
-  // Los temas sin ficha no tienen página.
-  await page.goto("/practicar/ficha/b1-modales");
+  // Un tema que no existe no tiene página.
+  await page.goto("/practicar/ficha/no-existe");
   await expect(page.getByRole("heading", { name: /no existe|no encontr/i })).toBeVisible();
 });

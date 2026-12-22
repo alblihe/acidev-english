@@ -789,17 +789,18 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - 2 rondas de bromas (en casa y deporte);
   - 2 tareas de Writing (una postal y el trabajo de tus sueños).
 - **Contenido nuevo de B1** (2026-12-22):
-  - 10 temas con 8 retos y, por primera vez en B1, su ficha: viajes, trabajo y estudios, salud, medio ambiente, tecnología, relaciones, estilo indirecto, comparar y cuantificar, conectores, y question tags y preguntas indirectas. Los 8 temas de examen siguen sin ficha;
+  - 10 temas con 8 retos y, por primera vez en B1, su ficha: viajes, trabajo y estudios, salud, medio ambiente, tecnología, relaciones, estilo indirecto, comparar y cuantificar, conectores, y question tags y preguntas indirectas;
   - 5 escenas con 4 retos cada una: una entrevista de trabajo, una tienda de móviles, el centro de salud, una limpieza de playa y un malentendido entre amigos;
   - 4 audios de Listening: una entrevista de radio, un mensaje de voz, una charla de clase y un diálogo;
   - 2 rondas de bromas (en el médico y tecnología);
   - 2 tareas de Writing de 80 a 120 palabras (un artículo y un relato).
 - **Contenido nuevo de B2** (2026-12-22):
-  - 10 temas con 8 retos y su ficha: trabajo y dinero, viajes y cultura, medios y noticias, ciencia y tecnología, bienestar, medio ambiente, palabras que van juntas, modales en pasado, have something done y relativos, y conectores formales. Los 8 temas de examen siguen sin ficha;
+  - 10 temas con 8 retos y su ficha: trabajo y dinero, viajes y cultura, medios y noticias, ciencia y tecnología, bienestar, medio ambiente, palabras que van juntas, modales en pasado, have something done y relativos, y conectores formales;
   - 5 escenas con 4 retos cada una: pedir una subida de sueldo, un vídeo viral con una oferta trampa, demasiado trabajo, un tejado que gotea y una tarta desaparecida;
   - 4 audios de Listening: una entrevista sobre el sueño, una charla sobre bulos, un mensaje de voz del casero y un debate sobre el turismo;
   - 2 rondas de bromas (en la oficina y ciencia);
   - 2 tareas de Writing de 140 a 190 palabras (un correo formal de queja y un informe).
+- **Fichas de los temas de examen** (2026-12-22): los 8 temas de examen de B1 y los 8 de B2 tienen ya su ficha, así que todos los temas tienen una. Las de B2 explican también cómo es cada parte del B2 First. En las palabras clave, las estructuras se escriben en inglés natural (enjoy doing, had done) y no con fórmulas (enjoy + -ing), porque el botón «Escuchar» las lee en voz alta.
 - **Las zonas se abren en orden:**
   - la primera está abierta;
   - cada zona se abre al superar casi todas las paradas de la anterior, con la regla del 70 %: 3 de 4, 4 de 5, 4 de 6. Así una sola parada, como un Writing que un menor sin permiso de IA no puede hacer, no cierra el camino;

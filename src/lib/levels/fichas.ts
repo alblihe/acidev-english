@@ -1471,8 +1471,8 @@ export const FICHAS: Record<string, Ficha> = {
     intro: "Comparar con matices y decir cuánto hay de algo.",
     words: [
       ["not as… as", "no tan… como", "This test wasn't as hard as the last one.", "Este examen no fue tan difícil como el anterior."],
-      ["far / much + comparativo", "mucho más…", "The new library is much bigger.", "La biblioteca nueva es mucho más grande."],
-      ["a bit + comparativo", "un poco más…", "Can you speak a bit slower?", "¿Puedes hablar un poco más despacio?"],
+      ["far / much bigger", "mucho más…", "The new library is much bigger.", "La biblioteca nueva es mucho más grande."],
+      ["a bit slower", "un poco más…", "Can you speak a bit slower?", "¿Puedes hablar un poco más despacio?"],
       ["the more…, the…", "cuanto más…, más…", "The more you read, the more you learn.", "Cuanto más lees, más aprendes."],
       ["few / little", "pocos / poco", "Few students knew the answer.", "Pocos alumnos sabían la respuesta."],
       ["hardly any", "casi ningún, casi nada", "There's hardly any bread left.", "Casi no queda pan."],
@@ -1882,6 +1882,518 @@ export const FICHAS: Record<string, Ficha> = {
       },
     ],
     tip: "Due to y owing to van con un nombre: due to the rain, no «due to it rained».",
+  },
+  "b1-elegir-palabra": {
+    intro: "Parejas de palabras que en español se parecen o se dicen igual y en inglés no.",
+    words: [
+      ["lend / borrow", "prestar / pedir prestado", "Could I borrow your bike?", "¿Me prestas la bici?"],
+      ["miss", "perder (un transporte), echar de menos", "I miss my old friends.", "Echo de menos a mis viejos amigos."],
+      ["lose", "perder (algo que tenías)", "Don't lose your keys again!", "¡No pierdas otra vez las llaves!"],
+      ["boring / bored", "aburrido (que aburre / que se aburre)", "I'm bored. Let's go out.", "Me aburro. Vamos a salir."],
+      ["advice", "consejo(s), incontable", "Can I give you a piece of advice?", "¿Te puedo dar un consejo?"],
+      ["view", "vista (lo que se ve)", "My room has a view of the park.", "Mi habitación da al parque."],
+      ["remind", "recordarle algo a alguien", "Remind me to call Grandma.", "Recuérdame que llame a la abuela."],
+      ["call off", "suspender, cancelar", "They called off the concert.", "Suspendieron el concierto."],
+    ],
+    points: [
+      {
+        title: "Prestar: lend o borrow",
+        text: "Lend es dar algo prestado (lend something to someone); borrow, cogerlo prestado (borrow something from someone).",
+        examples: [
+          ["My sister lent me her jacket.", "Mi hermana me prestó su chaqueta."],
+          ["I borrowed some money from my dad.", "Le pedí dinero prestado a mi padre."],
+        ],
+      },
+      {
+        title: "Adjetivos en -ed y en -ing",
+        text: "Con -ing se describe lo que provoca el sentimiento; con -ed, cómo se siente la persona: interesting / interested, tiring / tired.",
+        examples: [
+          ["The trip was tiring.", "El viaje fue agotador."],
+          ["We were tired after the trip.", "Estábamos cansados después del viaje."],
+        ],
+      },
+    ],
+    tip: "Make y do también se eligen así: take a photo, make a mistake, do homework.",
+  },
+  "b1-completar-huecos": {
+    intro: "Las palabras pequeñas que más se preguntan en el examen: preposiciones, cuantificadores y conectores.",
+    words: [
+      ["interested in", "interesado en", "Are you interested in art?", "¿Te interesa el arte?"],
+      ["any / some", "algo de, ningún", "Have you got any brothers?", "¿Tienes hermanos?"],
+      ["so / such", "tan / tan (con nombre)", "It's such a nice day!", "¡Qué día tan bonito!"],
+      ["too", "demasiado", "The coffee is too hot.", "El café está demasiado caliente."],
+      ["since / for", "desde / durante", "I've known her for ages.", "La conozco desde hace mucho."],
+      ["although", "aunque", "Although it was late, we stayed.", "Aunque era tarde, nos quedamos."],
+      ["neither… nor", "ni… ni", "Neither my mum nor my dad drives.", "Ni mi madre ni mi padre conducen."],
+      ["as long as", "mientras, siempre que", "You can play as long as you're careful.", "Puedes jugar siempre que tengas cuidado."],
+    ],
+    points: [
+      {
+        title: "So o such",
+        text: "So va con adjetivos o adverbios (so cold); such, con un nombre (such a cold day). Detrás puede ir that para el resultado.",
+        examples: [
+          ["The music was so loud that we left.", "La música estaba tan alta que nos fuimos."],
+          ["It was such a long film!", "¡Fue una película larguísima!"],
+        ],
+      },
+      {
+        title: "Since o for",
+        text: "Since va con un momento (since Monday, since 2020); for, con un tiempo (for two days, for a year).",
+        examples: [
+          ["She's been here since nine o'clock.", "Está aquí desde las nueve."],
+          ["We waited for an hour.", "Esperamos una hora."],
+        ],
+      },
+    ],
+    tip: "Para el superlativo largo, the most: the most beautiful, the most difficult.",
+  },
+  "b1-avisos-mensajes": {
+    intro: "Carteles, notas y mensajes cortos: entender qué te piden y qué cambia.",
+    words: [
+      ["out of order", "no funciona, averiado", "The ticket machine is out of order.", "La máquina de billetes no funciona."],
+      ["refund", "devolución (del dinero)", "Can I have a refund?", "¿Me pueden devolver el dinero?"],
+      ["receipt", "tique, recibo", "Keep your receipt.", "Guarda el tique."],
+      ["due", "previsto; que hay que entregar", "The homework is due on Monday.", "Los deberes son para el lunes."],
+      ["hardly", "casi no", "I hardly know him.", "Casi no lo conozco."],
+      ["staff only", "solo personal", "This door is for staff only.", "Esta puerta es solo para el personal."],
+      ["until", "hasta", "The shop is closed until Tuesday.", "La tienda está cerrada hasta el martes."],
+      ["must / mustn't", "hay que / está prohibido", "Visitors must sign in.", "Los visitantes tienen que registrarse."],
+    ],
+    points: [
+      {
+        title: "Lee la idea, no solo las palabras",
+        text: "La respuesta correcta suele decir lo mismo con otras palabras. Desconfía de la opción que repite palabras del cartel.",
+        examples: [
+          ["No entry after 10 p.m. → You can't go in late at night.", "Prohibido entrar después de las 22 h → No puedes entrar tarde."],
+          ["Tickets available online only. → You can't buy them at the door.", "Entradas solo por internet → No se venden en la puerta."],
+        ],
+      },
+      {
+        title: "Cuidado con las horas y los cambios",
+        text: "Muchos mensajes cambian un plan: una hora, un lugar o un día. Haz la cuenta antes de elegir.",
+        examples: [
+          ["The bus leaves at 9, not 9.30.", "El autobús sale a las 9, no a las 9 y media."],
+          ["The meeting is in the library this week only.", "La reunión es en la biblioteca solo esta semana."],
+        ],
+      },
+    ],
+    tip: "Las notas omiten palabras: «Back in 5 min» es «I'll be back in five minutes».",
+  },
+  "b1-present-perfect": {
+    intro: "Cuándo decir I have done y cuándo I did.",
+    words: [
+      ["ever", "alguna vez (en preguntas)", "Have you ever been to Rome?", "¿Has estado alguna vez en Roma?"],
+      ["never", "nunca", "I've never tried skiing.", "Nunca he probado a esquiar."],
+      ["already", "ya", "We've already eaten.", "Ya hemos comido."],
+      ["yet", "ya (pregunta), todavía (negativa)", "Has the bus arrived yet?", "¿Ha llegado ya el autobús?"],
+      ["just", "acabar de", "He's just left.", "Se acaba de ir."],
+      ["been / gone", "ido y vuelto / ido (y sigue allí)", "They've been to the beach.", "Han ido a la playa (y ya han vuelto)."],
+      ["how long", "cuánto tiempo", "How long have you lived here?", "¿Cuánto tiempo llevas viviendo aquí?"],
+      ["ago", "hace (tiempo), con pasado", "I met her three years ago.", "La conocí hace tres años."],
+    ],
+    points: [
+      {
+        title: "Present perfect o pasado simple",
+        text: "Si dices cuándo (yesterday, last week, in 2020, ago), va en pasado simple. Si no importa cuándo o sigue ahora, present perfect.",
+        examples: [
+          ["I've lost my phone.", "He perdido el móvil."],
+          ["I lost my phone on Saturday.", "Perdí el móvil el sábado."],
+        ],
+      },
+      {
+        title: "Lo que empezó y sigue",
+        text: "Con how long, for y since se usa el present perfect, no el presente: I've known her, no «I know her for».",
+        examples: [
+          ["We've had this car for ten years.", "Tenemos este coche desde hace diez años."],
+          ["She's been ill since Monday.", "Está enferma desde el lunes."],
+        ],
+      },
+    ],
+    tip: "Already va en medio de la frase; yet, al final.",
+  },
+  "b1-futuro-condicionales": {
+    intro: "Will, going to y los condicionales: hablar de planes, predicciones y posibilidades.",
+    words: [
+      ["will", "decisión del momento, predicción", "It's cold. I'll close the window.", "Hace frío. Cierro la ventana."],
+      ["be going to", "plan o algo que se ve venir", "We're going to paint the kitchen.", "Vamos a pintar la cocina."],
+      ["if", "si", "If you're hungry, eat something.", "Si tienes hambre, come algo."],
+      ["unless", "a menos que", "I won't go unless it's sunny.", "No iré a menos que haga sol."],
+      ["when", "cuando", "Text me when you arrive.", "Mándame un mensaje cuando llegues."],
+      ["as soon as", "en cuanto", "I'll tell you as soon as I know.", "Te lo digo en cuanto lo sepa."],
+      ["I'd", "yo + would", "I'd buy a boat.", "Me compraría un barco."],
+      ["probably", "probablemente", "She'll probably be late.", "Seguramente llegará tarde."],
+    ],
+    points: [
+      {
+        title: "Primer y segundo condicional",
+        text: "If + presente, will: algo posible. If + pasado, would: algo imaginado o poco probable. Detrás de if no va will ni would.",
+        examples: [
+          ["If you study, you'll pass.", "Si estudias, aprobarás."],
+          ["If I had a dog, I'd call it Max.", "Si tuviera un perro, lo llamaría Max."],
+        ],
+      },
+      {
+        title: "When y as soon as con futuro",
+        text: "Hablando del futuro, detrás de when, as soon as o before va el presente, no will.",
+        examples: [
+          ["We'll have dinner when Dad gets back.", "Cenaremos cuando vuelva papá."],
+          ["Call me before you leave.", "Llámame antes de irte."],
+        ],
+      },
+    ],
+    tip: "Con verdades generales (el agua hierve a 100 grados), if + presente, presente.",
+  },
+  "b1-modales": {
+    intro: "Obligación, consejo, posibilidad y deducción con los verbos modales.",
+    words: [
+      ["must", "tener que (norma u obligación)", "Passengers must show their tickets.", "Los pasajeros tienen que enseñar el billete."],
+      ["mustn't", "estar prohibido", "You mustn't run by the pool.", "No se puede correr junto a la piscina."],
+      ["don't have to", "no hace falta", "You don't have to come if you're busy.", "No hace falta que vengas si estás ocupado."],
+      ["should", "deberías (consejo)", "You should drink more water.", "Deberías beber más agua."],
+      ["could", "podía, sabía (pasado)", "I could read when I was five.", "Sabía leer con cinco años."],
+      ["may", "poder (permiso formal), quizá", "May I sit here?", "¿Me puedo sentar aquí?"],
+      ["can't", "es imposible que", "That can't be true!", "¡No puede ser verdad!"],
+      ["be allowed to", "tener permiso para", "We aren't allowed to use phones in class.", "No nos dejan usar el móvil en clase."],
+    ],
+    points: [
+      {
+        title: "Mustn't o don't have to",
+        text: "Mustn't prohíbe; don't have to dice que no es necesario, pero puedes hacerlo si quieres.",
+        examples: [
+          ["You mustn't touch the paintings.", "Está prohibido tocar los cuadros."],
+          ["You don't have to pay. It's free.", "No hace falta pagar. Es gratis."],
+        ],
+      },
+      {
+        title: "Deducir: must y can't",
+        text: "Must es «seguro que sí»; can't, «seguro que no». Para deducir no se usa mustn't.",
+        examples: [
+          ["He must be tired. He's been running all day.", "Seguro que está cansado. Lleva todo el día corriendo."],
+          ["It can't be midnight already!", "¡No puede ser ya medianoche!"],
+        ],
+      },
+    ],
+    tip: "Detrás de un modal, el verbo va sin to: should go, no «should to go».",
+  },
+  "b1-pasiva-relativos": {
+    intro: "La pasiva para lo que se hace o se hizo, y los relativos para unir frases.",
+    words: [
+      ["is made", "se hace, está hecho", "Paper is made from wood.", "El papel se hace con madera."],
+      ["was built", "se construyó", "The castle was built in the 12th century.", "El castillo se construyó en el siglo XII."],
+      ["has been stolen", "ha sido robado", "Her purse has been stolen.", "Le han robado el monedero."],
+      ["by", "por (quién lo hizo)", "The song was written by two friends.", "La canción la escribieron dos amigos."],
+      ["who", "que (personas)", "I've got a friend who speaks Chinese.", "Tengo un amigo que habla chino."],
+      ["which / that", "que (cosas)", "Is this the bus that goes to the station?", "¿Es este el autobús que va a la estación?"],
+      ["whose", "cuyo, de quien", "I met a man whose dog can dance.", "Conocí a un hombre cuyo perro baila."],
+      ["where", "donde", "That's the hospital where I was born.", "Ese es el hospital donde nací."],
+    ],
+    points: [
+      {
+        title: "Cómo se forma la pasiva",
+        text: "Be en el tiempo que toque + participio. Se usa cuando importa más lo que pasa que quién lo hace.",
+        examples: [
+          ["The rooms are cleaned every day.", "Las habitaciones se limpian todos los días."],
+          ["The match was cancelled.", "Se suspendió el partido."],
+        ],
+      },
+      {
+        title: "Who, which, whose y where",
+        text: "Who para personas, which para cosas (that sirve para las dos), whose para lo que es de alguien y where para lugares. El relativo sustituye a it o him: no se repiten.",
+        examples: [
+          ["The jacket which I wanted was sold out.", "La chaqueta que quería estaba agotada."],
+          ["She's the teacher whose class I love.", "Es la profe cuya clase me encanta."],
+        ],
+      },
+    ],
+    tip: "Who's es who is; whose es «cuyo». Suenan igual.",
+  },
+  "b1-verbos": {
+    intro: "Qué va detrás de cada verbo: -ing o to + infinitivo, y otras estructuras del B1.",
+    words: [
+      ["enjoy doing", "disfrutar de", "I enjoy cooking for my friends.", "Me gusta cocinar para mis amigos."],
+      ["decide to do", "decidir", "They decided to move to Valencia.", "Decidieron mudarse a Valencia."],
+      ["used to", "solía", "I used to have long hair.", "Antes tenía el pelo largo."],
+      ["was / were doing", "estaba haciendo", "We were having dinner when you called.", "Estábamos cenando cuando llamaste."],
+      ["thank you for doing", "gracias por", "Thank you for waiting.", "Gracias por esperar."],
+      ["tell someone (not) to", "decirle a alguien que (no) haga algo", "Mum told me to tidy my room.", "Mi madre me dijo que ordenara mi cuarto."],
+      ["stop doing", "dejar de", "Stop talking, please.", "Dejad de hablar, por favor."],
+      ["want to do", "querer", "I want to learn the guitar.", "Quiero aprender a tocar la guitarra."],
+    ],
+    points: [
+      {
+        title: "-ing o to",
+        text: "Enjoy, finish, mind y stop van con -ing; want, decide, hope y plan, con to. Detrás de una preposición siempre va -ing.",
+        examples: [
+          ["Have you finished reading the book?", "¿Has terminado de leer el libro?"],
+          ["She hopes to win a medal.", "Espera ganar una medalla."],
+        ],
+      },
+      {
+        title: "Used to y el pasado continuo",
+        text: "Used to cuenta costumbres del pasado que ya no se tienen. Was + -ing cuenta lo que estaba pasando cuando ocurrió otra cosa.",
+        examples: [
+          ["We used to go camping every summer.", "Íbamos de acampada todos los veranos."],
+          ["It was snowing when we left.", "Estaba nevando cuando salimos."],
+        ],
+      },
+    ],
+    tip: "En el estilo indirecto, el tiempo da un paso atrás: «I'm tired» → she said she was tired.",
+  },
+  "b2-elegir-palabra": {
+    intro: "Colocaciones, palabras parecidas y conectores: lo más difícil de la Parte 1 del B2 First.",
+    words: [
+      ["take effect", "entrar en vigor", "The new rules take effect today.", "Las normas nuevas entran en vigor hoy."],
+      ["sense of humour", "sentido del humor", "He's got a great sense of humour.", "Tiene muy buen sentido del humor."],
+      ["sharply", "bruscamente, mucho", "Temperatures dropped sharply at night.", "Las temperaturas bajaron mucho por la noche."],
+      ["sensitive / sensible", "sensible / sensato", "Be sensible and wear a helmet.", "Sé sensato y ponte el casco."],
+      ["draw attention to", "llamar la atención sobre", "The report draws attention to the problem.", "El informe llama la atención sobre el problema."],
+      ["in case", "por si", "Bring a jumper in case it gets cold.", "Trae un jersey por si hace frío."],
+      ["make a decision", "tomar una decisión", "It was a hard decision to make.", "Fue una decisión difícil."],
+      ["despite", "a pesar de", "Despite his injury, he played.", "A pesar de la lesión, jugó."],
+    ],
+    points: [
+      {
+        title: "Falsos amigos frecuentes",
+        text: "Sensible es sensato; sensitive, sensible. Actual es real; actually, en realidad. Eventually es al final.",
+        examples: [
+          ["She's very sensitive to criticism.", "Es muy sensible a las críticas."],
+          ["Eventually, we found the hotel.", "Al final encontramos el hotel."],
+        ],
+      },
+      {
+        title: "In case, unless y as long as",
+        text: "In case es «por si acaso»; unless, «a menos que»; as long as, «siempre que». No se pueden cambiar entre sí.",
+        examples: [
+          ["Write it down in case you forget.", "Apúntalo por si se te olvida."],
+          ["We'll go unless it snows.", "Iremos a menos que nieve."],
+        ],
+      },
+    ],
+    tip: "Despite va con un nombre o -ing; although, con una frase entera.",
+  },
+  "b2-completar-huecos": {
+    intro: "La Parte 2 del B2 First: una palabra en cada hueco, casi siempre gramatical.",
+    words: [
+      ["as if", "como si", "He acts as if he owned the place.", "Se comporta como si fuera el dueño."],
+      ["be worth doing", "merecer la pena", "The museum is worth visiting.", "Merece la pena visitar el museo."],
+      ["far / much more", "mucho más", "This one is much cheaper.", "Este es mucho más barato."],
+      ["would rather", "preferiría", "I'd rather walk.", "Prefiero ir andando."],
+      ["not only… but also", "no solo… sino también", "She not only sings but also dances.", "No solo canta, sino que también baila."],
+      ["look forward to", "tener ganas de", "We're looking forward to the holidays.", "Tenemos ganas de que lleguen las vacaciones."],
+      ["it's high time", "ya va siendo hora de", "It's high time you got a job.", "Ya va siendo hora de que te busques trabajo."],
+      ["who / which", "que (en relativas con comas)", "Madrid, which is the capital, is huge.", "Madrid, que es la capital, es enorme."],
+    ],
+    points: [
+      {
+        title: "Not only con inversión",
+        text: "Si la frase empieza por not only, el auxiliar va antes del sujeto, como en una pregunta.",
+        examples: [
+          ["Not only did she win, but she also broke the record.", "No solo ganó, sino que además batió el récord."],
+          ["Not only is it cheap, but it's also fast.", "No solo es barato, sino que también es rápido."],
+        ],
+      },
+      {
+        title: "To + -ing",
+        text: "En look forward to, be used to y object to, to es preposición: detrás va -ing.",
+        examples: [
+          ["I look forward to hearing from you.", "Quedo a la espera de su respuesta."],
+          ["She's used to working at night.", "Está acostumbrada a trabajar de noche."],
+        ],
+      },
+    ],
+    tip: "It's high time va con pasado aunque hable del presente: it's time we left.",
+  },
+  "b2-formar-palabras": {
+    intro: "La Parte 3 del B2 First: formar la palabra que falta a partir de otra.",
+    words: [
+      ["kindness", "amabilidad (kind + -ness)", "Thank you for your kindness.", "Gracias por tu amabilidad."],
+      ["careless", "descuidado (care + -less)", "It was a careless mistake.", "Fue un error por descuido."],
+      ["information", "información (inform + -ation)", "We need more information.", "Necesitamos más información."],
+      ["ability", "capacidad (able + -ity)", "She has the ability to lead.", "Tiene capacidad de liderazgo."],
+      ["impossible", "imposible (im- + possible)", "Nothing is impossible.", "Nada es imposible."],
+      ["length", "longitud (long + -th)", "What's the length of the pool?", "¿Cuánto mide de largo la piscina?"],
+      ["quickly", "rápidamente (quick + -ly)", "She quickly closed the door.", "Cerró la puerta rápidamente."],
+      ["historic / historical", "histórico (importante / del pasado)", "It was a historic win.", "Fue una victoria histórica."],
+    ],
+    points: [
+      {
+        title: "Mira qué tipo de palabra falta",
+        text: "Detrás de the o a suele ir un nombre; detrás de be o antes de un nombre, un adjetivo; con un verbo, un adverbio. Fíjate también en si la frase pide algo negativo o plural.",
+        examples: [
+          ["She showed great patience.", "Mostró mucha paciencia."],
+          ["The instructions were unclear.", "Las instrucciones no estaban claras."],
+        ],
+      },
+      {
+        title: "Prefijos negativos",
+        text: "Im- va delante de p y m (impolite), ir- delante de r (irregular), il- delante de l (illegal). Dis- y un- son los más comunes.",
+        examples: [
+          ["It's illegal to park here.", "Es ilegal aparcar aquí."],
+          ["He was dishonest with us.", "No fue sincero con nosotros."],
+        ],
+      },
+    ],
+    tip: "Revisa la ortografía: happy pierde la y (happiness) y argue pierde la e (argument).",
+  },
+  "b2-transformar-frases": {
+    intro: "La Parte 4 del B2 First: decir lo mismo con otra estructura y la palabra que te dan.",
+    words: [
+      ["have been doing", "llevar haciendo", "I've been waiting for twenty minutes.", "Llevo veinte minutos esperando."],
+      ["needn't", "no hace falta", "You needn't bring anything.", "No hace falta que traigas nada."],
+      ["(not) enough", "(no) lo bastante", "He isn't old enough to drive.", "No tiene edad para conducir."],
+      ["regret doing", "arrepentirse de", "I regret not going to the party.", "Me arrepiento de no haber ido a la fiesta."],
+      ["accuse someone of", "acusar a alguien de", "They accused him of cheating.", "Le acusaron de hacer trampa."],
+      ["such a", "tan (con nombre)", "It was such a funny joke.", "Fue un chiste tan gracioso…"],
+      ["have something done", "que te hagan algo", "We had the windows cleaned.", "Nos limpiaron las ventanas."],
+      ["if… had done", "tercer condicional", "If we had left earlier, we'd have caught it.", "Si hubiéramos salido antes, lo habríamos cogido."],
+    ],
+    points: [
+      {
+        title: "Cómo resolverlas",
+        text: "Busca qué estructura pide la palabra (regret → -ing, accuse → of + -ing) y mantén el significado. Son de 2 a 5 palabras y la palabra dada no se cambia.",
+        examples: [
+          ["It's a pity I didn't study. → I regret not studying.", "Qué pena no haber estudiado → Me arrepiento de no haber estudiado."],
+          ["The film was too long for me. → The film wasn't short enough for me.", "La peli era demasiado larga para mí → La peli no era lo bastante corta para mí."],
+        ],
+      },
+      {
+        title: "Too y enough",
+        text: "Too va antes del adjetivo; enough, después. Si cambias uno por otro, el adjetivo pasa a ser el contrario.",
+        examples: [
+          ["The water was too cold to swim.", "El agua estaba demasiado fría para bañarse."],
+          ["The water wasn't warm enough to swim.", "El agua no estaba lo bastante caliente para bañarse."],
+        ],
+      },
+    ],
+    tip: "Las contracciones cuentan como dos palabras: wasn't son was not.",
+  },
+  "b2-phrasal-verbs": {
+    intro: "Los phrasal verbs más frecuentes del B2: verbo + partícula con un significado nuevo.",
+    words: [
+      ["run out of", "quedarse sin", "We've run out of bread.", "Nos hemos quedado sin pan."],
+      ["give up", "dejar (un hábito), rendirse", "Don't give up now!", "¡No te rindas ahora!"],
+      ["put up with", "aguantar", "I won't put up with this any more.", "No pienso aguantar esto más."],
+      ["put off", "aplazar", "Stop putting off your homework.", "Deja de aplazar los deberes."],
+      ["take after", "parecerse a (un familiar)", "He takes after his dad.", "Se parece a su padre."],
+      ["look after", "cuidar de", "Who looks after your grandma?", "¿Quién cuida de tu abuela?"],
+      ["turn down", "rechazar; bajar (el volumen)", "Turn the music down, please.", "Baja la música, por favor."],
+      ["come across", "encontrarse con (por casualidad)", "I came across a great café.", "Me encontré con una cafetería genial."],
+    ],
+    points: [
+      {
+        title: "Separables o no",
+        text: "Muchos se pueden separar con el objeto en medio (turn it down, put it off). Si el objeto es un pronombre, va en medio obligatoriamente. Otros, como look after, no se separan nunca.",
+        examples: [
+          ["They put the match off.", "Aplazaron el partido."],
+          ["She looks after them well.", "Los cuida bien."],
+        ],
+      },
+      {
+        title: "Con tres palabras",
+        text: "Run out of, put up with y look forward to llevan dos partículas y no se separan.",
+        examples: [
+          ["My phone has run out of battery.", "Al móvil se le ha acabado la batería."],
+          ["How do you put up with him?", "¿Cómo lo aguantas?"],
+        ],
+      },
+    ],
+    tip: "Aprende cada phrasal verb con una frase de ejemplo, no suelto.",
+  },
+  "b2-condicionales-deseos": {
+    intro: "Tercer condicional, condicionales mixtos, wish e if only.",
+    words: [
+      ["if… had done", "si hubiera…", "If I had seen you, I'd have said hello.", "Si te hubiera visto, te habría saludado."],
+      ["would have done", "habría…", "We would have helped you.", "Te habríamos ayudado."],
+      ["I wish I did", "ojalá (presente)", "I wish I lived by the sea.", "Ojalá viviera junto al mar."],
+      ["I wish I had done", "ojalá (pasado)", "I wish I had brought a coat.", "Ojalá me hubiera traído un abrigo."],
+      ["I wish you would", "ojalá (queja)", "I wish it would stop raining.", "Ojalá dejara de llover."],
+      ["if only", "ojalá (más fuerte)", "If only I knew the answer!", "¡Ojalá supiera la respuesta!"],
+      ["provided that", "siempre que", "I'll come provided that you drive.", "Vendré siempre que conduzcas tú."],
+      ["should have", "tendría que haber", "You should have asked me.", "Me lo tendrías que haber preguntado."],
+    ],
+    points: [
+      {
+        title: "Condicionales mixtos",
+        text: "Mezclan tiempos: un pasado que cambia el presente (If I had saved, I would be rich now) o un presente que cambia el pasado.",
+        examples: [
+          ["If I had gone to bed earlier, I wouldn't be so tired now.", "Si me hubiera acostado antes, ahora no estaría tan cansado."],
+          ["If she were braver, she would have said something.", "Si fuera más valiente, habría dicho algo."],
+        ],
+      },
+      {
+        title: "Wish: un paso atrás",
+        text: "Para el presente, wish + pasado; para el pasado, wish + had + participio; para quejarte de lo que hace otro, wish + would.",
+        examples: [
+          ["I wish I had a bigger room.", "Ojalá tuviera una habitación más grande."],
+          ["I wish he would listen.", "Ojalá escuchara."],
+        ],
+      },
+    ],
+    tip: "Con I y wish en presente se puede usar were: I wish I were taller.",
+  },
+  "b2-estilo-indirecto-pasivas": {
+    intro: "Contar lo que dijo alguien y las pasivas más avanzadas del B2.",
+    words: [
+      ["ask if / whether", "preguntar si", "He asked whether the shop was open.", "Preguntó si la tienda estaba abierta."],
+      ["suggest doing", "proponer", "She suggested meeting at six.", "Propuso quedar a las seis."],
+      ["deny doing", "negar", "He denied breaking the vase.", "Negó haber roto el jarrón."],
+      ["refuse to do", "negarse a", "She refused to answer.", "Se negó a contestar."],
+      ["is being done", "se está…", "The road is being repaired.", "Están arreglando la carretera."],
+      ["is said to", "se dice que", "The hotel is said to be haunted.", "Se dice que el hotel está encantado."],
+      ["give out", "repartir", "They're giving out free samples.", "Están repartiendo muestras gratis."],
+      ["have something done", "que te hagan algo", "I had my bike stolen.", "Me robaron la bici."],
+    ],
+    points: [
+      {
+        title: "Preguntas indirectas",
+        text: "En estilo indirecto, la pregunta pierde el orden de pregunta y el do. Sin palabra interrogativa, se usa if o whether.",
+        examples: [
+          ["“What time is it?” → She asked what time it was.", "«¿Qué hora es?» → Preguntó qué hora era."],
+          ["“Are you OK?” → He asked if I was OK.", "«¿Estás bien?» → Me preguntó si estaba bien."],
+        ],
+      },
+      {
+        title: "Verbos para contar",
+        text: "En vez de say, el B2 usa verbos que resumen: suggest, deny, admit y recommend llevan -ing; refuse, agree y promise, to.",
+        examples: [
+          ["He admitted eating the last biscuit.", "Admitió haberse comido la última galleta."],
+          ["They promised to call.", "Prometieron llamar."],
+        ],
+      },
+    ],
+    tip: "Suggest no va con to: suggest going, o suggest that we go.",
+  },
+  "b2-tiempos-deducciones": {
+    intro: "Los tiempos verbales del B2 y cómo deducir lo que pasó.",
+    words: [
+      ["had done", "había…", "The shop had closed when we arrived.", "La tienda ya había cerrado cuando llegamos."],
+      ["will have done", "habrá…", "By Friday I'll have finished.", "Para el viernes habré terminado."],
+      ["will be doing", "estará haciendo", "At ten I'll be sleeping.", "A las diez estaré durmiendo."],
+      ["have been doing", "llevar haciendo", "Have you been crying?", "¿Has estado llorando?"],
+      ["must have", "seguro que", "They must have left early.", "Seguro que se fueron pronto."],
+      ["can't have", "es imposible que", "She can't have heard me.", "Es imposible que me haya oído."],
+      ["might have", "puede que", "I might have left it on the bus.", "Puede que me lo haya dejado en el autobús."],
+      ["be used to doing", "estar acostumbrado a", "I'm used to getting up early.", "Estoy acostumbrado a madrugar."],
+    ],
+    points: [
+      {
+        title: "Futuros del B2",
+        text: "Will be + -ing es lo que estará pasando en un momento; will have + participio, lo que ya habrá terminado para entonces (by…).",
+        examples: [
+          ["Don't call at nine. We'll be having dinner.", "No llames a las nueve. Estaremos cenando."],
+          ["By 2030, they will have built the new line.", "Para 2030 habrán construido la línea nueva."],
+        ],
+      },
+      {
+        title: "Present perfect continuo",
+        text: "Have been + -ing cuenta una actividad que acaba de terminar y deja huella, o que sigue hasta ahora.",
+        examples: [
+          ["Your eyes are red. Have you been swimming?", "Tienes los ojos rojos. ¿Has estado nadando?"],
+          ["We've been walking for hours.", "Llevamos horas andando."],
+        ],
+      },
+    ],
+    tip: "Used to + infinitivo es «solía»; be used to + -ing, «estar acostumbrado a».",
   },
 };
 

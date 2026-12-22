@@ -57,8 +57,8 @@ Es lo que más ayuda a consolidar, y aprovecha el contenido que ya existe.
 
 - **Mapa más largo:** unas **60 paradas** por nivel en una sola ruta, con el castillo al final. Las zonas se abren en orden (D-059).
   - **Hecho:** Inicial, de 22 a 45 paradas en 10 zonas, A1–A2, de 28 a 50; B1, de 25 a 48, y B2 y C1–C2, de 24 a 47, todos en 10 zonas.
-  - **Siguiente:** llegar a unas 60 paradas por nivel con más zonas, y fichas para los temas de examen de B1 y B2.
-- **Fichas para todos los temas:** B1 y B2 incluidos, y una ficha nueva en cada tema nuevo.
+  - **Siguiente:** llegar a unas 60 paradas por nivel con más zonas.
+- **Fichas para todos los temas:** hecho; también los 16 temas de examen de B1 y B2. Cada tema nuevo llevará la suya.
 - **Más de cada tipo:** retos, escenas, audios, juegos y tareas de Writing nuevos en cada zona, siguiendo los temarios oficiales de Primaria, ESO y Cambridge (A2 Key, B1 Preliminary y B2 First).
 - **Cómo se hace:** contenido fijo preparado y revisado por una IA (D-055). Se comprueba con guiones:
   - que no se repiten retos;
