@@ -35,7 +35,7 @@ const card = (page: Page) => page.getByRole("region", { name: /parada|mapa de tu
 test("cada actividad está una sola vez en el mapa de su nivel", () => {
   // Los mapas tienen 60 paradas (D-061): Radio Acidev (D-066) solo está en Listening.
   const listenings = LISTENINGS.filter(({ kind }) => !kind.startsWith("Radio"));
-  const packs: Record<SceneLevel, string> = { inicial: "primaria", a1_a2: "secundaria", b1: "b1", b2: "b2" };
+  const packs: Record<SceneLevel, string> = { inicial: "primaria", a1_a2: "secundaria", b1: "b1", b2: "b2", c1: "c1" };
   for (const level of Object.keys(PATHS) as SceneLevel[]) {
     const all = [...SCENES, ...listenings, ...SONGS, ...WRITING_TASKS, ...JOKE_ROUNDS, ...GAMES]
       .filter((item) => item.level === level)
@@ -155,7 +155,7 @@ test("el mapa marca lo superado, la racha se pausa y el castillo se conquista zo
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
   await capture(page, "102-mapa-claro");
 
-  await page.getByRole("link", { name: "B2 o más" }).click();
+  await page.getByRole("link", { name: "B2", exact: true }).click();
   await expect(page.getByRole("heading", { name: `Llevas 0 de ${PATHS.b2.flat().length} paradas` })).toBeVisible();
 
   // Las de las demás zonas, salvo los textos, que se guardan aparte.

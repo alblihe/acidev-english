@@ -96,6 +96,22 @@ export const SENTENCES: Record<SceneLevel, Sentence[]> = {
     { en: "He coped well with the bad news.", es: "Llevó bien la mala noticia.", also: ["He coped with the bad news well."] },
     { en: "Let's pretend this never happened.", es: "Hagamos como si esto no hubiera pasado." },
   ],
+  c1: [
+    { en: "To cut a long story short, we missed the train.", es: "Resumiendo, perdimos el tren.", also: ["We missed the train, to cut a long story short."] },
+    { en: "Let's make sure we're on the same page.", es: "Asegurémonos de que estamos de acuerdo." },
+    { en: "Nobody mentioned the elephant in the room.", es: "Nadie mencionó el tema que todos evitaban." },
+    { en: "Olives are an acquired taste.", es: "Las aceitunas no gustan a la primera." },
+    { en: "I take online reviews with a pinch of salt.", es: "Las reseñas de internet me las creo a medias." },
+    { en: "We need to clear the air.", es: "Tenemos que aclarar las cosas." },
+    { en: "Let's bury the hatchet and move on.", es: "Hagamos las paces y pasemos página." },
+    { en: "Stop sitting on the fence.", es: "Deja de no mojarte." },
+    { en: "Little did I know what was coming.", es: "Poco me imaginaba lo que se venía." },
+    { en: "Never have I seen such a mess.", es: "Nunca he visto semejante desorden." },
+    { en: "What I need is a long holiday.", es: "Lo que necesito son unas largas vacaciones." },
+    { en: "It's high time we went home.", es: "Ya va siendo hora de que nos vayamos a casa." },
+    { en: "I am writing to enquire about the course.", es: "Le escribo para informarme sobre el curso." },
+    { en: "The concert was called off at the last minute.", es: "El concierto se canceló en el último momento.", also: ["At the last minute the concert was called off."] },
+  ],
 };
 
 const KEEP_CAPITAL = /^(I|I'm|I'll|I'd|I've|Toby|London|CV)$/;

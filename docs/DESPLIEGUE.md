@@ -8,7 +8,7 @@ Cómo publicar Acidev English en `https://english.acidev.dev` con Supabase y Ver
 
 ## Estado actual (18 de diciembre de 2026)
 
-- [x] Supabase de producción en Frankfurt, con las 34 migraciones aplicadas (la última, `20270103090000_niveles_c1_c2.sql`) y los permisos verificados.
+- [x] Supabase de producción en Frankfurt, con las 35 migraciones aplicadas (la última, `20270104090000_mapa_c1.sql`) y los permisos verificados.
 - [x] Vercel desplegado desde `main` en https://acidev-english.vercel.app, con las variables solo en Production.
 - [x] Cuenta de administrador de producción creada y probada.
 - [x] Recurso de Azure Speech creado en Germany West Central, plan F0, y probado en local.

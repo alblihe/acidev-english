@@ -489,7 +489,7 @@ export const WRITING_TASKS: WritingTask[] = [
     ],
   },
 
-  // ---------- B2 o más ----------
+  // ---------- B2 ----------
   {
     slug: "writing-sunday-shops",
     level: "b2",
@@ -673,6 +673,79 @@ export const WRITING_TASKS: WritingTask[] = [
       "La conclusión propone una solución intermedia, sin ideas nuevas.",
     ],
   },
+  {
+    slug: "writing-c1-essay-tourism",
+    level: "c1",
+    kind: "Ensayo",
+    title: "Tourism: Blessing or Curse?",
+    titleEs: "Turismo: ¿bendición o maldición?",
+    prompt: "Your class has attended a panel discussion on mass tourism. Write an essay discussing two of the effects below, explaining which is more significant and giving reasons.",
+    promptEs: "Tu clase ha asistido a una mesa redonda sobre el turismo masivo. Escribe un ensayo sobre dos de estos efectos, explicando cuál es más importante y por qué.",
+    include: [
+      ["Discuss the effect on the local economy.", "El efecto en la economía local"],
+      ["Discuss the effect on housing or the environment.", "El efecto en la vivienda o el medio ambiente"],
+      ["Say which effect is more significant, and why.", "Cuál es más importante y por qué"],
+    ],
+    words: [220, 260],
+    outline: [
+      "Introducción: presenta el tema y anuncia los dos efectos.",
+      "Un párrafo para cada efecto, con ejemplos.",
+      "Un párrafo que compare los dos y diga cuál pesa más.",
+      "Conclusión: tu postura, con una propuesta.",
+    ],
+    expressions: [
+      ["It is widely acknowledged that…", "Se reconoce ampliamente que…"],
+      ["While it is true that…, …", "Si bien es cierto que…, …"],
+      ["This is not to say that…", "Esto no quiere decir que…"],
+      ["Far more significant, however, is…", "Mucho más importante, sin embargo, es…"],
+      ["On balance, …", "En conjunto, …"],
+    ],
+    model:
+      "Few industries divide opinion as sharply as tourism. For some, it is a lifeline; for others, a slow invasion. This essay considers its impact on local economies and on housing, and argues that the latter deserves more attention.\n\nIt is widely acknowledged that tourism creates jobs and keeps small businesses afloat. Restaurants, guides and hotels depend on visitors, and in many coastal towns there would be little work without them. This is not to say that the benefits are evenly spread: profits often go to large international chains rather than to residents. Moreover, the money spent by visitors often funds the restoration of monuments that might otherwise fall into disrepair.\n\nFar more significant, however, is the effect on housing. When flats are converted into holiday rentals, prices rise and long-term residents are forced out. Neighbourhoods that once had schools and bakeries end up with souvenir shops and suitcases rattling along the pavement at midnight. Rents in some historic centres have doubled in less than a decade, leaving young people little choice but to move to the outskirts.\n\nWhile it is true that the economic gains are real, they cannot compensate for a city that no longer has room for the people who make it worth visiting.\n\nOn balance, I believe tourism should be managed rather than restricted. Limiting holiday rentals and investing visitor taxes in local housing would allow cities to welcome tourists without losing their soul.",
+    modelNotes: [
+      "La introducción anuncia la postura desde el principio.",
+      "«This is not to say that…» matiza una idea sin contradecirla.",
+      "«Far more significant, however, is…» invierte el orden para dar énfasis.",
+      "El vocabulario es preciso: lifeline, afloat, forced out, rattling.",
+      "La conclusión propone soluciones concretas.",
+    ],
+  },
+  {
+    slug: "writing-c1-proposal-library",
+    level: "c1",
+    kind: "Propuesta",
+    title: "A Proposal for the Library",
+    titleEs: "Una propuesta para la biblioteca",
+    prompt: "Your town council has some money to improve the local library and has asked young people for proposals. Write a proposal describing the current situation, suggesting improvements and explaining how they would benefit the community.",
+    promptEs: "Tu ayuntamiento tiene dinero para mejorar la biblioteca y ha pedido propuestas a los jóvenes. Escribe una propuesta que describa la situación actual, sugiera mejoras y explique cómo beneficiarían al barrio.",
+    include: [
+      ["Describe the current situation.", "La situación actual"],
+      ["Suggest two or three improvements.", "Dos o tres mejoras"],
+      ["Explain the benefits for the community.", "Las ventajas para el barrio"],
+    ],
+    words: [220, 260],
+    outline: [
+      "Un título y una introducción con el objetivo de la propuesta.",
+      "Un apartado con la situación actual.",
+      "Un apartado con las mejoras, cada una con su subtítulo.",
+      "Una recomendación final, con las ventajas.",
+    ],
+    expressions: [
+      ["The aim of this proposal is to…", "El objetivo de esta propuesta es…"],
+      ["At present, …", "En la actualidad, …"],
+      ["It would be advisable to…", "Sería recomendable…"],
+      ["This would enable…", "Esto permitiría…"],
+      ["I strongly recommend that…", "Recomiendo encarecidamente que…"],
+    ],
+    model:
+      "Proposal: Bringing the Library Back to Life\n\nIntroduction\nThe aim of this proposal is to suggest how the council's funding could turn the library into a place that people of all ages actually want to visit.\n\nCurrent situation\nAt present, the library is used mainly by retired people in the mornings. Teenagers rarely go, as the opening hours clash with school and there is nowhere to work in groups. The computers are outdated and frequently out of order. Furthermore, the reading room is often cold in winter, which discourages visitors from staying for long.\n\nSuggested improvements\nLonger opening hours: It would be advisable to stay open until nine on weekdays, so that students could study after school.\nA group study room: Converting the unused storage area into a bookable room would enable students to work on projects together without disturbing other users.\nA makerspace: A small space with a 3D printer, sewing machines and repair tools could host workshops run by volunteers.\n\nBenefits for the community\nThese changes would attract younger users while still serving older visitors. Workshops would bring generations together, and longer hours would give students without a quiet space at home a place to study. In the long term, a busier library would also strengthen the case for keeping it open when budgets are tight.\n\nRecommendation\nI strongly recommend that the council prioritises the opening hours and the study room, as they are inexpensive and would have an immediate impact.",
+    modelNotes: [
+      "Una propuesta lleva título y apartados con subtítulos.",
+      "El tono es formal y persuasivo, sin contracciones.",
+      "Cada mejora explica para qué sirve: «would enable…».",
+      "«I strongly recommend that the council prioritises…» cierra con una recomendación clara.",
+    ],
+  },
 ];
 
 export const FREE_WRITING = "writing-libre";
@@ -682,6 +755,7 @@ const FREE_WORDS: Record<SceneLevel, WritingTask["words"]> = {
   a1_a2: [30, 80],
   b1: [60, 150],
   b2: [100, 250],
+  c1: [180, 320],
 };
 
 /** Texto libre (D-048): el alumno elige de qué escribe. Sin puntos obligatorios ni ejemplo. */
@@ -745,5 +819,12 @@ export const CHECKLIST: Record<SceneLevel, string[]> = {
     "El tono es el mismo de principio a fin, formal o cercano.",
     "He usado conectores variados, sin repetir siempre «but» y «and».",
     "He cambiado algún «good», «bad» o «very» por una palabra más precisa.",
+  ],
+  c1: [
+    "El registro encaja con la tarea: formal en un ensayo o una propuesta, sin contracciones.",
+    "Cada párrafo tiene una idea principal clara y está bien enlazado con el anterior.",
+    "Matizo mis opiniones: «to some extent», «while it is true that…».",
+    "He usado alguna estructura de énfasis o inversión, sin abusar.",
+    "He buscado la palabra exacta en vez de repetir las mismas.",
   ],
 };

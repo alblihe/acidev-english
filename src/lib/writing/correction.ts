@@ -7,7 +7,7 @@ import type { WritingTask } from "./content";
 /** La corrección de Lemon (D-046): formato, instrucciones y comprobación. */
 
 /** Cuántas mejoras como máximo: con pocas se aprende más que con todo en rojo. */
-const MAX_IMPROVEMENTS: Record<SceneLevel, number> = { inicial: 2, a1_a2: 3, b1: 4, b2: 5 };
+const MAX_IMPROVEMENTS: Record<SceneLevel, number> = { inicial: 2, a1_a2: 3, b1: 4, b2: 5, c1: 6 };
 
 const text = (max: number) => z.string().trim().max(max);
 
@@ -102,6 +102,7 @@ const LEVEL: Record<SceneLevel, string> = {
   a1_a2: "beginner (CEFR A1-A2)",
   b1: "intermediate (CEFR B1)",
   b2: "upper intermediate (CEFR B2)",
+  c1: "advanced (CEFR C1-C2)",
 };
 
 export function correctionInstructions(task: WritingTask, ageBand: AgeBand | null, spoken: boolean) {

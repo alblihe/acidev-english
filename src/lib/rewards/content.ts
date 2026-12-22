@@ -21,6 +21,7 @@ export const CUPS: Record<SceneLevel, string> = {
   a1_a2: "Copa de plata",
   b1: "Copa de oro",
   b2: "Copa de diamante",
+  c1: "Copa de platino",
 };
 
 /** Los premios se entregan en inglés, con la traducción escondida. */
@@ -42,6 +43,7 @@ export const CUPS_EN: Record<SceneLevel, string> = {
   a1_a2: "The Silver Cup",
   b1: "The Gold Cup",
   b2: "The Diamond Cup",
+  c1: "The Platinum Cup",
 };
 
 export type Treasure = { id: string; name: string; nameEn: string; en: string; es: string; example: string; exampleEs: string };

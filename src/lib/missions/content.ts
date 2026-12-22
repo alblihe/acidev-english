@@ -532,6 +532,84 @@ export const MISSIONS: Mission[] = [
       },
     ],
   },
+  {
+    slug: "c1-reclamacion",
+    level: "c1",
+    title: "Una reclamación por teléfono",
+    summary: "Reclama con firmeza y educación por un pedido que no ha llegado.",
+    role: "Lemon, playing a polite but unhelpful customer service agent",
+    setting: "a phone call to a company about an expensive order that never arrived",
+    opener: "Good afternoon, you're through to customer services. How may I help you today?",
+    goals: [
+      {
+        es: "Explica el problema con detalle y en tono formal",
+        en: "Explain the problem in detail and in a formal register",
+        keywords: ["i'm calling regarding", "i placed an order", "i would like to", "regarding", "order number"],
+      },
+      {
+        es: "Rechaza con educación la primera solución",
+        en: "Politely reject the first solution offered",
+        keywords: ["i'm afraid", "with all due respect", "that's not acceptable", "i appreciate", "unfortunately"],
+      },
+      {
+        es: "Consigue un compromiso concreto con fecha",
+        en: "Obtain a specific commitment with a date",
+        keywords: ["could you confirm", "by when", "in writing", "guarantee", "by friday", "by monday"],
+      },
+    ],
+  },
+  {
+    slug: "c1-debate-ia",
+    level: "c1",
+    title: "Debate: ¿la IA en clase?",
+    summary: "Defiende una postura matizada sobre la inteligencia artificial en la educación.",
+    role: "Lemon, a sharp debate opponent who challenges every argument",
+    setting: "a formal debate on whether students should be allowed to use AI tools for schoolwork",
+    opener: "Let's get straight to it: should students be allowed to use AI for their homework? Make your case.",
+    goals: [
+      {
+        es: "Presenta una postura matizada, no de blanco o negro",
+        en: "Present a nuanced position rather than a black-and-white one",
+        keywords: ["it depends", "to some extent", "while it's true", "on the one hand", "up to a point"],
+      },
+      {
+        es: "Usa una estructura enfática o una inversión",
+        en: "Use an emphatic structure or an inversion",
+        keywords: ["what worries me", "what i'd argue", "not only", "never have", "rarely", "it's the"],
+      },
+      {
+        es: "Reconoce un buen argumento de Lemon y rebátelo",
+        en: "Concede one of Lemon's points and then rebut it",
+        keywords: ["fair point", "i take your point", "granted", "admittedly", "even so", "that said"],
+      },
+    ],
+  },
+  {
+    slug: "c1-entrevista-beca",
+    level: "c1",
+    title: "Entrevista para una beca",
+    summary: "Convence a un comité de que te dé una beca para estudiar fuera.",
+    role: "Lemon, a demanding interviewer on a scholarship committee",
+    setting: "an interview for a scholarship to study abroad for a year",
+    opener: "Thank you for coming in. To begin with, why do you feel you deserve this scholarship over the other candidates?",
+    goals: [
+      {
+        es: "Habla de un logro concreto con detalles",
+        en: "Describe a specific achievement in detail",
+        keywords: ["i managed to", "i was responsible for", "i organised", "i led", "i achieved"],
+      },
+      {
+        es: "Explica cómo superaste una dificultad",
+        en: "Explain how you overcame a difficulty",
+        keywords: ["overcome", "despite", "challenge", "setback", "it taught me"],
+      },
+      {
+        es: "Explica qué aportarías y qué esperas aprender",
+        en: "Explain what you would contribute and hope to learn",
+        keywords: ["i would bring", "contribute", "i hope to", "i'm keen to", "in return"],
+      },
+    ],
+  },
 ];
 
 export function getMission(slug: string) {

@@ -138,7 +138,8 @@ const LEVEL: Record<SceneLevel, string> = {
   inicial: "absolute beginner (pre-A1)",
   a1_a2: "beginner (CEFR A1-A2)",
   b1: "intermediate (CEFR B1)",
-  b2: "upper intermediate (CEFR B2) or advanced",
+  b2: "upper intermediate (CEFR B2)",
+  c1: "advanced (CEFR C1-C2)",
 };
 
 const SOURCE: Record<DecodeSource, string> = {

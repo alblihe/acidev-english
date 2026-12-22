@@ -29,7 +29,7 @@ export const EXPRESSION_KINDS = {
 export type ExpressionKind = keyof typeof EXPRESSION_KINDS;
 
 /** Cuántas expresiones como máximo: en los primeros niveles, pocas y bien explicadas. */
-export const MAX_EXPRESSIONS: Record<SceneLevel, number> = { inicial: 3, a1_a2: 4, b1: 5, b2: 6 };
+export const MAX_EXPRESSIONS: Record<SceneLevel, number> = { inicial: 3, a1_a2: 4, b1: 5, b2: 6, c1: 7 };
 
 export type Example = { en: string; es: string };
 

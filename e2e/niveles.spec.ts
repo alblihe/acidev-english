@@ -56,6 +56,7 @@ test("una menor sin permisos hace los avisos del B1, sin gastar respuestas, y sa
     "Preparar el B1",
     "Inglés de Primaria",
     "Preparar el B2",
+    "Preparar el C1",
   ]);
   await page.getByRole("navigation", { name: "Niveles" }).getByRole("link", { name: "B2" }).click();
   await expect(page.getByRole("heading", { name: "Preparar el B2" })).toBeInViewport();

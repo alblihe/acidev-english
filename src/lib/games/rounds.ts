@@ -28,6 +28,8 @@ export const JOKE_ROUNDS: JokeRound[] = [
   { slug: "broma-oficina", title: "En la oficina", detail: "Un calendario, una banquera y unas suelas", level: "b2" },
   { slug: "broma-ciencia", title: "Ciencia", detail: "Átomos, un libro sin gravedad y química", level: "b2" },
   { slug: "broma-agallas", title: "Con agallas", detail: "Unos esqueletos, un campo mojado y un ascensor", level: "b2" },
+  { slug: "broma-ironia", title: "Con ironía", detail: "Una jefa, una barba y tres tiempos verbales", level: "c1" },
+  { slug: "broma-palabras", title: "Juegos de palabras", detail: "Una dieta, un frisbee y unas moscas", level: "c1" },
 ];
 
 export function findJokeRound(slug: string) {

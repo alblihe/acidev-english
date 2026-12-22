@@ -37,6 +37,7 @@ export const ZONES: Record<SceneLevel, Zone[]> = {
   a1_a2: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
   b1: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
   b2: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
+  c1: zones("pueblo", "bosque", "playa", "montana", "castillo"),
 };
 
 /** Las paradas de cada zona, en orden y mezclando tipos. Una actividad nueva se añade a su nivel. */
@@ -232,6 +233,14 @@ export const PATHS: Record<SceneLevel, string[][]> = {
       "writing-sunday-shops",
       "writing-phones-at-school",
     ],
+  ],
+  // D-068: el primer mapa de C1, con cinco zonas.
+  c1: [
+    ["c1-colocaciones", "the-board-meeting", "parejas-c1", "c1-huecos", "listening-c1-voicemail-landlord"],
+    ["c1-registro", "broma-ironia", "writing-c1-proposal-library", "the-tasting-menu", "c1-phrasal-verbs"],
+    ["c1-formar-palabras", "listening-c1-podcast-cities", "ordena-c1", "clearing-the-air"],
+    ["c1-inversion", "broma-palabras", "listening-c1-lost-languages", "c1-transformar"],
+    ["the-debate-club", "c1-matices", "listening-c1-sleep-science", "writing-c1-essay-tourism"],
   ],
 };
 

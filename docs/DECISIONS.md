@@ -956,3 +956,25 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 - **Lemon se adapta:** en C1 usa inglés natural, con *phrasal verbs*, colocaciones y registros; en C2 habla como con un nativo culto, con ironía, juegos de palabras y matices. Los temas sugeridos para practicar cambian en C1 y C2 (inversión, *cleft sentences*, colocaciones, registro…).
 - **Hasta que tengan contenido propio,** C1 y C2 usan el mapa y las actividades de B2. La prueba del mapa de B2 no sube de C1 a C2: dice que es el nivel más alto que hay aquí.
 - **Comprobaciones:** `e2e/perfil.spec.ts` comprueba que el test distingue C1 de C2; las pruebas del perfil y de la prueba de nivel pasan con 12 preguntas.
+
+## D-068 · Contenido y mapa de C1
+
+**Fecha:** 2026-12-22 · **Estado:** aceptada. Fase E de `docs/PLAN.md`. Sigue a D-067.
+
+**Contexto:** C1 y C2 ya eran niveles distintos en el perfil, pero usaban el contenido de B2.
+
+**Decisión:**
+- **Nivel de contenido nuevo, «C1 o más»:** lo usan las cuentas de C1 y, hasta que tenga contenido propio, también las de C2. B2 pasa a llamarse solo «B2».
+- **Un primer mapa de 5 zonas y 22 paradas** (pueblo, bosque, playa, montaña y castillo), como empezaron los demás niveles. Irá creciendo.
+- **Contenido nuevo:**
+  - **8 temas con ficha** en el grupo «Preparar el C1», como el Use of English del C1 Advanced: colocaciones, completar huecos, formar palabras, transformar frases, registro formal e informal, *phrasal verbs* avanzados, inversión y énfasis, y matices de significado.
+  - **4 escenas** con 3 expresiones y 4 retos cada una: una reunión de trabajo, un menú degustación, una pelea entre compañeros de piso y un club de debate.
+  - **4 audios** de Listening: una charla, un debate en un pódcast, una entrevista y un mensaje de voz.
+  - **2 rondas de bromas** con ironía y juegos de palabras, y los juegos «Ordena la frase» y «Parejas» de C1.
+  - **2 Writing** de 220 a 260 palabras, como en el examen: un ensayo y una propuesta.
+  - **3 misiones** de conversación: una reclamación, un debate sobre la IA en clase y una entrevista para una beca.
+  - **La prueba del mapa**, en dos versiones, y la «Copa de platino» al conquistar el castillo.
+- **Subir de nivel:** al superar la prueba del mapa de C1, quien está en C1 puede pasar a C2. En C2 ya no hay nivel siguiente.
+- **Lemon** corrige los Writing de C1 con hasta 6 mejoras y explica hasta 7 expresiones en Descifra.
+- **Migración `20270104090000_mapa_c1.sql`:** la tabla de pruebas del mapa admite el nivel `c1`.
+- **Comprobaciones:** ningún reto nuevo repite uno anterior; las pruebas de niveles, mapa, escenas, Listening, juegos, Writing, misiones y prueba del mapa pasan con C1; axe no da fallos a 360 y 1280 px en el mapa, una escena, un audio, un Writing, una ficha y las misiones.

@@ -731,7 +731,7 @@ export const STORIES: Story[] = [
     ],
   },
 
-  // ---------- B2 o más ----------
+  // ---------- B2 ----------
   {
     slug: "historia-interview",
     level: "b2",

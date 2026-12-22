@@ -21,8 +21,6 @@ export type NextStep = { kind: "subir" | "tutor"; label: string } | { kind: "ult
 function nextLevel(profile: Profile): EnglishLevel | null {
   const levels = levelsFor(profile.age_band as Parameters<typeof levelsFor>[0]).map(({ value }) => value);
   const current = isEnglishLevel(profile.english_level) ? profile.english_level : journeyLevel(profile);
-  // La prueba del mapa de B2 no basta para pasar de C1 a C2 (D-067).
-  if (current === "c1" || current === "c2") return null;
   return levels[levels.indexOf(current) + 1] ?? null;
 }
 

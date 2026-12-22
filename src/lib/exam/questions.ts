@@ -948,7 +948,7 @@ export const EXAMS: Record<SceneLevel, [ExamVersion, ExamVersion]> = {
     },
   ],
 
-  // ---------- B2 o más ----------
+  // ---------- B2 ----------
   b2: [
     {
       grammar: [
@@ -1311,6 +1311,177 @@ export const EXAMS: Record<SceneLevel, [ExamVersion, ExamVersion]> = {
             en: "What does Ajax ask Wendy to do?",
             options: ["Write things down at the talk", "Buy him a ticket", "Speak to the director"],
             why: "«Would you mind taking notes for me?».",
+          },
+        ],
+      },
+    },
+  ],
+  // ---------- C1 (D-068) ----------
+  c1: [
+    {
+      grammar: [
+        ["Not until the lights came on ___ how late it was.", ["did we notice", "we noticed", "we did notice"], "c1-inversion", "Tras «Not until…» al principio, la segunda parte lleva inversión."],
+        ["Little ___ that the shop had closed for good.", ["did they realise", "they realised", "realised they"], "c1-inversion", "«Little did they…»: inversión con «did»."],
+        ["___ you require any further assistance, please contact reception.", ["Should", "Would", "Had"], "c1-inversion", "«Should you…» es un «if» formal para el futuro."],
+        ["Hardly had the match begun ___ it started to pour.", ["when", "than", "that"], "c1-huecos", "«Hardly» va con «when»; «no sooner», con «than»."],
+        ["___ how much she earns, she never seems satisfied.", ["No matter", "Whatever", "However"], "c1-huecos", "«No matter how much…» es «por mucho que…»."],
+        ["It's high time the council ___ something about the traffic.", ["did", "does", "will do"], "c1-huecos", "Tras «It's high time», pasado."],
+        ["He is bound ___ the truth sooner or later.", ["to discover", "discovering", "for discovering"], "c1-transformar", "«Be bound to» + infinitivo: «seguro que…»."],
+        ["There's no point ___ him; he never listens.", ["in reminding", "to remind", "on reminding"], "c1-transformar", "«There's no point in» + -ing."],
+      ],
+      vocabulary: [
+        ["The festival was called ___ because of the storm warning.", ["off", "out", "away"], "c1-phrasal-verbs", "«Call off» es cancelar."],
+        ["The proposal came in ___ heavy criticism from residents.", ["for", "with", "to"], "c1-colocaciones", "«Come in for criticism» es recibir críticas."],
+        ["The service has become increasingly ___ since the cuts.", ["unreliable", "unreliant", "relying"], "c1-formar-palabras", "«Unreliable»: poco fiable."],
+        ["I am writing to ___ about the vacancy advertised on your website.", ["enquire", "wonder", "find"], "c1-registro", "En una carta formal: «I am writing to enquire…»."],
+      ],
+      reading: {
+        title: "The Myth of Multitasking",
+        text: [
+          "Many of us take pride in our ability to juggle several tasks at once: answering emails during meetings, listening to podcasts while studying, scrolling through the news as we cook. Yet a growing body of research suggests that what we call multitasking is, for the most part, an illusion. Rather than doing two things simultaneously, the brain switches rapidly between them, and each switch carries a small but measurable cost in time and accuracy.",
+          "Interestingly, those who consider themselves expert multitaskers tend to perform worst in laboratory tests, possibly because their confidence prevents them from noticing their own mistakes. This is not to say that combining activities is always harmful: walking while talking, or listening to music during routine chores, seems to cause little trouble. The problem arises when both tasks demand the same kind of attention. The lesson, perhaps, is not to abandon multitasking altogether, but to be more selective about when we attempt it.",
+        ],
+        questions: [
+          {
+            en: "According to the research, what actually happens when we multitask?",
+            options: ["The brain moves quickly from one task to another", "The brain does both tasks at full speed", "The brain ignores one of the tasks completely"],
+            why: "«The brain switches rapidly between them».",
+          },
+          {
+            en: "What is surprising about people who think they are good at multitasking?",
+            options: ["They often do it worse than others", "They are usually younger", "They make no mistakes"],
+            why: "«Tend to perform worst in laboratory tests».",
+          },
+          {
+            en: "Which combination does the writer say causes little trouble?",
+            options: ["Listening to music while doing routine chores", "Writing emails during a meeting", "Studying while listening to a podcast"],
+            why: "«Listening to music during routine chores, seems to cause little trouble».",
+          },
+          {
+            en: "What is the writer's conclusion?",
+            options: ["We should choose carefully when to multitask", "We should never multitask", "Multitasking is a skill worth training"],
+            why: "«To be more selective about when we attempt it».",
+          },
+        ],
+      },
+      listening: {
+        slug: "prueba-c1-1",
+        cast: [24, 12],
+        situation: "Una periodista entrevista a Malik sobre su libro de viajes en bicicleta.",
+        lines: [
+          [0, "Malik, you cycled from London to Istanbul on your own. What on earth possessed you?", "Malik, fuiste en bici de Londres a Estambul tú solo. ¿Qué te dio?"],
+          [1, "Honestly, I'd just been made redundant, and it seemed better than feeling sorry for myself.", "Sinceramente, me acababan de despedir, y me pareció mejor que quedarme lamentándome."],
+          [0, "Was there a moment when you nearly gave up?", "¿Hubo algún momento en que casi lo dejaste?"],
+          [1, "In the Alps, definitely. It rained for nine days straight, and my tent was leaking.", "En los Alpes, sin duda. Llovió nueve días seguidos y la tienda tenía goteras."],
+          [0, "What kept you going?", "¿Qué te hizo seguir?"],
+          [1, "Strangers, mostly. A farmer let me dry everything in his barn and wouldn't accept a penny.", "Los desconocidos, sobre todo. Un granjero me dejó secarlo todo en su granero y no quiso ni un céntimo."],
+          [0, "And has the experience changed you?", "¿Y te ha cambiado la experiencia?"],
+          [1, "I'm far less anxious about plans going wrong. They usually turn into the best stories.", "Me preocupa mucho menos que los planes salgan mal. Suelen acabar siendo las mejores historias."],
+        ],
+        questions: [
+          {
+            en: "Why did Malik start the journey?",
+            options: ["He had lost his job", "He wanted to write a book", "A friend challenged him"],
+            why: "«I'd just been made redundant»: lo habían despedido.",
+          },
+          {
+            en: "What made the Alps so difficult?",
+            options: ["Constant rain and a leaking tent", "The steep roads", "A broken bike"],
+            why: "«It rained for nine days straight, and my tent was leaking».",
+          },
+          {
+            en: "What does he say about the farmer?",
+            options: ["He refused to be paid", "He gave him a lift", "He sold him a new tent"],
+            why: "«Wouldn't accept a penny»: no quiso cobrarle.",
+          },
+          {
+            en: "How has the trip changed him?",
+            options: ["He worries less when things go wrong", "He plans everything more carefully", "He no longer enjoys travelling"],
+            why: "«I'm far less anxious about plans going wrong».",
+          },
+        ],
+      },
+    },
+    {
+      grammar: [
+        ["Only after the meeting ___ the mistake in the figures.", ["did she spot", "she spotted", "she did spot"], "c1-inversion", "«Only after…» al principio lleva inversión."],
+        ["So complex ___ the instructions that nobody followed them.", ["were", "was", "they were"], "c1-inversion", "«So + adjetivo» al principio: inversión, y «instructions» es plural."],
+        ["What surprised me most ___ how calm everyone stayed.", ["was", "were", "it was"], "c1-inversion", "Las frases con «What…» van en singular."],
+        ["___ it not been for the guide, we would have got lost.", ["Had", "If", "Were"], "c1-huecos", "«Had it not been for» = «de no ser por»."],
+        ["The film was a success, ___ a rather long one.", ["albeit", "although", "despite"], "c1-huecos", "«Albeit» va con un nombre o adjetivo: «aunque»."],
+        ["You can stay ___ long as you keep the noise down.", ["as", "so far", "how"], "c1-huecos", "«As long as» = «siempre que»."],
+        ["I wish I ___ that email before checking it.", ["hadn't sent", "didn't send", "wouldn't send"], "c1-transformar", "Lamentar el pasado: «wish» + pasado perfecto."],
+        ["Prices are likely ___ again next year.", ["to rise", "rising", "rise"], "c1-transformar", "«Be likely to» + infinitivo."],
+      ],
+      vocabulary: [
+        ["I really need to brush up ___ my German before the interview.", ["on", "in", "at"], "c1-phrasal-verbs", "«Brush up on» es repasar."],
+        ["There's only a ___ chance that the parcel will arrive today.", ["slim", "thin", "narrow"], "c1-colocaciones", "«A slim chance»: una posibilidad remota."],
+        ["Exercise helps to ___ the immune system.", ["strengthen", "strength", "strong"], "c1-formar-palabras", "Hace falta el verbo «strengthen»."],
+        ["He ___ at the screen for hours without blinking.", ["stared", "glanced", "winked"], "c1-matices", "«Stare» es mirar fijamente mucho rato."],
+      ],
+      reading: {
+        title: "Why We Keep Things",
+        text: [
+          "Almost every household has a drawer full of objects nobody uses: tangled cables, keys to forgotten locks, instruction manuals for appliances long since thrown away. Psychologists have a name for our reluctance to part with such items: the endowment effect. Put simply, we tend to value things more highly once they belong to us, sometimes demanding twice as much to sell an object as we would pay to buy it.",
+          "Part of the explanation lies in loss aversion, the tendency to feel losses more keenly than equivalent gains. Throwing something away feels like a small loss, even if the object is useless. Sentiment plays a role too: a chipped mug may be worthless to anyone else, yet carry memories of a particular kitchen or person. Decluttering experts therefore advise against asking whether an item might be useful one day, since the answer is almost always yes. A better question, they suggest, is whether we would buy it again today.",
+        ],
+        questions: [
+          {
+            en: "What is the endowment effect?",
+            options: ["Valuing things more because they are ours", "Buying things we don't need", "Forgetting what we own"],
+            why: "«We tend to value things more highly once they belong to us».",
+          },
+          {
+            en: "How does loss aversion explain the problem?",
+            options: ["Throwing things away feels like losing something", "People fear losing money in shops", "Objects become more valuable with age"],
+            why: "«Throwing something away feels like a small loss».",
+          },
+          {
+            en: "Why does the writer mention a chipped mug?",
+            options: ["To show that sentimental value matters", "To show that old objects break", "To give an example of a useful object"],
+            why: "No vale nada para otros, pero guarda recuerdos.",
+          },
+          {
+            en: "Why do experts reject the question «Might it be useful one day?»",
+            options: ["The answer is nearly always yes", "Nobody can predict the future", "It makes people buy more"],
+            why: "«Since the answer is almost always yes».",
+          },
+        ],
+      },
+      listening: {
+        slug: "prueba-c1-2",
+        cast: [9, 22],
+        situation: "Amira y Watson comentan una charla sobre la semana laboral de cuatro días.",
+        lines: [
+          [0, "So, did the talk convince you? A four-day week for everyone?", "¿Y qué, te convenció la charla? ¿Semana de cuatro días para todos?"],
+          [1, "Partly. The figures on productivity were impressive, I'll grant you that.", "En parte. Las cifras de productividad eran impresionantes, eso te lo reconozco."],
+          [0, "But?", "¿Pero?"],
+          [1, "Most of the companies in the trial were office-based. I can't see how it would work in a hospital.", "La mayoría de las empresas de la prueba eran de oficina. No veo cómo funcionaría en un hospital."],
+          [0, "They did mention that. Staggered shifts, apparently, so nobody's left short-staffed.", "Eso lo comentaron. Turnos escalonados, al parecer, para que no falte personal."],
+          [1, "Which would mean hiring more people, and someone has to pay for that.", "Lo que supondría contratar a más gente, y eso alguien tiene que pagarlo."],
+          [0, "True. Still, I'd rather have that debate than pretend nothing needs to change.", "Cierto. Aun así, prefiero tener ese debate que fingir que no hay que cambiar nada."],
+          [1, "On that, at least, we agree.", "En eso, al menos, estamos de acuerdo."],
+        ],
+        questions: [
+          {
+            en: "What part of the talk impressed Watson?",
+            options: ["The productivity figures", "The speaker's style", "The cost of the trial"],
+            why: "«The figures on productivity were impressive, I'll grant you that».",
+          },
+          {
+            en: "What is his main doubt?",
+            options: ["Whether it would suit jobs like nursing", "Whether workers would want it", "Whether the trial was long enough"],
+            why: "Las empresas eran de oficina y no ve cómo funcionaría en un hospital.",
+          },
+          {
+            en: "What problem does he see with staggered shifts?",
+            options: ["They would require extra staff", "They would confuse patients", "They would be too tiring"],
+            why: "«Which would mean hiring more people, and someone has to pay for that».",
+          },
+          {
+            en: "What do they agree on at the end?",
+            options: ["That the issue is worth discussing", "That the idea is unrealistic", "That hospitals should try it first"],
+            why: "Ella prefiere debatirlo a no cambiar nada, y él está de acuerdo en eso.",
           },
         ],
       },

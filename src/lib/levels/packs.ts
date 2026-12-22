@@ -142,11 +142,28 @@ export const PACK_GROUPS: PackGroup[] = [
       { slug: "b2-falsos-amigos", title: "Falsos amigos", detail: "Actually, eventually, sensible" },
     ],
   },
+  {
+    id: "c1",
+    short: "C1",
+    title: "Preparar el C1",
+    detail: "Ejercicios como los de Use of English del C1 Advanced, registro y matices.",
+    packs: [
+      { slug: "c1-colocaciones", title: "Colocaciones avanzadas", detail: "Bear in mind, draw a conclusion" },
+      { slug: "c1-huecos", title: "Completar huecos", detail: "Only then, no matter how, albeit" },
+      { slug: "c1-formar-palabras", title: "Formar palabras", detail: "De rely a unreliable" },
+      { slug: "c1-transformar", title: "Transformar frases", detail: "No sooner, on no account, bound to" },
+      { slug: "c1-registro", title: "Registro formal e informal", detail: "Enquire, purchase, Fancy…?" },
+      { slug: "c1-phrasal-verbs", title: "Phrasal verbs avanzados", detail: "Come up against, brush up on" },
+      { slug: "c1-inversion", title: "Inversión y énfasis", detail: "Not until, little did I know" },
+      { slug: "c1-matices", title: "Matices de significado", detail: "Stare o glance, thrifty o stingy" },
+    ],
+  },
 ];
 
 /** El que encaja con la persona: por su nivel de inglés y, si empieza o no lo ha dicho, también por su edad. */
 function startingGroup(ageBand: AgeBand | null, level: string | null) {
-  if (level === "b2" || level === "c1" || level === "c2") return 3;
+  if (level === "c1" || level === "c2") return 4;
+  if (level === "b2") return 3;
   if (level === "b1") return 2;
   if (level === "inicial" || ageBand === "10_13") return 0;
   return 1;

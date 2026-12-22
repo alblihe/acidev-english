@@ -29,7 +29,7 @@ export type Celebration = {
 
 const MAX_PRIZES = 3;
 
-const LEVELS_EN: Record<SceneLevel, string> = { inicial: "starter", a1_a2: "A1–A2", b1: "B1", b2: "B2" };
+const LEVELS_EN: Record<SceneLevel, string> = { inicial: "starter", a1_a2: "A1–A2", b1: "B1", b2: "B2", c1: "C1" };
 
 function cupPrize(id: string): Prize {
   const level = id.split(":")[1] as SceneLevel;

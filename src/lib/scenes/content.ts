@@ -8,8 +8,8 @@ import type { AgeBand } from "@/lib/accounts";
 import type { NaturalVoiceId } from "@/lib/voice/voices";
 import { PRACTICAL_SCENES } from "./practical";
 
-/** Como en el perfil, pero con B2 y C1-C2 juntos. */
-export type SceneLevel = "inicial" | "a1_a2" | "b1" | "b2";
+/** Como en el perfil, pero con C1 y C2 juntos. */
+export type SceneLevel = "inicial" | "a1_a2" | "b1" | "b2" | "c1";
 
 export type Expression = {
   /** Tal y como aparece en el diálogo, para poder resaltarla. */
@@ -68,7 +68,8 @@ export const SCENE_LEVELS: Record<SceneLevel, string> = {
   inicial: "Muy sencilla",
   a1_a2: "A1–A2",
   b1: "B1",
-  b2: "B2 o más",
+  b2: "B2",
+  c1: "C1 o más",
 };
 
 export function findScene(slug: string) {
@@ -77,8 +78,8 @@ export function findScene(slug: string) {
 
 /** Las escenas que se enseñan primero, según el perfil. */
 export function sceneLevelFor(ageBand: AgeBand | null, level: string | null): SceneLevel {
-  // C1 y C2 comparten el contenido de B2 hasta que tengan el suyo (D-067).
-  if (level === "c1" || level === "c2") return "b2";
+  // C2 comparte el contenido de C1 hasta que tenga el suyo (D-068).
+  if (level === "c1" || level === "c2") return "c1";
   if (level && level in SCENE_LEVELS) return level as SceneLevel;
   return ageBand === "6_9" ? "inicial" : "a1_a2";
 }
@@ -1549,7 +1550,7 @@ export const SCENES: Scene[] = [
     ],
   },
 
-  // ---------- B2 o más ----------
+  // ---------- B2 ----------
   {
     slug: "the-wrong-room",
     level: "b2",
@@ -2025,6 +2026,191 @@ export const SCENES: Scene[] = [
         examples: [
           ["Don't beat yourself up, it was an accident.", "No te machaques, fue un accidente."],
           ["Don't beat yourself up about one bad mark.", "No te machaques por una mala nota."],
+        ],
+      },
+    ],
+  },
+  // ---------- C1 (D-068) ----------
+  {
+    slug: "the-board-meeting",
+    level: "c1",
+    genre: "Trabajo",
+    title: "The board meeting",
+    titleEs: "La reunión de dirección",
+    place: "En una sala de reuniones con demasiadas sillas",
+    cast: [12, 9],
+    lines: [
+      [0, "Before we start, could someone explain why the launch was delayed?", "Antes de empezar, ¿alguien podría explicar por qué se retrasó el lanzamiento?"],
+      [1, "To cut a long story short, the supplier sent the wrong parts.", "Resumiendo mucho, el proveedor mandó las piezas equivocadas."],
+      [0, "Fine. But let's make sure we're all on the same page from now on.", "Bien. Pero asegurémonos de que a partir de ahora estamos todos de acuerdo."],
+      [1, "Then perhaps we should address the elephant in the room.", "Entonces quizá deberíamos hablar de lo que nadie se atreve a mencionar."],
+      [0, "Which is?", "¿Que es…?"],
+      [1, "The budget. We spent it all on the new logo.", "El presupuesto. Nos lo gastamos todo en el logo nuevo."],
+    ],
+    expressions: [
+      {
+        text: "To cut a long story short",
+        meaning: "En resumen / Para no alargarme",
+        use: "Para resumir una historia larga e ir al grano. Se dice antes del final.",
+        examples: [
+          ["To cut a long story short, we missed the plane.", "Resumiendo, perdimos el avión."],
+          ["It's complicated, but to cut a long story short, he quit.", "Es complicado, pero en resumen, lo dejó."],
+        ],
+      },
+      {
+        text: "on the same page",
+        meaning: "de acuerdo / en la misma onda",
+        use: "Cuando todos entienden y quieren lo mismo. Muy usado en el trabajo.",
+        examples: [
+          ["Let's talk first so we're on the same page.", "Hablemos antes para estar de acuerdo."],
+          ["We weren't on the same page at all.", "No estábamos nada de acuerdo."],
+        ],
+      },
+      {
+        text: "the elephant in the room",
+        meaning: "el tema que todos evitan",
+        use: "Un problema evidente del que nadie quiere hablar.",
+        examples: [
+          ["Nobody mentioned the elephant in the room: money.", "Nadie mencionó el tema que todos evitaban: el dinero."],
+          ["His absence was the elephant in the room.", "Su ausencia era el tema tabú."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-tasting-menu",
+    level: "c1",
+    genre: "Comedia",
+    title: "The tasting menu",
+    titleEs: "El menú degustación",
+    place: "En un restaurante muy elegante y muy caro",
+    cast: [24, 22],
+    lines: [
+      [0, "Course number eleven: smoked foam on a bed of pine needles.", "Plato número once: espuma ahumada sobre un lecho de agujas de pino."],
+      [1, "I'm sure it's an acquired taste. I just haven't acquired it yet.", "Seguro que es cuestión de acostumbrarse. Pero yo todavía no me he acostumbrado."],
+      [0, "The reviews said this place was unforgettable.", "Las críticas decían que este sitio era inolvidable."],
+      [1, "I'd take those reviews with a pinch of salt. Speaking of which, is there any salt?", "Yo no me fiaría mucho de esas críticas. Y hablando de sal, ¿hay sal?"],
+      [0, "Maybe we bit off more than we could chew with fourteen courses.", "A lo mejor nos pasamos con lo de los catorce platos."],
+      [1, "Chew? There's been nothing to chew since course two.", "¿Masticar? No hay nada que masticar desde el segundo plato."],
+    ],
+    expressions: [
+      {
+        text: "an acquired taste",
+        meaning: "algo que hay que aprender a apreciar",
+        use: "Para comidas, música o personas que no gustan a la primera.",
+        examples: [
+          ["Olives are an acquired taste.", "Las aceitunas no gustan a la primera."],
+          ["Jazz was an acquired taste for me.", "El jazz me costó que me gustara."],
+        ],
+      },
+      {
+        text: "with a pinch of salt",
+        meaning: "con reservas, sin creérselo del todo",
+        use: "Con «take»: no fiarse del todo de algo que te dicen o lees.",
+        examples: [
+          ["Take his advice with a pinch of salt.", "No te fíes mucho de sus consejos."],
+          ["I take online reviews with a pinch of salt.", "Las reseñas de internet me las creo a medias."],
+        ],
+      },
+      {
+        text: "bit off more than we could chew",
+        meaning: "abarcar más de lo que se puede",
+        use: "«Bite off more than you can chew»: comprometerse a demasiado.",
+        examples: [
+          ["I bit off more than I could chew with three jobs.", "Con tres trabajos, abarqué más de la cuenta."],
+          ["Don't bite off more than you can chew.", "No te metas en más de lo que puedes hacer."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "clearing-the-air",
+    level: "c1",
+    genre: "Amistad",
+    title: "Clearing the air",
+    titleEs: "Aclarar las cosas",
+    place: "En la cocina de un piso compartido",
+    cast: [19, 26],
+    lines: [
+      [0, "Can we talk? I think we need to clear the air about last week.", "¿Podemos hablar? Creo que tenemos que aclarar lo de la semana pasada."],
+      [1, "If this is about the cheese, I genuinely thought it was mine.", "Si es por el queso, de verdad que creía que era mío."],
+      [0, "It had my name on it. In capital letters.", "Tenía mi nombre. En mayúsculas."],
+      [1, "Fair enough. Can I at least get the benefit of the doubt? It was dark.", "Vale, es justo. ¿Me concedes al menos el beneficio de la duda? Estaba oscuro."],
+      [0, "The fridge has a light, Finn.", "La nevera tiene luz, Finn."],
+      [1, "Right. How about I buy you a new one and we bury the hatchet?", "Ya. ¿Qué tal si te compro otro y hacemos las paces?"],
+    ],
+    expressions: [
+      {
+        text: "clear the air",
+        meaning: "aclarar las cosas, despejar el ambiente",
+        use: "Hablar de un problema para acabar con la tensión.",
+        examples: [
+          ["A long chat helped to clear the air.", "Una larga charla ayudó a aclarar las cosas."],
+          ["We need to clear the air before the trip.", "Tenemos que aclarar las cosas antes del viaje."],
+        ],
+      },
+      {
+        text: "the benefit of the doubt",
+        meaning: "el beneficio de la duda",
+        use: "Con «give»: creer a alguien aunque no estés seguro.",
+        examples: [
+          ["I'll give him the benefit of the doubt this time.", "Esta vez le concederé el beneficio de la duda."],
+          ["She deserves the benefit of the doubt.", "Se merece el beneficio de la duda."],
+        ],
+      },
+      {
+        text: "bury the hatchet",
+        meaning: "hacer las paces",
+        use: "Olvidar una pelea y volver a llevarse bien. «Hatchet» es un hacha pequeña.",
+        examples: [
+          ["After years apart, the brothers buried the hatchet.", "Después de años sin hablarse, los hermanos hicieron las paces."],
+          ["Let's bury the hatchet and move on.", "Hagamos las paces y pasemos página."],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "the-debate-club",
+    level: "c1",
+    genre: "Instituto",
+    title: "The debate club",
+    titleEs: "El club de debate",
+    place: "En un aula después de clase",
+    cast: [31, 14],
+    lines: [
+      [0, "Today's motion: homework should be abolished. Nala, you're arguing against.", "La moción de hoy: habría que abolir los deberes. Nala, tú defiendes lo contrario."],
+      [1, "But I hate homework! Fine, I'll play devil's advocate.", "¡Pero si odio los deberes! Vale, haré de abogada del diablo."],
+      [0, "And no sitting on the fence. Pick a side and defend it.", "Y nada de quedarse en tierra de nadie. Elige un bando y defiéndelo."],
+      [1, "Homework teaches discipline, independence and time management.", "Los deberes enseñan disciplina, autonomía y a organizarse el tiempo."],
+      [0, "That's very convincing. Have you changed your mind?", "Muy convincente. ¿Has cambiado de opinión?"],
+      [1, "Whether I believe it is a moot point. I still haven't done mine.", "Si me lo creo o no es discutible. Yo sigo sin hacer los míos."],
+    ],
+    expressions: [
+      {
+        text: "play devil's advocate",
+        meaning: "hacer de abogado del diablo",
+        use: "Defender la postura contraria para poner a prueba un argumento.",
+        examples: [
+          ["Let me play devil's advocate for a moment.", "Déjame hacer de abogado del diablo un momento."],
+          ["She always plays devil's advocate in meetings.", "En las reuniones siempre hace de abogada del diablo."],
+        ],
+      },
+      {
+        text: "sitting on the fence",
+        meaning: "no mojarse, quedarse en tierra de nadie",
+        use: "«Sit on the fence»: no decidirse por ninguna de las dos posturas.",
+        examples: [
+          ["Stop sitting on the fence and tell us what you think.", "Deja de no mojarte y dinos qué piensas."],
+          ["Politicians often sit on the fence.", "Los políticos a menudo no se mojan."],
+        ],
+      },
+      {
+        text: "a moot point",
+        meaning: "algo discutible o que ya no importa",
+        use: "Una cuestión sin respuesta clara o que ya no cambia nada.",
+        examples: [
+          ["Who started it is a moot point now.", "Quién empezó ya da igual."],
+          ["Whether it's art is a moot point.", "Si es arte o no, es discutible."],
         ],
       },
     ],

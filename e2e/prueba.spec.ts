@@ -101,7 +101,7 @@ test("cada versión cuadra, y las soluciones no llegan al navegador", () => {
     }
   }
   expect(new Set(sentences).size).toBe(sentences.length);
-  expect(new Set(audios).size).toBe(8);
+  expect(new Set(audios).size).toBe(audios.length);
 });
 
 test("se abre con el castillo; si no sale, repaso y otra al día siguiente; al superarla, sube de nivel", async ({
@@ -250,13 +250,13 @@ test("en el nivel más alto no hay adónde subir: propone seguir practicando", a
   test.slow();
   await useDeviceVoice(page);
   const student = await createTestStudent({ mustChangePassword: false, ageBand: "18_mas" });
-  await setLevel(student.id, "c1", "alumno");
-  await conquer(student.id, "b2");
+  await setLevel(student.id, "c2", "alumno");
+  await conquer(student.id, "c1");
   await login(page, student.username, student.password);
   await closePrizes(page);
   await page.goto("/prueba");
   await page.getByRole("button", { name: "Empezar la prueba" }).click();
-  await answer(page, buildExam("b2", 1, false), 0);
+  await answer(page, buildExam("c1", 1, false), 0);
   await expect(page.getByText("Has llegado al nivel más alto")).toBeVisible();
   await expect(page.getByRole("link", { name: "Hablar con Lemon" })).toBeVisible();
   await page.reload();
