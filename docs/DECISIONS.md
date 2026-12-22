@@ -772,10 +772,10 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
 
 **Fecha:** 2026-12-21 · **Estado:** aceptada. Fase B de `docs/PLAN.md`. Cambia D-049.
 
-**Contexto:** el mapa de Inicial tenía 22 paradas, y el de A1–A2, 28, unas pocas horas de práctica, y todas estaban abiertas desde el primer día. Sin un orden, el camino no guiaba, sobre todo a los peques.
+**Contexto:** el mapa de Inicial tenía 22 paradas; el de A1–A2, 28, y el de B1, 25, unas pocas horas de práctica, y todas estaban abiertas desde el primer día. Sin un orden, el camino no guiaba, sobre todo a los peques.
 
 **Decisión:**
-- **Una sola ruta por nivel, más larga.** Inicial pasa de 5 a 10 zonas y de 22 a 45 paradas, y A1–A2, de 5 a 10 zonas y de 28 a 50 paradas, con el castillo siempre al final. Las zonas nuevas son Puerto Ancla, Granja Muu, Ciudad Farol, Lago Espejo y Torre del Búho, cada una con su dibujo y su medalla.
+- **Una sola ruta por nivel, más larga.** Inicial pasa de 5 a 10 zonas y de 22 a 45 paradas, A1–A2, de 28 a 50, y B1, de 25 a 48, todos de 5 a 10 zonas y con el castillo siempre al final. Las zonas nuevas son Puerto Ancla, Granja Muu, Ciudad Farol, Lago Espejo y Torre del Búho, cada una con su dibujo y su medalla.
 - **Contenido nuevo de Inicial:**
   - 10 temas de Primaria con 8 retos y su ficha: en clase, comida, animales, ropa, tiempo, cuerpo, compras, transporte, emociones y fiestas;
   - 5 escenas con 4 retos cada una;
@@ -788,6 +788,12 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - 4 audios de Listening: un mensaje de voz, dos diálogos y un anuncio;
   - 2 rondas de bromas (en casa y deporte);
   - 2 tareas de Writing (una postal y el trabajo de tus sueños).
+- **Contenido nuevo de B1** (2026-12-22):
+  - 10 temas con 8 retos y, por primera vez en B1, su ficha: viajes, trabajo y estudios, salud, medio ambiente, tecnología, relaciones, estilo indirecto, comparar y cuantificar, conectores, y question tags y preguntas indirectas. Los 8 temas de examen siguen sin ficha;
+  - 5 escenas con 4 retos cada una: una entrevista de trabajo, una tienda de móviles, el centro de salud, una limpieza de playa y un malentendido entre amigos;
+  - 4 audios de Listening: una entrevista de radio, un mensaje de voz, una charla de clase y un diálogo;
+  - 2 rondas de bromas (en el médico y tecnología);
+  - 2 tareas de Writing de 80 a 120 palabras (un artículo y un relato).
 - **Las zonas se abren en orden:**
   - la primera está abierta;
   - cada zona se abre al superar casi todas las paradas de la anterior, con la regla del 70 %: 3 de 4, 4 de 5, 4 de 6. Así una sola parada, como un Writing que un menor sin permiso de IA no puede hacer, no cierra el camino;
@@ -800,7 +806,8 @@ En tableta, la columna fija dejaba el campo del tema casi sin sitio. El prototip
   - todas las actividades del nivel están una sola vez en el mapa;
   - ninguna zona necesita un Writing para abrir la siguiente;
   - ningún reto repite una pregunta de otro;
-  - los ejemplos de las fichas no dan las respuestas.
+  - los ejemplos de las fichas no dan las respuestas;
+  - cada expresión de una escena se resalta en alguna de sus frases. Al añadir esta prueba salieron cinco que nunca se marcaban (dos expresiones en la misma frase, o una mayúscula) y se separaron las frases.
 - **Sin datos nuevos:** no hay migración. El mapa sigue saliendo de los resultados que ya se guardan.
 
 ## D-060 · Navegación, logo y ancho de las pantallas

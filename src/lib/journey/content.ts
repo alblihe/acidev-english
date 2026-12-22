@@ -35,7 +35,7 @@ const zones = (...ids: ZoneId[]): Zone[] => ids.map((id) => ({ id, name: ZONE_NA
 export const ZONES: Record<SceneLevel, Zone[]> = {
   inicial: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
   a1_a2: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
-  b1: zones("pueblo", "bosque", "playa", "montana", "castillo"),
+  b1: zones("pueblo", "bosque", "playa", "montana", "puerto", "granja", "ciudad", "lago", "torre", "castillo"),
   b2: zones("pueblo", "bosque", "playa", "montana", "castillo"),
 };
 
@@ -72,6 +72,12 @@ export const PATHS: Record<SceneLevel, string[][]> = {
     ["b1-futuro-condicionales", "the-last-train", "broma-trabajo", "b1-avisos-mensajes", "cancion-johnny"],
     ["b1-modales", "listening-camping-trip", "writing-email-to-sam", "a-busy-monday", "ordena-b1"],
     ["b1-verbos", "the-perfect-cv", "broma-misterios", "b1-completar-huecos", "cancion-grandfathers-clock"],
+    // Desde D-059
+    ["b1-viajes", "listening-lost-property", "b1-trabajo-estudios", "the-summer-job", "writing-story-wrong-train"],
+    ["b1-salud", "the-sprained-ankle", "broma-salud", "b1-medio-ambiente", "the-beach-clean-up"],
+    ["b1-tecnologia", "the-broken-screen", "broma-tecnologia", "b1-relaciones", "listening-animal-shelter"],
+    ["b1-estilo-indirecto", "the-misunderstanding", "b1-comparar-cuantificar", "listening-weekend-plans"],
+    ["b1-conectores", "listening-exam-tips", "b1-preguntas-cortas", "writing-article-free-time"],
     [
       "b1-pasiva-relativos",
       "tell-me-about-yourself",

@@ -34,6 +34,15 @@ test.afterAll(async () => {
   await deleteTestAccounts();
 });
 
+test("cada expresión se resalta en alguna frase de su escena", () => {
+  // Como hace Highlighted: en cada frase se marca la primera expresión que aparece, con mayúsculas y minúsculas.
+  for (const { slug, lines, expressions } of SCENES) {
+    const texts = expressions.map(({ text }) => text);
+    const marked = new Set(lines.map(([, en]) => texts.find((text) => en.includes(text))));
+    for (const text of texts) expect(marked.has(text), `${slug}: «${text}»`).toBe(true);
+  }
+});
+
 type Spoken = { text: string; voice: string; rate: number; pitch: number };
 const spoken = (page: Page) => page.evaluate(() => (window as unknown as { __spoken: Spoken[] }).__spoken);
 

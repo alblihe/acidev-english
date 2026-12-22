@@ -1,6 +1,6 @@
 # Plan de crecimiento de contenidos y aprendizaje
 
-**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: Inicial y A1–A2 ampliados (D-059).
+**Fecha:** 2026-12-21 · **Estado:** aceptado. Fase A hecha (D-058). Fase B en curso: Inicial, A1–A2 y B1 ampliados (D-059).
 
 ## 1. Dónde estamos
 
@@ -56,8 +56,8 @@ Es lo que más ayuda a consolidar, y aprovecha el contenido que ya existe.
 ### Fase B · Triplicar el contenido de cada nivel
 
 - **Mapa más largo:** unas **60 paradas** por nivel en una sola ruta, con el castillo al final. Las zonas se abren en orden (D-059).
-  - **Hecho:** Inicial, de 22 a 45 paradas en 10 zonas, y A1–A2, de 28 a 50 paradas en 10 zonas.
-  - **Siguiente:** B1.
+  - **Hecho:** Inicial, de 22 a 45 paradas en 10 zonas, A1–A2, de 28 a 50, y B1, de 25 a 48, todos en 10 zonas.
+  - **Siguiente:** B2 y C1–C2, que comparten mapa.
 - **Fichas para todos los temas:** B1 y B2 incluidos, y una ficha nueva en cada tema nuevo.
 - **Más de cada tipo:** retos, escenas, audios, juegos y tareas de Writing nuevos en cada zona, siguiendo los temarios oficiales de Primaria, ESO y Cambridge (A2 Key, B1 Preliminary y B2 First).
 - **Cómo se hace:** contenido fijo preparado y revisado por una IA (D-055). Se comprueba con guiones:

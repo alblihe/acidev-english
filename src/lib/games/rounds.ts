@@ -18,6 +18,8 @@ export const JOKE_ROUNDS: JokeRound[] = [
   { slug: "broma-deporte", title: "Deporte", detail: "Un estadio fresquito y un bumerán que no vuelve", level: "a1_a2" },
   { slug: "broma-trabajo", title: "En el trabajo", detail: "Con un hombre bala que llega tarde", level: "b1" },
   { slug: "broma-misterios", title: "Cosas raras", detail: "Escaleras que traman algo", level: "b1" },
+  { slug: "broma-salud", title: "En el médico", detail: "Unas cortinas, un plátano y una galleta", level: "b1" },
+  { slug: "broma-tecnologia", title: "Tecnología", detail: "Un ordenador con frío y un móvil con gafas", level: "b1" },
   { slug: "broma-literal", title: "Al pie de la letra", detail: "Frases hechas que alguien se toma en serio", level: "b2" },
   { slug: "broma-dobles", title: "Doble sentido", detail: "Una panadera, una vaca y una pintora", level: "b2" },
 ];

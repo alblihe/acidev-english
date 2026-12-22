@@ -355,6 +355,75 @@ export const WRITING_TASKS: WritingTask[] = [
     ],
   },
 
+  {
+    slug: "writing-article-free-time",
+    level: "b1",
+    kind: "Artículo",
+    title: "My Perfect Free Time",
+    titleEs: "Mi tiempo libre ideal",
+    prompt: "You see this notice in an English-language magazine: «Articles wanted! What do you do in your free time, and why is it important to you?» Write your article.",
+    promptEs: "Ves este anuncio en una revista en inglés: «¡Buscamos artículos! ¿Qué haces en tu tiempo libre y por qué es importante para ti?». Escribe tu artículo.",
+    include: [
+      ["What do you do in your free time?", "Qué haces en tu tiempo libre"],
+      ["Who do you do it with?", "Con quién lo haces"],
+      ["Why is it important to you?", "Por qué es importante para ti"],
+    ],
+    words: [80, 120],
+    outline: [
+      "Empieza con un título y una pregunta para el lector.",
+      "Cuenta qué haces, con quién y desde cuándo.",
+      "Explica por qué te importa y acaba con una frase para animar al lector.",
+    ],
+    expressions: [
+      ["Have you ever wondered…?", "¿Te has preguntado alguna vez…?"],
+      ["I've been… for… years.", "Llevo… años…"],
+      ["What I love most is…", "Lo que más me gusta es…"],
+      ["It helps me to…", "Me ayuda a…"],
+      ["Why don't you give it a try?", "¿Por qué no lo pruebas?"],
+    ],
+    model:
+      "Music Saves My Week\n\nHave you ever had a really stressful week? I have, and that's why I love my free time. I've been playing the drums in a band with three friends for two years. We practise every Friday in my cousin's garage, and sometimes we play at local festivals.\n\nWhat I love most is the moment when we all play together perfectly. It helps me to forget about exams and homework. I've also made great friends.\n\nIf you're looking for a new hobby, why don't you learn an instrument? It isn't as hard as you think!",
+    modelNotes: [
+      "Un artículo lleva título y le habla directamente al lector: «Have you ever…?».",
+      "«I've been playing… for two years» dice desde cuándo, y sigue ahora.",
+      "Acaba con un consejo al lector: «Why don't you…?».",
+    ],
+  },
+  {
+    slug: "writing-story-wrong-train",
+    level: "b1",
+    kind: "Relato",
+    title: "The Wrong Train",
+    titleEs: "El tren equivocado",
+    prompt: "Write a story that begins with this sentence: «As soon as the train started moving, I realised I was on the wrong one.»",
+    promptEs: "Escribe un relato que empiece con esta frase: «En cuanto el tren se puso en marcha, me di cuenta de que me había equivocado de tren».",
+    include: [
+      ["Where were you going?", "Adónde ibas"],
+      ["What did you do next?", "Qué hiciste después"],
+      ["How did the story end?", "Cómo acabó la historia"],
+    ],
+    words: [80, 120],
+    outline: [
+      "Copia la primera frase y cuenta adónde ibas.",
+      "Cuenta qué pasó después y qué hiciste, en orden.",
+      "Acaba con un final y cómo te sentiste.",
+    ],
+    expressions: [
+      ["As soon as…", "En cuanto…"],
+      ["I was supposed to…", "Se suponía que tenía que…"],
+      ["Luckily, …", "Por suerte, …"],
+      ["In the end, …", "Al final, …"],
+      ["I'll never forget…", "Nunca olvidaré…"],
+    ],
+    model:
+      "As soon as the train started moving, I realised I was on the wrong one. I was supposed to be going to my grandmother's birthday lunch in Segovia, but this train was going to Valladolid!\n\nI panicked and looked for someone to help me. Luckily, the ticket inspector was very kind. She told me to get off at the next station and take a train back.\n\nIn the end, I arrived an hour late, just in time for the cake. My grandmother laughed and said it was the best excuse she had ever heard. I'll never forget that day.",
+    modelNotes: [
+      "Los relatos van en pasado; «was supposed to» explica el plan que salió mal.",
+      "«Luckily» y «In the end» ordenan la historia.",
+      "«She told me to get off» es estilo indirecto, para contar lo que te dijeron.",
+    ],
+  },
+
   // ---------- B2 o más ----------
   {
     slug: "writing-sunday-shops",

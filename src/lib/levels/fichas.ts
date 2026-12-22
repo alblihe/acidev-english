@@ -1243,6 +1243,326 @@ export const FICHAS: Record<string, Ficha> = {
     ],
     tip: "What's she like? pregunta cómo es; What does she like? pregunta qué le gusta.",
   },
+  "b1-viajes": {
+    intro: "El vocabulario de los viajes del B1: trayectos, alojamiento y avisos.",
+    words: [
+      ["journey", "viaje, trayecto", "The journey to the island takes an hour by ferry.", "El trayecto a la isla dura una hora en ferri."],
+      ["trip", "escapada, excursión", "We went on a day trip to Toledo.", "Hicimos una excursión de un día a Toledo."],
+      ["accommodation", "alojamiento (incontable)", "Accommodation in the city centre is expensive.", "El alojamiento en el centro es caro."],
+      ["abroad", "al / en el extranjero", "Have you ever studied abroad?", "¿Has estudiado alguna vez en el extranjero?"],
+      ["go sightseeing", "hacer turismo", "Let's go sightseeing after lunch.", "Vamos a hacer turismo después de comer."],
+      ["departure / arrival", "salida / llegada", "Check the departure board.", "Mira el panel de salidas."],
+      ["coach", "autocar", "The coach to the airport leaves every hour.", "El autocar al aeropuerto sale cada hora."],
+      ["instead", "en su lugar", "There was no bus, so we walked instead.", "No había autobús, así que fuimos andando."],
+    ],
+    points: [
+      {
+        title: "Journey, trip y travel",
+        text: "Journey es el trayecto de un sitio a otro; trip, una salida con vuelta; travel, viajar en general (verbo o idea).",
+        examples: [
+          ["How was your trip to Paris?", "¿Qué tal tu viaje a París?"],
+          ["I love travelling by train.", "Me encanta viajar en tren."],
+        ],
+      },
+      {
+        title: "Palabras sin plural",
+        text: "Accommodation, luggage, information y advice no llevan -s ni a. Para contar, se usa otra palabra: a piece of advice, a room.",
+        examples: [
+          ["The information on the website is wrong.", "La información de la web está mal."],
+          ["We found a room in a small hotel.", "Encontramos una habitación en un hotel pequeño."],
+        ],
+      },
+    ],
+    tip: "Abroad nunca lleva preposición: go abroad, live abroad.",
+  },
+  "b1-trabajo-estudios": {
+    intro: "Buscar trabajo, estudiar y hablar de exámenes.",
+    words: [
+      ["apply for", "solicitar, presentarse a", "He applied for three jobs last week.", "Se presentó a tres trabajos la semana pasada."],
+      ["part-time / full-time", "a media jornada / a jornada completa", "My mum works full-time.", "Mi madre trabaja a jornada completa."],
+      ["pass / fail", "aprobar / suspender", "Did you fail any subjects?", "¿Suspendiste alguna asignatura?"],
+      ["colleague", "compañero de trabajo", "I had lunch with a colleague.", "Comí con un compañero de trabajo."],
+      ["salary", "sueldo", "The salary isn't very high.", "El sueldo no es muy alto."],
+      ["experience", "experiencia", "She has a lot of experience with children.", "Tiene mucha experiencia con niños."],
+      ["strengths", "puntos fuertes", "Patience is one of his strengths.", "La paciencia es uno de sus puntos fuertes."],
+      ["take an exam", "hacer un examen", "I'm taking my English exam in June.", "Me presento al examen de inglés en junio."],
+    ],
+    points: [
+      {
+        title: "Falsos amigos de clase",
+        text: "Approve no es aprobar un examen (eso es pass): es dar el visto bueno. Y «hacer un examen» es take an exam, no make.",
+        examples: [
+          ["My parents approved of the plan.", "A mis padres les pareció bien el plan."],
+          ["We're taking a test on Friday.", "El viernes tenemos un examen."],
+        ],
+      },
+      {
+        title: "Verbo + to o + -ing",
+        text: "Decide, want, hope y plan llevan to + verbo; enjoy, finish, mind y practise llevan -ing.",
+        examples: [
+          ["I hope to work in a hospital.", "Espero trabajar en un hospital."],
+          ["I don't mind working at weekends.", "No me importa trabajar los fines de semana."],
+        ],
+      },
+    ],
+    tip: "Make someone do (obligar) va sin to: They made me repeat it.",
+  },
+  "b1-salud": {
+    intro: "Lesiones, médicos y hábitos sanos, con algunos falsos amigos.",
+    words: [
+      ["sprain", "torcerse", "I sprained my wrist playing volleyball.", "Me torcí la muñeca jugando al voleibol."],
+      ["injury", "lesión", "He missed the season because of an injury.", "Se perdió la temporada por una lesión."],
+      ["prescription", "receta médica", "Take this prescription to the chemist's.", "Lleva esta receta a la farmacia."],
+      ["recover", "recuperarse", "She's recovering well after the accident.", "Se está recuperando bien después del accidente."],
+      ["cut down on", "reducir", "Dad is cutting down on salt.", "Papá está tomando menos sal."],
+      ["get fit", "ponerse en forma", "I want to get fit before the summer.", "Quiero ponerme en forma antes del verano."],
+      ["a temperature", "fiebre", "The baby has got a temperature.", "El bebé tiene fiebre."],
+      ["cough", "tos", "That cough sounds bad.", "Esa tos suena mal."],
+    ],
+    points: [
+      {
+        title: "Dar consejos",
+        text: "Should, ought to y la fórmula If I were you, I'd… sirven para aconsejar.",
+        examples: [
+          ["You should drink more water.", "Deberías beber más agua."],
+          ["If I were you, I wouldn't run today.", "Yo que tú hoy no correría."],
+        ],
+      },
+      {
+        title: "Lo que empezó antes y sigue",
+        text: "El present perfect continuous (have been + -ing) cuenta algo que empezó en el pasado y sigue ahora.",
+        examples: [
+          ["I've been feeling sick since lunch.", "Me encuentro mal desde la comida."],
+          ["She's been swimming for years.", "Lleva años nadando."],
+        ],
+      },
+    ],
+    tip: "Recipe es una receta de cocina; la del médico es prescription.",
+  },
+  "b1-medio-ambiente": {
+    intro: "Hablar del planeta: contaminación, energía y qué podemos hacer.",
+    words: [
+      ["pollution", "contaminación", "Pollution makes the air hard to breathe.", "La contaminación hace que cueste respirar."],
+      ["global warming", "calentamiento global", "Global warming is melting the ice.", "El calentamiento global está derritiendo el hielo."],
+      ["renewable energy", "energía renovable", "Our school uses solar power.", "Nuestro colegio usa energía solar."],
+      ["endangered", "en peligro de extinción", "Some whales are still endangered.", "Algunas ballenas siguen en peligro de extinción."],
+      ["waste", "residuos; desperdiciar", "Don't waste electricity.", "No desperdicies electricidad."],
+      ["save", "ahorrar", "LED bulbs save a lot of energy.", "Las bombillas LED ahorran mucha energía."],
+      ["bin", "contenedor, papelera", "The paper goes in the blue bin.", "El papel va al contenedor azul."],
+      ["instead of", "en vez de", "I take the bus instead of the car.", "Cojo el autobús en vez del coche."],
+    ],
+    points: [
+      {
+        title: "Primer condicional",
+        text: "If + presente, will + verbo: para consecuencias probables.",
+        examples: [
+          ["If we recycle more, there will be less rubbish.", "Si reciclamos más, habrá menos basura."],
+          ["The ice will melt if temperatures keep rising.", "El hielo se derretirá si las temperaturas siguen subiendo."],
+        ],
+      },
+      {
+        title: "Proponer soluciones",
+        text: "We could…, Why don't we…? y instead of + -ing sirven para proponer.",
+        examples: [
+          ["Why don't we plant some trees?", "¿Por qué no plantamos árboles?"],
+          ["We could share a car instead of driving alone.", "Podríamos compartir coche en vez de ir solos."],
+        ],
+      },
+    ],
+    tip: "Dangerous es peligroso; endangered, en peligro.",
+  },
+  "b1-tecnologia": {
+    intro: "Móviles, apps y redes: cómo hablar de ellos y usarlos con cabeza.",
+    words: [
+      ["run out", "acabarse", "My data ran out on holiday.", "Se me acabaron los datos en las vacaciones."],
+      ["charger", "cargador", "I left my charger at home.", "Me dejé el cargador en casa."],
+      ["post", "publicar; publicación", "Think before you post.", "Piensa antes de publicar."],
+      ["download", "descargar", "You can download the app for free.", "Puedes descargar la app gratis."],
+      ["screen time", "tiempo de pantalla", "I try to limit my screen time.", "Intento limitar mi tiempo de pantalla."],
+      ["reliable", "fiable", "Is this information reliable?", "¿Es fiable esta información?"],
+      ["at least", "como mínimo", "Charge it for at least an hour.", "Cárgalo al menos una hora."],
+      ["tap", "tocar (la pantalla)", "Tap the icon to open it.", "Toca el icono para abrirlo."],
+    ],
+    points: [
+      {
+        title: "La pasiva",
+        text: "Be + participio, cuando importa lo que pasa más que quién lo hace. Con by se dice quién.",
+        examples: [
+          ["The first smartphone was sold in 1994.", "El primer smartphone se vendió en 1994."],
+          ["This game was made by two students.", "Este juego lo hicieron dos estudiantes."],
+        ],
+      },
+      {
+        title: "On the phone, on the internet",
+        text: "Con el teléfono, el ordenador, internet y las redes se usa on.",
+        examples: [
+          ["I saw it on social media.", "Lo vi en las redes sociales."],
+          ["He's playing on the computer.", "Está jugando en el ordenador."],
+        ],
+      },
+    ],
+    tip: "Easy es adjetivo (it's easy) y easily, adverbio (you can do it easily).",
+  },
+  "b1-relaciones": {
+    intro: "Amistades, familia y carácter: llevarse bien, enfadarse y hacer las paces.",
+    words: [
+      ["get on with", "llevarse bien con", "I get on well with my cousins.", "Me llevo bien con mis primos."],
+      ["fall out with", "enfadarse con", "She fell out with her sister over a jumper.", "Se enfadó con su hermana por un jersey."],
+      ["make up", "hacer las paces", "They argued, but they made up the next day.", "Discutieron, pero hicieron las paces al día siguiente."],
+      ["rely on", "contar con", "You can rely on me.", "Puedes contar conmigo."],
+      ["let someone down", "fallar a alguien", "I promised to help, and I won't let you down.", "Prometí ayudarte y no te fallaré."],
+      ["generous / mean", "generoso / tacaño", "My uncle is very generous at Christmas.", "Mi tío es muy generoso en Navidad."],
+      ["sensible", "sensato", "It's sensible to wear a helmet.", "Es sensato llevar casco."],
+      ["upset", "disgustado; disgustar", "The news upset everyone.", "La noticia disgustó a todos."],
+    ],
+    points: [
+      {
+        title: "Each other y -selves",
+        text: "Each other es «el uno al otro»; myself, yourself, ourselves… es «uno mismo».",
+        examples: [
+          ["We help each other with homework.", "Nos ayudamos con los deberes."],
+          ["She taught herself to play the guitar.", "Aprendió a tocar la guitarra ella sola."],
+        ],
+      },
+      {
+        title: "Who, which y whose",
+        text: "Who para personas, which para cosas y whose para decir de quién es algo (cuyo).",
+        examples: [
+          ["He's the boy whose brother plays for Betis.", "Es el chico cuyo hermano juega en el Betis."],
+          ["That's the teacher who helped me.", "Esa es la profe que me ayudó."],
+        ],
+      },
+    ],
+    tip: "Sensible es sensato; sensible en español es sensitive.",
+  },
+  "b1-estilo-indirecto": {
+    intro: "Contar lo que ha dicho o preguntado otra persona.",
+    words: [
+      ["say", "decir (algo)", "She said she was busy.", "Dijo que estaba ocupada."],
+      ["tell", "decir (a alguien)", "He told us he was moving.", "Nos dijo que se mudaba."],
+      ["ask", "preguntar, pedir", "They asked what my name was.", "Me preguntaron cómo me llamaba."],
+      ["explain", "explicar", "Can you explain it to me?", "¿Me lo explicas?"],
+      ["the next day", "al día siguiente", "He said he would call the next day.", "Dijo que llamaría al día siguiente."],
+      ["the day before", "el día anterior", "She said she had seen him the day before.", "Dijo que lo había visto el día anterior."],
+      ["whether", "si (en preguntas)", "I asked whether it was free.", "Pregunté si era gratis."],
+      ["promise", "prometer", "She promised she would be careful.", "Prometió que tendría cuidado."],
+    ],
+    points: [
+      {
+        title: "Un paso atrás en el tiempo",
+        text: "Al contarlo después, el presente pasa a pasado, will pasa a would y can, a could.",
+        examples: [
+          ["«I can swim» → He said he could swim.", "«Sé nadar» → Dijo que sabía nadar."],
+          ["«We're leaving» → They said they were leaving.", "«Nos vamos» → Dijeron que se iban."],
+        ],
+      },
+      {
+        title: "Preguntas y órdenes",
+        text: "Las preguntas van con orden normal (sin do ni did) y con if si son de sí o no. Las órdenes, con tell someone (not) to.",
+        examples: [
+          ["She asked me where I was going.", "Me preguntó adónde iba."],
+          ["The coach told us to warm up.", "El entrenador nos dijo que calentáramos."],
+        ],
+      },
+    ],
+    tip: "Tell siempre lleva a quién: tell me, tell them. Say, no: say something.",
+  },
+  "b1-comparar-cuantificar": {
+    intro: "Comparar con matices y decir cuánto hay de algo.",
+    words: [
+      ["not as… as", "no tan… como", "This test wasn't as hard as the last one.", "Este examen no fue tan difícil como el anterior."],
+      ["far / much + comparativo", "mucho más…", "The new library is much bigger.", "La biblioteca nueva es mucho más grande."],
+      ["a bit + comparativo", "un poco más…", "Can you speak a bit slower?", "¿Puedes hablar un poco más despacio?"],
+      ["the more…, the…", "cuanto más…, más…", "The more you read, the more you learn.", "Cuanto más lees, más aprendes."],
+      ["few / little", "pocos / poco", "Few students knew the answer.", "Pocos alumnos sabían la respuesta."],
+      ["hardly any", "casi ningún, casi nada", "There's hardly any bread left.", "Casi no queda pan."],
+      ["plenty of", "de sobra", "We've got plenty of time.", "Tenemos tiempo de sobra."],
+      ["too / enough", "demasiado / suficiente", "This coffee is too strong.", "Este café está demasiado cargado."],
+    ],
+    points: [
+      {
+        title: "Few y little, a few y a little",
+        text: "Few con lo que se cuenta y little con lo que no. Sin a suenan negativos (poco); con a, positivos (algo de).",
+        examples: [
+          ["I've got a few friends in Madrid.", "Tengo algunos amigos en Madrid."],
+          ["There's little hope now.", "Ahora hay poca esperanza."],
+        ],
+      },
+      {
+        title: "Too y enough",
+        text: "Too va delante del adjetivo; enough, detrás del adjetivo y delante del nombre.",
+        examples: [
+          ["He isn't old enough to drive.", "No tiene edad para conducir."],
+          ["We haven't got enough chairs.", "No tenemos sillas suficientes."],
+        ],
+      },
+    ],
+    tip: "Los adjetivos en -y cambian a -ier y -iest: easy, easier, the easiest.",
+  },
+  "b1-conectores": {
+    intro: "Palabras para unir ideas: aunque, sin embargo, para, a menos que…",
+    words: [
+      ["although", "aunque", "Although he's young, he's very wise.", "Aunque es joven, es muy sensato."],
+      ["despite", "a pesar de", "Despite the noise, I slept well.", "A pesar del ruido, dormí bien."],
+      ["however", "sin embargo", "It's cheap. However, it isn't very good.", "Es barato. Sin embargo, no es muy bueno."],
+      ["in order to", "para", "I got up early in order to study.", "Me levanté pronto para estudiar."],
+      ["unless", "a menos que", "I won't go unless you come too.", "No iré a menos que vengas tú también."],
+      ["apart from", "aparte de", "Apart from tennis, I play chess.", "Aparte del tenis, juego al ajedrez."],
+      ["so", "así que", "The shop was closed, so we went home.", "La tienda estaba cerrada, así que nos fuimos a casa."],
+      ["as well as", "además de", "She speaks French as well as English.", "Habla francés además de inglés."],
+    ],
+    points: [
+      {
+        title: "Although o despite",
+        text: "Although va con una frase completa; despite, con un nombre o con -ing.",
+        examples: [
+          ["Although it was late, we kept playing.", "Aunque era tarde, seguimos jugando."],
+          ["Despite feeling tired, she won.", "A pesar de estar cansada, ganó."],
+        ],
+      },
+      {
+        title: "However va entre dos frases",
+        text: "However empieza una frase nueva y lleva coma detrás. But une dos ideas dentro de la misma frase.",
+        examples: [
+          ["I studied a lot. However, I failed.", "Estudié mucho. Sin embargo, suspendí."],
+          ["I studied a lot, but I failed.", "Estudié mucho, pero suspendí."],
+        ],
+      },
+    ],
+    tip: "Unless ya es negativo: unless you hurry, no unless you don't hurry.",
+  },
+  "b1-preguntas-cortas": {
+    intro: "Question tags, «yo también» y «yo tampoco», y preguntas educadas.",
+    words: [
+      ["…, isn't it?", "…, ¿verdad?", "The museum is free, isn't it?", "El museo es gratis, ¿verdad?"],
+      ["…, did you?", "…, ¿verdad? (tras negativa)", "You didn't tell anyone, did you?", "No se lo dijiste a nadie, ¿verdad?"],
+      ["So do I", "Yo también", "I like jazz. So do I.", "Me gusta el jazz. A mí también."],
+      ["Neither do I", "Yo tampoco", "I don't eat meat. Neither do I.", "No como carne. Yo tampoco."],
+      ["Could you tell me…?", "¿Me podría decir…?", "Could you tell me how much it costs?", "¿Me podría decir cuánto cuesta?"],
+      ["Do you know…?", "¿Sabes…?", "Do you know where the toilets are?", "¿Sabes dónde están los servicios?"],
+      ["I wonder…", "Me pregunto…", "I wonder why she left.", "Me pregunto por qué se fue."],
+      ["…, shall we?", "…, ¿vale?", "Let's start, shall we?", "Empezamos, ¿vale?"],
+    ],
+    points: [
+      {
+        title: "Question tags",
+        text: "Se repite el auxiliar al revés: si la frase es afirmativa, la tag es negativa, y al revés. Sin auxiliar, se usa do, does o did.",
+        examples: [
+          ["She plays the piano, doesn't she?", "Toca el piano, ¿no?"],
+          ["They won't mind, will they?", "No les importará, ¿verdad?"],
+        ],
+      },
+      {
+        title: "Preguntas indirectas",
+        text: "Detrás de Could you tell me…?, Do you know…? o I wonder… el orden es el de una frase normal, sin do ni did.",
+        examples: [
+          ["Do you know when the film ends?", "¿Sabes cuándo acaba la peli?"],
+          ["Could you tell me where she works?", "¿Me podría decir dónde trabaja?"],
+        ],
+      },
+    ],
+    tip: "So y neither llevan el mismo auxiliar que la frase: I'm late. So am I. I haven't been. Neither have I.",
+  },
 };
 
 export function findFicha(slug: string | null): Ficha | null {
